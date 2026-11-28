@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T20:21:40.801176Z",
+  "updated_at": "2026-11-28T20:41:15.127126Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 176,
@@ -346,6 +346,24 @@
       "text_fingerprint": "4550c25a59ee5700",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "recovery_attempts": 1
+    },
+    "https://rochdaleafc.co.uk/dale-beat-high-flying-barnet": {
+      "first_attempt_at": "2026-11-28T20:37:58.093031Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaleafc.co.uk/dale-beat-high-flying-barnet"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T20:37:58.093031Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Spotland, Stadium, Jim, Bentley do not appear in the source.",
+      "title": "Dale Beat High-Flying Barnet",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "a6f95ac476b0450b"
     },
     "https://rochdaleafc.co.uk/dale-support-power-of-72": {
       "first_attempt_at": "2026-11-23T15:58:45.555280Z",
@@ -1142,22 +1160,6 @@
       "source_name": "BBC Manchester",
       "category": "crime",
       "text_fingerprint": "38f47cf019e15f4e"
-    },
-    "https://www.bbc.co.uk/news/articles/cmy86plnw5qvo": {
-      "first_attempt_at": "2026-11-20T17:31:31.199596Z",
-      "attempts": 9,
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/cmy86plnw5qvo"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-20T20:22:08.493954Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Government 'determined' to deport Rochdale grooming gang leader",
-      "source_name": "BBC Manchester",
-      "category": "crime",
-      "text_fingerprint": "5358118e6192b0ed"
     },
     "https://www.bbc.co.uk/news/articles/cr930kxyw35lo": {
       "first_attempt_at": "2026-11-27T11:10:34.314798Z",
@@ -2862,9 +2864,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T20:18:17.104447Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these sentence(s) attribute statements the source does not contain: A spo",
+      "last_attempt_at": "2026-11-28T20:41:15.126991Z",
+      "outcome": "published",
+      "reason": "",
       "title": "First Bus Rochdale wins two awards for community work",
       "source_name": "Roch Valley Radio",
       "category": "news",
