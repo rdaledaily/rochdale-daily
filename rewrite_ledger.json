@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T19:48:54.572310Z",
+  "updated_at": "2026-11-28T20:21:40.801176Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 175,
+  "count": 176,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -2850,6 +2850,25 @@
       "category": "sport",
       "text_fingerprint": "e4ffd127f308c9bc",
       "recovery_attempts": 1
+    },
+    "https://www.rochvalleyradio.com/news-features/140/business/1478/first-bus-rochdale-wins-two-awards-for-community-work": {
+      "first_attempt_at": "2026-11-28T20:18:17.104447Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaledaily.co.uk/articles/first-bus-rochdale-national-gold-routes-to-work-award",
+        "https://www.rochvalleyradio.com/news-features/140/business/1478/first-bus-rochdale-wins-two-awards-for-community-work"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T20:18:17.104447Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these sentence(s) attribute statements the source does not contain: A spo",
+      "title": "First Bus Rochdale wins two awards for community work",
+      "source_name": "Roch Valley Radio",
+      "category": "news",
+      "text_fingerprint": "8757539f599480b5"
     },
     "https://www.rochvalleyradio.com/news-features/141/local-sport/1455/rochdale-masters-and-mayfield-movers-raise-almost-15-000-in-two-walks": {
       "first_attempt_at": "2026-11-20T12:31:07.929201Z",
