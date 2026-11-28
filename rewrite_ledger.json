@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T21:22:25.168973Z",
+  "updated_at": "2026-11-28T21:46:58.107315Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 177,
@@ -59,7 +59,7 @@
     },
     "https://barnetfc.com/dean-brennan-post-match-rochdale-3": {
       "first_attempt_at": "2026-11-28T20:57:54.063638Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://barnetfc.com/dean-brennan-post-match-rochdale-3"
       ],
@@ -67,12 +67,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T21:18:50.282978Z",
+      "last_attempt_at": "2026-11-28T21:42:16.039711Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We need to regrou",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 28 November are neither stated nor implied by the source. Use",
       "title": "DEAN BRENNAN POST MATCH | ROCHDALE",
       "source_name": "Barnet FC",
-      "category": "environment",
+      "category": "education",
       "text_fingerprint": "eda0a8b69d1341fb"
     },
     "https://barnetfc.com/match-preview-rochdale-v-barnet": {
@@ -2883,8 +2883,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-28T21:22:25.168886Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "First Bus Rochdale wins two awards for community work",
       "source_name": "Roch Valley Radio",
       "category": "news",
