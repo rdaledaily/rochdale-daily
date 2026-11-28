@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:15:06.787023Z",
+  "generated_at": "2026-11-28T22:23:28.521559Z",
   "minimum_articles": 12,
   "target_articles": 45,
   "count": 16,
@@ -210,15 +210,20 @@
       "ingested_at": "2026-11-28T22:14:44Z",
       "first_published_at": "2026-11-28T16:40:00Z",
       "last_updated_at": "2026-11-28T16:40:00Z",
-      "frontpage_rank": 1,
-      "frontpage_priority": 999,
-      "slot": "secondary-1",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "seven-sisters-tower-blocks-in-rochdale-face-uncertain-future-as-residents-move-o",
+        "tram-services-suspended-between-oldham-mumps-and-rochdale-town-centre-from-17-to",
+        "man-charged-after-assault-on-officer-in-middleton-town-centre"
+      ],
+      "frontpage_rank": 1,
+      "frontpage_priority": 999,
+      "slot": "secondary-1"
     },
     {
       "id": "3d651caf7732bd468c",
@@ -308,15 +313,20 @@
       "ingested_at": "2026-11-28T22:14:44Z",
       "first_published_at": "2026-11-28T09:00:46Z",
       "last_updated_at": "2026-11-28T09:00:46Z",
-      "frontpage_rank": 2,
-      "frontpage_priority": 998,
-      "slot": "secondary-2",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "kirkholt-pantry-celebrates-10-years-of-supporting-local-families",
+        "st-mary-s-church-in-rochdale-hosts-women-s-breakfast-and-holy-communion-service",
+        "christmas-carols-with-mustard-seed-church-heywood"
+      ],
+      "frontpage_rank": 2,
+      "frontpage_priority": 998,
+      "slot": "secondary-2"
     },
     {
       "id": "9946f641c8a38a369c",
@@ -336,7 +346,7 @@
       "image_url": "assets/img/cards/cardinal-langley-rc-high-school-wins-award-for-commitment-to-sport.jpg",
       "image_credit": "Rochdale Daily",
       "image_credit_url": "https://rochdaledaily.co.uk/",
-      "source_image_reuse_status": "cards-only",
+      "source_image_reuse_status": "commons-free-license",
       "event_start_at": "",
       "event_end_at": "",
       "event_location": "",
@@ -395,8 +405,8 @@
       "ongoing_label": "",
       "update_count": 2,
       "img": "assets/img/cards/cardinal-langley-rc-high-school-wins-award-for-commitment-to-sport.jpg",
-      "image_status": "cards-library-photo",
-      "image_backfill_method": "cards-filename-match",
+      "image_status": "commons-photo-cached",
+      "image_backfill_method": "wikimedia-commons",
       "image_match_title": "cardinal-langley-rc-high-school-wins-award-for-commitment-to-sport.jpg",
       "image_match_score": 21716,
       "core_fact_check": {
@@ -453,6 +463,7 @@
       ],
       "source_review_verified": false,
       "primary_source_verified": false,
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance",
       "frontpage_rank": 3,
       "frontpage_priority": 997,
       "slot": ""
@@ -544,13 +555,13 @@
       "core_fact_check": {
         "status": "unchecked",
         "issues": [],
-        "reason": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOak1KZkFhaW9sQkNXckh0SFY3MlBHc2hoVTZDTC1ockdZY0lqZ1UyV25QNnczbTBIbHlZUFhyUU9JS01YVW1wWUJwcHNoVDNDQlRxZUZ4cWhqb0FqN25RMnRFbEVpZlFhaU14YWlDVUpVNl9BbDdoQlowOWpXZVNFazhmcXdEVEdkbDJGeEJLeWxYdEVuQ0hlTU8yMV80UUFBVWpjUjFBTnAyWnc?oc=5: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://rochdaledaily.co.uk/articles/willbu)",
+        "reason": "https://www.rochdaletimes.co.uk/rochdale-afc-fans-praise-ian-henderson-stand-honour/: not captured; https://news.google.com/rss/articles/CBMiqwFBVV95cUxOak1KZkFhaW9sQkNXckh0SFY3MlBHc2hoVTZDTC1ockdZY0lqZ1UyV25QNnczbTBIbHlZUFhyUU9JS01YVW1wWUJwcHNoVDNDQlRxZUZ4cWhqb0FqN25RMnRFbEVpZlFhaU14YWlDVUpVNl9BbDdoQlowOWpXZVNFazhmcXdEVEdkbDJGeEJLeWxYdEVuQ0hlTU8yMV80UUFBVWpjUjFBTnAyWnc?oc=5: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://rochdaledaily.co.uk/articles/willbu); https://rochdaledaily.co.uk/articles/willbutts-lane-stand-to-be-renamed-ian-henderson-stand-at-rochdale-afc?__c",
         "source_sha": {
-          "https://rochdaleafc.co.uk/the-ian-henderson-stand/": "9682da4c91e8ebf5",
-          "https://www.rochdaletimes.co.uk/rochdale-afc-fans-praise-ian-henderson-stand-honour/": "c817797faa153d0d"
+          "https://rochdaleafc.co.uk/the-ian-henderson-stand/": "9682da4c91e8ebf5"
         },
-        "checked_at": "2026-11-28T21:23:18.694081Z",
-        "attempts": 5
+        "source_changed_at": "2026-11-28T22:22:52.347586Z",
+        "checked_at": "2026-11-28T22:22:52.347586Z",
+        "attempts": 6
       },
       "ingested_at": "2026-11-28T19:26:49Z",
       "wards": [
@@ -683,21 +694,27 @@
         "issues": [],
         "reason": "https://rochdaledaily.co.uk/articles/alan-thomson-extradited-from-dubai-to-face-organised-crime-charges-in-glasgow-an: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://rochdaledaily.co.uk/articles/alan-t); https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSVdSTWpTMW1wdmhxc29wak5MaFBJRU0yWmczVGhRMlgxcFFKU2lDTEhSYkZIQkw1OGh5bjBkR0xiZ0lBd2tUaEg2Y0sxVDZlU3dTT2JQYi1KYVBrVzFaUDUtWDlPTi1kUGRlejBuSUdqVnVxMFoxcFZUOWRZcHRQR0JWTlp4TVMxbHRMVXJwYkR6Z3FoRVBla29hNzlscWY2Ymc2ZEJRak5WdUpsMHk2S3V6STlrQjJW?oc=5: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://roc",
         "source_sha": {
-          "https://www.bbc.co.uk/news/articles/c6n902n41q2do": "d863d7375fee66e1"
+          "https://www.bbc.co.uk/news/articles/c6n902n41q2do": "0320759980dfc32e"
         },
-        "checked_at": "2026-11-28T22:14:25.913104Z",
-        "attempts": 1
+        "source_changed_at": "2026-11-28T22:22:52.347586Z",
+        "checked_at": "2026-11-28T22:22:52.347586Z",
+        "attempts": 2
       },
       "ingested_at": "2026-11-28T22:14:44Z",
-      "frontpage_rank": 5,
-      "frontpage_priority": 995,
-      "slot": "",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "oldham-woman-charged-with-theft-from-a-person-in-rochdale-town-centre",
+        "seventeen-arrested-in-police-operation-targeting-organised-crime-in-rochdale-and",
+        "rochdale-man-denies-machete-possession-and-window-damage-charges-in-bury"
+      ],
+      "frontpage_rank": 5,
+      "frontpage_priority": 995,
+      "slot": ""
     },
     {
       "id": "b17816b287101cb69b",
@@ -777,12 +794,11 @@
       "core_fact_check": {
         "status": "unchecked",
         "issues": [],
-        "reason": "https://rochdaledaily.co.uk/articles/rochdale-primary-schools-launch-engineering-programme-for-pupils: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://rochdaledaily.co.uk/articles/rochda)",
-        "source_sha": {
-          "https://www.rochdaletimes.co.uk/inspiring-next-generation-of-engineers/": "4e6c6b1fdaeeb82c"
-        },
-        "checked_at": "2026-11-28T21:48:03.636848Z",
-        "attempts": 46
+        "reason": "https://www.rochdaletimes.co.uk/inspiring-next-generation-of-engineers/: not captured; https://rochdaledaily.co.uk/articles/rochdale-primary-schools-launch-engineering-programme-for-pupils: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://rochdaledaily.co.uk/articles/rochda)",
+        "source_sha": {},
+        "source_changed_at": "2026-11-28T22:22:52.347586Z",
+        "checked_at": "2026-11-28T22:22:52.347586Z",
+        "attempts": 47
       },
       "ingested_at": "2026-11-27T15:10:46Z",
       "first_published_at": "2026-11-27T13:16:18Z",
@@ -971,7 +987,7 @@
       "published_at": "2026-11-27T10:58:00Z",
       "first_published_at": "2026-11-27T10:58:00Z",
       "last_updated_at": "2026-11-27T10:58:00Z",
-      "scraped_at": "2026-11-28T22:15:06Z",
+      "scraped_at": "2026-11-28T22:23:28Z",
       "source_name": "NHS England North West press office",
       "source_url": "https://111.nhs.uk",
       "source_names": [
@@ -1097,9 +1113,9 @@
       "breaking_label": "",
       "live_updates": [],
       "img": "assets/img/cards/who-or-what-is-the-healey-dwarf.jpg",
-      "image_status": "cards-library-photo",
-      "image_backfill_method": "cards-filename-match",
-      "source_image_reuse_status": "cards-only",
+      "image_status": "commons-photo-cached",
+      "image_backfill_method": "wikimedia-commons",
+      "source_image_reuse_status": "commons-free-license",
       "image_match_title": "who-or-what-is-the-healey-dwarf.jpg",
       "image_match_score": 21081,
       "core_fact_check": {
@@ -1142,6 +1158,7 @@
       "verification_reasons": [
         "Original URL is not an approved attributable source; editorial review required"
       ],
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance",
       "frontpage_rank": 9,
       "frontpage_priority": 991,
       "slot": ""
@@ -1163,7 +1180,7 @@
       "published_at": "2026-11-28T09:14:55Z",
       "first_published_at": "2026-11-28T09:14:55Z",
       "last_updated_at": "2026-11-28T09:14:55Z",
-      "scraped_at": "2026-11-28T22:15:06Z",
+      "scraped_at": "2026-11-28T22:23:28Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -1213,7 +1230,7 @@
       "image_url": "assets/img/cards/temporary-road-closure-on-west-crescent-in-middleton-on-5-january-2027.jpg",
       "image_credit": "Rochdale Daily",
       "image_credit_url": "https://rochdaledaily.co.uk/",
-      "source_image_reuse_status": "cards-only",
+      "source_image_reuse_status": "commons-free-license",
       "event_start_at": "",
       "event_end_at": "",
       "event_location": "",
@@ -1265,9 +1282,9 @@
       "searched_location_slug": "",
       "searched_location_name": "",
       "img": "assets/img/cards/temporary-road-closure-on-west-crescent-in-middleton-on-5-january-2027.jpg",
-      "image_status": "cards-library-photo",
-      "commons_validated_for": "manchester new road|middleton",
-      "image_backfill_method": "cards-filename-match",
+      "image_status": "commons-photo-cached",
+      "commons_validated_for": "manchester new road|middleton#c2",
+      "image_backfill_method": "wikimedia-commons",
       "image_match_title": "temporary-road-closure-on-west-crescent-in-middleton-on-5-january-2027.jpg",
       "image_match_score": 16385,
       "core_fact_check": {
@@ -1283,15 +1300,25 @@
       "ingested_at": "2026-11-28T22:14:44Z",
       "first_published_at": "2026-11-28T03:03:29Z",
       "last_updated_at": "2026-11-28T03:03:29Z",
-      "frontpage_rank": 11,
-      "frontpage_priority": 989,
-      "slot": "",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "planning-application-submitted-to-convert-subway-into-nail-bar-in-middleton",
+        "prohibition-of-waiting-on-manchester-old-road-in-middleton-from-january-2027",
+        "roadworks-scheduled-on-nowell-road-and-pershore-road-in-middleton-on-26-october"
+      ],
+      "image_alt": "File image: Manchester New Road. Not a photograph of this event.",
+      "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
+      "commons_image_search": "matched",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance",
+      "frontpage_rank": 11,
+      "frontpage_priority": 989,
+      "slot": ""
     },
     {
       "id": "9fb92daa6c3417aa21",
@@ -1675,8 +1702,8 @@
         "source_sha": {
           "https://www.rochdale.gov.uk/directory-record/2680/lower-lane-roadworks-in-rochdale-on-27-november-2026": "3511bec5babfc356"
         },
-        "checked_at": "2026-11-28T21:23:18.694081Z",
-        "attempts": 36
+        "checked_at": "2026-11-28T22:22:52.347586Z",
+        "attempts": 37
       },
       "ingested_at": "2026-11-27T23:21:41Z",
       "wards": [],
@@ -1787,14 +1814,14 @@
       "core_fact_check": {
         "status": "unchecked",
         "issues": [],
-        "reason": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQN0RTZkNHU0ZfTE1VNGlNVVhyQW5VWF8xcVFib05UejdwRzhGUjVCRFE1cC0wWXdkbm9oMHZSMGwwZjNUTUZTTXFmNHZieEFncXNUWVRPVlo0WEtqMUxxVVRaWWhNLUM3ZTR1ZkJJZDhfaDN2N3VldWJnYXNZVm5TUUVPRExkUFp1eUx6ZTBuT3BwbEdBTEtzU1ZGaUJIVW5reU01VUhVSnE1cW9QOTYtN2NvZG02MzhkbnNxRVdMdEJ5LXRreklIWmhBcFktdVllcFZ6UmpiRGdzQnNfeHdHSkwxMVIzUDg?oc=5: capture is not the story",
+        "reason": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTWozLUlGU3h6UFg5NGNIX3FQeHAweWNHdjFxdTVVVi1vS0RmOV8xekl1UXk5NGJzc0lzTHFCSWxnMWprU2pfcHlMbW1CenJBaTNzMUE3WWlTR2FWRTc3bkg0N0M0QTFPTnVPWTEtZzBMdDM4TXBlcWtjaXVFWE1Bcm42eFNienBOTElvZTJPQXF6UWUwQjVJTVRpeTlXS0R4RnNUTTVHR3pDNnBkQy0zQ0kwandkXzRVeTJ4X2JrbFFLa0VHSGZwVGVvVEpWQ2J5eGtIbllDRjFucVJtbDZxZTRsb195UQ?oc=5: capture failed (ValueError: page too large); https://news.google.com/rss/articles/CBMi5wFBVV95cUxQN0RTZkNHU0ZfTE1VNGlNVVhyQW5VWF8xcVFib05UejdwRzhGUjVCRFE1cC0wWXdkbm9oMHZSMGwwZjNUTUZTTXFmNHZieEFncXNUWVRPVlo0WEtqMUxxVVRaWWhNLUM3ZTR1ZkJJZDhfaDN2",
         "source_sha": {
           "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/urgent-appeal-issued-over-missing-34974076": "4b5c29059cd3f192",
-          "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTWozLUlGU3h6UFg5NGNIX3FQeHAweWNHdjFxdTVVVi1vS0RmOV8xekl1UXk5NGJzc0lzTHFCSWxnMWprU2pfcHlMbW1CenJBaTNzMUE3WWlTR2FWRTc3bkg0N0M0QTFPTnVPWTEtZzBMdDM4TXBlcWtjaXVFWE1Bcm42eFNienBOTElvZTJPQXF6UWUwQjVJTVRpeTlXS0R4RnNUTTVHR3pDNnBkQy0zQ0kwandkXzRVeTJ4X2JrbFFLa0VHSGZwVGVvVEpWQ2J5eGtIbllDRjFucVJtbDZxZTRsb195UQ?oc=5": "3368c91509447eeb",
           "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQN0RTZkNHU0ZfTE1VNGlNVVhyQW5VWF8xcVFib05UejdwRzhGUjVCRFE1cC0wWXdkbm9oMHZSMGwwZjNUTUZTTXFmNHZieEFncXNUWVRPVlo0WEtqMUxxVVRaWWhNLUM3ZTR1ZkJJZDhfaDN2N3VldWJnYXNZVm5TUUVPRExkUFp1eUx6ZTBuT3BwbEdBTEtzU1ZGaUJIVW5reU01VUhVSnE1cW9QOTYtN2NvZG02MzhkbnNxRVdMdEJ5LXRreklIWmhBcFktdVllcFZ6UmpiRGdzQnNfeHdHSkwxMVIzUDg?oc=5": "897ce920cedc01fb"
         },
-        "checked_at": "2026-11-28T21:48:03.636848Z",
-        "attempts": 50
+        "source_changed_at": "2026-11-28T22:22:52.347586Z",
+        "checked_at": "2026-11-28T22:22:52.347586Z",
+        "attempts": 51
       },
       "ingested_at": "2026-11-27T11:11:35Z",
       "first_published_at": "2026-11-27T10:37:40Z",
@@ -1860,7 +1887,7 @@
       "published_at": "2026-07-17T11:55:32Z",
       "first_published_at": "2026-07-17T11:55:32Z",
       "last_updated_at": "2026-11-28T20:23:30Z",
-      "scraped_at": "2026-11-28T22:15:08.185636Z",
+      "scraped_at": "2026-11-28T22:23:29.684301Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/e5fc8c_b4074f58e7ce468e91b70fdbb18bae03~mv2.jpg/v1/fill/w_2000,h_2000,al_c,q_90/e5fc8c_b4074f58e7ce468e91b70fdbb18bae03~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -1931,7 +1958,7 @@
       "event_location": "Queen's Park Café, Queen's Park Road, Heywood",
       "published_at": "2026-11-17T20:12:10Z",
       "first_published_at": "2026-11-17T20:12:10Z",
-      "scraped_at": "2026-11-28T22:15:06.787023Z",
+      "scraped_at": "2026-11-28T22:23:28.521559Z",
       "source_name": "Queen's Park Café",
       "source_url": "",
       "source_names": [
@@ -1960,9 +1987,9 @@
       "story_key": "events-v3-639e74eb549bf1102a5c",
       "title": "Littleborough Brass Bands Association Christmas Concert",
       "slug": "littleborough-brass-bands-association-christmas-concert",
-      "excerpt": "Join Littleborough Brass Bands Association for a festive evening of Christmas favourites, featuring all three bands. Great music, seasonal cheer and a licensed bar! St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK",
-      "summary": "Join Littleborough Brass Bands Association for a festive evening of Christmas favourites, featuring all three bands. Great music, seasonal cheer and a licensed bar! St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK",
-      "content_html": "<p>Join Littleborough Brass Bands Association for a festive evening of Christmas favourites, featuring all three bands. Great music, seasonal cheer and a licensed bar! St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK</p><p><strong>Date and time:</strong> Saturday 12 December 2026 at 19:00</p><p><strong>Venue:</strong> St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/littleborough-brass-bands-association-christmas-concert\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
+      "excerpt": "🎄 Join Littleborough Brass Bands Association for a festive evening of Christmas favourites, featuring all three bands. Great music, seasonal cheer and a licensed bar! 🎶 St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK",
+      "summary": "🎄 Join Littleborough Brass Bands Association for a festive evening of Christmas favourites, featuring all three bands. Great music, seasonal cheer and a licensed bar! 🎶 St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK",
+      "content_html": "<p>🎄 Join Littleborough Brass Bands Association for a festive evening of Christmas favourites, featuring all three bands. Great music, seasonal cheer and a licensed bar! 🎶 St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK</p><p><strong>Date and time:</strong> Saturday 12 December 2026 at 19:00</p><p><strong>Venue:</strong> St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/littleborough-brass-bands-association-christmas-concert\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "littleborough",
       "ward": "",
       "category": "events",
@@ -1971,8 +1998,8 @@
       ],
       "published_at": "2026-11-17T13:20:24Z",
       "first_published_at": "2026-11-17T13:20:24Z",
-      "last_updated_at": "2026-11-28T22:15:08.294898Z",
-      "scraped_at": "2026-11-28T22:15:08.294898Z",
+      "last_updated_at": "2026-11-28T22:23:29.795371Z",
+      "scraped_at": "2026-11-28T22:23:29.795371Z",
       "image_credit": "Kevin Waterhouse / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg/v1/fill/w_2048,h_2048,al_c,q_90/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -1996,6 +2023,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
+      "content_updated_at": "2026-11-28T22:23:29.795371Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/d4401fcff795afbf-town-photo.jpg",
       "img": "assets/img/cards/d4401fcff795afbf-town-photo.jpg",
@@ -2029,9 +2057,9 @@
       "story_key": "events-v3-efd2981eccbbdf62a7a0",
       "title": "Christmas At The Movies",
       "slug": "christmas-at-the-movies",
-      "excerpt": "Something special is coming to Rochdale Town Hall this Christmas! Shaun the Sheep, festive film favourites and the spectacular sound of a live brass band… all in one magical afternoon! Keep your eyes peeled for more details! Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK",
-      "summary": "Something special is coming to Rochdale Town Hall this Christmas! Shaun the Sheep, festive film favourites and the spectacular sound of a live brass band… all in one magical afternoon! Keep your eyes peeled for more details! Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK",
-      "content_html": "<p>Something special is coming to Rochdale Town Hall this Christmas! Shaun the Sheep, festive film favourites and the spectacular sound of a live brass band… all in one magical afternoon! Keep your eyes peeled for more details! Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK</p><p><strong>Date and time:</strong> Sunday 13 December 2026 at 13:30</p><p><strong>Venue:</strong> Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/christmas-at-the-movies\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
+      "excerpt": "🎄 Something special is coming to Rochdale Town Hall this Christmas! 🐑 Shaun the Sheep, festive film favourites and the spectacular sound of a live brass band… all in one magical afternoon! 🎬 Keep your eyes peeled for more details! 👀 Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK",
+      "summary": "🎄 Something special is coming to Rochdale Town Hall this Christmas! 🐑 Shaun the Sheep, festive film favourites and the spectacular sound of a live brass band… all in one magical afternoon! 🎬 Keep your eyes peeled for more details! 👀 Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK",
+      "content_html": "<p>🎄 Something special is coming to Rochdale Town Hall this Christmas! 🐑 Shaun the Sheep, festive film favourites and the spectacular sound of a live brass band… all in one magical afternoon! 🎬 Keep your eyes peeled for more details! 👀 Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK</p><p><strong>Date and time:</strong> Sunday 13 December 2026 at 13:30</p><p><strong>Venue:</strong> Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/christmas-at-the-movies\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "rochdale",
       "ward": "",
       "category": "events",
@@ -2040,8 +2068,8 @@
       ],
       "published_at": "2026-11-12T23:30:44Z",
       "first_published_at": "2026-11-12T23:30:44Z",
-      "last_updated_at": "2026-11-28T22:15:08.524394Z",
-      "scraped_at": "2026-11-28T22:15:08.524394Z",
+      "last_updated_at": "2026-11-28T22:23:29.992050Z",
+      "scraped_at": "2026-11-28T22:23:29.992050Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2065,7 +2093,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-11-28T22:15:08.524394Z",
+      "content_updated_at": "2026-11-28T22:23:29.992050Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/c88cf4be775df99c-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Rochdale_Town_Hall,_in_the_snow.jpg",
@@ -2112,7 +2140,7 @@
       "published_at": "2026-10-01T19:33:20Z",
       "first_published_at": "2026-10-01T19:33:20Z",
       "last_updated_at": "2026-11-17T10:36:28Z",
-      "scraped_at": "2026-11-28T22:15:08.657142Z",
+      "scraped_at": "2026-11-28T22:23:30.102561Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg/v1/fill/w_1254,h_1254,al_c,q_85/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2181,7 +2209,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-11-12T21:28:20Z",
-      "scraped_at": "2026-11-28T22:15:08.763597Z",
+      "scraped_at": "2026-11-28T22:23:30.198490Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png/v1/fill/w_1297,h_1212,al_c/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2252,7 +2280,7 @@
       "event_location": "Ian's Gate, rear of 193 Manchester Road, Heywood OL10 2PP",
       "published_at": "2026-11-18T12:48:55Z",
       "first_published_at": "2026-11-18T12:48:55Z",
-      "scraped_at": "2026-11-28T22:15:06.787023Z",
+      "scraped_at": "2026-11-28T22:23:28.521559Z",
       "source_name": "Mustard Seed Church, Heywood",
       "source_url": "https://forms.gle/DTGQ3s8szyQj2Wbt6",
       "source_names": [
@@ -2295,9 +2323,9 @@
       "story_key": "events-v3-f4787e6ee070aa696164",
       "title": "New Years Eve with the Jäger Maestro",
       "slug": "new-years-eve-with-the-j-ger-maestro",
-      "excerpt": "The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK",
-      "summary": "The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK",
-      "content_html": "<p>The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><strong>Date and time:</strong> Thursday 31 December 2026 at 20:00</p><p><strong>Venue:</strong> Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/new-years-eve-with-the-jager-maestro\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
+      "excerpt": "The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. 🍻🥨🇩🇪 Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK",
+      "summary": "The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. 🍻🥨🇩🇪 Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK",
+      "content_html": "<p>The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. 🍻🥨🇩🇪 Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><strong>Date and time:</strong> Thursday 31 December 2026 at 20:00</p><p><strong>Venue:</strong> Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/new-years-eve-with-the-jager-maestro\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "littleborough",
       "ward": "",
       "category": "events",
@@ -2306,8 +2334,8 @@
       ],
       "published_at": "2026-10-09T15:13:55Z",
       "first_published_at": "2026-10-09T15:13:55Z",
-      "last_updated_at": "2026-11-28T22:15:08.872771Z",
-      "scraped_at": "2026-11-28T22:15:08.872771Z",
+      "last_updated_at": "2026-11-28T22:23:30.297602Z",
+      "scraped_at": "2026-11-28T22:23:30.297602Z",
       "image_credit": "BatAndBall / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg/v1/fill/w_890,h_624,al_c,q_85/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2331,7 +2359,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-11-28T22:15:08.872771Z",
+      "content_updated_at": "2026-11-28T22:23:30.297602Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/f4174a8ef48844b3-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Littleborough_Cricket_Club_-_geograph.org.uk_-_2498063.jpg",
@@ -2366,9 +2394,9 @@
       "story_key": "events-v3-62d472aa8282ba29e884",
       "title": "Swift & Friends",
       "slug": "swift-friends",
-      "excerpt": "SWIFT & FRIENDS The ULTIMATE Swiftie experience is hitting the road! Get ready for a full‑out pop spectacle featuring the UK’s leading tribute artists, incredible dancers, and a LIVE band bringing the magic to life. Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK",
-      "summary": "SWIFT & FRIENDS The ULTIMATE Swiftie experience is hitting the road! Get ready for a full‑out pop spectacle featuring the UK’s leading tribute artists, incredible dancers, and a LIVE band bringing the magic to life. Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK",
-      "content_html": "<p>SWIFT &amp; FRIENDS The ULTIMATE Swiftie experience is hitting the road! Get ready for a full‑out pop spectacle featuring the UK’s leading tribute artists, incredible dancers, and a LIVE band bringing the magic to life.</p><p>Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><strong>Date and time:</strong> Friday 19 February 2027 at 18:00</p><p><strong>Venue:</strong> Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/swift-friends\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
+      "excerpt": "✨ SWIFT & FRIENDS ✨ 🎤 The ULTIMATE Swiftie experience is hitting the road! Get ready for a full‑out pop spectacle featuring the UK’s leading tribute artists, incredible dancers, and a LIVE band bringing the magic to life. Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK",
+      "summary": "✨ SWIFT & FRIENDS ✨ 🎤 The ULTIMATE Swiftie experience is hitting the road! Get ready for a full‑out pop spectacle featuring the UK’s leading tribute artists, incredible dancers, and a LIVE band bringing the magic to life. Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK",
+      "content_html": "<p>✨ SWIFT &amp; FRIENDS ✨ 🎤 The ULTIMATE Swiftie experience is hitting the road! Get ready for a full‑out pop spectacle featuring the UK’s leading tribute artists, incredible dancers, and a LIVE band bringing the magic to life.</p><p>Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><strong>Date and time:</strong> Friday 19 February 2027 at 18:00</p><p><strong>Venue:</strong> Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/swift-friends\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "rochdale",
       "ward": "",
       "category": "events",
@@ -2377,8 +2405,8 @@
       ],
       "published_at": "2026-10-28T19:02:26Z",
       "first_published_at": "2026-10-28T19:02:26Z",
-      "last_updated_at": "2026-11-28T22:15:08.974973Z",
-      "scraped_at": "2026-11-28T22:15:08.974973Z",
+      "last_updated_at": "2026-11-28T22:23:30.400713Z",
+      "scraped_at": "2026-11-28T22:23:30.400713Z",
       "image_credit": "R lee / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png/v1/fill/w_1206,h_1280,al_c/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2402,7 +2430,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-11-28T22:15:08.974973Z",
+      "content_updated_at": "2026-11-28T22:23:30.400713Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/28b4048459df187b-town-photo.jpg",
       "img": "assets/img/cards/28b4048459df187b-town-photo.jpg",
@@ -2448,7 +2476,7 @@
       "published_at": "2026-10-21T20:14:20Z",
       "first_published_at": "2026-10-21T20:14:20Z",
       "last_updated_at": "2026-11-12T21:28:24Z",
-      "scraped_at": "2026-11-28T22:15:09.079494Z",
+      "scraped_at": "2026-11-28T22:23:30.510703Z",
       "image_credit": "David Dixon / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2503,11 +2531,11 @@
     {
       "id": "b97b37d71a7172bf89fa",
       "story_key": "events-v3-6a89fc56b9a23648589b",
-      "title": "Wonders Of Our Universe: The Next Chapter",
+      "title": "Wonders Of Our Universe. The Next Chapter",
       "slug": "wonders-of-our-universe-the-next-chapter",
-      "excerpt": "Step into a world of wonder with Wonders of Our Universe – The Next Chapter. Join astrophysicist Ian Hall FRAS for a brand-new journey deeper into space and time: breathtaking visuals, captivating storytelling and atmospheric live music. Perfect for returning fans and first-time explorers alike. Rochdale, Champness H",
-      "summary": "Step into a world of wonder with Wonders of Our Universe – The Next Chapter. Join astrophysicist Ian Hall FRAS for a brand-new journey deeper into space and time: breathtaking visuals, captivating storytelling and atmospheric live music. Perfect for returning fans and first-time explorers alike. Rochdale, Champness H",
-      "content_html": "<p>Step into a world of wonder with Wonders of Our Universe – The Next Chapter. Join astrophysicist Ian Hall FRAS for a brand-new journey deeper into space and time: breathtaking visuals, captivating storytelling and atmospheric live music.</p><p>Perfect for returning fans and first-time explorers alike. Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><strong>Date and time:</strong> Saturday 17 April 2027 at 19:30</p><p><strong>Venue:</strong> Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/wonders-of-our-universe-the-next-chapter\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
+      "excerpt": "🪐 Step into a world of wonder with Wonders of Our Universe – The Next Chapter. Join astrophysicist Ian Hall FRAS for a brand-new journey deeper into space and time: breathtaking visuals, captivating storytelling and atmospheric live music. Perfect for returning fans and first-time explorers alike. Rochdale, Champness H",
+      "summary": "🪐 Step into a world of wonder with Wonders of Our Universe – The Next Chapter. Join astrophysicist Ian Hall FRAS for a brand-new journey deeper into space and time: breathtaking visuals, captivating storytelling and atmospheric live music. Perfect for returning fans and first-time explorers alike. Rochdale, Champness H",
+      "content_html": "<p>🪐 Step into a world of wonder with Wonders of Our Universe – The Next Chapter. Join astrophysicist Ian Hall FRAS for a brand-new journey deeper into space and time: breathtaking visuals, captivating storytelling and atmospheric live music.</p><p>Perfect for returning fans and first-time explorers alike. Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><strong>Date and time:</strong> Saturday 17 April 2027 at 19:30</p><p><strong>Venue:</strong> Rochdale, Champness Hall, Drake St, Rochdale OL16 1NZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/wonders-of-our-universe-the-next-chapter\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "rochdale",
       "ward": "",
       "category": "events",
@@ -2516,8 +2544,8 @@
       ],
       "published_at": "2026-09-28T18:06:54Z",
       "first_published_at": "2026-09-28T18:06:54Z",
-      "last_updated_at": "2026-11-28T22:15:09.186292Z",
-      "scraped_at": "2026-11-28T22:15:09.186292Z",
+      "last_updated_at": "2026-11-28T22:23:30.603032Z",
+      "scraped_at": "2026-11-28T22:23:30.603032Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg",
       "source_image_reuse_status": "commons-free-license",
@@ -2541,7 +2569,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-11-28T22:15:09.186292Z",
+      "content_updated_at": "2026-11-28T22:23:30.603032Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
       "img": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
@@ -2575,8 +2603,8 @@
       "story_key": "events-v3-fa83eba7c4fc8fa82545",
       "title": "The Black Dyke Band at Rochdale Town Hall 2027",
       "slug": "the-black-dyke-band-at-rochdale-town-hall-2027",
-      "excerpt": "In 1871 The Black Dyke Band performed at the original opening ceremony for Rochdale Town Hall. Since the post refurbishment of the Town Hall, the band have since gone on to perform every year bringing the best of brass band quality for all to enjoy. Join them again in 2027. Rochdale, Town Hall, The Esplanade, Rochdale",
-      "summary": "In 1871 The Black Dyke Band performed at the original opening ceremony for Rochdale Town Hall. Since the post refurbishment of the Town Hall, the band have since gone on to perform every year bringing the best of brass band quality for all to enjoy. Join them again in 2027. Rochdale, Town Hall, The Esplanade, Rochdale",
+      "excerpt": "In 1871 The Black Dyke Band performed at the original opening ceremony for Rochdale Town Hall. Since the post refurbishment of the Town Hall, the band have since gone on to perform every year bringing the best of brass band quality for all to enjoy. Join them again in 2027. Rochdale, Town Hall, The Esplanade, Rochdale ",
+      "summary": "In 1871 The Black Dyke Band performed at the original opening ceremony for Rochdale Town Hall. Since the post refurbishment of the Town Hall, the band have since gone on to perform every year bringing the best of brass band quality for all to enjoy. Join them again in 2027. Rochdale, Town Hall, The Esplanade, Rochdale ",
       "content_html": "<p>In 1871 The Black Dyke Band performed at the original opening ceremony for Rochdale Town Hall. Since the post refurbishment of the Town Hall, the band have since gone on to perform every year bringing the best of brass band quality for all to enjoy.</p><p>Join them again in 2027. Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK</p><p><strong>Date and time:</strong> Thursday 13 May 2027 at 19:30</p><p><strong>Venue:</strong> Rochdale, Town Hall, The Esplanade, Rochdale OL16 1AZ, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/the-black-dyke-band-at-rochdale-town-hall-2027\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "rochdale",
       "ward": "",
@@ -2587,7 +2615,7 @@
       "published_at": "2026-07-17T04:35:37Z",
       "first_published_at": "2026-07-17T04:35:37Z",
       "last_updated_at": "2026-11-12T21:28:27Z",
-      "scraped_at": "2026-11-28T22:15:09.301351Z",
+      "scraped_at": "2026-11-28T22:23:30.700518Z",
       "image_credit": "Rochdale Daily",
       "source_image_reuse_status": "cards-only",
       "event_start_at": "2027-05-13T18:30:00Z",
@@ -2708,13 +2736,13 @@
     "selected_by_source": {
       "theoldhamtimes": 1,
       "bbc manchester": 1,
-      "business up north": 1,
+      "rochdale borough council": 2,
       "rochdale times": 2,
       "rochdale afc": 2,
       "food standards agency": 1,
       "nhs england north west press office": 1,
       "rochdale daily": 1,
-      "rochdale borough council": 2,
+      "business up north": 1,
       "inyourarea": 1,
       "manchester evening news": 1,
       "rochdaledaily": 1,
@@ -2726,7 +2754,7 @@
     "selection_window_days": 2,
     "frontpage_count": 16,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 7,
+    "fresh_under_24h": 6,
     "fresh_under_homepage_window": 16,
     "short_briefs_selected": 12,
     "frontpage_minimum_met": true,
@@ -2752,7 +2780,7 @@
     "expired_same_day_deadlines_dropped": 0,
     "expired_sports_previews_dropped": 0,
     "stale_fallback_dropped": 0,
-    "enforced_at": "2026-11-28T22:17:09.805770Z"
+    "enforced_at": "2026-11-28T22:25:12.800454Z"
   },
   "source_quality_guard": {
     "marked_archive_records": 0,
@@ -2763,6 +2791,6 @@
     "fresh_hours": 36,
     "kept": 16,
     "removed": 0,
-    "enforced_at": "2026-11-28T22:17:10.132678Z"
+    "enforced_at": "2026-11-28T22:25:13.037352Z"
   }
 }
