@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T21:46:58.107315Z",
+  "updated_at": "2026-11-28T22:13:32.070773Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 177,
+  "count": 184,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -56,6 +56,24 @@
       "category": "sport",
       "text_fingerprint": "9d530cf98869dfa0",
       "claude_switch_epoch": "2026-11-23-claude-switch-v1"
+    },
+    "https://andysbetclub.co.uk/football-fixtures/rochdale-v-barnet-20261128/stats/team": {
+      "first_attempt_at": "2026-11-28T22:09:29.691262Z",
+      "attempts": 1,
+      "urls": [
+        "https://andysbetclub.co.uk/football-fixtures/rochdale-v-barnet-20261128/stats/team"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:09:29.691262Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) 3, 1 do not appear in the source. Use only figures the sour",
+      "title": "Rochdale v Barnet Result, Match Stats & Hit Rates - Andy's Bet Club",
+      "source_name": "Andy's Bet Club",
+      "category": "sport",
+      "text_fingerprint": "0172c3c9b516598d"
     },
     "https://barnetfc.com/dean-brennan-post-match-rochdale-3": {
       "first_attempt_at": "2026-11-28T20:57:54.063638Z",
@@ -501,13 +519,14 @@
       "urls": [
         "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOak1KZkFhaW9sQkNXckh0SFY3MlBHc2hoVTZDTC1ockdZY0lqZ1UyV25QNnczbTBIbHlZUFhyUU9JS01YVW1wWUJwcHNoVDNDQlRxZUZ4cWhqb0FqN25RMnRFbEVpZlFhaU14YWlDVUpVNl9BbDdoQlowOWpXZVNFazhmcXdEVEdkbDJGeEJLeWxYdEVuQ0hlTU8yMV80UUFBVWpjUjFBTnAyWnc?oc=5",
         "https://rochdaleafc.co.uk/the-ian-henderson-stand",
+        "https://rochdaledaily.co.uk/articles/willbutts-lane-stand-to-be-renamed-ian-henderson-stand-at-rochdale-afc?__cf_chl_rt_tk=GubSxBApwZXNfut0hT0XFxSoFhfdCfUUc7jcicXc8B8-1795903711-1.0.1.1-28t80PnUm.WzNPFWK7WJfC8oHGrENp1fHgP_01C7VDE",
         "https://www.rochdaletimes.co.uk/rochdale-afc-fans-praise-ian-henderson-stand-honour"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T19:25:43.719896Z",
+      "last_attempt_at": "2026-11-28T22:13:32.070702Z",
       "outcome": "published",
       "reason": "",
       "title": "The Ian Henderson Stand - Rochdale AFC",
@@ -1127,13 +1146,14 @@
       "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSVdSTWpTMW1wdmhxc29wak5MaFBJRU0yWmczVGhRMlgxcFFKU2lDTEhSYkZIQkw1OGh5bjBkR0xiZ0lBd2tUaEg2Y0sxVDZlU3dTT2JQYi1KYVBrVzFaUDUtWDlPTi1kUGRlejBuSUdqVnVxMFoxcFZUOWRZcHRQR0JWTlp4TVMxbHRMVXJwYkR6Z3FoRVBla29hNzlscWY2Ymc2ZEJRak5WdUpsMHk2S3V6STlrQjJW?oc=5",
+        "https://rochdaledaily.co.uk/articles/alan-thomson-extradited-from-dubai-to-face-organised-crime-charges-in-glasgow-an",
         "https://www.bbc.co.uk/news/articles/c6n902n41q2do"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-27T23:20:01.973327Z",
+      "last_attempt_at": "2026-11-28T22:13:32.070466Z",
       "outcome": "published",
       "reason": "",
       "title": "Scot extradited from Dubai charged with organised crime offences",
@@ -1278,19 +1298,65 @@
       "urls": [
         "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPczRKelVZU3RDNXFRWWptdlgwREtKX0hCUDJTRDk0cWFicHNZeUhIZEIyUy0weVdJdFZzWkV0Mk8wMUJIelRaY2tSMDI5Y0VJdEp6YkctUi1JYWtXTUhWVmwyT24yeUNqWERIellJakxkS2RYYUh1UmZ0VW5sWEF3R2JnczRiSG5JUDVXN2hSaG5PNXllVEZ1eko0YmdiQm1ITWxkZXE4aGpXZ0RLY295Yzd5ejFsSDhp?oc=5",
         "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZDJYVU5TQ0ZMOVgxU0lRc2RPazZSdmNWaDZ5QTJVSTg4bzl0R21jVzFfRlB1cnNKTERKakRhTG40YzhybjJEZGE2dmpycnRIVHVYQ3ZHaXByMmJLUnBJZFZyYmNQbHUyVmprWVQwVjlwdzliU2NSc2JSd3BpTUViakdad1RURnBIS0YyeUJtOG4xdEFtZkd5RUtwdzc2VnlyLXBZY0tmLWlCRy1qX0tmNVFtS29PbUpPWmZIckNua19FWFg3SFBTajBR?oc=5",
+        "https://rochdaledaily.co.uk/articles/rochdale-entrepreneur-recognised-at-business-awards-for-uk-wide-chauffeur-direct",
         "https://www.businessupnorth.co.uk/rochdale-entrepreneur-behind-uk-wide-chauffeur-directory-recognised-at-rochdale-business-awards"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T12:43:44.293717Z",
+      "last_attempt_at": "2026-11-28T22:13:32.070554Z",
       "outcome": "published",
       "reason": "",
       "title": "Rochdale Entrepreneur Behind UK-Wide Chauffeur Directory Recognised At Rochdale Business Awards",
       "source_name": "Business Up North",
       "category": "environment",
       "text_fingerprint": "c8c330c51b2090ca"
+    },
+    "https://www.eastkilbridetoday.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge": {
+      "first_attempt_at": "2026-11-28T22:09:24.173460Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.birmingham-now.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.chesterstandard.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.cotswoldjournal.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.countytimes.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.eastkilbridetoday.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.kilmarnocktoday.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.oxfordmail.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.stowmarketmercury.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.thenorthernecho.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.thurrockgazette.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:09:24.173460Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The players showe",
+      "title": "Rochdale stun high-flying Barnet in interim Carl Magnay’s first game in charge - www.eastkilbridetoday.co.uk",
+      "source_name": "Eastkilbridetoday",
+      "category": "environment",
+      "text_fingerprint": "b95113f5d905062e"
+    },
+    "https://www.espn.co.uk/football/team-stats/_/gameId/401881246/league/eng.4": {
+      "first_attempt_at": "2026-11-28T22:09:38.846808Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.espn.co.uk/football/team-stats/_/gameId/401881246/league/eng.4"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:09:38.846808Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC, League, Two do not appear in the source. Name only peopl",
+      "title": "Rochdale vs. Barnet (28 Nov, 2026) Team Stats - ESPN",
+      "source_name": "ESPN",
+      "category": "sport",
+      "text_fingerprint": "575149416fe91f1b"
     },
     "https://www.expressandstar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864": {
       "first_attempt_at": "2026-11-21T19:02:46.156567Z",
@@ -1431,23 +1497,6 @@
       "source_name": "Falinge Park High School",
       "category": "education",
       "text_fingerprint": "a39d5cc22f30a6f8"
-    },
-    "https://www.fansnetwork.co.uk/football/rochdale/news/67251/refwatch--northampton-town-v-rochdale": {
-      "first_attempt_at": "2026-11-19T22:27:34.480829Z",
-      "attempts": 19,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kTU9aY3ppUVRqZ19CME5CN2lYeXJtZlNPeWVXSkxYMTB3Mi01NTNneVJvdmxoMmpQdHlTd3A3YXdMRHFJRnVybTBsOVNXb0R5bWc0MV92ZExldENvSEN6a0lsNA?oc=5",
-        "https://www.fansnetwork.co.uk/football/rochdale/news/67251/refwatch--northampton-town-v-rochdale"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-20T21:39:11.861907Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Refwatch - Northampton Town v Rochdale - FansNetwork.co.uk",
-      "source_name": "Fansnetwork",
-      "category": "sport",
-      "text_fingerprint": "b8a1cfef3dae3fab"
     },
     "https://www.find-tender.service.gov.uk/Notice/110309-2026": {
       "first_attempt_at": "2026-11-20T17:55:33.231714Z",
@@ -1615,6 +1664,24 @@
       "category": "community",
       "text_fingerprint": "c640fce1ef7de6c6"
     },
+    "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-november-28": {
+      "first_attempt_at": "2026-11-28T22:13:32.069853Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-november-28"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:13:32.069853Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale Faith News: Saturday, November 28 - InYourArea",
+      "source_name": "InYourArea",
+      "category": "community",
+      "text_fingerprint": "b9d883d2b5da46a8"
+    },
     "https://www.inyourarea.co.uk/news/whats-on-rochdale-discover-a-wonderful-mix-of-bold-theatre-live-music-and-family-fun": {
       "first_attempt_at": "2026-11-27T23:58:15.313735Z",
       "attempts": 1,
@@ -1638,13 +1705,14 @@
       "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenhyNXBWelJ1dkFsNHozY0dGbVJNVDJ0YlRxX251LWtaQzg4ZDhfa3dyaVdmdzFBTnNFeTVXWkM0UmVEOUZFbU5xU0tBUXppTmYxYVJTR0tYWFk2NFVyRGI5ZTBiUmNKdUZQM0QxMEV5b2NXTTlIcy1MdFhDRmVIazIzMWpmMGR0bkRhbk1ZaDRMc3gtR1ptRlh5WjZaWHk1eFE?oc=5",
+        "https://rochdaledaily.co.uk/articles/parvez-qadir-wins-regional-award-for-community-work-in-rochdale",
         "https://www.inyourarea.co.uk/news/whats-on-rochdale-parvez-qadir-wins-regional-award-annie-tickets-and-pioneers-museum-celebration"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-27T23:58:15.313032Z",
+      "last_attempt_at": "2026-11-28T22:13:32.070311Z",
       "outcome": "published",
       "reason": "",
       "title": "What's On Rochdale: Parvez Qadir wins regional award, Annie tickets and Pioneers Museum celebration - InYourArea",
@@ -1866,6 +1934,24 @@
       "category": "news",
       "text_fingerprint": "263be22dbfb3cdd9",
       "claude_switch_epoch": "2026-11-23-claude-switch-v1"
+    },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-arrested-police-track-huge-34972568": {
+      "first_attempt_at": "2026-11-28T22:13:32.070155Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-arrested-police-track-huge-34972568"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:13:32.070155Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Six arrested as police track huge £5.9m package all the way from Canada to Middleton",
+      "source_name": "Manchester Evening News",
+      "category": "crime",
+      "text_fingerprint": "bb46c2473f1c126f"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/sun-sets-rochdales-seven-sisters-34938545": {
       "first_attempt_at": "2026-11-22T16:50:31.514788Z",
@@ -2253,6 +2339,24 @@
       "claude_switch_epoch": "2026-11-23-claude-switch-v1",
       "recovery_attempts": 1,
       "structured_official_notice_recovery": 1
+    },
+    "https://www.rochdale.gov.uk/directory-record/2668/west-crescent-roadworks-in-middleton-on-5-january-2027": {
+      "first_attempt_at": "2026-11-28T22:13:32.069572Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdale.gov.uk/directory-record/2668/west-crescent-roadworks-in-middleton-on-5-january-2027"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:13:32.069572Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "West Crescent, roadworks in Middleton on 5 January 2027 - Rochdale Borough Council",
+      "source_name": "Rochdale Borough Council",
+      "category": "environment",
+      "text_fingerprint": "6344c2d5850b7948"
     },
     "https://www.rochdale.gov.uk/directory-record/2670/schofield-street-roadworks-in-heywood-from-20-november-2026": {
       "first_attempt_at": "2026-11-20T11:48:29.727366Z",
@@ -2882,14 +2986,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T21:22:25.168886Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "last_attempt_at": "2026-11-28T22:13:32.069765Z",
+      "outcome": "published",
+      "reason": "",
       "title": "First Bus Rochdale wins two awards for community work",
       "source_name": "Roch Valley Radio",
       "category": "news",
       "text_fingerprint": "8757539f599480b5",
-      "recovery_attempts": 2
+      "recovery_attempts": 0,
+      "evidence_recovery_policy": 1
     },
     "https://www.rochvalleyradio.com/news-features/141/local-sport/1455/rochdale-masters-and-mayfield-movers-raise-almost-15-000-in-two-walks": {
       "first_attempt_at": "2026-11-20T12:31:07.929201Z",
@@ -3058,6 +3163,28 @@
       "text_fingerprint": "913640fc0f1e4805",
       "claude_switch_epoch": "2026-11-23-claude-switch-v1"
     },
+    "https://www.skysports.com/football/news/13614068/rochdale-2-1-barnet": {
+      "first_attempt_at": "2026-11-28T22:13:32.069949Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.bbc.co.uk/sport/football/live/cmx27qw288p4t",
+        "https://www.skysports.com/football/news/13614068/rochdale-2-1-barnet",
+        "https://www.skysports.com/football/video/13617751/rochdale-2-1-barnet-league-two-highlights",
+        "https://www.southwalesargus.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge",
+        "https://www.worcesternews.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:13:32.069949Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale 2-1 Barnet - Sky Sports",
+      "source_name": "Sky Sports",
+      "category": "sport",
+      "text_fingerprint": "c65d555580dd022b"
+    },
     "https://www.skysports.com/football/video/13614993/northampton-3-2-rochdale-league-two-highlights": {
       "first_attempt_at": "2026-11-21T21:43:39.149419Z",
       "attempts": 35,
@@ -3180,6 +3307,24 @@
       "source_name": "Oldham Times",
       "category": "environment",
       "text_fingerprint": "cda30278168bf055"
+    },
+    "https://www.theoldhamtimes.co.uk/news/26771751.oldham-woman-charged-theft-person-rochdale": {
+      "first_attempt_at": "2026-11-28T22:13:32.069701Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.theoldhamtimes.co.uk/news/26771751.oldham-woman-charged-theft-person-rochdale"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-28T22:13:32.069701Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Oldham woman, 58, charged with theft in Rochdale town centre",
+      "source_name": "Theoldhamtimes",
+      "category": "crime",
+      "text_fingerprint": "08f183925c9ade02"
     },
     "https://www.thesun.ie/sport/17954335/rochdale-sack-manager-ian-watson": {
       "first_attempt_at": "2026-11-23T21:37:03.296264Z",
