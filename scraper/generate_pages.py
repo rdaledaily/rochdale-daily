@@ -212,10 +212,23 @@ def modernise_archived_masthead(pages_dir: Path, skip: set[str]) -> int:
                 ARCHIVED_MASTHEAD_ANCHOR, shell[0] + '\n\n  ' + ARCHIVED_MASTHEAD_ANCHOR, 1
             )
             cleaned = cleaned.replace('</header>', '</header>\n\n  ' + shell[1], 1)
+        # Community hub (29 Nov 2026): the shell above is injected once and
+        # never refreshed, so pages modernised before the hub existed get the
+        # link added here. Guarded on the link itself, so it runs once per page.
+        # The What's On item is matched with either apostrophe: the theme
+        # normaliser rewrites &rsquo; to the literal character on disk.
+        if ARCHIVED_COMMUNITY_LINK not in cleaned and 'archived-nav' in cleaned:
+            cleaned = ARCHIVED_WHATS_ON_RE.sub(
+                lambda m: m.group(0) + '\n' + ARCHIVED_COMMUNITY_LINK, cleaned, count=1
+            )
         if cleaned != original:
             path.write_text(cleaned, encoding='utf-8')
             updated += 1
     return updated
+
+
+ARCHIVED_WHATS_ON_RE = re.compile(r'<li><a href="/#whats-on">What(?:&rsquo;|\u2019)s On</a></li>')
+ARCHIVED_COMMUNITY_LINK = '<li><a href="/community/">Community</a></li>'
 
 
 def archived_shell_markup() -> tuple[str, str]:
@@ -242,6 +255,7 @@ def archived_shell_markup() -> tuple[str, str]:
         <li><a href="/">News</a></li>
         <li><a href="/wards/">Your area</a></li>
         <li><a href="/#whats-on">What&rsquo;s On</a></li>
+        <li><a href="/community/">Community</a></li>
         <li><a href="/#democracy">Democracy</a></li>
         <li><a href="/#support">Community support</a></li>
         <li><a href="/#advertise">Local services</a></li>
@@ -604,6 +618,7 @@ def site_shell_markup(home_href: str = '/') -> str:
         <li><a href="{esc(home_href)}">News</a></li>
         <li><a href="/wards/">Your area</a></li>
         <li><a href="{esc(home_href)}#whats-on">What&rsquo;s On</a></li>
+        <li><a href="/community/">Community</a></li>
         <li><a href="{esc(home_href)}#democracy">Democracy</a></li>
         <li><a href="{esc(home_href)}#support">Community support</a></li>
         <li><a href="{esc(home_href)}#advertise">Local services</a></li>
@@ -1614,6 +1629,13 @@ def write_sitemap(slugs_with_dates: list[tuple[str, str]]) -> None:
     # Useful township and ward search landing pages were previously omitted.
     for hub_url in locally_indexable_hub_urls():
         entries.append(f'  <url><loc>{esc(hub_url)}</loc><changefreq>daily</changefreq></url>')
+    # Community hub and its three features (29 Nov 2026).
+    try:
+        from generate_community_pages import community_page_urls
+        for community_url in community_page_urls():
+            entries.append(f'  <url><loc>{esc(community_url)}</loc><changefreq>daily</changefreq></url>')
+    except Exception as exc:  # never let the hub block the sitemap
+        print(f'Community sitemap entries skipped: {type(exc).__name__}: {exc}')
     for slug, lastmod in slugs_with_dates:
         loc = f'<loc>{esc(SITE_BASE_URL)}/articles/{esc(slug)}.html</loc>'
         if lastmod:
@@ -1809,6 +1831,14 @@ def main() -> None:
         build_groups()
     except Exception as exc:  # never let the directory block the paper
         print(f'Community directory skipped: {type(exc).__name__}: {exc}')
+    # Community hub (29 Nov 2026): This week in court, the Scaffolding
+    # Leaderboard and Spotted: new business. Rebuilt every run so each court
+    # edition is listed permanently on /community/this-week-in-court.
+    try:
+        from generate_community_pages import main as build_community_pages
+        build_community_pages()
+    except Exception as exc:  # never let the hub block the paper
+        print(f'Community pages skipped: {type(exc).__name__}: {exc}')
     try:
         from generate_afc_hub import main as build_afc_hub
         build_afc_hub()

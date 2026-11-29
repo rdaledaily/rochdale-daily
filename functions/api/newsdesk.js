@@ -83,7 +83,15 @@ export async function onRequestGet({ request, env }) {
     return json({ ok: true, image: stored });
   }
   const pending = await readList(env.EVENTS_KV, PENDING_KEY);
-  return json({ ok: true, pending, count: pending.length });
+  // Scheduled items (release_at in the future, e.g. the Monday court edition
+  // prepared at the weekend) stay out of the drain until they are due, so the
+  // drain workflow needs no change. ?all=1 shows the editor everything queued.
+  if (new URL(request.url).searchParams.get("all") === "1") {
+    return json({ ok: true, pending, count: pending.length });
+  }
+  const now = Date.now();
+  const due = pending.filter(item => !item.release_at || Date.parse(item.release_at) <= now);
+  return json({ ok: true, pending: due, count: due.length, scheduled: pending.length - due.length });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -105,6 +113,15 @@ export async function onRequestPost({ request, env }) {
   // never wipe the whole queue.
   if (payload.action) {
     const action = clean(payload.action, 20).toLowerCase();
+    if (action === "cancel") {
+      // The editor withdrawing one of her own queued items before it publishes.
+      const cancelId = clean(payload.id, 100);
+      const pending = await readList(env.EVENTS_KV, PENDING_KEY);
+      const kept = pending.filter(item => item.id !== cancelId);
+      if (kept.length === pending.length) return json({ ok: false, error: "Nothing queued with that id" }, 404);
+      await env.EVENTS_KV.put(PENDING_KEY, JSON.stringify(kept));
+      return json({ ok: true, cancelled: cancelId });
+    }
     if (action !== "drain") return json({ ok: false, error: "Unknown action" }, 400);
     const ids = Array.isArray(payload.ids)
       ? payload.ids.map(value => clean(value, 100)).filter(Boolean)
@@ -125,13 +142,24 @@ export async function onRequestPost({ request, env }) {
 
   // Submit branch: the editor's finished article.
   const title = clean(payload.title, 160);
-  const body = clean(payload.body, 7000);
+  // A week's court list runs longer than an ordinary story.
+  const body = clean(payload.body, 20000);
   const excerpt = clean(payload.excerpt, 400);
   const category = clean(payload.category, 40).toLowerCase();
   const area = clean(payload.area, 100).toLowerCase();
   const imageUrl = clean(payload.image_url, 400);
   const imageCredit = clean(payload.image_credit, 200) || "Rochdale Daily";
   const publishedAt = clean(payload.published_at, 40);
+  // Optional scheduled release. Must be a real time no more than 14 days out;
+  // the article is stamped with it so it never carries a future timestamp
+  // into the feed (a future stamp hides a story client-side).
+  const releaseRaw = clean(payload.release_at, 40);
+  const releaseMs = releaseRaw ? Date.parse(releaseRaw) : NaN;
+  if (releaseRaw && (!Number.isFinite(releaseMs) || releaseMs > Date.now() + 14 * 86400000)) {
+    return json({ ok: false, error: "The release time must be within the next 14 days" }, 400);
+  }
+  const releaseAt = Number.isFinite(releaseMs) && releaseMs > Date.now() ? new Date(releaseMs).toISOString() : "";
+  const series = clean(payload.series, 60).toLowerCase().replace(/[^a-z0-9-]/g, "");
   const providedSlug = slugify(clean(payload.slug, 160));
   const slug = providedSlug || slugify(title);
 
@@ -165,8 +193,8 @@ export async function onRequestPost({ request, env }) {
     img: imageUrl,
     image_credit: imageCredit,
     image_status: "editorial-photo",
-    published_at: publishedAt || nowIso,
-    first_published_at: publishedAt || nowIso,
+    published_at: releaseAt || publishedAt || nowIso,
+    first_published_at: releaseAt || publishedAt || nowIso,
     last_updated_at: nowIso,
     scraped_at: nowIso,
     source_name: "Rochdale Daily",
@@ -180,7 +208,15 @@ export async function onRequestPost({ request, env }) {
     right_to_reply: "Anyone named in this article can reply by emailing news@rochdaledaily.co.uk and we will publish or append their response.",
   };
 
-  pending.unshift({ id: slug, article, submittedAt: nowIso });
+  if (series) article.series = series;
+  if (Array.isArray(payload.tags)) {
+    article.tags = payload.tags.map(tag => clean(tag, 40).toLowerCase()).filter(Boolean).slice(0, 8);
+  }
+
+  pending.unshift({ id: slug, article, submittedAt: nowIso, ...(releaseAt ? { release_at: releaseAt } : {}) });
   await env.EVENTS_KV.put(PENDING_KEY, JSON.stringify(pending));
-  return json({ ok: true, id: slug, message: "Queued for publication." }, 201);
+  return json({
+    ok: true, id: slug, release_at: releaseAt || null,
+    message: releaseAt ? `Scheduled. It publishes after ${releaseAt}.` : "Queued for publication.",
+  }, 201);
 }
