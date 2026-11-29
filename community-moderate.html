@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Community moderation | Rochdale Daily</title>
+<style>
+:root{--ink:#1d2430;--muted:#5f6b7a;--line:#d6dbe1;--soft:#f4f6f8;--accent:#0e6e80;--bad:#a4161a;--good:#17723f;--warn:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--soft)}
+.wrap{width:min(1080px,calc(100% - 24px));margin:0 auto}header{background:#0b1f3a;color:#fff;padding:14px 0}header a{color:#9be7f5}
+h1{font-size:24px;margin:18px 0 8px}h2{font-size:19px;margin:24px 0 8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:12px}.bar input{flex:1;min-width:200px;padding:10px;border:1px solid #aab4bf;font:inherit}
+button{padding:9px 13px;border:0;background:var(--accent);color:#fff;font-weight:800;cursor:pointer;min-height:40px}button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}button.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}button.ok{background:var(--good)}
+.tabs{display:flex;gap:6px;margin:14px 0 0}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);padding:14px;margin:12px 0;display:grid;grid-template-columns:220px 1fr;gap:14px}
+.card img{width:100%;height:auto;max-height:260px;object-fit:contain;background:#eee}.card .noimg{display:flex;align-items:center;justify-content:center;height:140px;background:#eee;color:var(--muted);font-size:13px}
+.meta{color:var(--muted);font-size:13px}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;font-size:14px;margin:8px 0}.fields b{display:block;font-size:11px;text-transform:uppercase;color:var(--muted)}
+textarea,input.edit{width:100%;padding:8px;border:1px solid #aab4bf;font:inherit}textarea{min-height:90px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.flag{background:#fff3cd;border-left:4px solid #e0a800;padding:6px 10px;font-size:13px;margin:6px 0}.empty{background:#fff;border:1px solid var(--line);padding:16px;margin:12px 0}
+.status{font-weight:700}@media(max-width:700px){.card{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Rochdale Daily — community moderation</strong> · <a href="/community/">Community hub</a> · <a href="/court-desk">Court desk</a></div></header>
+<main class="wrap">
+<h1>Community moderation</h1>
+<div class="bar"><input type="password" id="token" placeholder="Admin token (EVENTS_ADMIN_TOKEN)" autocomplete="current-password"><button type="button" id="load">Load</button><span class="status" id="status" role="status"></span></div>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-tab="spotted">New businesses</button>
+<button type="button" role="tab" aria-selected="false" data-tab="scaffold">Scaffolding</button>
+</div>
+<section id="tab-spotted">
+<h2>New businesses waiting</h2><div id="spotted-pending"></div>
+<h2>Live new businesses</h2><div id="spotted-live"></div>
+</section>
+<section id="tab-scaffold" hidden>
+<h2>Scaffolding waiting</h2><div id="scaffold-pending"></div>
+<h2>On the leaderboard</h2><div id="scaffold-live"></div>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var objectUrls = [];
+try { var saved = localStorage.getItem("rd_newsdesk_token"); if (saved) $("token").value = saved; } catch(_){}
+function token(){ return $("token").value.trim(); }
+function say(t){ $("status").textContent = t; }
+function el(tag, attrs, text){ var n = document.createElement(tag); if (attrs) Object.keys(attrs).forEach(function(k){ n.setAttribute(k, attrs[k]); }); if (text != null) n.textContent = text; return n; }
+function ukDate(iso){ var d = new Date(String(iso).length === 10 ? iso + "T12:00:00Z" : iso); return isNaN(d) ? "" : d.toLocaleDateString("en-GB",{timeZone:"Europe/London",day:"numeric",month:"long",year:"numeric"}); }
+
+async function api(path, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({ "x-admin-token": token() }, opts.headers || {});
+  var r = await fetch(path, opts);
+  var d = await r.json().catch(function(){ return {}; });
+  if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+async function photo(api, id){
+  var r = await fetch(api + "?image=" + encodeURIComponent(id), { headers: { "x-admin-token": token() } });
+  if (!r.ok) return null;
+  var url = URL.createObjectURL(await r.blob());
+  objectUrls.push(url);
+  return url;
+}
+async function act(endpoint, body, done){
+  try { await api(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); say("Done: " + body.action + "."); done(); }
+  catch (e) { say("Failed: " + e.message); }
+}
+function field(grid, label, value){ var d = el("div"); d.appendChild(el("b", null, label)); d.appendChild(document.createTextNode(value || "—")); grid.appendChild(d); }
+
+async function card(container, item, opts){
+  var c = el("div", { "class": "card" });
+  var pic = el("div");
+  if (item.hasImage !== false && opts.api === "/api/spotted" || item.hasImage) {
+    var url = await photo(opts.api, item.id);
+    if (url) { var img = el("img", { alt: "Submitted photo" }); img.src = url; pic.appendChild(img); }
+    else pic.appendChild(el("div", { "class": "noimg" }, "Photo missing"));
+  } else pic.appendChild(el("div", { "class": "noimg" }, "No photo"));
+  c.appendChild(pic);
+  var body = el("div");
+  opts.fill(body, item);
+  var actions = el("div", { "class": "actions" });
+  opts.buttons(actions, item, body);
+  body.appendChild(actions);
+  c.appendChild(body);
+  container.appendChild(c);
+}
+
+/* ---- New businesses ---- */
+function spottedFields(body, item, pending){
+  body.appendChild(el("strong", null, item.businessName));
+  body.appendChild(el("div", { "class": "meta" }, (item.street || "") + ", " + (item.area || "") + " · opened " + ukDate(item.openedOn) + (pending ? " · sent " + ukDate(item.submittedAt) : " · live since " + ukDate(item.approvedAt))));
+  var g = el("div", { "class": "fields" });
+  field(g, "Kind", item.kind); field(g, "Sent by", (item.submitterName || "") + " (" + (item.role || "") + ")");
+  field(g, "Contact (private)", item.contact); field(g, "Link", item.link);
+  field(g, "Photo credit", item.photoCredit);
+  body.appendChild(g);
+  if (item.role === "customer") body.appendChild(el("div", { "class": "flag" }, "Sent by a customer, not the business: check the photo's ownership before approving."));
+  if (item.link) body.appendChild(el("div", { "class": "flag" }, "Has a link. Open it before approving — no gambling, betting or piracy links, ever."));
+  var label = el("b", null, pending ? "Write-up (edit before approving if needed)" : "Write-up");
+  body.appendChild(label);
+  var t = el("textarea", { maxlength: "700" }); t.value = item.writeUp || ""; body.appendChild(t);
+  body._writeUp = t;
+}
+async function loadSpotted(){
+  var pend = $("spotted-pending"), live = $("spotted-live");
+  pend.innerHTML = ""; live.innerHTML = "";
+  var p = await api("/api/spotted?queue=pending");
+  if (!p.pending.length) pend.appendChild(el("div", { "class": "empty" }, "Nothing waiting."));
+  for (var i = 0; i < p.pending.length; i++) {
+    await card(pend, p.pending[i], { api: "/api/spotted", fill: function(b, it){ spottedFields(b, it, true); }, buttons: function(a, it, b){
+      var ok = el("button", { type: "button", "class": "ok" }, "Approve and publish");
+      ok.addEventListener("click", function(){ act("/api/spotted", { action: "approve", id: it.id, writeUp: b._writeUp.value }, loadSpotted); });
+      var no = el("button", { type: "button", "class": "danger" }, "Reject");
+      no.addEventListener("click", function(){ if (confirm("Reject and delete this submission?")) act("/api/spotted", { action: "reject", id: it.id }, loadSpotted); });
+      a.appendChild(ok); a.appendChild(no);
+    }});
+  }
+  var l = await api("/api/spotted");
+  if (!l.items.length) live.appendChild(el("div", { "class": "empty" }, "None live yet."));
+  for (var j = 0; j < l.items.length; j++) {
+    await card(live, l.items[j], { api: "/api/spotted", fill: function(b, it){ spottedFields(b, it, false); var a = el("a", { href: "/community/new-businesses/" + it.id, target: "_blank" }, "Open its page"); b.appendChild(a); }, buttons: function(a, it, b){
+      var save = el("button", { type: "button", "class": "ghost" }, "Save write-up");
+      save.addEventListener("click", function(){ act("/api/spotted", { action: "update", id: it.id, writeUp: b._writeUp.value }, loadSpotted); });
+      var rm = el("button", { type: "button", "class": "danger" }, "Remove from site");
+      rm.addEventListener("click", function(){ if (confirm("Remove this business from the site?")) act("/api/spotted", { action: "remove", id: it.id }, loadSpotted); });
+      a.appendChild(save); a.appendChild(rm);
+    }});
+  }
+}
+
+/* ---- Scaffolding ---- */
+function scaffoldFields(body, item, pending){
+  body.appendChild(el("strong", null, item.building + ", " + item.street));
+  body.appendChild(el("div", { "class": "meta" }, item.area + " · reported up since " + ukDate(item.upSince) + (pending ? " · sent " + ukDate(item.submittedAt) : " · " + (item.votes || 0) + " votes")));
+  var g = el("div", { "class": "fields" });
+  if (pending) { field(g, "Sent by", item.name); field(g, "Contact (private)", item.contact); }
+  field(g, "Note", item.note);
+  if (!pending) field(g, "Last confirmed up", ukDate(item.lastConfirmed));
+  body.appendChild(g);
+  if (!pending && item.comeDownReports) body.appendChild(el("div", { "class": "flag" }, item.comeDownReports + " reader(s) say it has come down. Check, then retire it if so."));
+  body.appendChild(el("b", null, "Up since (correct it if you can verify the date)"));
+  var since = el("input", { type: "date", "class": "edit" }); since.value = item.upSince || ""; body.appendChild(since);
+  body._since = since;
+}
+async function loadScaffold(){
+  var pend = $("scaffold-pending"), live = $("scaffold-live");
+  pend.innerHTML = ""; live.innerHTML = "";
+  var p = await api("/api/scaffolding?queue=pending");
+  if (!p.pending.length) pend.appendChild(el("div", { "class": "empty" }, "Nothing waiting."));
+  for (var i = 0; i < p.pending.length; i++) {
+    await card(pend, p.pending[i], { api: "/api/scaffolding", fill: function(b, it){ scaffoldFields(b, it, true); }, buttons: function(a, it, b){
+      var ok = el("button", { type: "button", "class": "ok" }, "Approve");
+      ok.addEventListener("click", function(){ act("/api/scaffolding", { action: "approve", id: it.id, upSince: b._since.value }, loadScaffold); });
+      var no = el("button", { type: "button", "class": "danger" }, "Reject");
+      no.addEventListener("click", function(){ if (confirm("Reject and delete this submission?")) act("/api/scaffolding", { action: "reject", id: it.id }, loadScaffold); });
+      a.appendChild(ok); a.appendChild(no);
+    }});
+  }
+  var l = await api("/api/scaffolding");
+  if (!l.votingOn) live.appendChild(el("div", { "class": "flag" }, "Voting is OFF: the STORY_VIEWS_DB (D1) binding is missing on Cloudflare Pages."));
+  if (!l.entries.length) live.appendChild(el("div", { "class": "empty" }, "Nothing on the board yet."));
+  for (var j = 0; j < l.entries.length; j++) {
+    await card(live, l.entries[j], { api: "/api/scaffolding", fill: function(b, it){ scaffoldFields(b, it, false); }, buttons: function(a, it, b){
+      var save = el("button", { type: "button", "class": "ghost" }, "Save date");
+      save.addEventListener("click", function(){ act("/api/scaffolding", { action: "update", id: it.id, upSince: b._since.value }, loadScaffold); });
+      var rm = el("button", { type: "button", "class": "danger" }, "It's come down — retire");
+      rm.addEventListener("click", function(){ if (confirm("Take this off the leaderboard for good?")) act("/api/scaffolding", { action: "retire", id: it.id }, loadScaffold); });
+      a.appendChild(save); a.appendChild(rm);
+    }});
+  }
+}
+
+async function loadAll(){
+  if (!token()) { say("Enter the admin token."); return; }
+  try { localStorage.setItem("rd_newsdesk_token", token()); } catch(_){}
+  objectUrls.forEach(URL.revokeObjectURL); objectUrls = [];
+  say("Loading…");
+  try { await loadSpotted(); await loadScaffold(); say("Loaded."); }
+  catch (e) { say(e.message === "Unauthorised" ? "Token rejected." : "Could not load: " + e.message); }
+}
+$("load").addEventListener("click", loadAll);
+document.querySelectorAll("[data-tab]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-tab]").forEach(function(x){ x.setAttribute("aria-selected", String(x === b)); });
+    $("tab-spotted").hidden = b.dataset.tab !== "spotted";
+    $("tab-scaffold").hidden = b.dataset.tab !== "scaffold";
+  });
+});
+if (token()) loadAll();
+})();
+</script>
+</body>
+</html>

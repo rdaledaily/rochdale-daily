@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Court desk — This week in court | Rochdale Daily</title>
+<style>
+:root{--ink:#1d2430;--muted:#5f6b7a;--line:#d6dbe1;--soft:#f4f6f8;--accent:#0e6e80;--bad:#a4161a;--good:#17723f;--warn:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--soft)}
+.wrap{width:min(1040px,calc(100% - 24px));margin:0 auto}header{background:#0b1f3a;color:#fff;padding:14px 0}header a{color:#9be7f5}
+h1{font-size:24px;margin:18px 0 4px}h2{font-size:18px;margin:22px 0 8px}.panel{background:#fff;border:1px solid var(--line);padding:16px;margin:12px 0}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}input,select,textarea{width:100%;padding:9px;border:1px solid #aab4bf;font:inherit;background:#fff}
+textarea{min-height:70px}.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.case{border-left:5px solid var(--accent);background:#fbfcfd;padding:12px;margin:10px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case.result{border-left-color:#6b5a46}.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+button{padding:10px 14px;border:0;background:var(--accent);color:#fff;font-weight:800;cursor:pointer;min-height:42px}button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}button.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px}.check input{width:auto;margin-top:3px}
+.msg{font-weight:700;margin:8px 0}.bad{color:var(--bad)}.good{color:var(--good)}.warn{color:var(--warn)}
+.legal{background:#fff7e0;border-left:5px solid #e0a800;padding:12px 14px;font-size:13px}.legal li{margin:4px 0}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12px;font:14px/1.55 Georgia,serif;max-height:520px;overflow:auto}
+small{color:var(--muted)}@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Rochdale Daily — court desk</strong> · <a href="/community/this-week-in-court">public page</a> · <a href="/community-moderate">community moderation</a></div></header>
+<main class="wrap">
+<h1>This week in court</h1>
+<p>Build the Monday edition here. It goes into the newsdesk queue and publishes itself at the time you choose (default: Monday 08:00, UK time). Nothing publishes from this page until you press <strong>Schedule</strong>.</p>
+
+<div class="legal">
+<strong>Before you add a case</strong>
+<ul>
+<li><strong>Where the cases are.</strong> Rochdale has had no magistrates' court since 2011 and the Bury court that replaced it has closed. Borough cases are heard at <strong>Manchester and Salford Magistrates' Court</strong>; Crown Court cases at Manchester Crown Court (Crown Square or Minshull Street).</li>
+<li><strong>Lists are next-day only.</strong> HMCTS publishes each day's list the evening before, so on a Monday you cannot see Tuesday–Friday. Use <em>Results</em> for last week and <em>Due this week</em> only for hearings you can source (a GMP charge release, a list you have seen, a court you have contacted).</li>
+<li><strong>Read lists by hand.</strong> HMCTS treats automated scanning of its lists as needing its Third-Party Courts and Tribunals Data Licence. Copy cases in yourself; do not paste whole lists.</li>
+<li><strong>Never</strong> a defendant under 18; never anything that could identify a complainant in a sexual offence (lifelong anonymity); never a case with a reporting restriction. The tool refuses under-18s and asks you to confirm the rest per case.</li>
+<li>Due-to-appear cases are allegations: the edition states the charge and nothing else. No comment, no background, no opinion while proceedings are active.</li>
+</ul>
+</div>
+
+<div class="panel">
+<div class="grid g3">
+<div><label for="week">Week beginning (Monday)</label><input type="date" id="week"></div>
+<div><label for="release">Publish at (UK time)</label><input type="datetime-local" id="release"></div>
+<div><label for="token">Newsdesk password</label><input type="password" id="token" autocomplete="current-password"></div>
+</div>
+<p><small>The password is your EVENTS_ADMIN_TOKEN, the same one the newsdesk composer uses. It is remembered on this device only.</small></p>
+</div>
+
+<h2>Cases</h2>
+<div id="cases"></div>
+<p><button type="button" id="add-due" class="ghost">+ Due this week</button> <button type="button" id="add-result" class="ghost">+ Result from last week</button></p>
+
+<div class="panel">
+<label for="intro-note">Optional extra line under the introduction</label>
+<textarea id="intro-note" maxlength="400" placeholder="For example: Two cases were adjourned after the list was published."></textarea>
+</div>
+
+<h2>Preview</h2>
+<div id="checks" class="msg"></div>
+<pre id="preview">Add at least one case.</pre>
+<p><button type="button" id="schedule">Schedule this edition</button> <button type="button" id="download" class="ghost">Download as pending_manual file</button></p>
+<p id="result" class="msg" role="status"></p>
+
+<h2>Already queued</h2>
+<div class="panel"><button type="button" id="refresh" class="ghost">Show queued editions</button><div id="queued"></div></div>
+</main>
+
+<template id="case-template">
+<div class="case">
+<div class="grid g4">
+<div><label>Full name</label><input data-f="name" maxlength="100" placeholder="As on the list"></div>
+<div><label>Age</label><input data-f="age" type="number" min="18" max="110" inputmode="numeric"></div>
+<div><label>Street (optional)</label><input data-f="street" maxlength="80" placeholder="e.g. Oldham Road"></div>
+<div><label>Town</label><select data-f="town"></select></div>
+</div>
+<div class="grid g2" style="margin-top:8px">
+<div><label>Charge(s)</label><input data-f="charge" maxlength="300" placeholder="e.g. drink-driving on Bury Road, Rochdale, on 2 November"></div>
+<div class="grid g2">
+<div><label>Court</label><select data-f="court">
+<option>Manchester and Salford Magistrates' Court</option>
+<option>Manchester Crown Court (Crown Square)</option>
+<option>Manchester Crown Court (Minshull Street)</option>
+<option>Tameside Magistrates' Court</option>
+<option>Bolton Crown Court</option>
+</select></div>
+<div><label>Hearing date</label><input data-f="date" type="date"></div>
+</div>
+</div>
+<div data-result-only style="margin-top:8px"><label>What happened (plea, verdict, sentence)</label><textarea data-f="outcome" maxlength="600" placeholder="e.g. He pleaded guilty and was fined £400, ordered to pay £85 costs and banned from driving for 18 months."></textarea></div>
+<label class="check" style="margin-top:8px"><input type="checkbox" data-f="cleared"><span>Adult defendant, no reporting restriction, and nothing here identifies a complainant.</span></label>
+<label class="check" data-sex-only hidden><input type="checkbox" data-f="sexcheck"><span>This is a sexual offence. I have checked that neither the charge wording nor the street identifies the complainant.</span></label>
+<div class="row-actions"><button type="button" class="danger" data-remove>Remove</button></div>
+</div>
+</template>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var TOWNS = ["Rochdale","Heywood","Middleton","Littleborough","Milnrow","Newhey","Wardle","Norden","Bamford","Castleton","Smallbridge","Kirkholt","Balderstone","Deeplish","Spotland","Shawclough","Healey","Alkrington","Hopwood","Langley","Darnhill","Summit","Syke","Firgrove","Belfield","Smithybridge"];
+var SEX_RE = /\b(rape|sexual|indecen|voyeur|grooming|exposure|upskirt|penetration|child abuse images|indecent images)\b/i;
+
+function londonOffsetMinutes(date){
+  // Minutes to add to UTC to get UK local time on that date (0 or 60).
+  var parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",hourCycle:"h23",minute:"2-digit",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+  var get = function(t){ return Number(parts.find(function(p){return p.type===t;}).value); };
+  var asUtc = Date.UTC(get("year"), get("month")-1, get("day"), get("hour"), get("minute"));
+  return Math.round((asUtc - date.getTime())/60000);
+}
+function ukLocalToIso(local){
+  // "2026-12-07T08:00" read as UK wall-clock time -> UTC ISO string.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) return "";
+  var naive = Date.parse(local + ":00Z");
+  var offset = londonOffsetMinutes(new Date(naive));
+  return new Date(naive - offset*60000).toISOString();
+}
+function ukToday(){
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London"}).format(new Date());
+}
+function nextMonday(){
+  var today = new Date(ukToday() + "T12:00:00Z");
+  var dow = today.getUTCDay();
+  var add = dow === 1 ? 7 : (8 - dow) % 7;
+  today.setUTCDate(today.getUTCDate() + add);
+  return today.toISOString().slice(0,10);
+}
+function longDate(iso){
+  var d = new Date(iso + "T12:00:00Z");
+  if (isNaN(d)) return "";
+  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
+}
+function shortDate(iso){
+  var d = new Date(iso + "T12:00:00Z");
+  if (isNaN(d)) return "";
+  return new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"long",day:"numeric",month:"long"}).format(d);
+}
+function tidy(s){ return String(s||"").replace(/[\u0000-\u001f\u007f]/g," ").replace(/【[^】]*】/g,"").replace(/\s+/g," ").trim(); }
+function sentence(s){ s = tidy(s); if (!s) return ""; return /[.!?]$/.test(s) ? s : s + "."; }
+
+/* ---- state ---- */
+try { var saved = localStorage.getItem("rd_newsdesk_token"); if (saved) $("token").value = saved; } catch(_){}
+$("token").addEventListener("change", function(){ try { localStorage.setItem("rd_newsdesk_token", $("token").value.trim()); } catch(_){} });
+$("week").value = nextMonday();
+function syncRelease(){ if ($("week").value) $("release").value = $("week").value + "T08:00"; }
+syncRelease();
+$("week").addEventListener("change", function(){ syncRelease(); render(); });
+$("release").addEventListener("change", render);
+$("intro-note").addEventListener("input", render);
+
+function addCase(kind){
+  var node = $("case-template").content.firstElementChild.cloneNode(true);
+  node.dataset.kind = kind;
+  if (kind === "result") node.classList.add("result");
+  else node.querySelector("[data-result-only]").hidden = true;
+  var town = node.querySelector('[data-f="town"]');
+  TOWNS.forEach(function(t){ var o = document.createElement("option"); o.textContent = t; town.appendChild(o); });
+  node.querySelector("[data-remove]").addEventListener("click", function(){ node.remove(); render(); });
+  node.addEventListener("input", render);
+  node.addEventListener("change", render);
+  $("cases").appendChild(node);
+  render();
+  node.querySelector('[data-f="name"]').focus();
+}
+$("add-due").addEventListener("click", function(){ addCase("due"); });
+$("add-result").addEventListener("click", function(){ addCase("result"); });
+
+function readCases(){
+  return Array.prototype.map.call(document.querySelectorAll("#cases .case"), function(node){
+    var get = function(f){ var el = node.querySelector('[data-f="'+f+'"]'); return el.type === "checkbox" ? el.checked : el.value; };
+    var c = { node: node, kind: node.dataset.kind, name: tidy(get("name")), age: Number(get("age")), street: tidy(get("street")), town: get("town"),
+      charge: tidy(get("charge")), court: get("court"), date: get("date"), outcome: tidy(get("outcome")), cleared: get("cleared"), sexcheck: get("sexcheck") };
+    c.sexual = SEX_RE.test(c.charge);
+    node.querySelector("[data-sex-only]").hidden = !c.sexual;
+    return c;
+  });
+}
+
+function problems(cases){
+  var list = [];
+  var week = $("week").value;
+  if (!week || new Date(week + "T12:00:00Z").getUTCDay() !== 1) list.push("Choose a Monday for the week.");
+  if (!ukLocalToIso($("release").value)) list.push("Set the publish time.");
+  if (!cases.length) list.push("Add at least one case.");
+  cases.forEach(function(c, i){
+    var n = "Case " + (i+1) + (c.name ? " (" + c.name + ")" : "") + ": ";
+    if (!c.name) list.push(n + "name is missing.");
+    if (!c.age) list.push(n + "age is missing.");
+    else if (c.age < 18) list.push(n + "under 18 — youth cases are never published.");
+    if (!c.charge) list.push(n + "charge is missing.");
+    if (!c.date) list.push(n + "hearing date is missing.");
+    if (c.kind === "result" && !c.outcome) list.push(n + "say what happened.");
+    if (c.kind === "due" && c.date && week && (c.date < week || c.date > addDays(week, 6))) list.push(n + "a 'due this week' hearing must fall in the week beginning " + shortDate(week) + ".");
+    if (c.kind === "result" && c.date && week && c.date >= week) list.push(n + "a result must be from before " + shortDate(week) + ".");
+    if (!c.cleared) list.push(n + "tick the adult / no restriction / no complainant box.");
+    if (c.sexual && !c.sexcheck) list.push(n + "confirm the sexual-offence complainant check.");
+  });
+  return list;
+}
+function addDays(iso, n){ var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+
+function who(c){ return c.name + ", " + c.age + ", of " + (c.street ? c.street + ", " : "") + c.town; }
+function line(c){
+  if (c.kind === "due") return who(c) + ", is due before " + c.court + " on " + shortDate(c.date) + " charged with " + c.charge.replace(/[.]$/,"") + ".";
+  return who(c) + ", appeared before " + c.court + " on " + shortDate(c.date) + " charged with " + c.charge.replace(/[.]$/,"") + ". " + sentence(c.outcome);
+}
+
+function build(){
+  var cases = readCases();
+  var week = $("week").value;
+  var due = cases.filter(function(c){ return c.kind === "due"; }).sort(function(a,b){ return a.date.localeCompare(b.date) || a.name.localeCompare(b.name); });
+  var results = cases.filter(function(c){ return c.kind === "result"; }).sort(function(a,b){ return a.date.localeCompare(b.date) || a.name.localeCompare(b.name); });
+  var paras = [];
+  paras.push("Cases involving people from the Rochdale borough in the courts, for the week beginning " + longDate(week) + ". Rochdale has no magistrates' court of its own: the borough's cases are heard at Manchester and Salford Magistrates' Court, and the most serious go on to Manchester Crown Court.");
+  var extra = sentence($("intro-note").value);
+  if (extra) paras.push(extra);
+  if (results.length){
+    paras.push("Last week's results");
+    results.forEach(function(c){ paras.push(line(c)); });
+  }
+  if (due.length){
+    paras.push("Due in court this week");
+    due.forEach(function(c){ paras.push(line(c)); });
+    paras.push("Everyone due to appear is presumed innocent unless and until proven guilty. Hearings are often adjourned or moved, and charges can change or be withdrawn.");
+  }
+  paras.push("Court hearings are open to the public. Cases are taken from published court lists, court results and police charge announcements. Youth cases, and cases subject to reporting restrictions, are not included.");
+  var title = "This week in court: Rochdale borough cases, week beginning " + longDate(week).replace(/^\w+ /,"");
+  var excerpt = (results.length ? results.length + " result" + (results.length === 1 ? "" : "s") + " from last week" : "") +
+    (results.length && due.length ? " and " : "") +
+    (due.length ? due.length + " case" + (due.length === 1 ? "" : "s") + " due this week" : "") +
+    " involving people from the Rochdale borough.";
+  excerpt = excerpt.charAt(0).toUpperCase() + excerpt.slice(1);
+  return { cases: cases, title: title, slug: "this-week-in-court-" + week, excerpt: excerpt, body: paras.join("\n\n") };
+}
+
+function render(){
+  var ed = build();
+  var list = problems(ed.cases);
+  $("checks").innerHTML = list.length
+    ? '<span class="bad">' + list.length + " thing" + (list.length === 1 ? "" : "s") + " to fix:</span><br>" + list.map(function(p){ return "• " + p.replace(/[&<>]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]; }); }).join("<br>")
+    : '<span class="good">Ready to schedule.</span>';
+  $("preview").textContent = ed.cases.length ? ed.title + "\n\n" + ed.body : "Add at least one case.";
+  $("schedule").disabled = $("download").disabled = list.length > 0;
+}
+
+function payload(){
+  var ed = build();
+  return {
+    title: ed.title, slug: ed.slug, excerpt: ed.excerpt, body: ed.body,
+    category: "crime", area: "rochdale",
+    image_url: "assets/img/cards/this-week-in-court.jpg", image_credit: "Rochdale Daily",
+    release_at: ukLocalToIso($("release").value),
+    series: "this-week-in-court", tags: ["court", "this-week-in-court"]
+  };
+}
+
+$("schedule").addEventListener("click", async function(){
+  var token = $("token").value.trim();
+  var out = $("result");
+  if (!token){ out.innerHTML = '<span class="bad">Enter the newsdesk password first.</span>'; return; }
+  if (problems(build().cases).length){ render(); return; }
+  this.disabled = true; out.textContent = "Sending…";
+  try {
+    var r = await fetch("/api/newsdesk", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify(payload()) });
+    var d = await r.json().catch(function(){ return {}; });
+    if (r.ok) out.innerHTML = '<span class="good">Scheduled. It publishes after ' + new Date(d.release_at || payload().release_at).toLocaleString("en-GB",{timeZone:"Europe/London",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}) + " (UK time), on the next newsdesk run after that.</span>";
+    else if (r.status === 401) out.innerHTML = '<span class="bad">Password rejected.</span>';
+    else out.innerHTML = '<span class="bad">' + String(d.error || ("Failed: " + r.status)).replace(/[<>&]/g,"") + "</span>";
+  } catch (e) {
+    out.innerHTML = '<span class="warn">Could not reach the site. Use the download button and upload the file to the repo instead.</span>';
+  } finally { render(); }
+});
+
+$("download").addEventListener("click", function(){
+  var p = payload();
+  var nowIso = new Date().toISOString();
+  var article = { id: p.slug, slug: p.slug, title: p.title, excerpt: p.excerpt, body: p.body, category: p.category, area: p.area,
+    types: ["news"], image_url: p.image_url, img: p.image_url, image_credit: p.image_credit, image_status: "editorial-photo",
+    published_at: p.release_at, first_published_at: p.release_at, last_updated_at: nowIso, source_name: "Rochdale Daily",
+    byline: "Rochdale Daily", status: "published", manual_article: true, editorial_lock: true, series: p.series, tags: p.tags,
+    right_to_reply: "Anyone named in this article can reply by emailing news@rochdaledaily.co.uk and we will publish or append their response." };
+  var blob = new Blob([JSON.stringify([article], null, 2) + "\n"], { type: "application/json" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pending_manual_" + p.slug + ".json"; a.click(); URL.revokeObjectURL(a.href);
+  $("result").innerHTML = '<span class="warn">Downloaded. Only upload it on the Monday: the file publishes as soon as it lands in the repo.</span>';
+});
+
+$("refresh").addEventListener("click", async function(){
+  var token = $("token").value.trim();
+  var box = $("queued");
+  if (!token){ box.innerHTML = '<p class="bad">Enter the newsdesk password first.</p>'; return; }
+  try {
+    var r = await fetch("/api/newsdesk?all=1", { headers: { "x-admin-token": token } });
+    var d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    var items = (d.pending || []).filter(function(item){ return /^this-week-in-court-/.test(item.id); });
+    box.innerHTML = "";
+    if (!items.length){ box.innerHTML = "<p>No court editions waiting.</p>"; return; }
+    items.forEach(function(item){
+      var p = document.createElement("p");
+      p.textContent = item.article.title + " — " + (item.release_at ? "publishes after " + new Date(item.release_at).toLocaleString("en-GB",{timeZone:"Europe/London"}) : "publishing on the next run") + " ";
+      var b = document.createElement("button"); b.type = "button"; b.className = "danger"; b.textContent = "Withdraw";
+      b.addEventListener("click", async function(){
+        if (!confirm("Withdraw this edition?")) return;
+        var rr = await fetch("/api/newsdesk", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify({ action: "cancel", id: item.id }) });
+        p.textContent = rr.ok ? "Withdrawn." : "Could not withdraw.";
+      });
+      p.appendChild(b); box.appendChild(p);
+    });
+  } catch (e) { box.innerHTML = '<p class="bad">Could not load the queue.</p>'; }
+});
+
+render();
+})();
+</script>
+</body>
+</html>

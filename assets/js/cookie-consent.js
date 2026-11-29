@@ -231,6 +231,23 @@
     list.appendChild(item);
   }
 
+  function addCommunityLink() {
+    /* Community hub (29 Nov 2026). Generated pages carry the link in their
+       own markup; this covers any older page whose navigation predates it,
+       placing it after What's On where that item exists. */
+    var list = document.querySelector(".primary-nav .nav-list");
+    if (!list || list.querySelector('a[href="/community/"], a[href="/community"]')) return;
+    var item = document.createElement("li");
+    var link = document.createElement("a");
+    link.href = "/community/";
+    link.textContent = "Community";
+    item.appendChild(link);
+    var whatsOn = list.querySelector('a[href$="#whats-on"]');
+    var after = whatsOn && whatsOn.closest("li");
+    if (after && after.parentNode === list) after.insertAdjacentElement("afterend", item);
+    else list.appendChild(item);
+  }
+
   function init() {
     loadEditorialTheme();
     upgradeTrustPage();
@@ -264,6 +281,7 @@
     if (read() === ACCEPTED) loadAnalytics();
     loadHomepageEnhancements();
     addNewsAlertsLink();
+    addCommunityLink();
     addScript("/assets/js/reader-growth.js");
     /* The in-article newsletter box, on every article page old and new. */
     if (document.querySelector(".article-main .article-copy")) addScript("/assets/js/article-signup.js");

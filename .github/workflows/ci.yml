@@ -235,6 +235,9 @@ jobs:
           node --test scraper/test_checks_api.mjs
           node --test workers/rd-relay/worker.test.mjs
           node --test scraper/test_columns_api.mjs
+          node --test scraper/test_community_api.mjs
+          PYTHONPATH=scraper python scraper/test_community_pages.py
+          PYTHONPATH=scraper python scraper/test_health_rotation.py
           node --test scraper/test_api_catalog.mjs
           node --test scraper/test_newsletter_sync.mjs
           node --test scraper/test_tidy_internal_links.mjs
