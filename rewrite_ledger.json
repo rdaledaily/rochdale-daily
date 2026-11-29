@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T18:21:32.368159Z",
+  "updated_at": "2026-11-29T18:53:02.584079Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 197,
@@ -442,15 +442,16 @@
       "first_attempt_at": "2026-11-28T20:37:58.093031Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUa0QtQWI2MW9wcUJ4RzRGZzduSHR0aU5VQ3ZKNDZtN2ZFWTNZMWpsdkM1VGVtblFDYVNqMUtIZ0JkdG16eWtsaVRqN092NTFpVVlhQnFvdWp3RVVGWFdTV1FnZGs5Zw?oc=5",
         "https://rochdaleafc.co.uk/dale-beat-high-flying-barnet"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T21:22:25.168782Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-11-29T18:49:51.435358Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Jim, Bentley do not appear in the source. Name only people, p",
       "title": "Dale Beat High-Flying Barnet",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -516,6 +517,7 @@
       "first_attempt_at": "2026-11-29T00:22:12.531368Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBZbzNoeElmaGV3cDJDSWswZW5NaHNuOVlKSTlqallib0VCWHRTLXctamd1cGFBbEU1bnlHc2dRdVRBOFU1Yjh1Vms3dUJnNTJpYlN6UWt2NzllTDBFRmFsUzI3NA?oc=5",
         "https://rochdaleafc.co.uk/highlights-dale-2-1-barnet",
         "https://rochdaleafc.co.uk/preview-barnet-h-2"
       ],
@@ -523,9 +525,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-29T01:04:58.712370Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-11-29T18:49:52.484626Z",
+      "outcome": "rejected",
+      "reason": "quality check: Ground the report more clearly in the supplied facts.",
       "title": "Highlights | Dale 2-1 Barnet - Rochdale AFC",
       "source_name": "Rochdale AFC",
       "category": "sport",
