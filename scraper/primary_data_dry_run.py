@@ -371,8 +371,8 @@ def contracts_finder_retry() -> None:
 
 
 if __name__ == "__main__":
-    import new_feeds_probe
-    new_feeds_probe.main()
+    import new_feeds_probe2
+    new_feeds_probe2.main()
     raise SystemExit(0)
     for fn in (keyed, met_office, nomis, find_tender, existing_rota):
         try:
