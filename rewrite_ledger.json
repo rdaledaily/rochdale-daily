@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T15:15:40.811640Z",
+  "updated_at": "2026-11-29T15:41:58.038730Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 198,
+  "count": 199,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -3060,8 +3060,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T15:15:40.811407Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Killer who hid wife’s body under bed is jailed for life - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "crime",
@@ -3257,6 +3257,25 @@
       "source_name": "Rochdale Times",
       "category": "events",
       "text_fingerprint": "1d8f637cc716bf80"
+    },
+    "https://www.rochdaletimes.co.uk/tributes-to-springhill-hospice-man-of-rochdale-2026": {
+      "first_attempt_at": "2026-11-29T15:41:58.038483Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdDRQOHQ2T2xMaEhiaGEyVURyNDJuckJWYzJYUktrcTBjS1lSMlAxdmpJRmp2MmI2dWRDVzR6am5lZU05bi1qWGs3R2VLaXJuX1d2LVIxYXlEQnFlS1U5eDdOM1I1M3VaY2tSNEtHVmw0UUl4YmRVV3FoZkZtOXM1TFdwaVkyN21BRWFqag?oc=5",
+        "https://www.rochdaletimes.co.uk/tributes-to-springhill-hospice-man-of-rochdale-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-29T15:41:58.038483Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Tributes to Springhill Hospice Man of Rochdale 2026 - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "community",
+      "text_fingerprint": "0efbbf4827fd7511"
     },
     "https://www.rochdaletimes.co.uk/young-guitar-star-reaches-national-finals": {
       "first_attempt_at": "2026-11-23T20:57:01.017231Z",
