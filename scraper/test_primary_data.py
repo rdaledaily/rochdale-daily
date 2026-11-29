@@ -394,8 +394,11 @@ class OnsHousing(unittest.TestCase):
 class Rota(unittest.TestCase):
     def test_every_source_has_an_interval_and_a_cap(self):
         self.assertEqual(set(pd.ROTA), set(pd.SOURCES))
-        for interval, cap in pd.ROTA.values():
-            self.assertGreaterEqual(interval, 6, "no source needs reading more than four times a day")
+        # River levels are the one exception: a spate rises within hours, and
+        # each read is two small JSON requests per gauge.
+        for key, (interval, cap) in pd.ROTA.items():
+            if key != "river_levels":
+                self.assertGreaterEqual(interval, 6, "no source needs reading more than four times a day")
             self.assertGreaterEqual(cap, 1)
 
     def test_a_source_is_not_fetched_again_until_its_interval_has_passed(self):
