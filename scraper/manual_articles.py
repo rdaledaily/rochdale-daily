@@ -142,7 +142,11 @@ def _content_html(entry: dict[str, Any]) -> str:
         return f'<a href="{url}" rel="{rel}">{url}</a>{suffix}'
 
     linked = [re.sub(r"https?://[^\s<>\"']+", link_urls, part) for part in paragraphs]
-    blocks = [f"<p>{part}</p>" for part in linked]
+    # A paragraph starting "## " is a subheading (guides and listings).
+    blocks = [
+        f"<h2>{part[3:].strip()}</h2>" if part.startswith("## ") else f"<p>{part}</p>"
+        for part in linked
+    ]
     gallery = _gallery_html(entry.get("gallery"))
     if gallery:
         # Before the closing source line, so the photographs sit with the story.
@@ -305,6 +309,11 @@ def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:
         record["meta_description"] = _clean(entry.get("meta_description"))[:160]
     if entry.get("image_alt"):
         record["image_alt"] = _clean(entry.get("image_alt"))[:200]
+    if isinstance(entry.get("tags"), list):
+        # Editor SEO keywords: article:tag, keywords and news_keywords.
+        tags = [_clean(tag)[:60] for tag in entry["tags"] if _clean(tag)]
+        if tags:
+            record["tags"] = list(dict.fromkeys(tags))[:10]
     if entry.get("social_headline"):
         # The editor's own Facebook line (reader_copy.py rules apply on post).
         record["social_headline"] = _clean(entry.get("social_headline"))[:160]

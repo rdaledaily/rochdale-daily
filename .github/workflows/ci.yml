@@ -372,6 +372,7 @@ jobs:
           PYTHONPATH=scraper python scraper/test_feature_never_leads.py
           PYTHONPATH=scraper python scraper/test_frontpage_rules_29nov.py
           PYTHONPATH=scraper python scraper/test_reader_sections.py
+          PYTHONPATH=scraper python scraper/test_manual_guides_29nov.py
           PYTHONPATH=scraper python scraper/test_link_ban.py
           PYTHONPATH=scraper python scraper/test_date_check.py
           python scraper/test_every_test_runs_in_ci.py

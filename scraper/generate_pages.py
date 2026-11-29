@@ -706,7 +706,10 @@ def visible_word_count(article: dict[str, Any]) -> int:
 
 
 def seo_keywords(article: dict[str, Any]) -> str:
-    values = [
+    # Editor SEO keywords first (e.g. "Christmas events Rochdale"), then the
+    # place, section and paper defaults.
+    extra = article.get("tags") if isinstance(article.get("tags"), list) else []
+    values = [str(item).strip() for item in extra if str(item).strip()] + [
         str(article.get("area") or "Rochdale").replace("_", " ").title(),
         category_label(str(article.get("category") or "news")),
         "Rochdale",
