@@ -1946,7 +1946,10 @@ def main() -> int:
         "count": len(frontpage),
         "breaking": "     •     BREAKING     •     ".join(crime_headlines),
         "articles": frontpage,
-        "events": approved_events[:12],
+        # The homepage's "Next seven days" filter reads this list; at 12 the
+        # nearest dozen crowded out the rest of the week once December filled
+        # up (29 Nov 2026: 17 new listings, most not visible).
+        "events": approved_events[:40],
         "coverage": coverage,
         "event_source": EVENT_SOURCE_URL,
         "online_events_rejected": True,

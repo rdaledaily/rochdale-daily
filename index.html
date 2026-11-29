@@ -312,6 +312,9 @@
       padding: 0 42px 0 18px;
     }
     .breaking-text { display: inline-block; }
+    .breaking-link { color: inherit; text-decoration: none; }
+    a.event-filter { display: inline-flex; align-items: center; text-decoration: none; }
+    .breaking-link:hover, .breaking-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
     /* Traffic ticker. Amber is a functional warning colour here, not brand, so
        it gets its own token and is deliberately not tied to --accent: changing
        the site accent must never turn the traffic warning cyan. Dark ink on
@@ -1876,12 +1879,12 @@
             <a class="section-link" href="mailto:events@rochdaledaily.co.uk?subject=Event%20listing">List your event</a>
           </div>
           <div class="event-filters" id="event-filters">
-            <button class="event-filter" type="button" data-event-filter="week">Next seven days</button>
+            <button class="event-filter active" type="button" data-event-filter="week">Next seven days</button>
             <button class="event-filter" type="button" data-event-filter="tonight">Tonight</button>
             <button class="event-filter" type="button" data-event-filter="weekend">This weekend</button>
             <button class="event-filter" type="button" data-event-filter="family">Family</button>
             <button class="event-filter" type="button" data-event-filter="free">Free</button>
-            <button class="event-filter active" type="button" data-event-filter="all">All upcoming</button>
+            <a class="event-filter event-filter-all" href="/whats-on">See everything on</a>
           </div>
           <div class="events-grid" id="events-grid"></div>
 
@@ -2553,6 +2556,11 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
         policeMatter: !reserveFeature && Boolean(article.policeMatter || article.police_matter),
         body: body.length ? body : ["Further verified details will be added by the Rochdale Daily newsdesk."],
         slot: article.slot || "",
+        // The live feed's order is decided at the edge (crime by seriousness,
+        // warnings, most-read). Dropping frontpage_rank here let a stale
+        // 26-hour-old theft charge jump above it on the client's own crime
+        // boost (29 Nov 2026), so the rank now travels with the story.
+        frontpage_rank: (article.frontpage_rank === 0 || Number(article.frontpage_rank) > 0) ? Number(article.frontpage_rank) : null,
         // Editor pin (featured + frontpage_until), the same rule the server
         // selector uses: the pinned story leads until the date passes. The
         // browser sorts articles.json itself, so without this a newer story
@@ -2617,8 +2625,8 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
           return a.isReserveFeature ? 1 : -1;
         }
         if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
-        const aRank = Number.isFinite(Number(a.frontpage_rank)) ? Number(a.frontpage_rank) : 9999;
-        const bRank = Number.isFinite(Number(b.frontpage_rank)) ? Number(b.frontpage_rank) : 9999;
+        const aRank = a.frontpage_rank != null && Number.isFinite(Number(a.frontpage_rank)) ? Number(a.frontpage_rank) : 9999;
+        const bRank = b.frontpage_rank != null && Number.isFinite(Number(b.frontpage_rank)) ? Number(b.frontpage_rank) : 9999;
         if (aRank !== bRank) return aRank - bRank;
         const aSlot = Object.prototype.hasOwnProperty.call(slotOrder, a.slot) ? slotOrder[a.slot] : 99;
         const bSlot = Object.prototype.hasOwnProperty.call(slotOrder, b.slot) ? slotOrder[b.slot] : 99;
@@ -2683,20 +2691,47 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       });
     }
 
-    function setBreakingTicker(message) {
+    // The ticker's headlines are links to their stories (editor, 29 Nov 2026).
+    // items: [{ title, slug }]. Titles may arrive HTML-escaped (&#39;, &amp;):
+    // they are decoded as plain text and placed with textContent, so nothing
+    // in a headline can become markup. The second segment is a visual copy
+    // for the seamless scroll, so its links are kept out of the tab order.
+    function setBreakingTicker(items) {
       const ticker = document.getElementById("breaking-copy");
       const track = document.getElementById("breaking-track");
-      // Titles reach here already HTML-escaped (&#39;, &amp;). Decode them as
-      // plain text; textContent below keeps them inert.
+      if (!ticker || !track) return;
       const decoder = document.createElement("textarea");
-      decoder.innerHTML = String(message || "");
-      const cleanMessage = decoder.value.trim();
-      if (!ticker || !track || !cleanMessage) return;
+      const clean = (Array.isArray(items) ? items : [])
+        .map(item => {
+          decoder.innerHTML = stripMarkdownText(String((item && item.title) || ""));
+          return { title: decoder.value.trim(), slug: String((item && item.slug) || "").trim() };
+        })
+        .filter(item => item.title);
+      if (!clean.length) return;
 
-      track.querySelectorAll(".breaking-text").forEach(node => {
-        node.textContent = cleanMessage;
+      track.querySelectorAll(".breaking-text").forEach((node, nodeIndex) => {
+        node.textContent = "";
+        clean.forEach((item, index) => {
+          if (index) {
+            const gap = document.createElement("span");
+            gap.className = "breaking-gap";
+            gap.setAttribute("aria-hidden", "true");
+            gap.textContent = "     •     ";
+            node.appendChild(gap);
+          }
+          if (item.slug && /^[a-z0-9-]+$/i.test(item.slug)) {
+            const link = document.createElement("a");
+            link.className = "breaking-link";
+            link.href = `/articles/${item.slug}`;
+            link.textContent = item.title;
+            if (nodeIndex > 0) link.tabIndex = -1;
+            node.appendChild(link);
+          } else {
+            node.appendChild(document.createTextNode(item.title));
+          }
+        });
       });
-      ticker.setAttribute("aria-label", cleanMessage);
+      ticker.setAttribute("aria-label", clean.map(item => item.title).join(". "));
       restartBreakingTicker();
     }
 
@@ -2766,22 +2801,30 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
             window.dispatchEvent(new CustomEvent("rd:feed", { detail: stories.map(s => ({ slug: s.slug, minutesAgo: s.minutesAgo })) }));
           } catch (error) { /* older browsers: no marker, nothing else changes */ }
 
-          const crimeHeadlines = stories
+          // Ticker items carry their slug so each headline links to its story.
+          const isBreakingFeed = !Array.isArray(payload) && Boolean(payload.breaking);
+          const breakingItems = isBreakingFeed
+            ? incomingArticles.filter(article => article && article.breaking_news === true && article.slug)
+              .map(article => ({ title: article.title, slug: article.slug }))
+            : [];
+          const crimeItems = stories
             .filter(story => story.category === "crime")
             .slice(0, 5)
-            .map(story => story.title);
-          const breakingMessage = !Array.isArray(payload) && payload.breaking
-            ? payload.breaking
-            : crimeHeadlines.length
-              ? crimeHeadlines.join("     •     BREAKING     •     ")
-              : (stories[0] ? stories[0].title : "Rochdale Daily · Independent local news, events and public information");
+            .map(story => ({ title: story.title, slug: story.slug }));
+          const tickerItems = breakingItems.length
+            ? breakingItems
+            : crimeItems.length
+              ? crimeItems
+              : stories[0]
+                ? [{ title: stories[0].title, slug: stories[0].slug }]
+                : [{ title: "Rochdale Daily · Independent local news, events and public information", slug: "" }];
 
           // STATIC_TICKER_LABEL_SYNC
           const breakingLabel = document.querySelector(".breaking-bar .breaking-label");
           if (breakingLabel) {
-            breakingLabel.textContent = (!Array.isArray(payload) && payload.breaking) ? "Breaking" : "Latest";
+            breakingLabel.textContent = isBreakingFeed ? "Breaking" : "Latest";
           }
-          setBreakingTicker(stripMarkdownText(breakingMessage));
+          setBreakingTicker(tickerItems);
 
           if (status) {
             status.textContent = stories.length
@@ -3499,7 +3542,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
 
       const grid = document.getElementById("events-grid");
       if (!list.length) {
-        grid.innerHTML = `<div class="no-results"><strong>No verified events match this filter yet.</strong><br>The 15-minute event feed is checking public Rochdale listings.</div>`;
+        grid.innerHTML = `<div class="no-results"><strong>No events match this filter yet.</strong><br><a href="/whats-on">See everything on in the borough</a>.</div>`;
         return;
       }
 

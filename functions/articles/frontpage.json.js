@@ -313,23 +313,112 @@ function applyMostRead(list, views, { fixed = MOST_READ_FIXED, isPinned = () => 
   return { list: [...head, ...next], promoted };
 }
 
-// How long a crime story may hold the lead (editor, 29 Nov 2026).
+// Crime on the front page (editor, 29 Nov 2026).
+// "Crime lead for 14 hours", then the same evening: "The crime stories should
+// be front page especially the Dubai extradition, and the 5.9m cannabis NOT
+// the Oldham woman stealing. Organise crime hierarchy on page by seriousness."
+// So: every crime story gets a seriousness tier from its headline and
+// standfirst. The most serious tiers stay eligible for the top of the page
+// for four days; ordinary crime for the original 14 hours. Eligible crime
+// stories fill the crime block (position 1, then under any warning) in order
+// of seriousness, newest first within a tier.
 const CRIME_LEAD_HOURS = 14;
+const SERIOUS_CRIME_HOURS = 96;
+const CRIME_BLOCK_SIZE = 6;
+const CRIME_TIERS = [
+  [5, /\b(?:dies|died|death|deaths|dead|killed|killing|murder\w*|manslaughter|fatal\w*|stabb\w*|shot|shooting|rape\w*|child cruelty|inquest)\b/i],
+  [4, /\b(?:extradit\w*|organised crime|cannabis|cocaine|heroin|drugs?|firearms?|guns?|kidnap\w*|trafficking|smuggl\w*|explosi\w*|jailed for (?:\d+|life)|life sentence|£\s?\d+(?:\.\d+)?\s?(?:m|million)\b|million)\b/i],
+  [3, /\b(?:robbery|robbed|burglar\w*|assault\w*|attack\w*|arson|knife|knives|weapon\w*|jailed|sentenced|arrest\w*|grooming|abuse)\b/i],
+  [2, /\b(?:charged|theft|thefts|stealing|stole|shoplift\w*|fraud|criminal damage|anti-social|vandal\w*)\b/i],
+];
 
-function isCrimeLead(article, nowMs = Date.now()) {
-  if (!article || article.sponsored === true) return false;
-  if (String(article.category || '').trim().toLowerCase() !== 'crime') return false;
-  // A live crime story (one story per incident, updated in place) stays
-  // fresh from its latest update; anything else from first publication, so
-  // a routine re-save never restarts the clock.
+function crimeSeriousness(article) {
+  const text = `${article.title || ''} ${article.excerpt || article.summary || ''}`;
+  for (const [tier, pattern] of CRIME_TIERS) {
+    if (pattern.test(text)) return tier;
+  }
+  return 1;
+}
+
+function isCrime(article) {
+  return Boolean(article) && article.sponsored !== true
+    && String(article.category || '').trim().toLowerCase() === 'crime';
+}
+
+function crimeFreshness(article) {
+  // A live crime story (one story per incident, updated in place) and an
+  // editor's story with a recorded content update stay fresh from that
+  // update; anything else from first publication, so a routine re-save
+  // never restarts the clock.
   let fresh = storyTime(article);
-  if (article.is_ongoing === true) {
-    const updated = Date.parse(article.last_updated_at || '');
+  const updates = [article.content_updated_at];
+  if (article.is_ongoing === true) updates.push(article.last_updated_at);
+  for (const value of updates) {
+    const updated = Date.parse(value || '');
     if (Number.isFinite(updated) && updated > fresh) fresh = updated;
   }
+  return fresh;
+}
+
+function isCrimeLead(article, nowMs = Date.now()) {
+  if (!isCrime(article)) return false;
+  const fresh = crimeFreshness(article);
   if (!fresh) return false;
   const age = nowMs - fresh;
-  return age >= 0 && age <= CRIME_LEAD_HOURS * 3600 * 1000;
+  const hours = crimeSeriousness(article) >= 4 ? SERIOUS_CRIME_HOURS : CRIME_LEAD_HOURS;
+  return age >= 0 && age <= hours * 3600 * 1000;
+}
+
+// The editor's own version of a story wins (her rule, 10 Nov 2026): a
+// scraped crime story whose headline shares three distinctive words with an
+// editor's crime story, or two when they were published within three days of
+// each other, is left out of the crime block. ("Six arrests made in
+// Middleton over £6 million cannabis importation scheme" repeated her "Six
+// arrested after £5.9m cannabis shipment tracked to Middleton address".)
+const TITLE_STOP = new Set(('the a an and of in on at to for from with after over by as is are was were has have be '
+  + 'rochdale middleton heywood littleborough milnrow man woman men women boy girl police gmp court '
+  + 'charged jailed arrested arrests made new says said into out up').split(' '));
+function titleWords(article) {
+  return new Set(String(article.title || '').toLowerCase().replace(/[£]/g, ' ').match(/[a-z0-9.]{3,}/g)?.filter(w => !TITLE_STOP.has(w)) || []);
+}
+function isEditorTwin(article, editorStories) {
+  if (article.manual_article === true) return false;
+  const words = titleWords(article);
+  return editorStories.some(editor => {
+    let shared = 0;
+    for (const w of titleWords(editor)) if (words.has(w)) shared += 1;
+    const apart = Math.abs(storyTime(article) - storyTime(editor));
+    return shared >= 3 || (shared >= 2 && apart <= 3 * 24 * 3600 * 1000);
+  });
+}
+
+/** Crime stories from the crime section feed that the front-page feed no
+ *  longer carries (it keeps 36 hours) but are serious enough to lead. */
+async function loadSeriousCrime(env, requestUrl, nowMs) {
+  try {
+    const response = await env.ASSETS.fetch(new URL('/articles/categories/crime.json', requestUrl));
+    if (!response.ok) return [];
+    const data = await response.json();
+    const rows = Array.isArray(data) ? data : (data && data.articles);
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(article => isCrimeLead(article, nowMs) && crimeSeriousness(article) >= 4);
+  } catch (_) {
+    return [];
+  }
+}
+
+/** Orders the crime block: most serious first, newest first within a tier. */
+function orderCrimeBlock(articles, nowMs) {
+  const eligible = articles.filter(article => isCrimeLead(article, nowMs));
+  const editor = eligible.filter(article => article.manual_article === true);
+  const block = eligible
+    .filter(article => !isEditorTwin(article, editor))
+    .sort((a, b) => (crimeSeriousness(b) - crimeSeriousness(a)) || (crimeFreshness(b) - crimeFreshness(a)))
+    .slice(0, CRIME_BLOCK_SIZE);
+  const twins = new Set(eligible.filter(article => isEditorTwin(article, editor)));
+  const blockSet = new Set(block);
+  const rest = articles.filter(article => !blockSet.has(article) && !twins.has(article));
+  return { block, rest };
 }
 
 function storyTime(article) {
@@ -395,21 +484,26 @@ export async function onRequest(context) {
     return storyTime(b) - storyTime(a);
   });
   articles = demoteSponsored(articles, SPONSORED_FLOOR);
-  // Crime leads (editor's rule, 9 Nov 2026), but only while it is fresh
-  // (editor, 29 Nov 2026: "Crime lead for 14 hours"). The newest crime story
-  // published within CRIME_LEAD_HOURS takes position 1, ahead of editor pins.
-  // An older crime story keeps its ordinary newest-first place, so a day-old
-  // theft charge no longer sits above the day's news (it did at 18:57 on
-  // 29 Nov, 26 hours after publication). With no fresh crime story the order
-  // is unchanged.
-  const crimeIndex = articles.findIndex((article) => isCrimeLead(article, nowMs));
-  if (crimeIndex > 0) articles.unshift(articles.splice(crimeIndex, 1)[0]);
+  // Crime block (editor, 29 Nov 2026): eligible crime stories, most serious
+  // first, take position 1 and the positions under any warning. Serious crime
+  // the 36-hour feed has dropped is brought back from the crime section feed.
+  const present = new Set(articles.map(slugOf));
+  for (const article of await loadSeriousCrime(env, request.url, nowMs)) {
+    if (!present.has(slugOf(article)) && !isBlocked(article, blocklist)) {
+      articles.push(article);
+      present.add(slugOf(article));
+    }
+  }
+  const crime = orderCrimeBlock(articles, nowMs);
+  articles = crime.rest;
   // Warnings always take position 2 (editor's rule, 9 Nov 2026): the newest
   // weather warning, power cut, road-closing collision, bomb scare, evacuation,
   // school lockdown or gas leak in the feed, under the crime lead.
-  const warningIndex = articles.findIndex((article, index) => index > 0 && article
+  const warningIndex = articles.findIndex((article) => article
     && article.sponsored !== true && isPublicWarning(article));
-  if (warningIndex > 1) articles.splice(1, 0, articles.splice(warningIndex, 1)[0]);
+  const warning = warningIndex >= 0 ? articles.splice(warningIndex, 1) : [];
+  articles = [...crime.block.slice(0, 1), ...warning, ...crime.block.slice(1), ...articles];
+  const fixedTop = crime.block.length + warning.length;
 
   // Today's most-read fill from position 3 down (editor's rule, 9 Nov 2026).
   // When the counts cannot be read the order above stands and the response
@@ -417,7 +511,7 @@ export async function onRequest(context) {
   const todaysViews = await loadTodaysViews(env, now);
   let mostReadStatus = 'unavailable';
   if (todaysViews) {
-    const applied = applyMostRead(articles, todaysViews, { isPinned: (a) => Boolean(pinUntil(a)) });
+    const applied = applyMostRead(articles, todaysViews, { fixed: Math.max(MOST_READ_FIXED, fixedTop), isPinned: (a) => Boolean(pinUntil(a)) });
     articles = applied.list;
     mostReadStatus = `promoted=${applied.promoted}`;
   }
