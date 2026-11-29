@@ -441,7 +441,9 @@ def apply_category_rules(article: dict[str, Any]) -> dict[str, Any]:
         article["category"] = locked
         article["types"] = [locked]
         article["police_matter"] = bool(article.get("police_matter")) and locked == "crime"
-        return incident_rule.apply_card_if_wanted(article)
+        # NHS headlines show Rochdale Infirmary (nhs_image_rule.py).
+        import nhs_image_rule
+        return nhs_image_rule.apply_if_wanted(incident_rule.apply_card_if_wanted(article))
 
     category = article_category(article)
     article["category"] = category
@@ -455,7 +457,9 @@ def apply_category_rules(article: dict[str, Any]) -> dict[str, Any]:
         # corrected away from crime, the flag must go with it.
         article["police_matter"] = False
     # Crashes, collisions and health emergencies: the Incident card, section kept.
-    return incident_rule.apply_card_if_wanted(article)
+    # NHS headlines show Rochdale Infirmary (nhs_image_rule.py).
+    import nhs_image_rule
+    return nhs_image_rule.apply_if_wanted(incident_rule.apply_card_if_wanted(article))
 
 
 
