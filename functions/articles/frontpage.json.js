@@ -313,6 +313,25 @@ function applyMostRead(list, views, { fixed = MOST_READ_FIXED, isPinned = () => 
   return { list: [...head, ...next], promoted };
 }
 
+// How long a crime story may hold the lead (editor, 29 Nov 2026).
+const CRIME_LEAD_HOURS = 14;
+
+function isCrimeLead(article, nowMs = Date.now()) {
+  if (!article || article.sponsored === true) return false;
+  if (String(article.category || '').trim().toLowerCase() !== 'crime') return false;
+  // A live crime story (one story per incident, updated in place) stays
+  // fresh from its latest update; anything else from first publication, so
+  // a routine re-save never restarts the clock.
+  let fresh = storyTime(article);
+  if (article.is_ongoing === true) {
+    const updated = Date.parse(article.last_updated_at || '');
+    if (Number.isFinite(updated) && updated > fresh) fresh = updated;
+  }
+  if (!fresh) return false;
+  const age = nowMs - fresh;
+  return age >= 0 && age <= CRIME_LEAD_HOURS * 3600 * 1000;
+}
+
 function storyTime(article) {
   const value = article?.first_published_at || article?.published_at || article?.last_updated_at || '';
   const parsed = Date.parse(value);
@@ -376,12 +395,14 @@ export async function onRequest(context) {
     return storyTime(b) - storyTime(a);
   });
   articles = demoteSponsored(articles, SPONSORED_FLOOR);
-  // Crime always leads (editor's rule, 9 Nov 2026): the newest crime story in
-  // the feed takes position 1, ahead of editor pins. Crime is among the most-
-  // read categories. With no crime story in the feed the order is unchanged.
-  const crimeIndex = articles.findIndex((article) => article
-    && String(article.category || '').trim().toLowerCase() === 'crime'
-    && article.sponsored !== true);
+  // Crime leads (editor's rule, 9 Nov 2026), but only while it is fresh
+  // (editor, 29 Nov 2026: "Crime lead for 14 hours"). The newest crime story
+  // published within CRIME_LEAD_HOURS takes position 1, ahead of editor pins.
+  // An older crime story keeps its ordinary newest-first place, so a day-old
+  // theft charge no longer sits above the day's news (it did at 18:57 on
+  // 29 Nov, 26 hours after publication). With no fresh crime story the order
+  // is unchanged.
+  const crimeIndex = articles.findIndex((article) => isCrimeLead(article, nowMs));
   if (crimeIndex > 0) articles.unshift(articles.splice(crimeIndex, 1)[0]);
   // Warnings always take position 2 (editor's rule, 9 Nov 2026): the newest
   // weather warning, power cut, road-closing collision, bomb scare, evacuation,

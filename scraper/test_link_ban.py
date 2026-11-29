@@ -181,3 +181,12 @@ if __name__ == "__main__":
                 failures += 1
                 print("FAIL", name, exc)
     sys.exit(1 if failures else 0)
+
+
+def test_bet_club_tips_site_is_banned():
+    # 29 Nov 2026: andysbetclub.co.uk was published as "Rochdale v Barnet match
+    # stats available on Andy's Bet Club"; "bet" fused to "club" slipped the
+    # bounded-token rule.
+    assert link_ban.is_banned_host("andysbetclub.co.uk")
+    assert not link_ban.is_banned_host("rochdaletimes.co.uk")
+    assert not link_ban.is_banned_host("rochdaleafc.co.uk")
