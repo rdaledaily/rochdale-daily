@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T16:47:48.128482Z",
+  "updated_at": "2026-11-29T17:07:34.957889Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 198,
+  "count": 197,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -549,25 +549,6 @@
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "38a4e33315ba7a52"
-    },
-    "https://rochdaleafc.co.uk/preview-northampton-town-a": {
-      "first_attempt_at": "2026-11-20T22:04:55.685959Z",
-      "attempts": 5,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiZkFVX3lxTE42djRDLXB5bDJqR2wwd2tzeDE0RzZvYm5rMlplZ19UTG5QRDIzUG55MDRIVWVMNGRUeWhJSnpYOVB1c0QyZzZnUTU4N0FWamhES1pBZE5OR05Gb2t1WU5HYzRaVWVoZw?oc=5",
-        "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYTdvNV8wWFZkT2wzU0ZKNHc0NmJiRVRsM3VBZVVWeWxuMUlyS2xscXI5X284TGhSVTJoc1BlSEpiQ3VJczBQazdkSElYTC1UOFc4TWRRRndTXzE2M0RabjRtOTJfWFB0eVlGX1VrUHo2dWxGbGgxT0lBZWRvdDE5SUhmQ2ptcmpNWGJBNTRCdFRXZUt6ZEJjODE0RkM?oc=5",
-        "https://rochdaleafc.co.uk/preview-northampton-town-a",
-        "https://www.fansnetwork.co.uk/football/rochdale/news/67251/refwatch--northampton-town-v-rochdale"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-21T16:47:02.428111Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Preview | Northampton Town (A) - Rochdale AFC",
-      "source_name": "Rochdale AFC",
-      "category": "sport",
-      "text_fingerprint": "bf60c86f8fc9110c"
     },
     "https://rochdaleafc.co.uk/report-northampton-town-away-211126": {
       "first_attempt_at": "2026-11-21T17:06:21.226235Z",
@@ -3060,8 +3041,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T16:47:48.128243Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Killer who hid wife’s body under bed is jailed for life - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "traffic",
