@@ -371,6 +371,12 @@ def contracts_finder_retry() -> None:
 
 
 if __name__ == "__main__":
+    st = {"sources": {}}
+    recs, rep = primary_data.collect(S.get, st, NOW, only={"river_levels", "fixmystreet_weekly", "price_paid"})
+    print(json.dumps(rep, indent=1, default=str))
+    for r in recs:
+        print("\nRECORD", r["source_key"], r["identity"], "|", r["area"], r["category"]); print(" ", r["source_title"]); print(" ", r["source_summary"]); print(" ", r["source_url"])
+    raise SystemExit(0)
     for fn in (keyed, met_office, nomis, find_tender, existing_rota):
         try:
             fn()
