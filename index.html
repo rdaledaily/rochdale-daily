@@ -2685,9 +2685,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
                 const name = String(article.source_name || "").toLowerCase();
                 const url = String(article.source_url || "").toLowerCase();
                 if (
-                  name.includes("rochdale times")
-                  || url.includes("rochdaletimes.co.uk")
-                  || name.includes("rochdale online")
+                  name.includes("rochdale online")
                   || url.includes("rochdaleonline.co.uk")
                   || name.includes("rochdale observer")
                   || url.includes("rochdaleobserver.co.uk")
@@ -3145,7 +3143,10 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       const sourceName = String(article.source_name || article.sourceName || "").toLowerCase();
       const sourceUrl = String(article.source_url || article.sourceUrl || "").toLowerCase();
 
-      if (sourceName.includes("rochdale times") || sourceUrl.includes("rochdaletimes.co.uk")) return false;
+      // Rochdale Times-sourced stories are NOT refused here (29 Nov 2026). The
+      // pipeline publishes them (68 in the live set), the river and article
+      // pages show them, but this filter alone hid every one from the top of
+      // the homepage, including fresh crime leads. The pipeline is the gate.
       if (trustedLocalSources.some(source => sourceName.startsWith(source))) return true;
 
       const text = [

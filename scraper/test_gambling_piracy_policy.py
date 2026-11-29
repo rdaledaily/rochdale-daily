@@ -51,7 +51,7 @@ def test_local_newsrooms_and_ordinary_words_not_denied():
 def test_no_false_positive_on_any_published_source_host():
     """Every host the live feed cites, except the known offenders."""
     from urllib.parse import urlparse
-    offenders = {"apwin.com", "bettingodds.com", "whoscored.com", "town.shodoshima.lg.jp"}
+    offenders = {"apwin.com", "bettingodds.com", "whoscored.com", "town.shodoshima.lg.jp", "andysbetclub.co.uk"}
     feed = json.loads((ROOT / "articles.json").read_text(encoding="utf-8"))
     flagged = set()
     for row in feed:

@@ -456,7 +456,7 @@ function tidy(s) {
 // step by scraper/test_link_ban.py.
 // BANNED_LINK_LISTS_START
 export const BANNED_LINK_DOMAINS = ["apartments.com", "apwin.com", "betshoot.com", "bettingodds.com", "bettingtips4you.com", "freetips.com", "manchesterplumbers.com", "oddschecker.com", "online-bookmakers.com", "presonus.com", "pressreader.com", "rochdaleobserver.co.uk", "rochdaleonline.co.uk", "shodoshima.lg.jp", "uco.es", "uklfi.com", "whoscored.com"];
-export const BANNED_LINK_HOST_RE = new RegExp("(casino|betting|bookmaker|sportsbook|gamstop|oddschecker|freebets?|slots?(?=[.-]|$)|poker|bingo|betfair|betfred|betway|betvictor|bet365|skybet|paddypower|williamhill|ladbrokes|boylesports|livescorebet|betshoot|crackstreams?|streameast|sportsurge|totalsportek|hesgoal|buffstreams?|methstreams?|footybite|vipbox|soccerstreams?|strims|apwin)|(?:^|[.-])(?:bet|bets|odds|tips|tipster|tipsters|streams|livestream|freestream)(?=[.-]|$)|\\.(?:lg|go)\\.jp$", 'i');
+export const BANNED_LINK_HOST_RE = new RegExp("(casino|betting|bookmaker|sportsbook|gamstop|oddschecker|freebets?|slots?(?=[.-]|$)|poker|bingo|betfair|betfred|betway|betvictor|bet365|skybet|paddypower|williamhill|ladbrokes|boylesports|livescorebet|betshoot|crackstreams?|streameast|sportsurge|totalsportek|hesgoal|buffstreams?|methstreams?|footybite|vipbox|soccerstreams?|strims|apwin|betclubs?|bettips?|betslips?)|(?:^|[.-])(?:bet|bets|odds|tips|tipster|tipsters|streams|livestream|freestream)(?=[.-]|$)|\\.(?:lg|go)\\.jp$", 'i');
 // BANNED_LINK_LISTS_END
 
 export function isBannedLink(href, base = 'https://rochdaledaily.co.uk/') {

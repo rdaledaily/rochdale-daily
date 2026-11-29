@@ -88,13 +88,18 @@ GAMBLING_PIRACY_DENY_NAMES = (
     "apwin", "bettingodds", "whoscored", "betshoot", "oddschecker",
     "bet365", "betfred", "betfair", "betway", "paddy power", "william hill",
     "ladbrokes", "sky bet", "casino", "bookmaker", "gamstop",
+    "bet club",
 )
 GAMBLING_PIRACY_HOST_RE = re.compile(
     r"(casino|betting|bookmaker|sportsbook|gamstop|oddschecker|freebets?"
     r"|slots?(?=[.-]|$)|poker|bingo|betfair|betfred|betway|betvictor|bet365"
     r"|skybet|paddypower|williamhill|ladbrokes|boylesports|livescorebet"
     r"|betshoot|crackstreams?|streameast|sportsurge|totalsportek|hesgoal"
-    r"|buffstreams?|methstreams?|footybite|vipbox|soccerstreams?|strims|apwin)"
+    r"|buffstreams?|methstreams?|footybite|vipbox|soccerstreams?|strims|apwin"
+    # "andysbetclub.co.uk" (29 Nov 2026): a betting-tips site published as a
+    # Rochdale v Barnet "match stats" story; "bet" fused to "club" slipped the
+    # bounded-token rule below.
+    r"|betclubs?|bettips?|betslips?)"
     r"|(?:^|[.-])(?:bet|bets|odds|tips|tipster|tipsters|streams|livestream|freestream)(?=[.-]|$)"
     # Japanese local/national government hosts: never a Rochdale source, and
     # the hijacked ones are a known pirate-stream spam channel (like uco.es).
