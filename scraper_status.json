@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-11-29T22:17:24.904027Z",
+  "last_run_at": "2026-11-29T23:32:38.962159Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -7,9 +7,8 @@
       "interval_hours": 6
     },
     "gazette_insolvency": {
-      "status": "not due",
-      "last_checked": "2026-11-29T11:13:46.177107Z",
-      "interval_hours": 12
+      "status": "error",
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "written_answers": {
       "status": "not due",
@@ -17,9 +16,15 @@
       "interval_hours": 6
     },
     "gmca_decisions": {
-      "status": "not due",
-      "last_checked": "2026-11-29T11:13:46.177107Z",
-      "interval_hours": 12
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 0,
+      "listed": 11,
+      "not_decisions": 7,
+      "no_borough_place": 0,
+      "already_seen": 3,
+      "new": 0
     },
     "ons_housing": {
       "status": "not due",
@@ -88,19 +93,19 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 7,
-  "job_or_career_posts_rejected": 0,
-  "raw_candidates": 7,
-  "candidate_clusters": 30,
+  "raw_candidates_before_job_filter": 85,
+  "job_or_career_posts_rejected": 2,
+  "raw_candidates": 83,
+  "candidate_clusters": 34,
   "google_news_resolution": {
-    "wrappers": 0,
-    "resolved": 0,
-    "text_recovered": 0,
-    "reattributed": 0,
-    "images_found": 0
+    "wrappers": 63,
+    "resolved": 46,
+    "text_recovered": 15,
+    "reattributed": 28,
+    "images_found": 17
   },
-  "duplicates_merged": 0,
-  "attempted_rewrites": 4,
+  "duplicates_merged": 49,
+  "attempted_rewrites": 5,
   "draft_rewrites_created": 2,
   "drafted_articles": [
     {
@@ -108,16 +113,17 @@
       "source_url": "https://rochdaledaily.co.uk/articles/whitworth-pupils-showcase-talent-at-rochdale-music-service-event"
     },
     {
-      "slug": "rochdale-afc-to-host-barnet-in-league-two-clash-this-saturday",
-      "source_url": "https://www.skysports.com/football/news/13614068/rochdale-2-1-barnet"
+      "slug": "new-housing-safety-deadlines-introduced-under-awaab-s-law",
+      "source_url": "https://www.bbc.co.uk/news/articles/cw33gr3ln1r1o"
     }
   ],
-  "new_articles": 1,
-  "live_articles": 767,
-  "skipped": 2,
+  "new_articles": 2,
+  "live_articles": 799,
+  "skipped": 3,
   "rewrite_skip_reasons": {
-    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are committed": 1,
-    "quality gate after 4 repairs: Source fidelity: the name(s) AFC, League, Two do not appear in the source. Name only peopl": 1
+    "quality gate after 4 repairs: Source fidelity: the name(s) AFC, League, Two do not appear in the source. Name only peopl": 1,
+    "quality gate after 4 repairs: Rewrite the long verbatim source passage.": 1,
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are working ha": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
@@ -132,11 +138,11 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 196,
+    "entries": 198,
     "by_outcome": {
       "editorial_twin": 2,
       "failed": 31,
-      "published": 106,
+      "published": 108,
       "rejected": 57
     },
     "held_back_this_run": 20,
@@ -211,22 +217,24 @@
     }
   ],
   "published_with_style_issues": {
-    "The source names a road, time, figure or organisation and the draft does not. Carry the specific detail through.": 1,
-    "Write at least 200 body words using only facts already present in the sources; the draft currently has 134.": 1
+    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 1,
+    "Cut filler that reads as machine-written and say the thing plainly: in light of": 1
   },
   "local_impact": {
-    "shown": 0,
+    "shown": 1,
     "outcomes": {
       "not eligible: events category": 1,
-      "not eligible: sport category": 1
+      "shown": 1
     },
-    "points": {}
+    "points": {
+      "dropped: no story sentence to correct it to": 1
+    }
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 1,
-    "website_discovery": 1,
-    "aggregator_discovery": 0,
+    "rss_and_google_news": 76,
+    "website_discovery": 2,
+    "aggregator_discovery": 2,
     "live_service_pages": 4,
     "facebook_official": 0,
     "x_official": 0,
@@ -240,11 +248,7 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — category:crime": "google news block page (not RSS)",
-    "Google News — category:traffic": "google news block page (not RSS)",
-    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
-    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -376,27 +380,42 @@
   },
   "immediate_first": [],
   "source_counts": {
+    "Rochdaledaily": 26,
+    "Rochdale Times": 19,
+    "rochdaledaily.co.uk": 13,
     "Bee Network live travel alerts": 4,
+    "Rochdale AFC": 3,
+    "Rochdale Borough Council": 3,
+    "Thurrock Gazette": 2,
+    "Barnet FC": 2,
+    "InYourArea": 2,
     "Roch Valley Radio": 1,
-    "Rochdale Times": 1,
+    "Oldham Times": 1,
+    "Birmingham Now": 1,
+    "The Northern Echo": 1,
+    "Eastkilbridetoday": 1,
+    "BBC Manchester": 1,
+    "Lancashiretelegraph": 1,
+    "Theoldhamtimes": 1,
     "Food Standards Agency": 1
   },
   "selected_by_category": {
-    "events": 1,
-    "health": 1,
-    "sport": 2
+    "community": 1,
+    "events": 2,
+    "news": 1,
+    "sport": 1
   },
   "published_by_category": {
-    "business": 78,
-    "community": 113,
+    "business": 80,
+    "community": 116,
     "crime": 58,
-    "education": 41,
-    "environment": 56,
-    "events": 41,
+    "education": 42,
+    "environment": 57,
+    "events": 51,
     "health": 27,
     "news": 112,
     "politics": 21,
-    "sport": 73,
+    "sport": 76,
     "traffic": 58,
     "transport": 17
   },
@@ -424,15 +443,17 @@
   ],
   "selected_story_keys": [
     "sport-v3-3e8d4e16118e9b29bd94",
-    "events-v3-683e65afcbcf672e1a4c",
-    "health-v3-2aca61df5323ebda6e31",
-    "sport-v3-a9ac294be24495d06723"
+    "events-v3-32cacfabcd0d6df8f5f2",
+    "community-v3-56d43d77e58ca35db902",
+    "hard-news-v3-0891c1e16b9a1c5071b1",
+    "events-v3-683e65afcbcf672e1a4c"
   ],
   "selected_candidate_urls": [
     "https://www.beinsports.com/en-nz/football/league-two/cheltenham-town-vs-rochdale-2026-12-01",
-    "https://rochdaledaily.co.uk/articles/whitworth-pupils-showcase-talent-at-rochdale-music-service-event",
     "https://rochdaledaily.co.uk/articles/rochdale-hospital-trust-ae-four-hour-waits-october-2026?__cf_chl_rt_tk=X2U0.AMaORtoZdXJJwL24rC.esBihlikdVQaRCD8QlY-1795989269-1.0.1.1-f9oPm2Oi7IHZJyFverzcoKSbNQHrhHvl73hw2MRzJAk",
-    "https://www.skysports.com/football/news/13614068/rochdale-2-1-barnet"
+    "https://www.rochdaletimes.co.uk/extra-450000-to-help-homeless-and-rough-sleepers/",
+    "https://www.bbc.co.uk/news/articles/cw33gr3ln1r1o",
+    "https://rochdaledaily.co.uk/articles/whitworth-pupils-showcase-talent-at-rochdale-music-service-event"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -444,21 +465,19 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
+      "community",
       "events",
-      "health",
+      "news",
       "sport"
     ],
     "selected_categories": [
+      "community",
       "events",
-      "health",
+      "news",
       "sport"
     ],
-    "available_wards": [
-      "Spotland and Falinge"
-    ],
-    "selected_wards": [
-      "Spotland and Falinge"
-    ],
+    "available_wards": [],
+    "selected_wards": [],
     "available_areas": [],
     "selected_areas": [
       "rochdale"
@@ -467,20 +486,20 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "events": 1,
-      "health": 1,
-      "sport": 2
+      "community": 1,
+      "events": 2,
+      "news": 1,
+      "sport": 1
     },
-    "selected_by_ward": {
-      "Spotland and Falinge": 1
-    },
+    "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 4
+      "rochdale": 5
     },
     "selected_by_source": {
+      "bbc manchester": 1,
       "bein sports": 1,
-      "rochdaledaily": 2,
-      "sky sports": 1
+      "rochdale times": 1,
+      "rochdaledaily": 2
     },
     "must_cover_selected": 0
   },
@@ -843,22 +862,46 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 34,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://c.newsnow.co.uk/A/1330995502?-57568:46921",
+    "https://c.newsnow.co.uk/A/1331034996?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330943006?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330907663?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330897605?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330892014?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330887972?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330864572?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330844160?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330819172?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330808743?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330778963?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330743924?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330743923?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330734286?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330723007?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330693856?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330672433?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330654171?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330921135?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330887969?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330770575?-57568:46921",
+    "https://c.newsnow.co.uk/A/1331049181?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330823027?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330984861?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330573786?-57568:46921",
+    "https://www.linkedin.com/company/groundnews",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRFprbWdBc2lGaTh2STRGcTdQN2tGYTNkNGRpV1Vac3FVUWg4aWpsWC1BUlJkdmtkenNfSU13VExrWWJZSjhrVy1FT2NmcEZwNmpJUnNLbWhCN2h6TUxfN241MmU3UXpOSGdhR1cwQThzdWdXSmQ4QldWY0hfTEpOaTVfSlpuREsz?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "yourtrustrochdale.co.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "yourtrustrochdale.co.uk": 4
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -894,8 +937,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-11-29T23:20:45.026963Z",
-  "frontpage_article_count": 18,
+  "frontpage_generated_at": "2026-11-29T23:43:18.641687Z",
+  "frontpage_article_count": 19,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -957,12 +1000,12 @@
       "education": 2,
       "sport": 2,
       "business": 4,
-      "community": 6,
+      "community": 7,
       "health": 1,
       "news": 1
     },
     "selected_by_ward": {
-      "borough-wide": 13,
+      "borough-wide": 14,
       "Milnrow and Newhey": 1,
       "Milkstone and Deeplish": 1,
       "West Heywood": 1,
@@ -973,9 +1016,9 @@
       "heywood": 1,
       "kirkholt": 1,
       "littleborough": 1,
-      "middleton": 4,
+      "middleton": 3,
       "milnrow": 1,
-      "rochdale": 9,
+      "rochdale": 10,
       "whitworth": 1
     },
     "selected_by_source": {
@@ -991,31 +1034,32 @@
       "the wheatsheaf, littleborough": 1,
       "rochdale afc": 1,
       "food standards agency": 2,
+      "bbc manchester": 1,
       "rhodes middleton litter pickers": 1,
       "rochdale times": 1,
       "healey dell heritage centre: fairies' chapel history (leaflet adapted from william robertson)": 1,
       "john roby — traditions of lancashire (\"the fairies' chapel\")": 1
     },
-    "pool_size": 21,
-    "primary_pool_size": 21,
+    "pool_size": 22,
+    "primary_pool_size": 22,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 18,
+    "frontpage_count": 19,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 14,
-    "fresh_under_homepage_window": 17,
+    "fresh_under_24h": 15,
+    "fresh_under_homepage_window": 18,
     "short_briefs_selected": 10,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
   "event_ticket_source_error": "manual publish reused existing approved ticket events",
   "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 66,
+  "events_kept_other_source": 70,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 0,
-  "duplicate_articles_after_postprocessing": 794,
+  "duplicate_articles_after_postprocessing": 799,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -1025,12 +1069,13 @@
   ],
   "category_archive_count": 11,
   "area_archive_count": 30,
-  "whats_on_event_count": 32,
-  "published_after_editorial_gate": 1,
+  "whats_on_event_count": 35,
+  "published_after_editorial_gate": 2,
   "published_new_slugs": [
-    "rochdale-afc-to-host-barnet-in-league-two-clash-this-saturday"
+    "whitworth-students-showcase-talent-at-rochdale-music-service-event",
+    "new-housing-safety-deadlines-introduced-under-awaab-s-law"
   ],
-  "drafts_not_published": 1,
-  "publication_health": "partial",
+  "drafts_not_published": 0,
+  "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
