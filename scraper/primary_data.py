@@ -28,6 +28,12 @@ Added 19 October 2026, each measured from a GitHub runner before it was built:
   weather_warnings    Met Office warnings that list Rochdale      seasonal; none on the day
   claimant_count      ONS claimant count for Rochdale (Nomis)     1 a month
 
+Added 29 November 2026, each measured from a GitHub runner before it was built:
+
+  river_levels        EA gauges on the Roch and Beal above typical range   wet spells only; 0 in the 30 days measured
+  fixmystreet_weekly  weekly round-up of FixMyStreet reports            1 a week (about 12 reports a week)
+  price_paid          HM Land Registry monthly price paid update        1 a month
+
 The rota
 --------
 Each source has an interval (how often its listing is fetched) and a daily cap
@@ -533,7 +539,7 @@ def written_answers(get: Callable[..., Any], state: dict[str, Any], now: datetim
 GMCA_HOST = "https://democracy.greatermanchester-ca.gov.uk"
 GMCA_RSS = GMCA_HOST + "/mgRss.aspx?XXR=0&M=0"
 _RSS_ITEM_RE = re.compile(r"<item\b[^>]*>(?P<body>.*?)</item>", re.I | re.S)
-_RSS_FIELD_RE = {name: re.compile(rf"<{name}\b[^>]*>(?P<v>.*?)</{name}>", re.I | re.S) for name in ("title", "link", "pubDate")}
+_RSS_FIELD_RE = {name: re.compile(rf"<{name}\b[^>]*>(?P<v>.*?)</{name}>", re.I | re.S) for name in ("title", "link", "pubDate", "category")}
 _GMCA_DECISION_RE = re.compile(r"ieDecisionDetails\.aspx\?(?:[^\"'<>\s]*?&(?:amp;)?)?ID=(?P<id>\d+)", re.I)
 _CDATA_RE = re.compile(r"<!\[CDATA\[(.*?)\]\]>", re.S)
 
@@ -952,6 +958,326 @@ def claimant_count(get: Callable[..., Any], state: dict[str, Any], now: datetime
 
 
 # --------------------------------------------------------------------------
+# Environment Agency river levels on the borough's own gauges
+# --------------------------------------------------------------------------
+#
+# Measured 29 November 2026 from a GitHub runner: 34 level gauges within 12 km.
+# The borough's are below. A gauge is news when its latest reading is above the
+# top of the range the Environment Agency itself calls typical for that gauge
+# (stageScale.typicalRangeHigh). No threshold is invented: a gauge whose record
+# carries none is reported as "no_threshold" and offers nothing. In the 30 days
+# to 29 November no borough gauge went above its typical range, so this is a
+# wet-weather source, not a daily one. Flood warnings stay with the separate
+# Environment Agency collector in scraper.py.
+
+EA_BASE = "https://environment.data.gov.uk/flood-monitoring"
+BOROUGH_GAUGES: dict[str, str] = {
+    "690203": "rochdale",        # River Roch at Rochdale
+    "690206": "littleborough",   # River Roch at Littleborough
+    "690207": "smallbridge",     # River Roch at Albert Royds Bridge
+    "690200": "newhey",          # River Beal at Beal Bridge
+    "690201": "milnrow",         # River Beal at Station Road
+    "690211": "rochdale",        # Featherstall Brook
+}
+
+
+def _first(item: Any) -> dict[str, Any]:
+    if isinstance(item, list):
+        item = item[0] if item else {}
+    return item if isinstance(item, dict) else {}
+
+
+def river_levels(get: Callable[..., Any], state: dict[str, Any], now: datetime, limit: int) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    key = "river_levels"
+    stats = {"gauges": len(BOROUGH_GAUGES), "read": 0, "no_threshold": 0, "unreadable": 0,
+             "within_typical_range": 0, "above_typical_range": 0, "already_seen": 0, "new": 0}
+    out: list[dict[str, Any]] = []
+    today = now.astimezone(LONDON).strftime("%Y-%m-%d")
+    for ref, area in BOROUGH_GAUGES.items():
+        try:
+            meta = get(f"{EA_BASE}/id/stations/{ref}", timeout=TIMEOUT)
+            meta.raise_for_status()
+            station = _first(meta.json().get("items"))
+            latest = get(f"{EA_BASE}/id/stations/{ref}/readings", params={"latest": ""}, timeout=TIMEOUT)
+            latest.raise_for_status()
+            readings = [r for r in (latest.json().get("items") or []) if isinstance(r, dict)
+                        and isinstance(r.get("value"), (int, float)) and "level" in str(r.get("measure", "")).lower()]
+        except Exception:  # one gauge failing never hides the others
+            stats["unreadable"] += 1
+            continue
+        stats["read"] += 1
+        scale = station.get("stageScale") if isinstance(station.get("stageScale"), dict) else {}
+        high = scale.get("typicalRangeHigh")
+        if not isinstance(high, (int, float)) or not readings:
+            stats["no_threshold" if not isinstance(high, (int, float)) else "unreadable"] += 1
+            continue
+        reading = readings[0]
+        value = float(reading["value"])
+        if value <= high:
+            stats["within_typical_range"] += 1
+            continue
+        stats["above_typical_range"] += 1
+        identity = f"{ref}:{today}"          # at most one story per gauge per London day
+        if is_seen(state, key, identity):
+            stats["already_seen"] += 1
+            continue
+        stats["new"] += 1
+        if len(out) >= limit:
+            continue
+        try:
+            measured = datetime.fromisoformat(str(reading.get("dateTime")).replace("Z", "+00:00"))
+        except ValueError:
+            measured = now
+        label = plain(station.get("label")) or ref
+        river = plain(station.get("riverName")) or "The river"
+        when = measured.astimezone(LONDON).strftime("%H:%M on %d %B %Y").lstrip("0")
+        record_max = _first(scale.get("maxOnRecord")).get("value") if isinstance(scale.get("maxOnRecord"), (dict, list)) else None
+        sentences = [
+            f"{river} at the Environment Agency's {label} gauge measured {value:.2f}m at {when}, "
+            f"above the top of its typical range of {float(high):.2f}m.",
+        ]
+        low = scale.get("typicalRangeLow")
+        if isinstance(low, (int, float)):
+            sentences.append(f"The Environment Agency gives the gauge's typical range as {float(low):.2f}m to {float(high):.2f}m.")
+        if isinstance(record_max, (int, float)):
+            sentences.append(f"The highest level on record at this gauge is {float(record_max):.2f}m.")
+        sentences.append("A reading above the typical range is not itself a flood warning; "
+                         "warnings are issued separately by the Environment Agency. "
+                         "This uses Environment Agency flood and river level data from the real-time data API (Beta).")
+        out.append(record(
+            key, identity, name="Environment Agency",
+            url=f"https://check-for-flooding.service.gov.uk/station/{ref}#{today}",
+            title=f"{river} above its usual level at {label}",
+            summary=" ".join(sentences), published=measured, area=area, category="environment",
+        ))
+    return out, stats
+
+
+# --------------------------------------------------------------------------
+# FixMyStreet: a weekly round-up of street problems residents reported
+# --------------------------------------------------------------------------
+#
+# Measured 29 November 2026: fixmystreet.com robots.txt disallows only /photo/
+# and /report/new (crawl-delay 3); the Rochdale feed carries the latest 20
+# reports, about 1.7 a day. Single reports are not stories, so reports are
+# banked as they appear and published once a week as a round-up of the
+# previous Monday-to-Sunday.
+#
+# Privacy: residents' own words are NEVER used. They contain house numbers,
+# vehicle registrations and postcodes (seen in the real feed). Only the
+# category FixMyStreet assigns and the "nearest road" line OpenStreetMap
+# generates are kept, with any leading house number removed.
+
+FMS_RSS = "https://www.fixmystreet.com/rss/reports/Rochdale"
+FMS_PAGE = "https://www.fixmystreet.com/reports/Rochdale"
+_FMS_NEAREST_RE = re.compile(r"automatically generated by OpenStreetMap\):\s*(?P<v>[^<\n]+)", re.I)
+_FMS_ID_RE = re.compile(r"/report/(?P<id>\d+)")
+FMS_MIN_REPORTS = 5   # a week with fewer is reported as thin and published as nothing
+
+
+def fms_nearest_road(description: str) -> tuple[str, str]:
+    """(road, place) from FixMyStreet's OpenStreetMap line; never the resident's text."""
+    match = _FMS_NEAREST_RE.search(unescape(unescape(description or "")))
+    if not match:
+        return "", ""
+    parts = [p.strip() for p in match.group("v").split(",") if p.strip()]
+    while parts and re.fullmatch(r"[\d\-/ ]+[a-z]?", parts[0], re.I):   # drop "430" and the like
+        parts.pop(0)
+    road = parts[0] if parts else ""
+    place = detect_town(" ".join(parts[1:]), default="rochdale")
+    return road, place
+
+
+def _week_key(moment: datetime) -> str:
+    year, week, _ = moment.astimezone(LONDON).isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def fixmystreet_weekly(get: Callable[..., Any], state: dict[str, Any], now: datetime, limit: int) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    key = "fixmystreet_weekly"
+    slot = _slot(state, key)
+    bank: dict[str, dict[str, str]] = slot.setdefault("bank", {})
+    response = get(FMS_RSS, timeout=TIMEOUT)
+    response.raise_for_status()
+    stats = {"listed": 0, "banked_new": 0, "banked_total": 0, "weeks_ready": 0, "thin_weeks": 0,
+             "incomplete_weeks": 0, "new": 0}
+    first_read = not bank and not slot.get("covered_from")
+    oldest_in_feed: datetime | None = None
+    for item in _RSS_ITEM_RE.finditer(response.text or ""):
+        body = item.group("body")
+        stats["listed"] += 1
+        ident = _FMS_ID_RE.search(_rss_field(body, "link"))
+        if not ident or ident.group("id") in bank:
+            continue
+        try:
+            published = datetime.strptime(_rss_field(body, "pubDate"), "%a, %d %b %Y %H:%M:%S %z")
+        except ValueError:
+            continue
+        match = _ITEM_DESCRIPTION_RE.search(body)
+        road, place = fms_nearest_road(match.group("v") if match else "")
+        oldest_in_feed = published if oldest_in_feed is None else min(oldest_in_feed, published)
+        bank[ident.group("id")] = {"at": iso(published), "week": _week_key(published),
+                                   "category": plain(_rss_field(body, "category")) or "Other", "road": road, "place": place}
+        stats["banked_new"] += 1
+    # The feed holds only the latest 20 reports. A week is complete only if the
+    # bank already reached back before its Monday; earlier weeks are partial.
+    if first_read and oldest_in_feed is not None:
+        slot["covered_from"] = iso(oldest_in_feed)
+    covered_from = str(slot.get("covered_from") or "")
+    # Keep about ten weeks; older reports can never be published.
+    cutoff = now - timedelta(days=70)
+    for report_id in [k for k, v in bank.items() if v.get("at", "") < iso(cutoff)]:
+        del bank[report_id]
+    stats["banked_total"] = len(bank)
+    current = _week_key(now)
+    out: list[dict[str, Any]] = []
+    for week in sorted({v["week"] for v in bank.values() if v["week"] < current}):
+        if is_seen(state, key, week):
+            continue
+        monday = datetime.strptime(week + "-1", "%G-W%V-%u").date()
+        if covered_from and monday.isoformat() < covered_from[:10]:
+            stats["incomplete_weeks"] += 1
+            mark_seen(state, key, week)
+            continue
+        reports = [v for v in bank.values() if v["week"] == week]
+        if len(reports) < FMS_MIN_REPORTS:
+            stats["thin_weeks"] += 1
+            mark_seen(state, key, week)
+            continue
+        stats["weeks_ready"] += 1
+        if len(out) >= limit:
+            continue
+        stats["new"] += 1
+        from collections import Counter
+        cats = Counter(r["category"] for r in reports).most_common(5)
+        places = Counter(r["place"] for r in reports).most_common(4)
+        roads = [road for road, n in Counter(r["road"] for r in reports if r["road"]).most_common(5) if n > 1]
+        sunday = monday + timedelta(days=6)
+        start = f"{monday.day}" if monday.month == sunday.month else f"{monday.day} {monday.strftime('%B')}"
+        span = f"from {start} to {sunday.day} {sunday.strftime('%B %Y')}"
+        sentences = [f"Residents reported {len(reports)} street problems to Rochdale Borough Council through FixMyStreet {span}."]
+        sentences.append("The most common were " + ", ".join(f"{c.lower()} ({n})" for c, n in cats) + ".")
+        sentences.append("By area: " + ", ".join(f"{p.replace('_', ' ').title()} {n}" for p, n in places) + ".")
+        if roads:
+            sentences.append("Roads with more than one report: " + ", ".join(roads) + ".")
+        sentences.append("FixMyStreet is run by the charity mySociety; reports made directly to the council "
+                         "through its own website or by phone are not included in these figures.")
+        out.append(record(
+            key, week, name="FixMyStreet (mySociety)", url=f"{FMS_PAGE}#week-{week}",
+            title=f"{len(reports)} street problems reported across Rochdale borough in a week",
+            summary=" ".join(sentences),
+            published=datetime(sunday.year, sunday.month, sunday.day, 23, 59, tzinfo=timezone.utc),
+            area="rochdale", category="community",
+        ))
+    return out, stats
+
+
+# --------------------------------------------------------------------------
+# HM Land Registry Price Paid: the monthly update for Rochdale district
+# --------------------------------------------------------------------------
+#
+# Measured 29 November 2026 from a GitHub runner: landregistry.data.gov.uk
+# (the linked-data API) answers 403, but the monthly update CSV on the Land
+# Registry's public S3 site answers 200 (16.7 MB, no header row, 16 columns).
+# One story when a new monthly file appears (its Last-Modified date is the
+# identity). Only standard sales (PPD category A, record status A) are counted;
+# category B covers repossessions, buy-to-let and transfers, which would skew a
+# median. No house numbers or flat names are published, only street and town.
+
+PRICE_PAID_CSV = ("http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/"
+                  "pp-monthly-update-new-version.csv")
+PRICE_PAID_PAGE = "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+PROPERTY_TYPES = {"D": "detached", "S": "semi-detached", "T": "terraced", "F": "flats", "O": "other"}
+
+
+def parse_price_paid(text: str, district: str = "ROCHDALE") -> list[dict[str, Any]]:
+    import csv
+    import io
+    rows: list[dict[str, Any]] = []
+    for cols in csv.reader(io.StringIO(text or "")):
+        if len(cols) < 16 or cols[12].strip().upper() != district:
+            continue
+        if cols[14].strip() != "A" or cols[15].strip() != "A":
+            continue
+        try:
+            price = int(cols[1])
+            sold = datetime.strptime(cols[2][:10], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        rows.append({"price": price, "date": sold, "postcode": cols[3].strip(), "type": cols[4].strip(),
+                     "new_build": cols[5].strip() == "Y", "street": cols[9].strip().title(),
+                     "locality": cols[10].strip().title(), "town": cols[11].strip().title()})
+    return rows
+
+
+def _median(values: list[int]) -> int:
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    return ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) // 2
+
+
+def price_paid(get: Callable[..., Any], state: dict[str, Any], now: datetime, limit: int) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    key = "price_paid"
+    stats = {"already_seen": 0, "rochdale_sales": 0, "new": 0}
+    head = get(PRICE_PAID_CSV, timeout=TIMEOUT, headers={"Range": "bytes=0-0"})
+    head.raise_for_status()
+    stamp = str((getattr(head, "headers", {}) or {}).get("Last-Modified") or "").strip()
+    if not stamp:
+        stats["no_last_modified"] = 1      # cannot tell months apart: say nothing
+        return [], stats
+    try:
+        modified = datetime.strptime(stamp, "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc)
+    except ValueError:
+        stats["no_last_modified"] = 1
+        return [], stats
+    identity = modified.strftime("%Y-%m-%d")
+    if is_seen(state, key, identity):
+        stats["already_seen"] = 1
+        return [], stats
+    if limit < 1:
+        return [], stats
+    response = get(PRICE_PAID_CSV, timeout=60)
+    response.raise_for_status()
+    rows = parse_price_paid(response.text)
+    stats["rochdale_sales"] = len(rows)
+    if len(rows) < 20:                     # too few to describe a market: report, publish nothing
+        stats["too_few"] = 1
+        mark_seen(state, key, identity)
+        return [], stats
+    stats["new"] = 1
+    from collections import Counter
+    prices = [r["price"] for r in rows]
+    first, last = min(r["date"] for r in rows), max(r["date"] for r in rows)
+    types = Counter(r["type"] for r in rows)
+    top = max(rows, key=lambda r: r["price"])
+    towns = Counter(r["town"] for r in rows).most_common(4)
+    new_builds = sum(1 for r in rows if r["new_build"])
+    sentences = [
+        f"HM Land Registry's latest monthly update records {len(rows):,} standard home sales in Rochdale borough, "
+        f"completed between {first.day} {first.strftime('%B %Y')} and {last.day} {last.strftime('%B %Y')}.",
+        f"The median price was £{_median(prices):,}.",
+        "By type: " + ", ".join(f"{PROPERTY_TYPES.get(t, 'other')} {n}" for t, n in types.most_common()) + ".",
+    ]
+    for code in ("T", "S", "D", "F"):
+        sub = [r["price"] for r in rows if r["type"] == code]
+        if len(sub) >= 5:
+            sentences.append(f"Median {PROPERTY_TYPES[code]}: £{_median(sub):,}.")
+    place = top["locality"] or top["town"]
+    sentences.append(f"The highest price was £{top['price']:,} for a {PROPERTY_TYPES.get(top['type'], 'property').rstrip('s')} "
+                     f"on {top['street']}, {place}." if top["street"] else f"The highest price was £{top['price']:,}.")
+    if new_builds:
+        sentences.append(f"{new_builds} were new builds.")
+    sentences.append("By postal town: " + ", ".join(f"{t} {n}" for t, n in towns) + ". "
+                     "Sales appear when they are registered, often weeks after completion. "
+                     "Contains HM Land Registry data © Crown copyright and database right, licensed under the Open Government Licence v3.0.")
+    return [record(
+        key, identity, name="HM Land Registry", url=f"{PRICE_PAID_PAGE}#rochdale-{identity}",
+        title=f"{len(rows):,} homes sold in Rochdale borough in Land Registry's latest figures",
+        summary=" ".join(sentences), published=modified, area="rochdale", category="business",
+    )], stats
+
+
+# --------------------------------------------------------------------------
 # The rota itself
 # --------------------------------------------------------------------------
 
@@ -959,6 +1285,9 @@ ROTA.update({
     "contract_notices": (6, 3),
     "weather_warnings": (6, 2),
     "claimant_count": (24, 1),
+    "river_levels": (1, 2),
+    "fixmystreet_weekly": (6, 1),
+    "price_paid": (24, 1),
 })
 
 SOURCES: dict[str, Callable[..., tuple[list[dict[str, Any]], dict[str, int]]]] = {
@@ -970,6 +1299,9 @@ SOURCES: dict[str, Callable[..., tuple[list[dict[str, Any]], dict[str, int]]]] =
     "contract_notices": contract_notices,
     "weather_warnings": weather_warnings,
     "claimant_count": claimant_count,
+    "river_levels": river_levels,
+    "fixmystreet_weekly": fixmystreet_weekly,
+    "price_paid": price_paid,
 }
 
 
