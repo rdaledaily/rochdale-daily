@@ -1,17 +1,38 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 164,
+    "kept_cards": 166,
     "cards_library": 0,
-    "cards_generated": 517,
+    "cards_generated": 520,
     "incident_card": 7,
     "skipped": 0
   },
   "items": [
     {
+      "slug": "heywood-mini-market-rated-1-out-of-5-for-food-hygiene",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/heywood_market.png",
+      "matched_filename": "heywood_market.png",
+      "match_score": 12253
+    },
+    {
+      "slug": "uk-watan-bakery-rated-1-out-of-5-for-food-hygiene",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/uk-watan-bakery-rated-1-out-of-5-for-food-hygiene.jpg",
+      "matched_filename": "uk-watan-bakery-rated-1-out-of-5-for-food-hygiene.jpg",
+      "match_score": 21699
+    },
+    {
       "slug": "morning-briefing-29-november-2026",
       "result": "kept-existing",
       "image_url": "assets/img/cards/police.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
+    {
+      "slug": "whitworth-pupils-showcase-talent-at-rochdale-music-service-event",
+      "result": "town-photo",
+      "image_url": "assets/img/cards/6a223b94713b0532-town-photo.jpg",
       "matched_filename": "",
       "match_score": null
     },
@@ -98,6 +119,13 @@
       "image_url": "assets/img/cards/roadworks.jpg",
       "matched_filename": "roadworks.jpg",
       "match_score": 15129
+    },
+    {
+      "slug": "police-appeal-for-information-on-missing-16-year-old-michael-from-middleton",
+      "result": "police-photo",
+      "image_url": "assets/img/cards/police.jpg",
+      "matched_filename": "",
+      "match_score": null
     },
     {
       "slug": "alan-thomson-extradited-from-dubai-to-face-organised-crime-charges-in-glasgow-an",
@@ -294,6 +322,13 @@
       "image_url": "assets/img/cards/investigation.jpg",
       "matched_filename": "investigation.jpg",
       "match_score": 15133
+    },
+    {
+      "slug": "abdul-wahab-jailed-for-causing-death-by-dangerous-driving-in-rochdale-crash",
+      "result": "police-photo",
+      "image_url": "assets/img/cards/police.jpg",
+      "matched_filename": "",
+      "match_score": null
     },
     {
       "slug": "rochdale-man-pleads-guilty-to-smuggling-cannabis-resin-into-hmp-forest-bank",
@@ -2167,7 +2202,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
