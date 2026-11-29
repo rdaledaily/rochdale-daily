@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:29:35.322398Z",
+  "updated_at": "2026-11-29T20:48:27.311500Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 194,
+  "count": 193,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -113,7 +113,7 @@
     },
     "https://barnetfc.com/match-report-rochdale-2-1-barnet": {
       "first_attempt_at": "2026-11-28T18:42:01.967746Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://barnetfc.com/match-preview-rochdale-v-barnet",
         "https://barnetfc.com/match-report-rochdale-2-1-barnet",
@@ -123,7 +123,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-29T20:27:02.016136Z",
+      "last_attempt_at": "2026-11-29T20:44:57.390959Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We started bright",
       "title": "MATCH REPORT | ROCHDALE 2-1 BARNET",
@@ -1696,22 +1696,6 @@
       "source_name": "Falinge Park High School",
       "category": "education",
       "text_fingerprint": "a39d5cc22f30a6f8"
-    },
-    "https://www.find-tender.service.gov.uk/Notice/110309-2026": {
-      "first_attempt_at": "2026-11-20T17:55:33.231714Z",
-      "attempts": 77,
-      "urls": [
-        "https://www.find-tender.service.gov.uk/Notice/110309-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-21T20:29:48.120558Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Rochdale Borough Council awards contract: Boiler Servicing Contract Schools & Public Buildings 2025-2026",
-      "source_name": "Find a Tender",
-      "category": "business",
-      "text_fingerprint": "eca060efc990420d"
     },
     "https://www.find-tender.service.gov.uk/Notice/110533-2026": {
       "first_attempt_at": "2026-11-23T14:25:43.537990Z",
