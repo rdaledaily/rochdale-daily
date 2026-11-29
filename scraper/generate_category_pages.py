@@ -115,6 +115,13 @@ def is_published(article: dict) -> bool:
     return status == "published" and bool(article.get("slug")) and bool(article.get("title"))
 
 
+def reader_section_slugs(articles: list[dict]) -> list[str]:
+    """Reader sections (reader_sections.py) with at least one story."""
+    from reader_sections import SECTIONS, sections_of
+    present = {slug for a in articles if isinstance(a, dict) and is_published(a) for slug in sections_of(a)}
+    return [slug for slug in SECTIONS if slug in present]
+
+
 def category_page_slugs(articles: list[dict] | None = None) -> list[str]:
     """Categories that will get a page: every label with at least one story."""
     rows = articles if articles is not None else read_json(ARTICLES_PATH, [])
@@ -165,11 +172,21 @@ FOOT = "</main>" + FOOTER + "</body></html>"
 
 
 
+def label_of(slug: str) -> str:
+    from reader_sections import SECTIONS
+    return SECTIONS[slug]["label"] if slug in SECTIONS else CATEGORY_LABELS[slug]
+
+
+def description_of(slug: str) -> str:
+    from reader_sections import SECTIONS
+    return SECTIONS[slug]["description"] if slug in SECTIONS else CATEGORY_DESCRIPTIONS.get(slug, "")
+
+
 def section_nav(active: str, slugs: list[str]) -> str:
     links = []
     for slug in slugs:
         current = ' aria-current="page"' if slug == active else ""
-        links.append(f'<a href="/news/{esc(slug)}.html"{current}>{esc(CATEGORY_LABELS[slug])}</a>')
+        links.append(f'<a href="/news/{esc(slug)}.html"{current}>{esc(label_of(slug))}</a>')
     return '<nav class="cat-nav" aria-label="Sections">' + "".join(links) + "</nav>"
 
 
@@ -194,7 +211,7 @@ def story_card(article: dict) -> str:
 
 
 def collection_json_ld(slug: str, stories: list[dict], canonical: str) -> str:
-    label = CATEGORY_LABELS[slug]
+    label = label_of(slug)
     items = [
         {
             "@type": "ListItem",
@@ -209,7 +226,7 @@ def collection_json_ld(slug: str, stories: list[dict], canonical: str) -> str:
         "@type": "CollectionPage",
         "@id": canonical,
         "name": "Latest Rochdale borough news" if slug == "news" else f"{label} news across Rochdale borough",
-        "description": CATEGORY_DESCRIPTIONS.get(slug, ""),
+        "description": description_of(slug),
         "url": canonical,
         "inLanguage": "en-GB",
         "isPartOf": {"@type": "WebSite", "name": "Rochdale Daily", "url": SITE},
@@ -220,9 +237,15 @@ def collection_json_ld(slug: str, stories: list[dict], canonical: str) -> str:
 
 
 def render_category(slug: str, stories: list[dict], slugs: list[str], css: str) -> str:
-    label = CATEGORY_LABELS[slug]
-    title = "Latest Rochdale borough news" if slug == "news" else f"{label} news across Rochdale borough"
-    description = CATEGORY_DESCRIPTIONS.get(slug, f"{label} news from Rochdale Daily.")
+    label = label_of(slug)
+    from reader_sections import SECTIONS
+    if slug == "news":
+        title = "Latest Rochdale borough news"
+    elif slug in SECTIONS:
+        title = f"{label}: stories and events for older residents" if slug == "older-rochdale" else label
+    else:
+        title = f"{label} news across Rochdale borough"
+    description = description_of(slug) or f"{label} news from Rochdale Daily."
     canonical = f"{SITE}/news/{slug}.html"
     head = chrome_head(title, description, canonical, css, collection_json_ld(slug, stories, canonical))
     body = (
@@ -249,8 +272,8 @@ def render_index(counts: dict[str, int], slugs: list[str], css: str) -> str:
     }
     head = chrome_head(title, description, canonical, css, json.dumps(graph))
     cards = "".join(
-        f'<article class="rd-card"><div class="cat-body"><h3><a href="/news/{esc(slug)}.html">{esc(CATEGORY_LABELS[slug])}</a></h3>'
-        f"<p>{esc(CATEGORY_DESCRIPTIONS.get(slug, ''))}</p>"
+        f'<article class="rd-card"><div class="cat-body"><h3><a href="/news/{esc(slug)}.html">{esc(label_of(slug))}</a></h3>'
+        f"<p>{esc(description_of(slug))}</p>"
         f'<div class="rd-meta">{counts[slug]} {"story" if counts[slug] == 1 else "stories"}</div></div></article>'
         for slug in slugs
     )
@@ -269,6 +292,13 @@ def main() -> int:
         by_category.setdefault(category_of(article), []).append(article)
 
     slugs = category_page_slugs(articles)
+    # Reader sections cut across categories: a story keeps its category page
+    # and also appears in each section it is tagged with.
+    from reader_sections import sections_of
+    for article in articles:
+        for section in sections_of(article):
+            by_category.setdefault(section, []).append(article)
+    slugs = slugs + reader_section_slugs(articles)
     css = load_css()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     written = 0

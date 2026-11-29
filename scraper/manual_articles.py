@@ -357,6 +357,12 @@ def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:
         # in the headline, byline and disclaimer the entry itself carries.
         record["sponsored"] = True
 
+    # Reader sections such as "Older Rochdale" (reader_sections.py).
+    from reader_sections import clean_sections
+    sections = clean_sections(entry.get("sections"))
+    if sections:
+        record["sections"] = sections
+
     # Optional "What it means for <place>" box (local_impact.py): the same
     # restate-only checks as the writer's box, applied to the editor's points.
     import local_impact
