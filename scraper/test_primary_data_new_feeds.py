@@ -162,6 +162,7 @@ class PricePaid(unittest.TestCase):
         rows.append(pp_row(999999, "2026-10-14", "D", cat="B"))          # repossession/transfer: excluded
         rows.append(pp_row(300000, "2026-10-14", "D", district="BURY"))  # out of borough
         rows.append(pp_row(200000, "2026-10-14", status="D"))            # deleted record
+        rows.append(pp_row(888888, "2024-12-01"))                        # late registration: excluded
         return "\n".join(rows)
 
     def web(self, modified="Thu, 26 Nov 2026 10:00:00 GMT", text=None):
@@ -179,7 +180,9 @@ class PricePaid(unittest.TestCase):
         r = records[0]
         self.assertEqual(r["identity"], "2026-11-26")
         self.assertIn("£475,000", r["source_summary"])
-        self.assertIn("Bamford Way, Bamford", r["source_summary"])
+        self.assertIn("detached house on Bamford Way, Bamford", r["source_summary"])
+        self.assertNotIn("888,888", r["source_summary"], "two-year-old completions are not this month's market")
+        self.assertEqual(report["price_paid"]["late_registrations_excluded"], 1)
         self.assertNotIn("999,999", r["source_summary"])
         self.assertNotIn(" 12 ", r["source_summary"], "house numbers are never published")
         self.assertIn("Open Government Licence", r["source_summary"])

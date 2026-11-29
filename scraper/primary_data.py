@@ -995,10 +995,10 @@ def river_levels(get: Callable[..., Any], state: dict[str, Any], now: datetime, 
     today = now.astimezone(LONDON).strftime("%Y-%m-%d")
     for ref, area in BOROUGH_GAUGES.items():
         try:
-            meta = get(f"{EA_BASE}/id/stations/{ref}", timeout=TIMEOUT)
+            meta = get(f"{EA_BASE}/id/stations/{ref}", timeout=30)   # measured: 15s times out
             meta.raise_for_status()
             station = _first(meta.json().get("items"))
-            latest = get(f"{EA_BASE}/id/stations/{ref}/readings", params={"latest": ""}, timeout=TIMEOUT)
+            latest = get(f"{EA_BASE}/id/stations/{ref}/readings", params={"latest": ""}, timeout=30)
             latest.raise_for_status()
             readings = [r for r in (latest.json().get("items") or []) if isinstance(r, dict)
                         and isinstance(r.get("value"), (int, float)) and "level" in str(r.get("measure", "")).lower()]
@@ -1188,6 +1188,14 @@ PRICE_PAID_CSV = ("http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west
                   "pp-monthly-update-new-version.csv")
 PRICE_PAID_PAGE = "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
 PROPERTY_TYPES = {"D": "detached", "S": "semi-detached", "T": "terraced", "F": "flats", "O": "other"}
+PROPERTY_SINGULAR = {"D": "detached house", "S": "semi-detached house", "T": "terraced house", "F": "flat", "O": "property"}
+# Middleton homes carry the postal town "Manchester", so places come from the
+# postcode district, not the town column.
+POSTCODE_PLACES = {"M24": "Middleton", "OL10": "Heywood", "OL15": "Littleborough",
+                   "OL11": "Rochdale", "OL12": "Rochdale", "OL16": "Rochdale"}
+# Measured 29 Nov 2026: the monthly file mixes in late registrations completed
+# up to two years earlier. Only recent completions describe the current market.
+PRICE_PAID_RECENT_DAYS = 120
 
 
 def parse_price_paid(text: str, district: str = "ROCHDALE") -> list[dict[str, Any]]:
@@ -1238,8 +1246,11 @@ def price_paid(get: Callable[..., Any], state: dict[str, Any], now: datetime, li
         return [], stats
     response = get(PRICE_PAID_CSV, timeout=60)
     response.raise_for_status()
-    rows = parse_price_paid(response.text)
+    all_rows = parse_price_paid(response.text)
+    recent_from = (modified - timedelta(days=PRICE_PAID_RECENT_DAYS)).date()
+    rows = [r for r in all_rows if r["date"] >= recent_from]
     stats["rochdale_sales"] = len(rows)
+    stats["late_registrations_excluded"] = len(all_rows) - len(rows)
     if len(rows) < 20:                     # too few to describe a market: report, publish nothing
         stats["too_few"] = 1
         mark_seen(state, key, identity)
@@ -1250,7 +1261,7 @@ def price_paid(get: Callable[..., Any], state: dict[str, Any], now: datetime, li
     first, last = min(r["date"] for r in rows), max(r["date"] for r in rows)
     types = Counter(r["type"] for r in rows)
     top = max(rows, key=lambda r: r["price"])
-    towns = Counter(r["town"] for r in rows).most_common(4)
+    towns = Counter(POSTCODE_PLACES.get(r["postcode"].split(" ")[0].upper(), r["town"]) for r in rows).most_common(4)
     new_builds = sum(1 for r in rows if r["new_build"])
     sentences = [
         f"HM Land Registry's latest monthly update records {len(rows):,} standard home sales in Rochdale borough, "
@@ -1263,12 +1274,13 @@ def price_paid(get: Callable[..., Any], state: dict[str, Any], now: datetime, li
         if len(sub) >= 5:
             sentences.append(f"Median {PROPERTY_TYPES[code]}: £{_median(sub):,}.")
     place = top["locality"] or top["town"]
-    sentences.append(f"The highest price was £{top['price']:,} for a {PROPERTY_TYPES.get(top['type'], 'property').rstrip('s')} "
+    sentences.append(f"The highest price was £{top['price']:,} for a {PROPERTY_SINGULAR.get(top['type'], 'property')} "
                      f"on {top['street']}, {place}." if top["street"] else f"The highest price was £{top['price']:,}.")
     if new_builds:
         sentences.append(f"{new_builds} were new builds.")
-    sentences.append("By postal town: " + ", ".join(f"{t} {n}" for t, n in towns) + ". "
-                     "Sales appear when they are registered, often weeks after completion. "
+    sentences.append("By area: " + ", ".join(f"{t} {n}" for t, n in towns) + ". "
+                     f"Only sales completed in the {PRICE_PAID_RECENT_DAYS} days before the update are counted; "
+                     "sales appear when they are registered, often weeks after completion. "
                      "Contains HM Land Registry data © Crown copyright and database right, licensed under the Open Government Licence v3.0.")
     return [record(
         key, identity, name="HM Land Registry", url=f"{PRICE_PAID_PAGE}#rochdale-{identity}",
