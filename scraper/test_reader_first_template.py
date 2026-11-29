@@ -62,7 +62,8 @@ def run() -> None:
     assert CATEGORY_LABELS["news"] == "News"
     # Category pages must not say "News news".
     sample = render_category("news", [], ["news"], "")
-    assert "Latest Rochdale borough news | Rochdale Daily" in sample, sample[:500]
+    assert "Rochdale news today: latest local news | Rochdale Daily" in sample, sample[:500]
+    assert "Rochdale police and crime news today | Rochdale Daily" in render_category("crime", [], ["crime"], "")
     assert "News news" not in sample
 
     print("Reader-first template and locality SEO tests passed.")

@@ -2625,9 +2625,14 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
         if (Boolean(a.isReserveFeature) !== Boolean(b.isReserveFeature)) {
           return a.isReserveFeature ? 1 : -1;
         }
-        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+        // The edge has already placed pins, the editor's lead and the crime
+        // block; its rank decides whenever both stories carry one. A pin only
+        // reorders stories the edge did not rank (an expired pin kept
+        // "pinned" here and overrode the editor's chosen lead, 29 Nov 2026).
         const aRank = a.frontpage_rank != null && Number.isFinite(Number(a.frontpage_rank)) ? Number(a.frontpage_rank) : 9999;
         const bRank = b.frontpage_rank != null && Number.isFinite(Number(b.frontpage_rank)) ? Number(b.frontpage_rank) : 9999;
+        if (aRank !== 9999 && bRank !== 9999) return aRank - bRank;
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
         if (aRank !== bRank) return aRank - bRank;
         const aSlot = Object.prototype.hasOwnProperty.call(slotOrder, a.slot) ? slotOrder[a.slot] : 99;
         const bSlot = Object.prototype.hasOwnProperty.call(slotOrder, b.slot) ? slotOrder[b.slot] : 99;

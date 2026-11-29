@@ -43,11 +43,31 @@ CATEGORY_LABELS = {
     "showbiz": "Showbiz",
 }
 
+# Search titles for the section hubs, written in the words people search
+# with (Ahrefs/Search Console, November 2026: "rochdale police news today",
+# "rochdale crime news", "rochdale news", "rochdale council news", "what's on
+# rochdale"). The hub had been titled "Crime news across Rochdale borough"
+# and sat at positions 6-9 for its own queries.
+CATEGORY_SEO_TITLES = {
+    "news": "Rochdale news today: latest local news",
+    "crime": "Rochdale police and crime news today",
+    "politics": "Rochdale Council news and local politics",
+    "community": "Rochdale community news",
+    "business": "Rochdale business news: openings and closures",
+    "sport": "Rochdale sport news: Rochdale AFC and local clubs",
+    "health": "Rochdale health news: Infirmary, GPs and NHS",
+    "education": "Rochdale schools and education news",
+    "environment": "Rochdale planning, environment and weather news",
+    "transport": "Rochdale transport news: trams, trains and buses",
+    "traffic": "Rochdale traffic news: road closures and roadworks",
+    "events": "What's on in Rochdale: events this week",
+}
+
 # One sentence per section, written for the search snippet and for the reader.
 CATEGORY_DESCRIPTIONS = {
-    "news": "The latest verified news from across the Rochdale borough: Rochdale, Heywood, Middleton, Littleborough, Milnrow and Wardle.",
-    "crime": "Crime and court news for the Rochdale borough, sourced from Greater Manchester Police and the courts, with reporting routes on every story.",
-    "politics": "Rochdale Borough Council, ward councillors, MPs and local decisions, reported plainly with documents linked.",
+    "news": "Rochdale news today: the latest verified news from across the borough, from Rochdale, Heywood and Middleton to Littleborough, Milnrow and Wardle.",
+    "crime": "Rochdale police news today: crime, arrests and court news for the Rochdale borough, sourced from Greater Manchester Police and the courts.",
+    "politics": "Rochdale Council news: Rochdale Borough Council decisions, ward councillors and MPs, reported plainly with documents linked.",
     "community": "Community news from the Rochdale borough: volunteers, charities, schools, faith groups and neighbourhood life.",
     "business": "Business news for Rochdale: openings, closures, planning, jobs and the local economy.",
     "sport": "Rochdale AFC, Rochdale Hornets, grassroots clubs and local athletes across the borough.",
@@ -239,8 +259,8 @@ def collection_json_ld(slug: str, stories: list[dict], canonical: str) -> str:
 def render_category(slug: str, stories: list[dict], slugs: list[str], css: str) -> str:
     label = label_of(slug)
     from reader_sections import SECTIONS
-    if slug == "news":
-        title = "Latest Rochdale borough news"
+    if slug in CATEGORY_SEO_TITLES:
+        title = CATEGORY_SEO_TITLES[slug]
     elif slug in SECTIONS:
         title = f"{label}: stories and events for older residents" if slug == "older-rochdale" else label
     else:

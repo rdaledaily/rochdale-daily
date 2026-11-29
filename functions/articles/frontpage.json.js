@@ -407,6 +407,37 @@ async function loadSeriousCrime(env, requestUrl, nowMs) {
   }
 }
 
+/** The editor's chosen lead (editor, 29 Nov 2026: "Make it the top story").
+ *  editor_lead.json: {"slug": "...", "until": "ISO time"}. While it is in
+ *  date the story takes position 1 above everything, including the crime
+ *  block. A story the front-page feed no longer carries is fetched from the
+ *  crime section feed. Missing or expired file: no change. */
+async function loadEditorLead(env, requestUrl, nowMs) {
+  try {
+    const response = await env.ASSETS.fetch(new URL('/editor_lead.json', requestUrl));
+    if (!response.ok) return null;
+    const lead = await response.json();
+    const slug = normaliseSlug(lead && lead.slug);
+    const until = Date.parse((lead && lead.until) || '');
+    if (!slug || !Number.isFinite(until) || until < nowMs) return null;
+    return slug;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function findInSection(env, requestUrl, slug, category) {
+  try {
+    const response = await env.ASSETS.fetch(new URL(`/articles/categories/${category}.json`, requestUrl));
+    if (!response.ok) return null;
+    const data = await response.json();
+    const rows = Array.isArray(data) ? data : (data && data.articles);
+    return Array.isArray(rows) ? rows.find(row => row && normaliseSlug(row.slug) === slug) || null : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 /** Orders the crime block: most serious first, newest first within a tier. */
 function orderCrimeBlock(articles, nowMs) {
   const eligible = articles.filter(article => isCrimeLead(article, nowMs));
@@ -503,7 +534,24 @@ export async function onRequest(context) {
     && article.sponsored !== true && isPublicWarning(article));
   const warning = warningIndex >= 0 ? articles.splice(warningIndex, 1) : [];
   articles = [...crime.block.slice(0, 1), ...warning, ...crime.block.slice(1), ...articles];
-  const fixedTop = crime.block.length + warning.length;
+  let fixedTop = crime.block.length + warning.length;
+
+  // The editor's chosen lead goes above everything.
+  const leadSlug = await loadEditorLead(env, request.url, nowMs);
+  if (leadSlug) {
+    let leadIndex = articles.findIndex(article => slugOf(article) === leadSlug);
+    let leadArticle = leadIndex >= 0 ? articles.splice(leadIndex, 1)[0] : null;
+    if (!leadArticle) {
+      for (const category of ['crime', 'news', 'community', 'politics']) {
+        leadArticle = await findInSection(env, request.url, leadSlug, category);
+        if (leadArticle) break;
+      }
+    }
+    if (leadArticle && !isBlocked(leadArticle, blocklist)) {
+      articles.unshift(leadArticle);
+      fixedTop += 1;
+    }
+  }
 
   // Today's most-read fill from position 3 down (editor's rule, 9 Nov 2026).
   // When the counts cannot be read the order above stands and the response
