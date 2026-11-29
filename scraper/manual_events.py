@@ -157,6 +157,11 @@ def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:
         "manual_event": True,
         "editorial_lock": True,
     }
+    # Reader sections such as "Older Rochdale" (reader_sections.py).
+    from reader_sections import clean_sections
+    sections = clean_sections(entry.get("sections"))
+    if sections:
+        record["sections"] = sections
     return record
 
 

@@ -1534,7 +1534,8 @@ def category_page_slugs_for_sitemap() -> list[str]:
     """Category hub pages written by generate_category_pages.py, if that step ran."""
     try:
         from generate_category_pages import category_page_slugs
-        return [slug for slug in category_page_slugs() if (Path('news') / f'{slug}.html').is_file()]
+        from reader_sections import SECTIONS
+        return [slug for slug in [*category_page_slugs(), *SECTIONS] if (Path('news') / f'{slug}.html').is_file()]
     except Exception:
         return []
 
