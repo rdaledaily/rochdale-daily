@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T09:35:24.470574Z",
+  "updated_at": "2026-11-29T10:09:10.086480Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 191,
@@ -1176,6 +1176,24 @@
       "category": "transport",
       "text_fingerprint": "a47076b0203672d5"
     },
+    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-c02dd50bff72c7e63b": {
+      "first_attempt_at": "2026-11-29T10:09:10.086272Z",
+      "attempts": 1,
+      "urls": [
+        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-c02dd50bff72c7e63b"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-29T10:09:10.086272Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Updated: 29/11/2026 at 9:52am Live Failsworth Tram Stop - Lifts out of service Duration Sun 29 Nov, 9:52am – until further notice Stops impa",
+      "source_name": "Bee Network live travel alerts",
+      "category": "transport",
+      "text_fingerprint": "8bb4aa8ffea4872f"
+    },
     "https://the72.co.uk/2026/11/22/rochdale-managers-to-target-ian-watson-sacking": {
       "first_attempt_at": "2026-11-23T02:22:39.531114Z",
       "attempts": 3,
@@ -1866,7 +1884,7 @@
     },
     "https://www.kilmarnocktoday.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge": {
       "first_attempt_at": "2026-11-29T04:30:48.282018Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSWVLZlphQkZyVzZNRDVuM2prVE5qa3hiRldBbGRaV00zWVp6QWV2YXVQT2RRRUtEUll1MFJtbXZxaXBPYnloMnRtUWZOYmgwU1RaQTFWYmkxUGloM1p6VkNHeGdFb2Z6bWEzY0wxbjhmZ2pMTXdnY2tpSThoVkFNZ0FqUU5ISm80NXRERno4M2hTbk5mRFktTVJCYUdGbzkzdGh6dVZNV196LVRTWEQ3d2l1TDh3RmVzYVJ5VDdNUlJZWGRIbi05TG5Vbw?oc=5",
         "https://news.google.com/rss/articles/CBMizgFBVV95cUxOeXNJRDdTaHBkM0FGQkpsRW1iWG8xa0FGVERtUEZUXzhtLTBJTnQzWWJJN2ktTDU2MDRiY2U0UnhTbzRvYVV0RFM4akRSUzRMczFZb2tscmc5M3hMakVxR0t2WVB4TzFkTlIzakUwOXM1QUdOS2stUGlaTGk2Q0FMZlM0TkVBby1KWHN4OWJlMWljbFlIRUMwVUlZTG1uUFBQaFd6elhlalVKNnprM0VwQTBnR0xGRGdFYkpMM2E4N3ZlTlItcHA0S0h4WHlkQQ?oc=5",
@@ -1885,9 +1903,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-29T09:32:18.762336Z",
+      "last_attempt_at": "2026-11-29T10:05:43.462749Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 28 November are neither stated nor implied by the source. Use",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It was a great ef",
       "title": "Rochdale stun high-flying Barnet in interim Carl Magnay’s first game in charge - https://www.kilmarnocktoday.co.uk/",
       "source_name": "Kilmarnocktoday",
       "category": "health",
@@ -1943,24 +1961,6 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "007fb16eda6dd1a2"
-    },
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/beautiful-boy-3-who-died-34935293": {
-      "first_attempt_at": "2026-11-20T22:25:27.495331Z",
-      "attempts": 33,
-      "urls": [
-        "https://www.bbc.co.uk/news/articles/cw8r7kljvee8o",
-        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/beautiful-boy-3-who-died-34935293",
-        "https://www.rochvalleyradio.com/news-features/142/community/1452/middleton-nursery-suspended-following-toddler-s-death"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-21T09:40:23.629241Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "'Beautiful' boy, 3, who died after police called to nursery in Middleton is named as inquest scheduled - Manchester Evening News",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "728aa584950cd8ca"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/bee-network-announces-major-changes-34972302": {
       "first_attempt_at": "2026-11-27T22:56:17.467761Z",
