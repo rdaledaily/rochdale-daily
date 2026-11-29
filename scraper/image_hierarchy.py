@@ -423,6 +423,12 @@ def choose_image(article, root, relevance=None, allow_network=True, rejected=())
         incident_rule.apply_incident_card(article)
         article['image_policy'] = POLICY
         return 'incident'
+    # Editor, 29 Nov 2026: NHS stories show Rochdale Infirmary.
+    import nhs_image_rule
+    if nhs_image_rule.wants_infirmary_photo(article):
+        nhs_image_rule.apply_infirmary_photo(article)
+        article['image_policy'] = POLICY
+        return 'nhs-infirmary'
     from ensure_article_images import (choose_exact_story_photo, choose_named_library_photo,
         valid_cards_image, set_curated, is_generated_card, existing_meaningful_image)
     from repair_generated_with_commons import download

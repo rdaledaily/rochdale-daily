@@ -1266,6 +1266,11 @@ def render_article_page(article: dict[str, Any], all_articles: list[dict[str, An
         article = incident_rule.apply_incident_card(incident_rule.apply_incident_category(dict(article)))
     elif incident_rule.wants_incident_card(article):
         article = incident_rule.apply_incident_card(dict(article))
+    else:
+        # Editor, 29 Nov 2026: NHS stories show Rochdale Infirmary.
+        import nhs_image_rule
+        if nhs_image_rule.wants_infirmary_photo(article):
+            article = nhs_image_rule.apply_infirmary_photo(dict(article))
     slug = article.get('slug')
     title = str(article.get('title') or 'Local news update')
     canonical_url = f'{SITE_BASE_URL}/articles/{slug}.html'
@@ -1765,6 +1770,16 @@ def main() -> None:
         apply_incident_rule()
     except Exception as exc:  # never let the backfill block the paper
         print(f'Incident rule backfill skipped: {type(exc).__name__}: {exc}')
+    try:
+        from apply_nhs_image_rule import main as apply_nhs_image_rule
+        apply_nhs_image_rule()
+    except Exception as exc:  # never let the backfill block the paper
+        print(f'NHS image rule backfill skipped: {type(exc).__name__}: {exc}')
+    try:
+        from apply_monthly_latest import main as apply_monthly_latest
+        apply_monthly_latest()
+    except Exception as exc:  # never let the backfill block the paper
+        print(f'Monthly latest-figures links skipped: {type(exc).__name__}: {exc}')
     # Category hub pages are rebuilt here, inside the step every lane already
     # runs, so no workflow file needs to change and the sitemap below sees them.
     try:

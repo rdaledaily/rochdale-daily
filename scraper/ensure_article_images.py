@@ -669,6 +669,10 @@ def enforce_article(article: dict[str, Any], root: Path) -> str:
     if incident_rule.wants_incident_card(article):
         incident_rule.apply_incident_card(article)
         return "incident-card"
+    import nhs_image_rule
+    if nhs_image_rule.wants_infirmary_photo(article):
+        nhs_image_rule.apply_infirmary_photo(article)
+        return nhs_image_rule.INFIRMARY_STATUS
     if existing_meaningful_image(article, root):
         return "kept-existing"
 
