@@ -46,7 +46,7 @@ class ArticleShellTests(unittest.TestCase):
         self.assertIn('class="utility"', page)
         # Every destination in the edition bar, so a reader who lands on a
         # story from search can reach the rest of the paper.
-        for label in ("Your area", "Democracy", "Community support", "Local services"):
+        for label in ("What&rsquo;s On", "Politics", "Sport", "Community", "Democracy", "Write a column", "Advertise", "Contact us", "WhatsApp"):
             self.assertIn(label, page)
 
     def test_masthead_search_pill_is_not_emitted(self):

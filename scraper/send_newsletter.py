@@ -275,6 +275,7 @@ def build_html(briefing: dict[str, Any], articles: list[dict[str, Any]] | None =
         f'The Morning Briefing &middot; {e(date_line)}</p>{intro}</td></tr>'
         + "".join(rows) +
         f'<tr><td style="padding:20px 24px;background:{INK};text-align:center;font-family:{SANS};font-size:12px;line-height:1.6;color:#d8d4cc">'
+        f'<a href="https://whatsapp.com/channel/0029VbEPhzKHQbS01ZCio506" style="color:#ffffff;font-weight:bold">Follow us on WhatsApp</a> &middot; '
         f'<a href="https://www.facebook.com/1240511409139789" style="color:#ffffff;font-weight:bold">Follow us on Facebook</a> &middot; '
         f'<a href="{SITE}/write-a-column?{UTM}" style="color:#ffffff;font-weight:bold">Write for us</a> &middot; '
         f'<a href="{SITE}/rochdale-afc?{UTM}" style="color:#ffffff;font-weight:bold">Dale matchday</a><br><br>'

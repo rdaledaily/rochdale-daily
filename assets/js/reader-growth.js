@@ -3,7 +3,7 @@
  'use strict';
  function track(name,slot){if(typeof window.rdCookieConsent!=='function'||!window.rdCookieConsent()||typeof window.gtag!=='function')return;window.gtag('event',name,{reader_slot:slot,transport_type:'beacon'});}
  const nav=document.querySelector('.primary-nav .nav-list');
- if(nav&&!nav.querySelector('a[href="/start-here"]')){const li=document.createElement('li'),a=document.createElement('a');a.href='/start-here';a.textContent='Your briefing';li.append(a);nav.append(li);}
+ /* The menu is the editor's fixed list (29 Nov 2026); nothing is appended to it. */
  const article=document.querySelector('.article-main');
  if(article){
   const copy=article.querySelector('.article-copy'),date=Date.parse(document.querySelector('meta[property="article:published_time"]')?.content||'');
