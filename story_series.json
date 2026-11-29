@@ -36,6 +36,12 @@
       "label": "Summer holidays",
       "pattern": "\\b(?:summer holidays?|school holidays?|holiday activit\\w+|holiday club\\w*)\\b",
       "window_days": 45
+    },
+    {
+      "id": "nhs-performance",
+      "label": "NHS performance in the borough",
+      "pattern": "(?:\\ba&e\\b|\\bfour[- ]hour\\b|\\bgp practices?\\b.*\\branked\\b)",
+      "window_days": 400
     }
   ]
 }
