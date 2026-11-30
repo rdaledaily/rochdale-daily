@@ -1,0 +1,259 @@
+"""Merge near-identical article pages into one page that can rank.
+
+Why (measured 30 Nov 2026): 2,191 article pages included 113 groups of
+near-identical pages (the same AFC preview, tram-lift notice or council item
+scraped two or three times within a few days). Google splits impressions
+across the copies, so none of them ranks. The editor asked for the copies to
+be merged with deletions.
+
+How a merge works, per duplicate slug:
+  1. A 301 from /articles/<dup> (and .html) to the surviving page is written
+     to _redirects FIRST, so record_redirect's "existing rule wins" keeps it
+     ahead of the generic section-hub redirect a takedown would write.
+  2. The slug is added to story_blocklist.json "slugs". The publish pipeline
+     then drops the record, deletes the page and leaves it out of the sitemap
+     (generate_pages / cleanup_stale_article_pages), and no re-scrape can bring
+     it back.
+Merges are recorded in story_merges.json so they can be audited and checked.
+
+Which page survives in a group: an editorial (manual) page; else the page
+with the most Search Console impressions; else the one still in the live
+feed; else the longest; else the newest. Editorial pages are never deleted.
+
+Grouping rules, deliberately strict so different stories are never merged:
+  - headline word overlap (Jaccard, stop words removed) of at least 0.6 and
+    at least three shared words;
+  - published within 14 days of each other (a monthly figure or next
+    season's fixture is a new story, not a copy);
+  - the numbers in the headlines must match (a preview and its 3-0 result,
+    or a 2-0 and a 3-1 result, are different stories);
+  - series pages (Morning Briefing, weather, What's On) are left alone.
+
+Usage:
+  python scraper/merge_duplicates.py --detect [--gsc gsc.txt]  # report only
+  python scraper/merge_duplicates.py --apply                    # apply story_merges.json
+  python scraper/merge_duplicates.py --check                    # CI check
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from retired_urls import record_redirect  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+MERGES = 'story_merges.json'
+BLOCKLIST = 'story_blocklist.json'
+REDIRECTS = '_redirects'
+REPORT = 'reports/duplicate_clusters.json'
+
+STOP = set(
+    "the a an of in to for and on at with from by is as after over its it be are was "
+    "rochdale rochdale's s new news more says say will".split()
+)
+SERIES_PREFIXES = ('morning-briefing', 'weather', 'rochdale-weather', 'what-s-on', 'whats-on')
+JACCARD = 0.6
+MIN_SHARED = 3
+WINDOW_DAYS = 14
+COMMON_WORD_LIMIT = 60
+
+
+def _tokens(title: str) -> set[str]:
+    # "2-0" stays one token, and numbers of any length count, so scores,
+    # ages and amounts take part in the numbers-must-match rule.
+    words = re.findall(r"\d+(?:[-–]\d+)+|[a-z0-9£']+", title.lower())
+    return {w for w in words if w not in STOP and (len(w) > 1 or w.isdigit())}
+
+
+def _numbers(tokens: set[str]) -> set[str]:
+    return {w for w in tokens if re.search(r'\d', w)}
+
+
+def _read_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return default
+
+
+def manual_slugs(root: Path) -> set[str]:
+    slugs = set()
+    for path in (root / 'manual_articles.d').glob('*.json'):
+        data = _read_json(path, [])
+        for row in data if isinstance(data, list) else [data]:
+            if isinstance(row, dict) and row.get('slug'):
+                slugs.add(str(row['slug']))
+    return slugs
+
+
+def read_pages(root: Path, skip: set[str]) -> list[dict[str, Any]]:
+    pages = []
+    for path in sorted((root / 'articles').glob('*.html')):
+        if path.stem.startswith(SERIES_PREFIXES) or path.stem in skip:
+            continue
+        text = path.read_text(encoding='utf-8', errors='ignore')
+        if 'http-equiv="refresh"' in text[:3000]:
+            continue
+        match = re.search(r'<h1[^>]*>(.*?)</h1>', text, re.S) or re.search(r'<title>(.*?)</title>', text, re.S)
+        title = html.unescape(re.sub('<[^>]+>', '', match.group(1))).strip() if match else path.stem
+        stamp = re.search(r'"datePublished"\s*:\s*"([^"]+)"', text)
+        try:
+            when = datetime.fromisoformat(stamp.group(1).replace('Z', '+00:00')) if stamp else None
+        except ValueError:
+            when = None
+        body = re.search(r'<article.*?</article>', text, re.S)
+        words = len(re.sub('<[^>]+>', ' ', body.group(0) if body else text).split())
+        pages.append({'slug': path.stem, 'title': title, 'when': when, 'words': words, 'tokens': _tokens(title)})
+    return pages
+
+
+def same_story(a: dict[str, Any], b: dict[str, Any], shared: int) -> bool:
+    union = len(a['tokens'] | b['tokens'])
+    if not union or shared < MIN_SHARED or shared / union < JACCARD:
+        return False
+    if not (a['when'] and b['when']) or abs((a['when'] - b['when']).days) > WINDOW_DAYS:
+        return False
+    # A score, age, amount or date in one headline and not the other usually
+    # means a different story (preview vs result), so numbers must match.
+    return _numbers(a['tokens']) == _numbers(b['tokens'])
+
+
+def clusters(pages: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    parent = list(range(len(pages)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    index: dict[str, list[int]] = defaultdict(list)
+    for i, page in enumerate(pages):
+        for word in page['tokens']:
+            index[word].append(i)
+    for i, page in enumerate(pages):
+        shared: dict[int, int] = defaultdict(int)
+        for word in page['tokens']:
+            if len(index[word]) > COMMON_WORD_LIMIT:
+                continue
+            for j in index[word]:
+                if j > i:
+                    shared[j] += 1
+        for j, count in shared.items():
+            if same_story(page, pages[j], count):
+                parent[find(i)] = find(j)
+    groups: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for i, page in enumerate(pages):
+        groups[find(i)].append(page)
+    return [group for group in groups.values() if len(group) > 1]
+
+
+def plan(root: Path, impressions: dict[str, int] | None = None) -> tuple[dict[str, str], list[list[dict[str, Any]]]]:
+    impressions = impressions or {}
+    editorial = manual_slugs(root)
+    live = {str(a.get('slug')) for a in _read_json(root / 'articles.json', []) if isinstance(a, dict)}
+    # Pages already merged stay in the picture, so --detect is repeatable.
+    merged = set((_read_json(root / MERGES, {}).get('merges') or {}))
+    blocked = set(_read_json(root / BLOCKLIST, {}).get('slugs') or []) - merged
+    groups = clusters(read_pages(root, blocked))
+    merges: dict[str, str] = {}
+    for group in groups:
+        group.sort(key=lambda p: (
+            p['slug'] in editorial, impressions.get(p['slug'], 0), p['slug'] in live,
+            p['words'], p['when'].timestamp() if p['when'] else 0,
+        ), reverse=True)
+        keep = group[0]['slug']
+        for page in group[1:]:
+            if page['slug'] not in editorial:
+                merges[page['slug']] = keep
+    return merges, groups
+
+
+def apply(root: Path) -> int:
+    data = _read_json(root / MERGES, {})
+    merges: dict[str, str] = data.get('merges') or {}
+    blocklist = _read_json(root / BLOCKLIST, {})
+    slugs = list(blocklist.get('slugs') or [])
+    have = set(slugs)
+    written = 0
+    for dup, keep in sorted(merges.items()):
+        if record_redirect(root / REDIRECTS, dup, f'/articles/{keep}'):
+            written += 1
+        if dup not in have:
+            slugs.append(dup)
+            have.add(dup)
+    blocklist['slugs'] = slugs
+    (root / BLOCKLIST).write_text(json.dumps(blocklist, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'merge_duplicates: {len(merges)} merges, {written} new redirects.')
+    return 0
+
+
+def check(root: Path) -> list[str]:
+    problems = []
+    merges: dict[str, str] = (_read_json(root / MERGES, {}).get('merges') or {})
+    blocked = set(_read_json(root / BLOCKLIST, {}).get('slugs') or [])
+    editorial = manual_slugs(root)
+    rules: dict[str, str] = {}
+    for line in (root / REDIRECTS).read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and not line.lstrip().startswith('#'):
+            rules.setdefault(parts[0], parts[1])
+    for dup, keep in merges.items():
+        if dup in editorial:
+            problems.append(f'{dup}: an editorial page must never be merged away')
+        if keep in merges:
+            problems.append(f'{dup}: survivor {keep} is itself merged (chain)')
+        if keep in blocked:
+            problems.append(f'{dup}: survivor {keep} is blocklisted')
+        if dup not in blocked:
+            problems.append(f'{dup}: not blocklisted, so the copy would stay live')
+        for source in (f'/articles/{dup}', f'/articles/{dup}.html'):
+            if rules.get(source) != f'/articles/{keep}':
+                problems.append(f'{source}: should 301 to /articles/{keep}, has {rules.get(source)}')
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--detect', action='store_true')
+    parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--gsc', help='Optional "slug impressions" lines from Search Console')
+    args = parser.parse_args()
+    if args.detect:
+        impressions = {}
+        if args.gsc:
+            for line in Path(args.gsc).read_text(encoding='utf-8').splitlines():
+                parts = line.split()
+                if len(parts) == 2 and parts[1].isdigit():
+                    impressions[parts[0]] = int(parts[1])
+        merges, groups = plan(ROOT, impressions)
+        report = [[{'slug': p['slug'], 'title': p['title'], 'published': p['when'].date().isoformat() if p['when'] else ''}
+                   for p in group] for group in groups]
+        (ROOT / REPORT).parent.mkdir(exist_ok=True)
+        (ROOT / REPORT).write_text(json.dumps({'groups': len(groups), 'proposed_merges': merges, 'clusters': report},
+                                              ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        print(f'{len(groups)} groups, {len(merges)} copies would merge. Report: {REPORT}')
+        return 0
+    if args.apply:
+        return apply(ROOT)
+    if args.check:
+        problems = check(ROOT)
+        for problem in problems:
+            print('FAIL', problem)
+        print(f'merge check: {len(problems)} problem(s)')
+        return 1 if problems else 0
+    parser.print_help()
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

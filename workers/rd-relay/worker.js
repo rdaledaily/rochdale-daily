@@ -31,6 +31,9 @@ const ALLOWED_HOSTS = new Set([
   "www.rochdaleafccommunity.org", "rochdaleafccommunity.org",
   "www.falingepark.com", "falingepark.com",
   "www.manchestereveningnews.co.uk", "manchestereveningnews.co.uk",
+  // Added 30 Nov 2026: its feed drops GitHub Actions connections
+  // (RemoteDisconnected on every run since 27 Nov). robots.txt still obeyed.
+  "www.rochdaletimes.co.uk", "rochdaletimes.co.uk",
 ]);
 const CHECK_URLS = [
   "https://www.gmp.police.uk/news/greater-manchester/news/GetNewsRss/",
@@ -38,6 +41,7 @@ const CHECK_URLS = [
   "https://www.rochdaleafccommunity.org/feed/",
   "https://www.falingepark.com/feed/",
   "https://www.manchestereveningnews.co.uk/all-about/rochdale?service=rss",
+  "https://www.rochdaletimes.co.uk/feed/",
   "https://www.manchestereveningnews.co.uk/all-about/heywood?service=rss",
   "https://www.manchestereveningnews.co.uk/all-about/middleton?service=rss",
   "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
