@@ -464,6 +464,8 @@ def reservoir_junk_reason(candidate, blocklist=None) -> str:
     # news.google.com links).
     if publisher_url and core.source_is_denied("", publisher_url):
         return "denied publisher host"
+    if core.is_own_publication(candidate):
+        return "Rochdale Daily's own article"
     if blocklist is None:
         blocklist = core.load_story_blocklist()
     if core.is_blocked_text(title, source_url, blocklist):
