@@ -43,6 +43,8 @@ on:
       - "adverts.json"
       - "ward_areas.json"
       - "story_blocklist.json"
+      - "_redirects"
+      - "story_merges.json"
       - "council_roster.json"
       - "council_votes.json"
       - ".github/workflows/**"
@@ -63,6 +65,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+      - name: No redirect lost since the previous push
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.event.before }}"
+          python scraper/check_redirects_kept.py --base "${{ github.event.before }}"
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -344,6 +351,7 @@ jobs:
           PYTHONPATH=scraper python scraper/test_newsroom_archive_recovery.py
           PYTHONPATH=scraper python scraper/test_crime_not_lost_30_nov.py
           PYTHONPATH=scraper python scraper/test_no_self_ingest.py
+          PYTHONPATH=scraper python scraper/test_check_redirects_kept.py
           PYTHONPATH=scraper python scraper/test_locality_source_evidence.py
           PYTHONPATH=scraper python scraper/test_newsroom_push_recovery.py
           PYTHONPATH=scraper python scraper/test_newsroom_unblock_oct2026.py
