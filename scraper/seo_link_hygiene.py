@@ -361,11 +361,51 @@ def shorten_title(page: str) -> str | None:
 
 # ------------------------------------------------------------------- driver
 
-def sweep(root: Path = ROOT) -> dict[str, int]:
+def fix_page(rel: str, original: str, site: Site, stats: dict[str, int] | None = None) -> str:
+    """Every rule above applied to one page's HTML. rel is its path from the
+    site root (articles/x.html, news/sport.html, about.html)."""
+    stats = stats if stats is not None else {}
+
+    def bump(key: str, by: int = 1) -> None:
+        stats[key] = stats.get(key, 0) + by
+
+    base = "/" + (rel.rsplit("/", 1)[0] + "/" if "/" in rel else "")
+    page, links = rewrite_links(original, site, base)
+    bump("links_unredirected", links)
+    page, selves = rewrite_self_urls(page, site)
+    bump("self_urls_fixed", selves)
+    if not _ROBOTS_NOINDEX.search(page):
+        social = add_social_tags(page)
+        if social:
+            page = social
+            bump("social_tags_added")
+        top = rel.split("/", 1)[0] if "/" in rel else ""
+        if top == "articles" and rel.count("/") == 1:
+            longer = lengthen_description(page)
+        elif top in HUB_DIRS or rel in HUB_PAGES:
+            longer = complete_hub_description(page)
+        else:
+            longer = None
+        if longer:
+            page = longer
+            bump("descriptions_lengthened")
+        capped = cap_description(page)
+        if capped:
+            page = capped
+            bump("descriptions_capped")
+        shorter = shorten_title(page)
+        if shorter:
+            page = shorter
+            bump("titles_shortened")
+    return page
+
+
+def sweep(root: Path = ROOT, *, check: bool = False) -> dict[str, int]:
     site = Site(root)
     stats = {"pages_scanned": 0, "pages_changed": 0, "links_unredirected": 0,
              "self_urls_fixed": 0, "social_tags_added": 0,
              "descriptions_lengthened": 0, "titles_shortened": 0}
+    changed: list[str] = []
     for path in public_pages(root):
         try:
             original = path.read_text(encoding="utf-8")
@@ -373,39 +413,17 @@ def sweep(root: Path = ROOT) -> dict[str, int]:
             continue
         stats["pages_scanned"] += 1
         rel = path.relative_to(root).as_posix()
-        base = "/" + (rel.rsplit("/", 1)[0] + "/" if "/" in rel else "")
-        page, links = rewrite_links(original, site, base)
-        stats["links_unredirected"] += links
-        page, selves = rewrite_self_urls(page, site)
-        stats["self_urls_fixed"] += selves
-        if not _ROBOTS_NOINDEX.search(page):
-            social = add_social_tags(page)
-            if social:
-                page = social
-                stats["social_tags_added"] += 1
-            top = rel.split("/", 1)[0] if "/" in rel else ""
-            if path.parent.name == "articles":
-                longer = lengthen_description(page)
-            elif top in HUB_DIRS or rel in HUB_PAGES:
-                longer = complete_hub_description(page)
-            else:
-                longer = None
-            if longer:
-                page = longer
-                stats["descriptions_lengthened"] += 1
-            capped = cap_description(page)
-            if capped:
-                page = capped
-                stats["descriptions_capped"] = stats.get("descriptions_capped", 0) + 1
-            shorter = shorten_title(page)
-            if shorter:
-                page = shorter
-                stats["titles_shortened"] += 1
+        page = fix_page(rel, original, site, stats)
         if page != original:
-            path.write_text(page, encoding="utf-8")
+            changed.append(rel)
             stats["pages_changed"] += 1
+            if not check:
+                path.write_text(page, encoding="utf-8")
+    stats["changed"] = changed  # type: ignore[assignment]
     return stats
 
 
 if __name__ == "__main__":
-    print(sweep(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT))
+    result = sweep(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT)
+    result.pop("changed", None)
+    print(result)
