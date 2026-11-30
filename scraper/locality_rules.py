@@ -335,6 +335,21 @@ HEAVY_NAMESAKE_TERMS = {
 #     Berkshire) — the body even said Maidenhead.
 # ---------------------------------------------------------------------------
 TERM_IMPOSTOR_CONTEXTS: dict[str, set[str]] = {
+    # "Rochdale" itself has namesakes, and it is a STRONG term, so without
+    # this entry any of them anchored an article as borough news. Live case
+    # (30 Nov 2026): New York YIMBY's "South Rochdale Playground ... Jamaica,
+    # Queens" published as Rochdale sport. Rochdale Village is a large
+    # co-operative estate in South Jamaica, Queens; Rochdale, MA is a village
+    # in Leicester, Massachusetts; Rochdale South is a Brisbane suburb. Only
+    # markers that never describe the borough are listed (not "Queens" alone,
+    # which would catch Queen's Park, Heywood).
+    "rochdale": {
+        "rochdale village", "south rochdale", "jamaica, queens",
+        "south jamaica", "queens, ny", "queens, new york", "jamaica, ny",
+        "new york city", "nyc parks", "new york yimby", "newyorkyimby.com",
+        "rochdale, ma", "rochdale, massachusetts", "leicester/rochdale",
+        "rochdale south", "brisbane", "logan road",
+    },
     "norden": {
         "swanage", "corfe castle", "purbeck", "wareham", "dorset",
         "swanage railway", "norden farm", "maidenhead", "berkshire",
@@ -712,6 +727,9 @@ def locality_evidence(
 
     for term in STRONG_DIRECT_TERMS:
         if contains_term(plain, term):
+            if term_is_impostor(scan_text, term):
+                evidence.append(f"impostor:{term}")
+                continue
             score += 5
             anchored = True
             evidence.append(f"strong-place:{term}")
