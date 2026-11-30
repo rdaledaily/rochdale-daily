@@ -153,5 +153,66 @@ class ScriptLinkTests(unittest.TestCase):
                 offenders.append(f"{script.name}: {match.group(0)}")
         self.assertEqual(offenders, [], "internal .html links answer 308; link to the clean address")
 
+
+class CanonicalRedirectTests(unittest.TestCase):
+    """Ahrefs, 30 Nov 2026: "Canonical points to redirect" on pages whose
+    canonical named a duplicate that merge_duplicates.py had turned into a 301."""
+
+    RULES = ("/articles/copy /articles/survivor 301\n"
+             "/articles/copy.html /articles/survivor 301\n"
+             "/articles/a /articles/b 301\n/articles/b /articles/c 301\n"
+             "/articles/loop1 /articles/loop2 301\n/articles/loop2 /articles/loop1 301\n"
+             "/go https://example.com/elsewhere 302\n")
+
+    def page(self, canonical):
+        return (f'<html><head><link rel="canonical" href="https://rochdaledaily.co.uk{canonical}">'
+                f'<meta property="og:url" content="https://rochdaledaily.co.uk{canonical}">'
+                f'</head><body><a href="https://rochdaledaily.co.uk/articles/copy">body link</a></body></html>')
+
+    def resolved(self, canonical):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "_redirects").write_text(self.RULES, encoding="utf-8")
+            return cu.resolve_canonical(self.page(canonical), cu.redirect_targets(root))
+
+    def test_canonical_naming_a_merged_copy_points_at_the_survivor(self):
+        out = self.resolved("/articles/copy")
+        self.assertIn('rel="canonical" href="https://rochdaledaily.co.uk/articles/survivor"', out)
+        self.assertIn('og:url" content="https://rochdaledaily.co.uk/articles/survivor"', out)
+        # Only the head is touched; body links are dead_links.py's job.
+        self.assertIn('<a href="https://rochdaledaily.co.uk/articles/copy">', out)
+
+    def test_html_form_and_chains_resolve_to_the_final_page(self):
+        self.assertIn("/articles/survivor\"", self.resolved("/articles/copy.html"))
+        self.assertIn('href="https://rochdaledaily.co.uk/articles/c"', self.resolved("/articles/a"))
+
+    def test_loops_external_and_unredirected_canonicals_stay_safe(self):
+        self.assertIn("/articles/loop", self.resolved("/articles/loop1"))
+        self.assertIn('href="https://rochdaledaily.co.uk/go"', self.resolved("/go"))
+        self.assertEqual(self.resolved("/articles/live"), self.page("/articles/live"))
+
+    def test_normalise_fixes_a_survivor_page_end_to_end(self):
+        import normalise_public_theme as npt
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "_redirects").write_text(self.RULES, encoding="utf-8")
+            (root / "guides").mkdir()
+            page = root / "guides" / "survivor.html"
+            page.write_text('<html><head><link rel="canonical" href="https://rochdaledaily.co.uk/articles/copy.html">'
+                            '</head><body></body></html>', encoding="utf-8")
+            self.assertIn(page, npt.address_only_pages(root))
+            targets = cu.redirect_targets(root)
+            out = cu.resolve_canonical(cu.clean_text(page.read_text(encoding="utf-8")), targets)
+        self.assertIn('href="https://rochdaledaily.co.uk/articles/survivor"', out)
+
+
+class TakedownFinalPassTests(unittest.TestCase):
+    def test_remove_story_runs_the_final_url_pass(self):
+        # 29 Nov 2026 19:45: a takedown commit deployed .html canonicals and 67
+        # .html sitemap entries because remove_story.py skipped this pass.
+        src = (Path(__file__).resolve().parent / "remove_story.py").read_text(encoding="utf-8")
+        self.assertIn("from normalise_public_theme import normalise\n", src)
+        self.assertLess(src.index("sweep(Path(\".\")"), src.index("from normalise_public_theme import normalise\n"))
+
 if __name__ == "__main__":
     unittest.main()

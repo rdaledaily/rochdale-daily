@@ -73,7 +73,7 @@ THEME_META_RE = re.compile(
 
 import sys as _sys  # noqa: E402
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
-from clean_urls import clean_sitemaps, clean_text  # noqa: E402
+from clean_urls import clean_sitemaps, clean_text, redirect_targets, resolve_canonical  # noqa: E402
 from archive_integrity import run as archive_integrity  # noqa: E402
 from publisher_markup import enrich_text  # noqa: E402
 from archive_pages import build as build_archive_pages  # noqa: E402
@@ -184,9 +184,10 @@ def normalise_text(path: Path, text: str) -> str:
 
 def normalise(root: Path = ROOT, *, check: bool = False) -> tuple[int, list[str]]:
     changed: list[str] = []
+    targets = redirect_targets(root)
     for path in public_pages(root):
         original = path.read_text(encoding="utf-8")
-        updated = normalise_text(path, original)
+        updated = resolve_canonical(normalise_text(path, original), targets)
         if updated == original:
             continue
         changed.append(path.relative_to(root).as_posix())
@@ -245,7 +246,7 @@ def normalise(root: Path = ROOT, *, check: bool = False) -> tuple[int, list[str]
             path.unlink()
     for path in address_only_pages(root):
         original = path.read_text(encoding="utf-8")
-        updated = clean_text(original)
+        updated = resolve_canonical(clean_text(original), targets)
         if updated == original:
             continue
         rel = path.relative_to(root).as_posix()
