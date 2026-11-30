@@ -424,7 +424,47 @@ def run(env: dict[str, str], now: datetime, request: Request = http,
     return report
 
 
+def load_articles() -> list[dict[str, Any]]:
+    try:
+        data = json.loads(ARTICLES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return data if isinstance(data, list) else []
+
+
+# GitHub starts this workflow's own schedule hours late (29-30 Nov 2026: the
+# 08:00-12:59 UTC backstops fired at ~17:00 and ~21:00 only), so it can never
+# send in the 09:00-13:00 window. The fast news lane runs every ~20 minutes all
+# day, so it is the clock, exactly as it already is for the Morning Briefing.
+# It asks this question and starts newsletter.yml when the answer is yes; the
+# sender itself still refuses a second campaign for the same day.
+ALARM_UNTIL_MINUTE = 30
+
+
+def due(mode: str, now: datetime, articles: list[dict[str, Any]] | None = None) -> bool:
+    """Should the fast lane start the newsletter workflow now?
+
+    send:  inside the sending window and today's Morning Briefing is published.
+    alarm: in the first half hour after the window closes (one or two fast-lane
+           runs), so a missed day is reported at lunchtime, not in the evening.
+    Never while the editor has the newsletter paused.
+    """
+    if paused_reason():
+        return False
+    local = now.astimezone(LONDON)
+    if mode == "send":
+        if not (SEND_FROM_HOUR <= local.hour < SEND_UNTIL_HOUR):
+            return False
+        return todays_briefing(load_articles() if articles is None else articles, now) is not None
+    if mode == "alarm":
+        return local.hour == SEND_UNTIL_HOUR and local.minute < ALARM_UNTIL_MINUTE
+    raise ValueError(f"unknown mode {mode!r}")
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--due":
+        # Exit 0 = due, 1 = not due. Used by scrape-fast.yml as `if ...; then`.
+        return 0 if due(sys.argv[2], datetime.now(timezone.utc)) else 1
     report = run(dict(os.environ), datetime.now(timezone.utc))
     print("Newsletter: " + report["status"])
     return 1 if report.get("error") else 0

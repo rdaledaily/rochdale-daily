@@ -172,5 +172,43 @@ class Alarm(unittest.TestCase):
         self.assertEqual(web.calls, [])
 
 
+class FastLaneClock(unittest.TestCase):
+    """scrape-fast.yml starts the newsletter when due() says so."""
+
+    def at(self, hour, minute, month=10, day=20):
+        return datetime(2026, month, day, hour, minute, tzinfo=timezone.utc)
+
+    def test_send_due_in_window_once_briefing_is_published(self):
+        self.assertTrue(mail.due("send", MORNING, [BRIEFING]))
+
+    def test_send_not_due_before_the_briefing_exists(self):
+        self.assertFalse(mail.due("send", MORNING, []))
+
+    def test_send_not_due_outside_the_window(self):
+        self.assertFalse(mail.due("send", self.at(7, 50), [BRIEFING]))   # 08:50 BST
+        self.assertFalse(mail.due("send", self.at(12, 5), [BRIEFING]))   # 13:05 BST
+
+    def test_window_follows_london_in_winter(self):
+        winter = {**BRIEFING, "first_published_at": "2026-11-30T09:11:00Z"}
+        self.assertTrue(mail.due("send", self.at(9, 30, 11, 30), [winter]))    # 09:30 GMT
+        self.assertFalse(mail.due("send", self.at(13, 5, 11, 30), [winter]))   # 13:05 GMT
+
+    def test_alarm_due_only_in_first_half_hour_after_window(self):
+        self.assertTrue(mail.due("alarm", self.at(12, 10)))    # 13:10 BST
+        self.assertFalse(mail.due("alarm", self.at(12, 40)))   # 13:40 BST
+        self.assertFalse(mail.due("alarm", self.at(11, 10)))   # 12:10 BST
+
+    def test_nothing_due_while_paused(self):
+        import tempfile
+        tmp = Path(tempfile.mkdtemp()) / "pause.json"
+        tmp.write_text('{"paused": true}')
+        real, mail.PAUSE_FILE = mail.PAUSE_FILE, tmp
+        try:
+            self.assertFalse(mail.due("send", MORNING, [BRIEFING]))
+            self.assertFalse(mail.due("alarm", self.at(12, 10)))
+        finally:
+            mail.PAUSE_FILE = real
+
+
 if __name__ == "__main__":
     unittest.main()
