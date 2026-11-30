@@ -1,42 +1,38 @@
 {
-  "examined_at": "2026-11-29T15:51:23.747466Z",
+  "examined_at": "2026-11-30T19:43:29.571736Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 138,
+  "candidates_examined": 88,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 103,
-    "would publish": 22,
-    "duplicate of published story": 12,
-    "job or career post": 1
+    "age": 76,
+    "would publish": 7,
+    "duplicate of published story": 5
   },
-  "would_publish": 22,
+  "would_publish": 7,
   "age_gate_sensitivity": {
     "6h": 6,
-    "14h": 9,
-    "24h": 35,
-    "48h": 55,
-    "72h": 95,
-    "168h": 138
+    "14h": 10,
+    "24h": 12,
+    "48h": 27,
+    "72h": 58,
+    "168h": 88
   },
   "gates_unavailable": [],
   "examples": {
-    "would publish": [
-      "Bee Network live travel alerts: Updated: 29/11/2026 at 9:52am Live Failsworth Tram Stop - Lifts out of",
-      "Rochdale Times: Killer who hid wife’s body under bed is jailed for life - Rochdale Tim",
-      "Lancashiretelegraph: Four talented Whitworth pupils take centre stage at music showcase"
-    ],
     "duplicate of published story": [
-      "Rochdale Times: Tributes to Springhill Hospice Man of Rochdale 2026 - Rochdale Times",
-      "Rochdale Times: Tributes to Springhill Hospice Man of Rochdale 2026 - Rochdale Times",
-      "Food Standards Agency: Heywood Mini Market rated 1 out of 5 for food hygiene"
+      "Bee Network live travel alerts: Updated: 30/11/2026 at 8:42am Live Failsworth Tram Stop - Lifts out of",
+      "FansNetwork.co.uk: Refwatch - Cheltenham Town v Rochdale - FansNetwork.co.uk",
+      "Rochdale Borough Council: Tintern Road, roadworks in Middleton on 4 December 2026"
     ],
-    "job or career post": [
-      "Rochdale Times: College’s £388m boost to UK economy - Rochdale Times"
+    "would publish": [
+      "Manchester Evening News: Why tech industries across the globe 'all have eyes' on Bury and Rochd",
+      "Rochdale AFC: Miracle In Rochdale - Rochdale AFC",
+      "Rochdale AFC: Aden Flint Wins Player of The Month - Rochdale AFC"
     ],
     "age": [
-      "ESPN: Rochdale vs. Barnet (28 Nov, 2026) Team Stats - ESPN",
-      "Andy's Bet Club: Rochdale v Barnet Result, Match Stats & Hit Rates - Andy's Bet Club",
-      "Rochdaledaily: Rochdale v Barnet match stats available on Andy's Bet Club - rochdaled"
+      "Rochdale Times: Extra £450,000 to help homeless and rough sleepers - Rochdale Times",
+      "The League Paper: Rochdale 2-1 Barnet: Dean Brennan tears into ‘abysmal’ Bees after Spot",
+      "Rochdale Times: Killer who hid wife’s body under bed is jailed for life - Rochdale Tim"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
