@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T23:58:55.037259Z",
+  "updated_at": "2026-11-30T00:32:46.340284Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 198,
@@ -1321,12 +1321,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-28T23:24:24.935977Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Urgent appeal issued over missing 16 year-old from Rochdale - Yahoo News UK",
       "source_name": "Yahoo News UK",
       "category": "crime",
-      "text_fingerprint": "0e4bb7e41cd7f10a"
+      "text_fingerprint": "0e4bb7e41cd7f10a",
+      "recovery_attempts": 1
     },
     "https://www.bbc.co.uk/news/articles/c5vg2mk9gznjo": {
       "first_attempt_at": "2026-11-21T07:47:04.103115Z",
@@ -2229,12 +2230,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-28T22:13:32.070155Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Six arrested as police track huge £5.9m package all the way from Canada to Middleton",
       "source_name": "Manchester Evening News",
       "category": "crime",
-      "text_fingerprint": "bb46c2473f1c126f"
+      "text_fingerprint": "bb46c2473f1c126f",
+      "recovery_attempts": 1
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/sun-sets-rochdales-seven-sisters-34938545": {
       "first_attempt_at": "2026-11-22T16:50:31.514788Z",
@@ -3221,12 +3223,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-27T12:25:26.084330Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Six arrests over sophisticated £6 million cannabis importation plan - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "crime",
-      "text_fingerprint": "9302c924b6f4e8d8"
+      "text_fingerprint": "9302c924b6f4e8d8",
+      "recovery_attempts": 1
     },
     "https://www.rochdaletimes.co.uk/town-gets-ready-for-panto-fun-with-aladdin-and-the-gang": {
       "first_attempt_at": "2026-11-21T19:50:38.288292Z",
