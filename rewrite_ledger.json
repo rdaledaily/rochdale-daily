@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:36:25.066873Z",
+  "updated_at": "2026-11-30T14:22:36.471688Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 207,
@@ -311,6 +311,24 @@
       "category": "crime",
       "text_fingerprint": "372be97997bb62d2",
       "claude_switch_epoch": "2026-11-23-claude-switch-v1"
+    },
+    "https://newyorkyimby.com/2026/11/construction-complete-on-south-rochdale-playground-reconstruction-in-jamaica-queens.html": {
+      "first_attempt_at": "2026-11-30T14:18:33.429949Z",
+      "attempts": 1,
+      "urls": [
+        "https://newyorkyimby.com/2026/11/construction-complete-on-south-rochdale-playground-reconstruction-in-jamaica-queens.html"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-30T14:18:33.429949Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "Construction Complete On South Rochdale Playground Reconstruction In Jamaica, Queens - New York YIMBY",
+      "source_name": "New York YIMBY",
+      "category": "education",
+      "text_fingerprint": "989e0543b0c48d12"
     },
     "https://ratings.food.gov.uk/business/1518553#rating-1-2026-10-30": {
       "first_attempt_at": "2026-11-29T10:47:58.414672Z",
@@ -748,13 +766,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-30T12:36:25.066284Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "The Gallows in Milnrow under new management with food and entertainment planned - rochdaledaily.co.uk",
       "source_name": "Rochdaledaily",
       "category": "news",
       "text_fingerprint": "cd5ae2bd32950a49",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://rochdaledaily.co.uk/articles/gtas-christmas-party-2026-at-rochdale-sports-club": {
       "first_attempt_at": "2026-11-30T12:09:40.490039Z",
@@ -804,12 +822,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-30T12:36:25.066454Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Awaab’s Law expands protections for social housing tenants in Rochdale - rochdaledaily.co.uk",
       "source_name": "Rochdaledaily",
       "category": "environment",
-      "text_fingerprint": "d6132345579ae72b"
+      "text_fingerprint": "d6132345579ae72b",
+      "recovery_attempts": 1
     },
     "https://rochdaledaily.co.uk/articles/nhs-north-west-families-help-patients-home-safely-winter": {
       "first_attempt_at": "2026-11-27T22:56:17.467893Z",
@@ -929,12 +948,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-30T12:36:25.066510Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale Christmas Council Tax payment dates and council opening hours confirmed - rochdaledaily.co.uk",
       "source_name": "Rochdaledaily",
       "category": "politics",
-      "text_fingerprint": "3cd2d223742df30d"
+      "text_fingerprint": "3cd2d223742df30d",
+      "recovery_attempts": 1
     },
     "https://rochdaledaily.co.uk/articles/rochdale-church-hosts-final-women-s-breakfast-before-christmas": {
       "first_attempt_at": "2026-11-29T10:29:31.233888Z",
@@ -1223,12 +1243,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-30T12:36:25.066402Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "The White Lion's Got Talent auditions, Rochdale - rochdaledaily.co.uk",
       "source_name": "Rochdaledaily",
       "category": "traffic",
-      "text_fingerprint": "8b5b7ddb7a2319c6"
+      "text_fingerprint": "8b5b7ddb7a2319c6",
+      "recovery_attempts": 1
     },
     "https://rochdaledaily.co.uk/articles/urgent-appeal-for-missing-16-year-old-michael-from-rochdale?__cf_chl_rt_tk=JSx1heezYOsdTKp9VjxrqMZgtXPDnr.Pp5Ft8cRMsWA-1795819849-1.0.1.1-mAcat1neFtvePOR0MpnmKI.KjHrN_Pyzvz5RJ4jRzgk": {
       "first_attempt_at": "2026-11-27T23:14:45.986412Z",
@@ -1259,12 +1280,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T23:32:38.957040Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Whitworth students shine at Rochdale music showcase, with future stars performing - rochdaledaily.co.uk",
       "source_name": "Rochdaledaily",
       "category": "events",
-      "text_fingerprint": "924e09032e2205ac"
+      "text_fingerprint": "924e09032e2205ac",
+      "recovery_attempts": 1
     },
     "https://rochdaledaily.co.uk/articles/whitworth-students-showcase-talent-at-rochdale-music-service-event": {
       "first_attempt_at": "2026-11-30T12:15:29.811768Z",
@@ -1277,13 +1299,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-30T12:36:25.066553Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Whitworth students showcase talent at Rochdale music service event - rochdaledaily.co.uk",
       "source_name": "Rochdaledaily",
       "category": "environment",
       "text_fingerprint": "6dac3f72eb8e4522",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://sports.yahoo.com/articles/rochdale-sack-boss-watson-northampton-105509802.html?guccounter=1": {
       "first_attempt_at": "2026-11-23T23:36:41.532514Z",
@@ -1413,14 +1435,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-30T10:01:43.839118Z",
+      "last_attempt_at": "2026-11-30T14:22:36.471308Z",
       "outcome": "published",
       "reason": "",
       "title": "Updated: 30/11/2026 at 8:42am Live Failsworth Tram Stop - Lifts out of service Duration Mon 30 Nov, 8:42am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
       "text_fingerprint": "e056c46edd51dbb0",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-c02dd50bff72c7e63b": {
       "first_attempt_at": "2026-11-29T10:09:10.086272Z",
@@ -1589,25 +1611,6 @@
       "source_name": "BBC Manchester",
       "category": "news",
       "text_fingerprint": "1ddbe7afc1c29735"
-    },
-    "https://www.bbc.co.uk/sport/football/articles/cj62pz1v7zdwo": {
-      "first_attempt_at": "2026-11-22T11:01:56.609399Z",
-      "attempts": 3,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiekFVX3lxTE5tckdFQWM5bzd2dE9ySEJTR3d5QW1ZN2FHb29oTlhKNkZWNFY3X0N2b09OeUJXTnR5M2wtS2NRdW5PclNWYkpYdGs0RFkxTG5fbllmdTZ4b3ZXNmFCQWUxRWFOS2dTcTZDUjJ2b2tRcldWQTAyeVpUV2N3?oc=5",
-        "https://news.google.com/rss/articles/CBMifkFVX3lxTE10dVhuUjZZc3FDdW9uZWhySHVUV2tvc09FT0ZxSFY2dFBMd2M1Q2YwMmNVVHAtTVp6OXFtSnNuN2ZfZHNBd2NKMExjeXU5TDhraHBkbW1mOGRUaHk3MWhwVkZ0bWJiTkhoUzlIUzdnT25yZnBqaUtIYmJMZDZUdw?oc=5",
-        "https://www.bbc.co.uk/sport/football/articles/cj62pz1v7zdwo",
-        "https://www.skysports.com/football/video/13614993/northampton-3-2-rochdale-league-two-highlights"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T12:27:43.509259Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Ian Watson: Rochdale sack head coach Ian Watson with club 22nd in League Two",
-      "source_name": "BBC Manchester",
-      "category": "sport",
-      "text_fingerprint": "54aa2cfcfce90f0b"
     },
     "https://www.beinsports.com/en-nz/football/league-two/cheltenham-town-vs-rochdale-2026-12-01": {
       "first_attempt_at": "2026-11-29T21:55:34.549169Z",
@@ -3003,6 +3006,7 @@
       "first_attempt_at": "2026-11-30T10:01:43.839392Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxNd2R3MjBxNmljQzNybHo4NWR3ZWxMUWNNdXRKYi14ZFNyLThnWmV4SjNsVzNUd2c5NG56ZnMzbHhaS1B4Z2hWQlB0LXZuZ09tcGtiZUZSTXY1SmY1LXpQWWdXbkMwQkJpWmhuNnNuaU1wWXE3YnVYdm1PS0QzS01nNQ?oc=5",
         "https://www.bbc.co.uk/news/articles/cw33gr3ln1r1o",
         "https://www.rochdaletimes.co.uk/awaabs-legacy-continues-to-protect-tenants"
       ],
@@ -3010,7 +3014,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-30T10:01:43.839392Z",
+      "last_attempt_at": "2026-11-30T14:22:36.471569Z",
       "outcome": "published",
       "reason": "",
       "title": "Awaab’s legacy continues to protect tenants - Rochdale Times",
