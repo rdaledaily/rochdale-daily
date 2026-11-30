@@ -544,6 +544,37 @@ def meta_description(article: dict[str, Any]) -> str:
         text = text[:152].rsplit(' ', 1)[0] + '...'
     return text
 
+_DESCRIPTION_TAGS = re.compile(
+    r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)(")'
+)
+
+
+def cap_archived_meta_descriptions(pages_dir: Path) -> int:
+    """Shorten over-long meta descriptions on archived pages.
+
+    Live pages get meta_description()'s 155-character cap, but pages written
+    before that cap kept descriptions up to ~300 characters (Ahrefs, 30 Nov
+    2026: 438 article pages "Meta description too long"). Google cuts them
+    mid-sentence in results. Same rule as live pages; idempotent.
+    """
+    changed = 0
+    for path in pages_dir.glob('*.html'):
+        text = path.read_text(encoding='utf-8', errors='ignore')
+
+        def _cap(match: re.Match) -> str:
+            value = html.unescape(match.group(2))
+            if len(value) <= 160:
+                return match.group(0)
+            short = re.sub(r'\s+', ' ', value)[:152].rsplit(' ', 1)[0].rstrip(' ,;:-') + '...'
+            return match.group(1) + esc(short) + match.group(3)
+
+        fixed = _DESCRIPTION_TAGS.sub(_cap, text)
+        if fixed != text:
+            path.write_text(fixed, encoding='utf-8')
+            changed += 1
+    return changed
+
+
 def category_label(category: str) -> str:
     return CATEGORY_LABELS.get(str(category or 'news').lower(), 'News')
 
@@ -1776,6 +1807,9 @@ def main() -> None:
     if stale_developing:
         print(f'Developing label removed from {stale_developing} archived page(s) that no longer say they are waiting for information')
     remastheaded = modernise_archived_masthead(OUTPUT_DIR, live_slugs)
+    capped = cap_archived_meta_descriptions(OUTPUT_DIR)
+    if capped:
+        print(f'Meta descriptions shortened to 155 characters on {capped} archived page(s)')
     related_pages, related_removed = prune_dead_related_links(OUTPUT_DIR, live_slugs)
     corrections_logged = write_corrections_log(articles)
     archived = sum(1 for path in OUTPUT_DIR.glob('*.html') if path.stem not in live_slugs)
