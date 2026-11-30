@@ -1702,6 +1702,9 @@ def archive_page_lastmod(path: Path) -> str:
     except (TypeError, ValueError):
         return dates[0]
 
+_WHATSAPP_P = re.compile(r'\s*<p\b[^>]*class="whatsapp-follow"[^>]*>.*?</p>', re.S)
+
+
 def scrub_stored_ad_slots(path: Path = ARTICLES_JSON) -> int:
     """Remove advert slots from stored story bodies. Slots are render-time
     furniture; a stored one is a leak (see ad_slots.py). Runs first in every
@@ -1721,9 +1724,16 @@ def scrub_stored_ad_slots(path: Path = ARTICLES_JSON) -> int:
         if isinstance(body, str) and 'ad-slot-incontent' in body:
             removed += _ad_slots.count_ad_slots(body)
             record['content_html'] = _ad_slots.strip_ad_slots(body)
+        # The WhatsApp follow line is page furniture too; stored copies were
+        # multiplying one per run (47 on seven stories, 30 Nov 2026).
+        body = record.get('content_html')
+        if isinstance(body, str) and 'whatsapp-follow' in body:
+            cleaned = _WHATSAPP_P.sub('', body).rstrip()
+            removed += body.count('whatsapp-follow')
+            record['content_html'] = cleaned
     if removed:
         path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        print(f'Removed {removed} stored advert slot(s) from {path}')
+        print(f'Removed {removed} stored advert slot(s) and WhatsApp line(s) from {path}')
     return removed
 
 

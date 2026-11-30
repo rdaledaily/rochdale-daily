@@ -7,6 +7,7 @@ GMP-sourced editorial story.
 from __future__ import annotations
 
 import json
+import tempfile
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,6 +39,25 @@ check(merges.get('a-consert-of-remembrance-with-littleborough-brass-bands-associ
       == 'a-concert-of-remembrance-with-littleborough-brass-bands-association',
       'the misspelt copy merges into the correctly spelt page, not the other way round')
 check(not set(merges) & md.manual_slugs(ROOT), 'no editorial page is merged away')
+# 30 Nov 2026: the Town Hall URL shows the "haunted" article's text under the
+# awards headline; the genuine awards page must be the one kept.
+check(merges.get('rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony')
+      == 'rochdale-business-awards-2026-winners-announced-at-ceremony',
+      'a corrupted page is never kept over the genuine copy')
+check(md.healthy('is-rochdale-town-hall-haunted', 'Is Rochdale Town Hall haunted?',
+                 '<div class="article-copy"><p>Short answer: no verified haunting has been established at Rochdale Town Hall.</p></div>'),
+      'a page whose address, headline and opening agree is healthy')
+check(not md.healthy('rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony',
+                     'Rochdale Business Awards 2026 winners announced at Town Hall ceremony',
+                     '<div class="article-copy"><p>Short answer: no verified haunting has been established at Rochdale Town Hall.</p></div>'),
+      'a page showing another story under its headline is not healthy')
+
+# WhatsApp follow line: page furniture, never stored in a story (30 Nov 2026).
+import generate_pages as _gp  # noqa: E402
+_tmp = Path(tempfile.mkdtemp()) / 'a.json'
+_tmp.write_text(json.dumps([{'slug': 's', 'content_html': '<p>Story.</p>' + '\n<p class="whatsapp-follow"><a href="x">Follow</a></p>' * 3}]))
+_gp.scrub_stored_ad_slots(_tmp)
+check('whatsapp-follow' not in json.loads(_tmp.read_text())[0]['content_html'], 'stored WhatsApp lines are scrubbed from story text')
 
 rules = sum(1 for line in (ROOT / '_redirects').read_text(encoding='utf-8').splitlines()
             if line.strip() and not line.startswith('#'))

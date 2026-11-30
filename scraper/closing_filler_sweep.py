@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # sources, comments, read-next, legal note or sidebar.
 BODY = re.compile(
     r'(<div\b[^>]*class=["\']article-copy["\'][^>]*>)(.*?)'
-    r'(?=<details\b[^>]*class=["\']article-sources|<section\b[^>]*class=["\']'
+    r'(?=<details\b[^>]*class=["\']article-sources|<p\b[^>]*class=["\']whatsapp-follow|<section\b[^>]*class=["\']'
     r'(?:comments|read-next|editorial-legal|report-box)|<aside\b|$)',
     re.S,
 )

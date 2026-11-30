@@ -16,7 +16,8 @@ How a merge works, per duplicate slug:
      it back.
 Merges are recorded in story_merges.json so they can be audited and checked.
 
-Which page survives in a group: an editorial (manual) page; else the page
+Which page survives in a group: an editorial (manual) page; else a healthy
+page (address, headline and opening agree - see healthy()); else the page
 with the most Search Console impressions; else the one still in the live
 feed; else the longest; else the newest. Editorial pages are never deleted.
 
@@ -111,8 +112,33 @@ def read_pages(root: Path, skip: set[str]) -> list[dict[str, Any]]:
             when = None
         body = re.search(r'<article.*?</article>', text, re.S)
         words = len(re.sub('<[^>]+>', ' ', body.group(0) if body else text).split())
-        pages.append({'slug': path.stem, 'title': title, 'when': when, 'words': words, 'tokens': _tokens(title)})
+        pages.append({'slug': path.stem, 'title': title, 'when': when, 'words': words, 'tokens': _tokens(title),
+                      'healthy': healthy(path.stem, title, text)})
     return pages
+
+
+def _stems(text: str) -> set[str]:
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
+
+
+def healthy(slug: str, title: str, text: str) -> bool:
+    """A page whose address, headline and opening all tell the same story.
+
+    An early pipeline bug left archived pages with one story's headline over
+    another story's text (e.g. the Business Awards URL showing "Is Rochdale
+    Town Hall haunted?"). On 30 Nov 2026 the first merge kept some of those
+    as survivors and redirected the genuine copies into them. A survivor must
+    now be healthy whenever any page in its group is.
+    """
+    head = _stems(title)
+    if not head:
+        return False
+    by_slug = len(head & _stems(slug.replace('-', ' '))) / min(len(head), max(1, len(_stems(slug.replace('-', ' ')))))
+    copy = re.search(r'class="article-copy"(.*?)(?:<section|<footer|</body>|$)', text, re.S)
+    opening = ' '.join(html.unescape(re.sub('<[^>]+>', ' ', copy.group(1))).split()) if copy else ''
+    opening = re.sub(r'^>?\s*(?:ONGOING STORY|LIVE)[^.]*\.\s*[^.]*\.\s*', '', opening)[:300]
+    by_body = len(head & _stems(opening)) / len(head)
+    return by_slug >= 0.5 and by_body >= 0.4
 
 
 def same_story(a: dict[str, Any], b: dict[str, Any], shared: int) -> bool:
@@ -167,12 +193,16 @@ def plan(root: Path, impressions: dict[str, int] | None = None) -> tuple[dict[st
     merges: dict[str, str] = {}
     for group in groups:
         group.sort(key=lambda p: (
-            p['slug'] in editorial, impressions.get(p['slug'], 0), p['slug'] in live,
+            p['slug'] in editorial, p.get('healthy', True), impressions.get(p['slug'], 0), p['slug'] in live,
             p['words'], p['when'].timestamp() if p['when'] else 0,
         ), reverse=True)
         keep = group[0]['slug']
         for page in group[1:]:
-            if page['slug'] not in editorial:
+            # Direct match with the survivor only: a chain of pairwise matches
+            # once linked "AFC announces new signings" to "Hornets confirm new
+            # signing" through intermediate pages (30 Nov 2026).
+            if page['slug'] not in editorial and same_story(
+                    page, group[0], len(page['tokens'] & group[0]['tokens'])):
                 merges[page['slug']] = keep
     return merges, groups
 
@@ -192,6 +222,32 @@ def apply(root: Path) -> int:
             have.add(dup)
     blocklist['slugs'] = slugs
     (root / BLOCKLIST).write_text(json.dumps(blocklist, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # No redirect chains: an older rule that pointed at a page merged today
+    # now points straight at the survivor (Google follows a few hops, but
+    # each one loses a little; Ahrefs reports them).
+    path = root / REDIRECTS
+    lines = path.read_text(encoding='utf-8').splitlines()
+    sources = {ln.split()[0]: ln.split()[1] for ln in lines
+               if len(ln.split()) >= 2 and not ln.lstrip().startswith('#')}
+
+    def final(dest: str) -> str:
+        seen = set()
+        while dest.removesuffix('.html') in sources and dest not in seen and len(seen) < 5:
+            seen.add(dest)
+            dest = sources[dest.removesuffix('.html')]
+        return dest
+
+    flat = []
+    for ln in lines:
+        parts = ln.split()
+        if len(parts) >= 2 and not ln.lstrip().startswith('#'):
+            target = final(parts[1])
+            if target != parts[1]:
+                parts[1] = target
+                ln = ' '.join(parts)
+        flat.append(ln)
+    path.write_text('\n'.join(flat) + '\n', encoding='utf-8')
+
     # Take the copies out of the sitemaps in the same commit as their 301s, so
     # no deploy ever lists a redirecting URL (until 30 Nov 2026 the sitemap
     # only lost them at the next full rebuild).
