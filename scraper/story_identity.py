@@ -20,6 +20,47 @@ from datetime import datetime, timezone
 from typing import Any, Iterable
 from urllib.parse import urlparse, urlunparse
 
+
+# Per-record memo for dedupe_article_records only. Clustering compares every
+# record with every other (~650,000 pairs for 800 stories) and each comparison
+# recomputed the same per-record text features from scratch: merge_feeds.py
+# spent 93s of every push-race recovery here (30 Nov 2026), long enough for
+# main to move again. Inside that loop the records are private copies that are
+# never mutated, so a feature is computed once per record. The memo exists only
+# while the loop runs (ids are reused afterwards) and set results are handed
+# out as copies, so callers see exactly what an uncached call returns.
+# id(record) -> (record, {function name: result}). Only the loop's own records
+# are registered, and the stored object is checked with `is`, so a temporary
+# dict that happens to reuse a freed id can never read another record's result.
+_RECORD_MEMO: dict[int, tuple[dict[str, Any], dict[str, Any]]] | None = None
+
+
+def _copy_result(value: Any) -> Any:
+    if isinstance(value, set):
+        return set(value)
+    if isinstance(value, tuple):
+        return tuple(_copy_result(part) for part in value)
+    return value
+
+
+def _per_record(function):
+    name = function.__name__
+
+    def wrapper(item: Any):
+        memo = _RECORD_MEMO
+        entry = memo.get(id(item)) if memo is not None else None
+        if entry is None or entry[0] is not item:
+            return function(item)
+        results = entry[1]
+        if name not in results:
+            results[name] = function(item)
+        return _copy_result(results[name])
+
+    wrapper.__name__ = name
+    wrapper.__doc__ = function.__doc__
+    wrapper.__wrapped__ = function
+    return wrapper
+
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
 TOKEN_RE = re.compile(r"[a-z0-9]+")
@@ -360,7 +401,12 @@ def strip_publisher_suffix(value: Any) -> str:
 
 
 def canonicalise_url(url: str) -> str:
-    raw = str(url or "").strip()
+    return _canonicalise_url_text(str(url or "").strip())
+
+
+# A pure function of the text, called ~700,000 times in one feed merge.
+@lru_cache(maxsize=65536)
+def _canonicalise_url_text(raw: str) -> str:
     if not raw:
         return ""
     parsed = urlparse(raw)
@@ -398,6 +444,7 @@ def text_fields(item: Any, *, title_only: bool = False) -> list[str]:
     return values
 
 
+@_per_record
 def combined_text(item: Any) -> str:
     return normalise_text(" ".join(text_fields(item)))
 
@@ -447,6 +494,7 @@ def title_concept_sequence(item: Any) -> list[str]:
     return concept_sequence_from_text(title)
 
 
+@_per_record
 def title_tokens(item: Any) -> set[str]:
     return set(title_concept_sequence(item))
 
@@ -702,6 +750,7 @@ def subject_tokens(item: Any) -> set[str]:
     }
 
 
+@_per_record
 def named_entities(item: Any) -> set[str]:
     entities: set[str] = set()
     ignored = _publisher_entities(item)
@@ -954,6 +1003,7 @@ def different_fixtures(left: Any, right: Any) -> bool:
     return True
 
 
+@_per_record
 def missing_person_report(item: Any) -> bool:
     text = combined_text(item).lower()
     return bool(re.search(r"\bmissing\b", text) and re.search(
@@ -961,6 +1011,7 @@ def missing_person_report(item: Any) -> bool:
     ))
 
 
+@_per_record
 def missing_person_facts(item: Any) -> tuple[set[str], set[str], set[str]]:
     # Headline/summary/body facts only: attribution and shared police/borough
     # names are never evidence that two appeals concern the same person.
@@ -1187,6 +1238,7 @@ def story_similarity(left: Any, right: Any) -> float:
 _KEYED_RECORD_RE = re.compile(r"^https://ratings\.food\.gov\.uk/business/\d+#rating-\d-\d{4}-\d{2}-\d{2}$")
 
 
+@_per_record
 def keyed_record_identity(record: Any) -> str:
     urls = [get_value(record, "source_url", "")] + list(get_value(record, "source_urls", []) or [])
     for url in urls:
@@ -1781,20 +1833,26 @@ def dedupe_article_records(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for record in records:
         record["story_key"] = build_story_key(record)
 
+    global _RECORD_MEMO
     clusters: list[list[dict[str, Any]]] = []
-    for record in records:
-        best_cluster: list[dict[str, Any]] | None = None
-        best_size = 0
-        for cluster in clusters:
-            if len(cluster) > best_size and all(
-                _records_match(record, member) for member in cluster
-            ):
-                best_cluster = cluster
-                best_size = len(cluster)
-        if best_cluster is None:
-            clusters.append([record])
-        else:
-            best_cluster.append(record)
+    outer_memo = _RECORD_MEMO
+    _RECORD_MEMO = {id(record): (record, {}) for record in records}
+    try:
+        for record in records:
+            best_cluster: list[dict[str, Any]] | None = None
+            best_size = 0
+            for cluster in clusters:
+                if len(cluster) > best_size and all(
+                    _records_match(record, member) for member in cluster
+                ):
+                    best_cluster = cluster
+                    best_size = len(cluster)
+            if best_cluster is None:
+                clusters.append([record])
+            else:
+                best_cluster.append(record)
+    finally:
+        _RECORD_MEMO = outer_memo
 
     output: list[dict[str, Any]] = []
     for cluster in clusters:
