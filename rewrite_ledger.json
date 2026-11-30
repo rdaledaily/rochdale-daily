@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T19:18:44.016189Z",
+  "updated_at": "2026-11-30T19:54:20.946483Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 207,
+  "count": 208,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -2502,6 +2502,25 @@
       "category": "environment",
       "text_fingerprint": "42395f25fa2a3c4f",
       "claude_switch_epoch": "2026-11-23-claude-switch-v1"
+    },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tech-industries-across-globe-all-34988718": {
+      "first_attempt_at": "2026-11-30T19:54:20.946165Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdFJoWnhySUVUWDhfS2lubHZCSnRNNG1LTU4zYy1ERjgwZXFkZXVJTjBVWF9SdDZ2SVBha1JMUDd1QWFVUzktQTBDZWt2bzBSS01wOTkzZ1drOEpVX05kZUxfcWtKMnpEQlgwd3Q0MDFrYkNjdE1vaFRxLW9ieE5Udkc1al9IVVVGSG41a0lXTUV6LVJTczBpeUx5RFJGVjA2VjRpQjc2cUlkdEpPZjNF0gG0AUFVX3lxTE9TODFHTTk3VXktVWNMNE0yNjU0ckpkM2ZNb1d0R3VvTDZCX2JyZEowUFJKT1pxbXRzSm9LcEQyREFyN2RQanFRckxBQXhJbnA0bGFrb2NBTHZZeTJqcklSRFJ2QkVYMnF0UTRDdlRIWThKYjVpenRUTy0tN2pXd05ya0E5VTVlaEtrV2V4YnFxMk9kdWRoTmJ5ZlQzYndOOVdMOE9nZGJ2RDREVUgzOVpXZnBXUQ?oc=5",
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tech-industries-across-globe-all-34988718"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-30T19:54:20.946165Z",
+      "outcome": "rejected",
+      "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
+      "title": "Why tech industries across the globe 'all have eyes' on Bury and Rochdale",
+      "source_name": "Manchester Evening News",
+      "category": "transport",
+      "text_fingerprint": "98b8fc4ead9da73d"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/theyd-been-friends-high-school-34965160": {
       "first_attempt_at": "2026-11-29T10:44:48.850575Z",
