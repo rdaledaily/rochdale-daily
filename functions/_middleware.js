@@ -564,9 +564,35 @@ function stripBannedLinks(response) {
 
 // ---------------------------------------------------------------- handler
 
+// A page read (GET/HEAD outside /api/) must never become a 500 because of
+// this middleware. Ahrefs Site Audit, 30 Nov 2026 14:10:10 GMT: an article
+// whose static file was intact answered "HTTP/2 500" with Cloudflare's own
+// error headers and no Vary: Accept -- i.e. this function threw before it
+// finished -- while the site was mid-redeploy (deploys 14:05 and 14:08). The
+// page served 200 before and after. Every HTML page passes through here, so
+// one uncaught throw costs a real page. Two guards:
+//   1. passThroughOnException(): if anything below throws, Pages serves the
+//      static asset as if no Function existed (the reader just loses the
+//      edge tidy-ups for that one request).
+//   2. The HTML rewrite is wrapped: if it fails to set up, the original
+//      response goes out untouched rather than an error.
+// /api/ routes are left alone so a broken API still reports its own error
+// instead of silently falling through to a static 404.
+export function isPageRead(request) {
+  const method = request.method;
+  if (method !== 'GET' && method !== 'HEAD') return false;
+  let path = '/';
+  try { path = new URL(request.url).pathname; } catch { /* keep default */ }
+  return !path.startsWith('/api/');
+}
+
 export async function onRequest(context) {
   const { request } = context;
   const method = request.method;
+  const pageRead = isPageRead(request);
+  if (pageRead && typeof context.passThroughOnException === 'function') {
+    context.passThroughOnException();
+  }
   const markdown = (method === 'GET' || method === 'HEAD') && wantsMarkdown(request.headers.get('Accept'));
 
   const response = await context.next();
@@ -577,7 +603,13 @@ export async function onRequest(context) {
   addVaryAccept(headers);
 
   if (!markdown || response.status !== 200) {
-    return stripBannedLinks(new Response(response.body, { status: response.status, statusText: response.statusText, headers }));
+    const out = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    try {
+      return stripBannedLinks(out);
+    } catch (err) {
+      console.error('html rewrite setup failed', request.url, err && err.stack);
+      return out;
+    }
   }
 
   const html = stripBannedLinksText(await response.text());
