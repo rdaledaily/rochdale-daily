@@ -663,6 +663,30 @@ from story_identity import authority_score, build_story_key, dedupe_article_reco
 from story_blocklist import is_blocked_article, is_blocked_text, load_blocklist as load_story_blocklist
 from locality_rules import AREA_KEYWORDS, LOCAL_TERMS, article_is_local, detect_area, has_disqualifying_evidence, is_local, locality_evidence, source_is_denied as locality_source_is_denied
 
+OWN_PUBLICATION_DOMAIN = 'rochdaledaily.co.uk'
+
+
+def is_own_publication(candidate: Any) -> bool:
+    """A lead that is one of Rochdale Daily's own published pages.
+
+    Measured 30 Nov 2026: 40 of the 126 leads in the reservoir were Rochdale
+    Daily articles that Google News had indexed (publisher "Rochdaledaily" /
+    "rochdaledaily.co.uk"). Five were rewritten and published a second time
+    under a new address -- the Awaab's Law, White Lion's Got Talent, Whitworth
+    music pupils, Lower Lane roadworks and Todmorden station stories each ran
+    twice. Our own story is never source material for a new one.
+
+    Used only for incoming leads. It must not go into source_is_denied: that
+    test also runs on finished articles, and the paper's own editorial
+    records name "Rochdale Daily" as their source.
+    """
+    urls = [str(getattr(candidate, name, '') or '') for name in ('source_url', 'publisher_home_url')]
+    if any(domain_of(url) == OWN_PUBLICATION_DOMAIN for url in urls if url):
+        return True
+    name = normalise_ws(str(getattr(candidate, 'source_name', '') or '')).lower()
+    return name in {'rochdaledaily', 'rochdaledaily.co.uk', 'rochdale daily', 'www.rochdaledaily.co.uk'}
+
+
 def source_is_denied(source_name: str='', source_url: str='') -> bool:
     """Keep Roch Valley Radio allowed while hard-blocking prohibited outlets.
 
@@ -2838,11 +2862,17 @@ def deduplicate_and_cross_reference(candidates: Iterable[Candidate]) -> list[Can
     for candidate in ordered:
         if source_is_denied(candidate.source_name, candidate.source_url):
             continue
+        if is_own_publication(candidate):
+            continue
         if is_blocked_text(candidate.source_title, candidate.source_url, story_blocklist):
             continue
         if not candidate.area:
             continue
-        candidate.related_sources = [item for item in candidate.related_sources if not source_is_denied(item.get('name', ''), item.get('url', ''))]
+        candidate.related_sources = [
+            item for item in candidate.related_sources
+            if not source_is_denied(item.get('name', ''), item.get('url', ''))
+            and domain_of(str(item.get('url') or '')) != OWN_PUBLICATION_DOMAIN
+        ]
         url_key = canonicalise_url(candidate.source_url)
         if url_key in seen_urls:
             continue
