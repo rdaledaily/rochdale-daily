@@ -1919,6 +1919,7 @@ def main() -> None:
     try:
         from seo_link_hygiene import sweep as seo_link_hygiene
         hygiene = seo_link_hygiene(Path('.').resolve())
+        hygiene.pop('changed', None)
         print(f'SEO link hygiene: {hygiene}')
     except Exception as exc:  # never let the sweep block the paper
         print(f'SEO link hygiene skipped: {type(exc).__name__}: {exc}')

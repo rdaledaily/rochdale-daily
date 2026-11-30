@@ -79,6 +79,7 @@ from publisher_markup import enrich_text  # noqa: E402
 from archive_pages import build as build_archive_pages  # noqa: E402
 from internal_links import build as build_internal_links  # noqa: E402
 import dead_links  # noqa: E402
+import seo_link_hygiene  # noqa: E402
 from takedown_sweep import public_files  # noqa: E402
 
 FEEDS = ("rss.xml",)
@@ -222,6 +223,13 @@ def normalise(root: Path = ROOT, *, check: bool = False) -> tuple[int, list[str]
         for page in archive_integrity(root, check=False):
             if page not in changed:
                 changed.append(page)
+        # archive_quality rewrites titles and descriptions from stored records,
+        # undoing the link/canonical/social/description rules of
+        # seo_link_hygiene (Ahrefs, 30 Nov 2026). Re-applied here, after it.
+        hygiene = seo_link_hygiene.sweep(root)
+        for page in hygiene.get("changed", []):
+            if page not in changed:
+                changed.append(page)
     # The month-by-month archive lists only what is indexable, so it is built
     # after the archive sweep, and themed like every other public page.
     pages, stale = build_archive_pages(root)
@@ -229,8 +237,9 @@ def normalise(root: Path = ROOT, *, check: bool = False) -> tuple[int, list[str]
     link_pages, link_stale = build_internal_links(root)
     pages.update(link_pages)
     stale += link_stale
+    site = seo_link_hygiene.Site(root)
     for path, html in pages.items():
-        html = normalise_text(path, html)
+        html = seo_link_hygiene.fix_page(path.relative_to(root).as_posix(), normalise_text(path, html), site)
         current = path.read_text(encoding="utf-8") if path.is_file() else None
         if html == current:
             continue
@@ -266,8 +275,9 @@ def normalise(root: Path = ROOT, *, check: bool = False) -> tuple[int, list[str]
     # sees stale hub counts and fails publication even though the sweep made
     # the correct repair.
     refreshed_pages, refreshed_stale = build_internal_links(root)
+    site = seo_link_hygiene.Site(root)
     for path, html in refreshed_pages.items():
-        html = normalise_text(path, html)
+        html = seo_link_hygiene.fix_page(path.relative_to(root).as_posix(), normalise_text(path, html), site)
         current = path.read_text(encoding="utf-8") if path.is_file() else None
         if html == current:
             continue
