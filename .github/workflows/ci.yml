@@ -342,6 +342,7 @@ jobs:
           PYTHONPATH=scraper python scraper/test_manual_source_links.py
           PYTHONPATH=scraper python scraper/test_newsroom_archive_recovery.py
           PYTHONPATH=scraper python scraper/test_crime_not_lost_30_nov.py
+          PYTHONPATH=scraper python scraper/test_no_self_ingest.py
           PYTHONPATH=scraper python scraper/test_locality_source_evidence.py
           PYTHONPATH=scraper python scraper/test_newsroom_push_recovery.py
           PYTHONPATH=scraper python scraper/test_newsroom_unblock_oct2026.py
