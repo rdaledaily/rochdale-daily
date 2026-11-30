@@ -30,7 +30,11 @@ from ad_slots import strip_ad_slots, insert_incontent_ad
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWS = 'archive_quality_reviews.json'
 REPORT = 'archive_quality_report.json'
-BODY = re.compile(r'(<div\b[^>]*class=["\']article-copy["\'][^>]*>)(.*?)(?=<details\b[^>]*class=["\']article-sources|<section\b[^>]*class=["\'](?:comments|read-next|editorial-legal|report-box)|<aside\b|$)', re.S)
+# The WhatsApp follow line sits between the story and the legal note. On
+# pages with no sources box this region ran on past it, so each pass saved
+# the line into the story and the next render added another: 7 stories
+# reached 47 copies (30 Nov 2026). It is a terminator now.
+BODY = re.compile(r'(<div\b[^>]*class=["\']article-copy["\'][^>]*>)(.*?)(?=<details\b[^>]*class=["\']article-sources|<p\b[^>]*class=["\']whatsapp-follow|<section\b[^>]*class=["\'](?:comments|read-next|editorial-legal|report-box)|<aside\b|$)', re.S)
 H1 = re.compile(r'(<h1\b[^>]*>)(.*?)(</h1>)', re.S)
 ENGAGEMENT = re.compile(r'<p\b[^>]*data-rd-reader-ending=["\']1["\'][^>]*>.*?</p>', re.S)
 RELATED = re.compile(r'<section\b[^>]*id=["\']rd-archive-related["\'][^>]*>.*?</section>', re.S)
@@ -480,7 +484,13 @@ def apply(root: Path, rows=None, images=False, network_images=True):
         # Same rule as generate_pages: the brand suffix only when it fits.
         from headline_style import title_tag
         page = re.sub(r'<title>.*?</title>', '<title>' + html.escape(title_tag(seo_title)) + '</title>', page, count=1, flags=re.S)
-        for key,value in [('og:title',row['title']),('twitter:title',row['title']),('og:description',row.get('excerpt','')),('twitter:description',row.get('excerpt','')),('description',row.get('excerpt',''))]:
+        # Descriptions follow generate_pages.meta_description's 155-character
+        # cap. Until 30 Nov 2026 this pass wrote the full excerpt back after
+        # generate_pages had shortened it (Ahrefs: 438 descriptions too long).
+        short_excerpt=re.sub(r'\s+',' ',str(row.get('excerpt','') or '')).strip()
+        if len(short_excerpt)>155:
+            short_excerpt=short_excerpt[:152].rsplit(' ',1)[0].rstrip(' ,;:-')+'...'
+        for key,value in [('og:title',row['title']),('twitter:title',row['title']),('og:description',short_excerpt),('twitter:description',short_excerpt),('description',short_excerpt)]:
             # Match the SAME quote that opened content. An apostrophe inside a
             # double-quoted description must not terminate the attribute.
             pattern = (r'(<meta\b[^>]*(?:property|name)=["\']' + re.escape(key)
