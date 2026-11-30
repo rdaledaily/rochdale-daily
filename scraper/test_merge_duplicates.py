@@ -97,22 +97,21 @@ with tempfile.TemporaryDirectory() as tmp:
     check(f'/articles/{dup}.html<' not in xml, 'the sitemap never lists a merged (redirecting) copy')
     check(f'/articles/{keep}.html<' in xml, 'the survivor stays in the sitemap')
 
+# Headlines that disagree with their own page are never merged on (30 Nov 2026:
+# a Health and Wellbeing Board notice wearing the Atom Valley headline was
+# merged into the Atom Valley page on headline alone).
+from datetime import datetime as _dt, timezone as _tz
+_when = _dt(2026, 9, 21, tzinfo=_tz.utc)
+_title = 'Atom Valley Northern Gateway Mayoral Development Corporation Meeting Scheduled'
+_good = {'slug': 'meeting-on-atom-valley', 'title': _title, 'when': _when, 'tokens': md._tokens(_title), 'healthy': True}
+_bad = dict(_good, slug='health-and-wellbeing-board-development-session', healthy=False)
+_shared = len(_good['tokens'])
+check(not md.same_story(_good, _bad, _shared), 'a page whose headline disagrees with its own text is never merged')
+check(md.same_story(_good, dict(_good, slug='copy'), _shared), 'two healthy identical headlines still merge')
+
 print()
 if FAILURES:
     print(f'{len(FAILURES)} FAILED')
     sys.exit(1)
 print('all merge checks passed')
 
-
-def test_pages_with_untrustworthy_headlines_are_never_merged():
-    """30 Nov 2026: a Health and Wellbeing Board notice wearing the Atom Valley
-    page's headline was merged into the Atom Valley page on headline alone."""
-    from datetime import datetime, timezone
-    import merge_duplicates as md
-    when = datetime(2026, 9, 21, tzinfo=timezone.utc)
-    title = 'Atom Valley Northern Gateway Mayoral Development Corporation Meeting Scheduled'
-    good = {'slug': 'meeting-on-atom-valley', 'title': title, 'when': when, 'tokens': md._tokens(title), 'healthy': True}
-    corrupt = dict(good, slug='health-and-wellbeing-board-development-session', healthy=False)
-    shared = len(good['tokens'] & corrupt['tokens'])
-    assert not md.same_story(good, corrupt, shared)
-    assert md.same_story(good, dict(good, slug='copy'), shared)
