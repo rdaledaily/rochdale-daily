@@ -102,3 +102,17 @@ if FAILURES:
     print(f'{len(FAILURES)} FAILED')
     sys.exit(1)
 print('all merge checks passed')
+
+
+def test_pages_with_untrustworthy_headlines_are_never_merged():
+    """30 Nov 2026: a Health and Wellbeing Board notice wearing the Atom Valley
+    page's headline was merged into the Atom Valley page on headline alone."""
+    from datetime import datetime, timezone
+    import merge_duplicates as md
+    when = datetime(2026, 9, 21, tzinfo=timezone.utc)
+    title = 'Atom Valley Northern Gateway Mayoral Development Corporation Meeting Scheduled'
+    good = {'slug': 'meeting-on-atom-valley', 'title': title, 'when': when, 'tokens': md._tokens(title), 'healthy': True}
+    corrupt = dict(good, slug='health-and-wellbeing-board-development-session', healthy=False)
+    shared = len(good['tokens'] & corrupt['tokens'])
+    assert not md.same_story(good, corrupt, shared)
+    assert md.same_story(good, dict(good, slug='copy'), shared)

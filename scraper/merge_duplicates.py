@@ -149,7 +149,15 @@ def same_story(a: dict[str, Any], b: dict[str, Any], shared: int) -> bool:
         return False
     # A score, age, amount or date in one headline and not the other usually
     # means a different story (preview vs result), so numbers must match.
-    return _numbers(a['tokens']) == _numbers(b['tokens'])
+    if _numbers(a['tokens']) != _numbers(b['tokens']):
+        return False
+    # Both headlines must be trustworthy. Archived pages exist with one
+    # story's headline over another story's text; on 30 Nov 2026 matching
+    # those headlines merged a Health and Wellbeing Board notice into an
+    # Atom Valley page and a Colchester result into a Crawley interview.
+    # A page whose headline disagrees with its own address or opening is
+    # reported for repair (--detect lists it), never merged on its headline.
+    return a.get('healthy', True) and b.get('healthy', True)
 
 
 def clusters(pages: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
