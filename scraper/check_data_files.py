@@ -505,6 +505,22 @@ def check_file_count() -> None:
         note(where, f"{total:,} files (Cloudflare Pages limit {CLOUDFLARE_FILE_LIMIT:,})")
 
 
+def check_redirects_not_lost() -> None:
+    """A redirect removed since HEAD must have a page serving its address again
+    (see check_redirects_kept.py, 30 Nov 2026)."""
+    try:
+        import check_redirects_kept as guard
+    except Exception:  # noqa: BLE001 - run from another directory
+        return
+    before = guard.git_show("HEAD")
+    path = guard.ROOT / "_redirects"
+    if before is None or not path.is_file():
+        return
+    for lost_path in guard.lost(before, path.read_text(encoding="utf-8")):
+        problems.append(f"_redirects: redirect for {lost_path} removed but no page serves it "
+                        "(rebuild from the latest main; never rewrite _redirects from an older copy)")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate hand-edited data files.")
     parser.add_argument("--warn-only", action="store_true",
@@ -522,6 +538,7 @@ def main() -> int:
     check_simple("council_roster.json", key="councillors")
     check_banned_links()
     check_file_count()
+    check_redirects_not_lost()
 
     for line in notes:
         print(f"  note   {line}")
