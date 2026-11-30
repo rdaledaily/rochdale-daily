@@ -58,6 +58,25 @@ d = page('d', 'Rochdale AFC Secures 2-0 Victory Against Oldham Athletic', 1)
 e = page('e', 'Rochdale AFC Secures 3-1 Victory Against Oldham Athletic', 3)
 check(not md.same_story(d, e, len(d['tokens'] & e['tokens'])), 'different scores are never merged')
 
+# Ahrefs, 30 Nov 2026: "3XX redirect in sitemap". A redirecting URL is never listed.
+import os, tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    os.environ['SITEMAP_PATH'] = str(Path(tmp) / 'sitemap.xml')
+    cwd = os.getcwd()
+    os.chdir(ROOT)
+    try:
+        import importlib
+        import generate_pages  # noqa: E402
+        importlib.reload(generate_pages)
+        dup, keep = next(iter(merges.items()))
+        generate_pages.write_sitemap([(dup, ''), (keep, '')])
+        xml = (Path(tmp) / 'sitemap.xml').read_text(encoding='utf-8')
+    finally:
+        os.chdir(cwd)
+        os.environ.pop('SITEMAP_PATH', None)
+    check(f'/articles/{dup}.html<' not in xml, 'the sitemap never lists a merged (redirecting) copy')
+    check(f'/articles/{keep}.html<' in xml, 'the survivor stays in the sitemap')
+
 print()
 if FAILURES:
     print(f'{len(FAILURES)} FAILED')

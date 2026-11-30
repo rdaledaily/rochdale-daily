@@ -192,7 +192,22 @@ def apply(root: Path) -> int:
             have.add(dup)
     blocklist['slugs'] = slugs
     (root / BLOCKLIST).write_text(json.dumps(blocklist, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'merge_duplicates: {len(merges)} merges, {written} new redirects.')
+    # Take the copies out of the sitemaps in the same commit as their 301s, so
+    # no deploy ever lists a redirecting URL (until 30 Nov 2026 the sitemap
+    # only lost them at the next full rebuild).
+    dropped = 0
+    for name in ('sitemap.xml', 'news-sitemap.xml', 'image-sitemap.xml'):
+        path = root / name
+        if not path.exists():
+            continue
+        xml = path.read_text(encoding='utf-8')
+        kept = xml
+        for dup in merges:
+            kept, n = re.subn(r'\s*<url>(?:(?!</url>).)*?/articles/' + re.escape(dup) + r'(?:\.html)?</loc>.*?</url>', '', kept, flags=re.S)
+            dropped += n
+        if kept != xml:
+            path.write_text(kept, encoding='utf-8')
+    print(f'merge_duplicates: {len(merges)} merges, {written} new redirects, {dropped} sitemap entries removed.')
     return 0
 
 
@@ -215,6 +230,10 @@ def check(root: Path) -> list[str]:
             problems.append(f'{dup}: survivor {keep} is blocklisted')
         if dup not in blocked:
             problems.append(f'{dup}: not blocklisted, so the copy would stay live')
+        for name in ('sitemap.xml', 'news-sitemap.xml', 'image-sitemap.xml'):
+            path = root / name
+            if path.exists() and re.search(r'/articles/' + re.escape(dup) + r'(?:\.html)?</loc>', path.read_text(encoding='utf-8')):
+                problems.append(f'{dup}: still listed in {name} although it redirects')
         for source in (f'/articles/{dup}', f'/articles/{dup}.html'):
             if rules.get(source) != f'/articles/{keep}':
                 problems.append(f'{source}: should 301 to /articles/{keep}, has {rules.get(source)}')
