@@ -562,13 +562,41 @@ def inject_manual_articles(
     manual_ids = {record["id"] for record in manual}
     manual_slugs = {record["slug"] for record in manual}
     manual_urls = {record["source_url"] for record in manual if record.get("source_url")}
-    kept = [
-        article
-        for article in merged
-        if str(article.get("id") or "") not in manual_ids
-        and str(article.get("slug") or "") not in manual_slugs
-        and str(article.get("source_url") or "") not in manual_urls
-    ]
+    kept = []
+    absorbed: dict[str, list[str]] = {}
+    for article in merged:
+        if (str(article.get("id") or "") not in manual_ids
+                and str(article.get("slug") or "") not in manual_slugs
+                and str(article.get("source_url") or "") not in manual_urls):
+            kept.append(article)
+            continue
+        # The pipeline may have merged a newer report of the same story (a
+        # later outlet's write-up of the sentencing, say) into the record the
+        # editor's version now replaces. Record those sources on the editor's
+        # article, unrendered, so the rewrite ledger sees the story as covered.
+        # Without this, on 29 Nov 2026 a Rochdale Times report of Kyle Howard's
+        # sentencing was rewritten six times in three hours, vanished each
+        # time and was finally marked "missing from feed".
+        owner = next(
+            (r["slug"] for r in manual
+             if r["id"] == str(article.get("id") or "")
+             or r["slug"] == str(article.get("slug") or "")
+             or (r.get("source_url") and r["source_url"] == str(article.get("source_url") or ""))),
+            "",
+        )
+        for url in [article.get("source_url"), *(article.get("source_urls") or []),
+                    *(article.get("absorbed_source_urls") or [])]:
+            if url and owner:
+                absorbed.setdefault(owner, [])
+                if url not in absorbed[owner]:
+                    absorbed[owner].append(str(url))
+    if absorbed:
+        manual = [dict(record) for record in manual]
+        for record in manual:
+            own = {record.get("source_url"), *(record.get("source_urls") or [])}
+            extra = [u for u in absorbed.get(record["slug"], []) if u not in own]
+            if extra:
+                record["absorbed_source_urls"] = extra
     return manual + kept
 
 
