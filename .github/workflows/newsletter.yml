@@ -19,16 +19,22 @@ on:
     types: [completed]
   # Primary start: publish.yml dispatches this after every publish (the
   # workflow_run trigger above does not fire for dispatched publishes).
-  # Backstops: every 20 minutes 08:00-12:59 UTC, which covers 09:00-13:00
-  # London in both GMT and BST (the script gates on the London hour).
-  # Alarm: at 13:10 UTC the run fails if today's campaign does not exist.
+  # Backstop and on-time alarm: scrape-fast.yml, which runs every ~20 minutes,
+  # starts this when send_newsletter.py --due send / --due alarm says so.
+  # GitHub fired the old 08:00-12:59 UTC backstop crons hours late (~17:00 and
+  # ~21:00), so they never ran inside the window and were removed.
+  # Last-resort alarm if the fast lane itself is down: this cron (late, but it
+  # still checks the right day).
   schedule:
-    - cron: "5,25,45 8-12 * * *"
     - cron: "10 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Check everything, send nothing"
+        required: false
+        default: "false"
+      alarm:
+        description: "Check that today's newsletter went out; fail if it did not"
         required: false
         default: "false"
 
@@ -58,7 +64,7 @@ jobs:
           NEWSLETTER_SENDER_NAME: ${{ vars.NEWSLETTER_SENDER_NAME }}
           NEWSLETTER_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           # Scheduled runs after the window are the missed-day alarm.
-          NEWSLETTER_ALARM: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+          NEWSLETTER_ALARM: ${{ (github.event_name == 'schedule' || github.event.inputs.alarm == 'true') && 'true' || 'false' }}
         # The result is also written as an annotation, which can be read
         # without access to the job log.
         run: |

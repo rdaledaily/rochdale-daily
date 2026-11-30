@@ -201,6 +201,23 @@ jobs:
             bash scraper/gh_dispatch.sh daily-briefing.yml --ref main
             echo "dispatched the Morning Briefing"
           fi
+      - name: Start the newsletter when it is due
+        # Same clock as the briefing above: GitHub starts newsletter.yml's own
+        # schedule hours late, so this lane starts it. From 09:00 London, once
+        # today's Morning Briefing is published, every run starts the sender,
+        # which sends once and then reports "already created". In the first
+        # half hour after 13:00 it starts the missed-day alarm instead.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 scraper/send_newsletter.py --due send; then
+            bash scraper/gh_dispatch.sh newsletter.yml --ref main
+            echo "started the newsletter sender"
+          elif python3 scraper/send_newsletter.py --due alarm; then
+            bash scraper/gh_dispatch.sh newsletter.yml --ref main -f alarm=true
+            echo "started the newsletter missed-day check"
+          fi
       # The independent Facebook loop covers 10-minute checks. The newsroom
       # lane provides a second recovery path if GitHub cancels/loses its chain
       # and scheduled events are delayed. An active publisher is never replaced.
