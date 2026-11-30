@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:01:43.839514Z",
+  "updated_at": "2026-11-30T10:21:39.606695Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 199,
+  "count": 195,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -150,23 +150,6 @@
       "text_fingerprint": "ddeba6da9b394c85",
       "recovery_attempts": 2,
       "evidence_recovery_policy": 1
-    },
-    "https://cwibc.co.id/en/northampton-defeat-rochdale-sixfields": {
-      "first_attempt_at": "2026-11-22T08:08:56.501974Z",
-      "attempts": 6,
-      "urls": [
-        "https://cwibc.co.id/en/northampton-defeat-rochdale-sixfields",
-        "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuYzM2VG10UExBZnFUVV9KeVdrZm50ZmhfbGVfU3E0RjNtZlFmejVqX281LXVVMmpLOHNKWHpHLUtvOVYxSVZwZkxGTUNkREFDMld1SVpmYjliaEkzQWNoWmdnVnZud2U2MnA4?oc=5"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T09:49:54.482932Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Northampton Beat Rochdale 3-2 After Second Half Comeback - cwibc.co.id",
-      "source_name": "Id",
-      "category": "business",
-      "text_fingerprint": "f79623000cbc7e92"
     },
     "https://cwibc.co.id/en/rochdale-sack-ian-watson": {
       "first_attempt_at": "2026-11-23T23:17:01.476688Z",
@@ -1283,12 +1266,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T10:09:10.086272Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 29/11/2026 at 9:52am Live Failsworth Tram Stop - Lifts out of service Duration Sun 29 Nov, 9:52am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "8bb4aa8ffea4872f"
+      "text_fingerprint": "8bb4aa8ffea4872f",
+      "recovery_attempts": 1
     },
     "https://the72.co.uk/2026/11/22/rochdale-managers-to-target-ian-watson-sacking": {
       "first_attempt_at": "2026-11-23T02:22:39.531114Z",
@@ -1457,22 +1441,6 @@
       "source_name": "BBC Manchester",
       "category": "sport",
       "text_fingerprint": "54aa2cfcfce90f0b"
-    },
-    "https://www.bbc.com/news/videos/cq8e075r79nwo": {
-      "first_attempt_at": "2026-11-20T22:07:44.908106Z",
-      "attempts": 101,
-      "urls": [
-        "https://www.bbc.com/news/videos/cq8e075r79nwo"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T09:50:19.554526Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Mayor 'disappointed' with plans to demolish Rochdale tower blocks - BBC",
-      "source_name": "BBC",
-      "category": "business",
-      "text_fingerprint": "030ddf68c33a9fcb"
     },
     "https://www.beinsports.com/en-nz/football/league-two/cheltenham-town-vs-rochdale-2026-12-01": {
       "first_attempt_at": "2026-11-29T21:55:34.549169Z",
@@ -2366,22 +2334,6 @@
       "category": "news",
       "text_fingerprint": "eb6343bdebb215fe",
       "recovery_attempts": 1
-    },
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/victim-of-rochdale-grooming-gang-34946810": {
-      "first_attempt_at": "2026-11-21T10:35:15.702667Z",
-      "attempts": 64,
-      "urls": [
-        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/victim-of-rochdale-grooming-gang-34946810"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T09:49:53.624908Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Rochdale grooming gang leader victim fears he's living near her",
-      "source_name": "Manchester Evening News",
-      "category": "crime",
-      "text_fingerprint": "15e0a124962b464f"
     },
     "https://www.manchestereveningnews.co.uk/news/two-iconic-landmarks-set-go-34944664": {
       "first_attempt_at": "2026-11-23T11:06:31.318227Z",
@@ -3497,22 +3449,6 @@
       "source_name": "Sky Sports",
       "category": "sport",
       "text_fingerprint": "c65d555580dd022b"
-    },
-    "https://www.skysports.com/football/video/13614993/northampton-3-2-rochdale-league-two-highlights": {
-      "first_attempt_at": "2026-11-21T21:43:39.149419Z",
-      "attempts": 35,
-      "urls": [
-        "https://www.skysports.com/football/video/13614993/northampton-3-2-rochdale-league-two-highlights"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T09:49:55.033802Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Northampton 3-2 Rochdale - League Two highlights - Sky Sports",
-      "source_name": "Sky Sports",
-      "category": "sport",
-      "text_fingerprint": "624e440b163ab2d0"
     },
     "https://www.thegazette.co.uk/notice/5257653": {
       "first_attempt_at": "2026-11-24T05:31:02.339940Z",
