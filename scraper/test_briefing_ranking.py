@@ -64,8 +64,12 @@ class BriefingRankingTests(unittest.TestCase):
         self.assertIn("since yesterday morning", self.html)
 
     def test_big_story_leads_small_late_items(self):
+        # Since 30 Nov 2026 community, crime, traffic incidents and incidents
+        # share the maximum score, so the two community stories come first
+        # (newer first). Among the rest, the big topic still beats a small
+        # late item.
         order = [self.html.index(slug) for slug in
-                 ("remembrance-parades", "remembrance-mp", "remembrance-castleton", "breakfast-club", "salons")]
+                 ("breakfast-club", "remembrance-castleton", "remembrance-parades", "remembrance-mp", "salons")]
         self.assertEqual(order, sorted(order))
 
     def test_ordinary_closures_are_not_traffic(self):
