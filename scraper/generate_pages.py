@@ -1625,7 +1625,17 @@ def write_sitemap(slugs_with_dates: list[tuple[str, str]]) -> None:
     # Useful township and ward search landing pages were previously omitted.
     for hub_url in locally_indexable_hub_urls():
         entries.append(f'  <url><loc>{esc(hub_url)}</loc><changefreq>daily</changefreq></url>')
+    # A URL that 301s must never be listed (Ahrefs "3XX redirect in sitemap",
+    # 30 Nov 2026: two merged duplicates were still listed after their 301s
+    # went live). _redirects is the single record of retired article URLs.
+    try:
+        from retired_urls import _rule_sources
+        redirected = _rule_sources(Path('_redirects'))
+    except Exception:  # noqa: BLE001 - never block the sitemap
+        redirected = set()
     for slug, lastmod in slugs_with_dates:
+        if f'/articles/{slug}' in redirected or f'/articles/{slug}.html' in redirected:
+            continue
         loc = f'<loc>{esc(SITE_BASE_URL)}/articles/{esc(slug)}.html</loc>'
         if lastmod:
             entries.append(f'  <url>{loc}<lastmod>{esc(lastmod)}</lastmod><changefreq>daily</changefreq></url>')
