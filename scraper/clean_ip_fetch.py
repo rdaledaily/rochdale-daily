@@ -5,10 +5,12 @@ Actions' IPs with HTTP 403 for every page, robots.txt included (measured
 4 Nov 2026). workers/rd-relay/worker.js fetches the same public pages from
 Cloudflare, identified as Rochdale Daily, and enforces each site's robots.txt.
 
-Configuration lives in scraper/feed_proxy.json (in the repo, so no workflow
-or secret changes):
-    {"base_url": "https://rd-relay.<account>.workers.dev", "hosts": [...]}
-With base_url empty the relay is off and nothing changes.
+Configuration: the host list lives in scraper/feed_proxy.json. The relay
+address comes from the RD_RELAY_BASE_URL Actions secret, because the repo is
+public and a workers.dev address carries the Cloudflare account name, which
+must not be published (the editor works anonymously). A base_url in the JSON
+is still honoured if no secret is set. With neither set the relay is off and
+nothing changes.
 
 No fallback: if the relay is off or a site refuses it, the feed reports a
 shortfall in scraper_status.json; nothing else stands in for it. The MEN is
@@ -17,6 +19,7 @@ deliberately not on the list (it challenges bots on purpose).
 from __future__ import annotations
 
 import json
+import os
 import threading
 from collections import Counter
 from pathlib import Path
@@ -35,7 +38,7 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return {'base_url': '', 'hosts': []}
-    base = str(data.get('base_url') or '').strip().rstrip('/')
+    base = str(os.environ.get('RD_RELAY_BASE_URL') or data.get('base_url') or '').strip().rstrip('/')
     if base and not base.startswith('https://'):
         base = ''
     hosts = sorted({str(h).strip().lower() for h in data.get('hosts') or [] if str(h).strip()})

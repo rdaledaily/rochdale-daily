@@ -1,0 +1,65 @@
+"""Duplicate-page merges: every copy 301s to its survivor and stays dead.
+
+Editor, 29 Nov 2026: merge the near-identical page groups with deletions so
+one page can rank, and fold the two scraped cannabis copies into the
+GMP-sourced editorial story.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import merge_duplicates as md  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+FAILURES: list[str] = []
+
+
+def check(ok: bool, label: str) -> None:
+    print(('PASS ' if ok else 'FAIL ') + label)
+    if not ok:
+        FAILURES.append(label)
+
+
+problems = md.check(ROOT)
+for problem in problems[:20]:
+    print('  ', problem)
+check(not problems, 'every merged copy is blocklisted and 301s to a live survivor')
+
+merges = json.loads((ROOT / 'story_merges.json').read_text(encoding='utf-8'))['merges']
+cannabis = 'middleton-heywood-old-road-cannabis-shipment-six-arrested'
+for dup in ('six-arrested-in-middleton-over-6-million-cannabis-importation-scheme',
+            'six-arrested-in-5-9-million-cannabis-smuggling-operation'):
+    check(merges.get(dup) == cannabis, f'{dup} merges into the editorial cannabis story')
+check(merges.get('a-consert-of-remembrance-with-littleborough-brass-bands-association')
+      == 'a-concert-of-remembrance-with-littleborough-brass-bands-association',
+      'the misspelt copy merges into the correctly spelt page, not the other way round')
+check(not set(merges) & md.manual_slugs(ROOT), 'no editorial page is merged away')
+
+rules = sum(1 for line in (ROOT / '_redirects').read_text(encoding='utf-8').splitlines()
+            if line.strip() and not line.startswith('#'))
+check(rules < 1900, f'_redirects stays under the Cloudflare Pages limit of 2,000 ({rules})')
+
+
+def page(slug: str, title: str, day: int) -> dict:
+    return {'slug': slug, 'title': title, 'words': 100, 'tokens': md._tokens(title),
+            'when': datetime(2026, 9, day, tzinfo=timezone.utc)}
+
+
+a = page('a', 'Rochdale AFC Signs Goalkeeper Nils Ramming on Loan', 1)
+b = page('b', 'Rochdale AFC Signs Goalkeeper Nils Ramming On Loan Deal', 2)
+check(md.same_story(a, b, len(a['tokens'] & b['tokens'])), 'a re-scraped copy two days later is the same story')
+c = page('c', 'Rochdale AFC Signs Goalkeeper Nils Ramming on Loan', 30)
+check(not md.same_story(a, c, len(a['tokens'] & c['tokens'])), 'beyond 14 days it is treated as a new story')
+d = page('d', 'Rochdale AFC Secures 2-0 Victory Against Oldham Athletic', 1)
+e = page('e', 'Rochdale AFC Secures 3-1 Victory Against Oldham Athletic', 3)
+check(not md.same_story(d, e, len(d['tokens'] & e['tokens'])), 'different scores are never merged')
+
+print()
+if FAILURES:
+    print(f'{len(FAILURES)} FAILED')
+    sys.exit(1)
+print('all merge checks passed')

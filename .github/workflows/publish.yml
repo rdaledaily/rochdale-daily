@@ -71,6 +71,8 @@ jobs:
     # story it published was left half-updated until the next run.
     timeout-minutes: 40
     env:
+      # rd-relay address; a secret so the account name stays out of this public repo.
+      RD_RELAY_BASE_URL: ${{ secrets.RD_RELAY_BASE_URL }}
       CSS_SOURCE_PATH: assets/css/article-inline.css
       FRONTPAGE_FRESH_HOURS: "36"
       FRONTPAGE_MIN_ARTICLES: "12"

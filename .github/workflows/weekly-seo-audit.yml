@@ -34,13 +34,18 @@ jobs:
         run: PYTHONPATH=scraper python scraper/test_weekly_seo_audit.py
       - name: Analyse search landing pages, article metadata and image integrity
         run: python scraper/weekly_seo_audit.py
+      - name: Find new near-identical page groups
+        # Report only: merges are applied with --apply after the editor agrees.
+        run: |
+          python scraper/merge_duplicates.py --detect
+          python -c "import json;d=json.load(open('reports/duplicate_clusters.json'));m=json.load(open('story_merges.json'))['merges'];n=[k for k in d['proposed_merges'] if k not in m];print(f'New duplicate copies not yet merged: {len(n)}')" >> "$GITHUB_STEP_SUMMARY"
       - name: Display results
         run: cat reports/seo-weekly-latest.md >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve report for the weekly newsroom cycle
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/seo-weekly-latest.json reports/seo-weekly-latest.md
+          git add reports/seo-weekly-latest.json reports/seo-weekly-latest.md reports/duplicate_clusters.json
           if git diff --cached --quiet; then
             echo "SEO report unchanged."
             exit 0

@@ -3,6 +3,7 @@
 Run: PYTHONPATH=scraper python scraper/test_clean_ip_fetch.py
 """
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -69,8 +70,19 @@ with tempfile.TemporaryDirectory() as tmp:
     check(sent[-1].startswith('https://www.gmp.police.uk.evil.example/'), 'look-alike hosts are not relayed')
     check(any('HTTP 200' in key for key in cif.status(on)['responses']), 'relayed responses are counted for the run status')
 
+    # 30 Nov 2026: the address comes from the RD_RELAY_BASE_URL secret so the
+    # Cloudflare account name never appears in the public repo.
+    cfg_path.write_text(json.dumps({'base_url': '', 'hosts': ['www.gmp.police.uk']}))
+    os.environ['RD_RELAY_BASE_URL'] = 'https://rd-relay.secret.workers.dev/'
+    check(cif.load_config(cfg_path)['base_url'] == 'https://rd-relay.secret.workers.dev', 'the secret switches the relay on')
+    os.environ['RD_RELAY_BASE_URL'] = 'http://insecure.example'
+    check(cif.load_config(cfg_path)['base_url'] == '', 'a non-https secret is ignored')
+    del os.environ['RD_RELAY_BASE_URL']
+
+raw_repo_cfg = json.loads((Path(__file__).resolve().parent / 'feed_proxy.json').read_text())
+check(not raw_repo_cfg.get('base_url'), 'no relay address is committed to the public repo (use the RD_RELAY_BASE_URL secret)')
 repo_cfg = cif.load_config()
-check(repo_cfg['base_url'] == '' or repo_cfg['base_url'].startswith('https://'), 'the repo config is off or https')
+check('www.rochdaletimes.co.uk' in repo_cfg['hosts'], 'the Rochdale Times feed is on the relay list')
 # Editor, 17 Nov 2026: the MEN's borough feeds go through the relay.
 check('www.manchestereveningnews.co.uk' in repo_cfg['hosts'], 'the MEN is on the relay list')
 
