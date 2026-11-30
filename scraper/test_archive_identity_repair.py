@@ -121,3 +121,17 @@ def test_reworded_duplicate_keeps_its_canonical():
     R.repair(tmp / "articles", tmp / "_redirects", set())
     assert canonical(tmp, "shisha-lounge-closed-over-carbon-monoxide").endswith(
         "/shisha-lounge-closed-after-carbon-monoxide.html")
+
+
+def test_one_shared_word_is_not_the_same_story():
+    # Ahrefs, 30 Nov 2026: these two named each other canonical over "hall".
+    tmp = setup([
+        ("is-rochdale-town-hall-haunted", "Is Rochdale Town Hall haunted?",
+         "rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony"),
+        ("rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony",
+         "Rochdale Business Awards 2026 winners announced at Town Hall ceremony", "is-rochdale-town-hall-haunted"),
+    ], REDIRECTS)
+    R.repair(tmp / "articles", tmp / "_redirects", set())
+    assert canonical(tmp, "is-rochdale-town-hall-haunted").endswith("/is-rochdale-town-hall-haunted.html")
+    assert canonical(tmp, "rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony").endswith(
+        "/rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony.html")

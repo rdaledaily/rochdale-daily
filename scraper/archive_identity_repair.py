@@ -116,7 +116,14 @@ def _signature(page: str) -> dict[str, set[str]]:
 def _overlap(left: set[str], right: set[str], threshold: float) -> bool:
     if not left or not right:
         return True
-    return len(left & right) / min(len(left), len(right)) >= threshold
+    shared = len(left & right)
+    # One shared word is not a match when both sides have two or more:
+    # "Is Rochdale Town Hall haunted?" and the Business Awards "at Town Hall
+    # ceremony" shared only "hall" and named each other canonical (Ahrefs,
+    # 30 Nov 2026).
+    if shared < min(2, len(left), len(right)):
+        return False
+    return shared / min(len(left), len(right)) >= threshold
 
 
 def _same_story(left, right) -> bool:
@@ -197,6 +204,13 @@ def repair(articles_dir: Path, redirects_path: Path, live_slugs: Iterable[str]) 
             new = home if home in pages and home != slug and _same_story(headline(slug), headline(home)) else slug
         elif not _same_story(headline(slug), headline(target)):
             new = slug
+        else:
+            # Two pages naming each other canonical tell Google nothing; each
+            # keeps its own URL (Ahrefs "non-canonical page specified as
+            # canonical", 30 Nov 2026).
+            other = _CANONICAL.search(pages[target].read_text(encoding="utf-8"))
+            if other and _slug_of(other.group(1)) == slug:
+                new = slug
         if not new:
             continue
         url = f"{SITE}/articles/{new}.html"
