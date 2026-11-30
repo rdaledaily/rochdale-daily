@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T19:54:20.946483Z",
+  "updated_at": "2026-11-30T20:27:35.628453Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 208,
+  "count": 207,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -2514,12 +2514,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-30T19:54:20.946165Z",
-      "outcome": "rejected",
-      "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
+      "last_attempt_at": "2026-11-30T20:27:35.628077Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Why tech industries across the globe 'all have eyes' on Bury and Rochdale",
       "source_name": "Manchester Evening News",
-      "category": "transport",
+      "category": "news",
       "text_fingerprint": "98b8fc4ead9da73d"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/theyd-been-friends-high-school-34965160": {
@@ -3122,23 +3122,6 @@
       "text_fingerprint": "8e549f31603bad82",
       "recovery_attempts": 2,
       "evidence_recovery_policy": 1
-    },
-    "https://www.rochdaletimes.co.uk/daggers-swords-machetes-and-starting-pistol-surrendered-in-knife-amnesty": {
-      "first_attempt_at": "2026-11-21T11:07:11.654563Z",
-      "attempts": 91,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVjlsd1J6WWQxS1NBejdIdjNOeXpTQm91aG41YWYxOFp0YnBWdzJJcmVfNnlzODBDT1NRS2wtZlBQMC1PRjBxdHFmdHRDZHpZbHpCMDFxb2JBTW9VeDlZRkxZMWFGOUxNYVhaRXI0WXU5ODhaVHdrR3pILWFwRUd1MjVlZDZLZTRBNlNYeHlTOFoxZTRqMjV5cTNRZmZ5cUI0bG1XV0hQU0w?oc=5",
-        "https://www.rochdaletimes.co.uk/daggers-swords-machetes-and-starting-pistol-surrendered-in-knife-amnesty"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T20:14:05.134817Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError: 429 credit_balance_exhausted)",
-      "title": "Daggers, swords, machetes and starting pistol surrendered in knife amnesty - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "news",
-      "text_fingerprint": "95d3f033c21b99bc"
     },
     "https://www.rochdaletimes.co.uk/decision-on-plan-to-split-historic-house-in-two": {
       "first_attempt_at": "2026-11-27T10:33:55.838689Z",
