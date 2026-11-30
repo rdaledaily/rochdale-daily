@@ -171,9 +171,33 @@ def test_ack_deletes_only_collected_keys(tmp_path, monkeypatch):
     monkeypatch.setattr(email_intake, "api", fake_api)
     email_intake.collect(tmp_path)
     assert deleted == [], "nothing deleted before the commit is pushed"
-    email_intake.acknowledge(tmp_path)
+    monkeypatch.setattr(email_intake, "on_main", lambda root, folder: True)
+    assert email_intake.acknowledge(tmp_path) == 0
     assert deleted == [key]
     assert not (tmp_path / email_intake.ACK_FILE).exists()
+
+
+def test_ack_keeps_raw_copy_when_message_not_on_main(tmp_path, monkeypatch, capsys):
+    # 30 Nov 2026: a parsed email was never committed but still deleted from KV.
+    raw = press_release(jpeg())
+    key = "inbox:raw:20261102T111700Z-00000000-0000-0000-0000-000000000003"
+    deleted = []
+
+    def fake_api(method, k=None):
+        if method == "DELETE":
+            deleted.append(k)
+            return b"{}"
+        if k is None:
+            return json.dumps({"keys": [{"name": key}]}).encode()
+        return raw
+
+    monkeypatch.setenv("EVENTS_ADMIN_TOKEN", "t")
+    monkeypatch.setattr(email_intake, "api", fake_api)
+    email_intake.collect(tmp_path)
+    monkeypatch.setattr(email_intake, "on_main", lambda root, folder: False)
+    assert email_intake.acknowledge(tmp_path) == 1
+    assert deleted == []
+    assert "kept in KV" in capsys.readouterr().out
 
 
 def test_missing_token_fails_the_run(tmp_path, monkeypatch, capsys):
