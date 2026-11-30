@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T04:29:35.956134Z",
+  "updated_at": "2026-11-30T04:48:06.528219Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 199,
+  "count": 198,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -267,12 +267,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T11:19:27.358736Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "This is 16-year-old Michael and he is missing. He was last seen on Dale Road in Middleton at around 3pm yesterday, Thursday, November 26. Gr",
       "source_name": "Facebook",
       "category": "crime",
-      "text_fingerprint": "a1755d8e946e6e13"
+      "text_fingerprint": "a1755d8e946e6e13",
+      "recovery_attempts": 1
     },
     "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNZmJFUWpteWdRcUZDbW1Gc2E5MUlFZ0l2aWZ0NzdHdWszNFM0czJrRFdLTWUxeEZmRnN5bWptNHEzZnNFb29XWG53VDBzZFg4Z1dpQjVRbkRYcEV1NjQzTnpuS3hxVlpXSFR1aG42S1d5aXJYT2lVSy1zOHRpalJ6VDJFVU1WMXluMHFNSkZWWU1BM2NCdWlMVjJMUHFNcDNTM2V5RGRQLXhpVzNuelpTTFpCTWd3SkFEanZQWEdHWnYwOWxLOEN3VTBQdEZEaWt6UjFONDJOallrb0tJOTBWX2t1UF8xQQ?oc=5": {
       "first_attempt_at": "2026-11-27T11:44:16.857616Z",
@@ -2339,12 +2340,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-28T01:11:21.033973Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Urgent appeal issued over missing 16 year-old from Rochdale",
       "source_name": "Manchester Evening News",
       "category": "news",
-      "text_fingerprint": "eb6343bdebb215fe"
+      "text_fingerprint": "eb6343bdebb215fe",
+      "recovery_attempts": 1
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/victim-of-rochdale-grooming-gang-34946810": {
       "first_attempt_at": "2026-11-21T10:35:15.702667Z",
@@ -3378,25 +3380,6 @@
       "source_name": "Roch Valley Radio Local News",
       "category": "education",
       "text_fingerprint": "77fa5a96ff8550e8"
-    },
-    "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1456/springhill-hospice-wins-three-awards-including-best-hospice-garden-in-the-north-west": {
-      "first_attempt_at": "2026-11-20T13:04:00.678709Z",
-      "attempts": 84,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/springhill-hospice-three-garden-awards-north-west-2026",
-        "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1456/springhill-hospice-wins-three-awards-including-best-hospice-garden-in-the-north-west"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T04:34:10.957340Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Springhill Hospice wins three awards including best hospice garden in the North West",
-      "source_name": "Roch Valley Radio Local News",
-      "category": "environment",
-      "text_fingerprint": "c9af2345303fcc41",
-      "recovery_attempts": 0,
-      "evidence_recovery_policy": 1
     },
     "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1471/more-than-1-000-referred-to-their-gp-after-free-health-checks-in-rochdale-borough": {
       "first_attempt_at": "2026-11-27T11:44:16.857155Z",
