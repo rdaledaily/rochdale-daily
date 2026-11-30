@@ -297,6 +297,12 @@ def main() -> int:
         key=lambda r: parse_dt(r.get("first_published_at") or r.get("published_at")),
         reverse=True,
     )
+    # Same order as the live front page (editor lead, crime block, pins), so
+    # crawlers that do not run JavaScript see what readers see (30 Nov 2026).
+    from frontpage_order import live_order, rank_map
+    rank = rank_map(live_order(ROOT))
+    if rank:
+        candidates.sort(key=lambda r: rank.get(clean(r.get("slug")), len(rank)))
     chosen = []
     seen = set()
     for row in candidates:
