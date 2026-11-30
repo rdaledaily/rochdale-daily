@@ -60,7 +60,10 @@ jobs:
         run: |
           git config user.name "Rochdale Daily Newsdesk"
           git config user.email "news@rochdaledaily.co.uk"
-          git add inbox assets/img/cards/email-* 2>/dev/null || true
+          # One `git add` per path: a single unmatched pathspec (no email photo)
+          # makes git add nothing at all, which lost an email on 30 Nov 2026.
+          if [ -d inbox ]; then git add -A -- inbox; fi
+          for f in assets/img/cards/email-*; do [ -e "$f" ] && git add -- "$f"; done
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0
