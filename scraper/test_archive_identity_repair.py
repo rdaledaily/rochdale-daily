@@ -31,7 +31,8 @@ def setup(pages, redirects):
 
 def canonical(tmp, slug):
     text = (tmp / "articles" / f"{slug}.html").read_text(encoding="utf-8")
-    return R._CANONICAL.search(text).group(1)
+    # Fixture pages are written with .html canonicals; repaired ones are tidy.
+    return R._CANONICAL.search(text).group(1).removesuffix(".html")
 
 
 REDIRECTS = """/rochdale / 301
@@ -52,7 +53,11 @@ def test_retired_pages_removed_but_live_pages_kept():
     stats = R.repair(tmp / "articles", tmp / "_redirects", {"still-live-story"})
     assert not (tmp / "articles" / "old-bamford-mixup.html").exists()
     assert (tmp / "articles" / "still-live-story.html").exists()
-    assert stats["retired_pages_removed"] == 1 and stats["retired_but_live_kept"] == 1
+    assert stats["retired_pages_removed"] == 1 and stats["retired_but_live_released"] == 1
+    # The live story's rule is gone from _redirects; the retired one stays.
+    rules = (tmp / "_redirects").read_text(encoding="utf-8")
+    assert "/articles/still-live-story " not in rules
+    assert "/articles/old-bamford-mixup /news/crime 301" in rules
 
 
 def test_canonical_to_removed_page_follows_redirect_when_same_story():
@@ -62,7 +67,7 @@ def test_canonical_to_removed_page_follows_redirect_when_same_story():
         ("dale-first-league-win-shrewsbury", "Dale first league win: 3-0 over Shrewsbury", "shrewsbury-win-duplicate"),
     ], REDIRECTS)
     R.repair(tmp / "articles", tmp / "_redirects", set())
-    assert canonical(tmp, "dale-first-league-win-shrewsbury").endswith("/rochdale-beat-shrewsbury-3-0.html")
+    assert canonical(tmp, "dale-first-league-win-shrewsbury").endswith("/rochdale-beat-shrewsbury-3-0")
 
 
 def test_canonical_to_unrelated_story_points_to_self():
@@ -72,9 +77,10 @@ def test_canonical_to_unrelated_story_points_to_self():
     ], REDIRECTS)
     R.repair(tmp / "articles", tmp / "_redirects", set())
     slug = "rochdale-secures-first-league-win-over-shrewsbury"
-    assert canonical(tmp, slug).endswith(f"/{slug}.html")
+    # Tidy address: /articles/x.html is a 308 on Pages, so never the canonical.
+    assert canonical(tmp, slug).endswith(f"/{slug}")
     text = (tmp / "articles" / f"{slug}.html").read_text(encoding="utf-8")
-    assert f'og:url" content="https://rochdaledaily.co.uk/articles/{slug}.html"' in text
+    assert f'og:url" content="https://rochdaledaily.co.uk/articles/{slug}"' in text
 
 
 def test_genuine_duplicate_canonical_untouched_and_idempotent():
@@ -84,7 +90,7 @@ def test_genuine_duplicate_canonical_untouched_and_idempotent():
     ], REDIRECTS)
     first = R.repair(tmp / "articles", tmp / "_redirects", set())
     second = R.repair(tmp / "articles", tmp / "_redirects", set())
-    assert canonical(tmp, "tram-disruption-oldham-rochdale").endswith("/trams-suspended-oldham-rochdale.html")
+    assert canonical(tmp, "tram-disruption-oldham-rochdale").endswith("/trams-suspended-oldham-rochdale")
     assert first["canonicals_to_self"] == second["canonicals_to_self"] == 0
 
 
@@ -100,7 +106,7 @@ def test_generic_fixture_headlines_are_not_the_same_story():
         ("york-city-to-face-rochdale", "York City to Face Rochdale in Upcoming Match", None),
     ], REDIRECTS)
     R.repair(tmp / "articles", tmp / "_redirects", set())
-    assert canonical(tmp, "al-rayyan-to-face-rochdale").endswith("/al-rayyan-to-face-rochdale.html")
+    assert canonical(tmp, "al-rayyan-to-face-rochdale").endswith("/al-rayyan-to-face-rochdale")
 
 
 def test_conflicting_scores_are_not_the_same_story():
@@ -109,7 +115,7 @@ def test_conflicting_scores_are_not_the_same_story():
         ("rochdale-beat-oldham-2-0", "Rochdale beat Oldham Athletic 2-0", None),
     ], REDIRECTS)
     R.repair(tmp / "articles", tmp / "_redirects", set())
-    assert canonical(tmp, "accrington-thrash-rochdale-5-0").endswith("/accrington-thrash-rochdale-5-0.html")
+    assert canonical(tmp, "accrington-thrash-rochdale-5-0").endswith("/accrington-thrash-rochdale-5-0")
 
 
 def test_reworded_duplicate_keeps_its_canonical():
@@ -120,7 +126,7 @@ def test_reworded_duplicate_keeps_its_canonical():
     ], REDIRECTS)
     R.repair(tmp / "articles", tmp / "_redirects", set())
     assert canonical(tmp, "shisha-lounge-closed-over-carbon-monoxide").endswith(
-        "/shisha-lounge-closed-after-carbon-monoxide.html")
+        "/shisha-lounge-closed-after-carbon-monoxide")
 
 
 def test_one_shared_word_is_not_the_same_story():
@@ -132,6 +138,6 @@ def test_one_shared_word_is_not_the_same_story():
          "Rochdale Business Awards 2026 winners announced at Town Hall ceremony", "is-rochdale-town-hall-haunted"),
     ], REDIRECTS)
     R.repair(tmp / "articles", tmp / "_redirects", set())
-    assert canonical(tmp, "is-rochdale-town-hall-haunted").endswith("/is-rochdale-town-hall-haunted.html")
+    assert canonical(tmp, "is-rochdale-town-hall-haunted").endswith("/is-rochdale-town-hall-haunted")
     assert canonical(tmp, "rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony").endswith(
-        "/rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony.html")
+        "/rochdale-business-awards-2026-winners-announced-at-town-hall-ceremony")

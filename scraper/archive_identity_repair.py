@@ -164,18 +164,47 @@ def retired_article_redirects(redirects_path: Path) -> dict[str, str]:
     return retired
 
 
+def release_live_slugs(redirects_path: Path, live: set[str]) -> list[str]:
+    """Remove _redirects rules whose source is a live article; return the slugs."""
+    try:
+        lines = redirects_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    except OSError:
+        return []
+    kept, released = [], []
+    for line in lines:
+        parts = line.split()
+        if (len(parts) >= 2 and not line.lstrip().startswith("#")
+                and parts[0].startswith("/articles/") and "*" not in parts[0] and ":" not in parts[0]
+                and _slug_of(parts[0]) in live):
+            if _slug_of(parts[0]) not in released:
+                released.append(_slug_of(parts[0]))
+            continue
+        kept.append(line)
+    if released:
+        redirects_path.write_text("".join(kept), encoding="utf-8")
+    return released
+
+
 def repair(articles_dir: Path, redirects_path: Path, live_slugs: Iterable[str]) -> dict[str, int]:
     live = set(live_slugs)
     retired = retired_article_redirects(redirects_path)
     stats = {"retired_pages_removed": 0, "retired_but_live_kept": 0,
              "canonicals_to_new_home": 0, "canonicals_to_self": 0}
 
+    # A story the paper is publishing now is never redirected away: readers,
+    # the front page and related-story boxes all link to it, and a stale merge
+    # rule sent them to another page (Ahrefs, 30 Nov 2026: "should gatekeepers
+    # decide..." -- 39 internal links into a redirect; "signalling fault" sent
+    # to a tram-stop story). The live story wins and its rule is dropped.
+    released = release_live_slugs(redirects_path, live)
+    stats["retired_but_live_released"] = len(released)
+    for slug in released:
+        print(f"Archive repair: {slug} is live; its _redirects rule was removed.")
+    retired = {slug: dest for slug, dest in retired.items() if slug not in released}
+
     for slug in retired:
         page = articles_dir / f"{slug}.html"
         if slug in live:
-            if page.exists():
-                stats["retired_but_live_kept"] += 1
-                print(f"Archive repair: {slug} is retired in _redirects but still live; page kept.")
             continue
         if page.exists():
             page.unlink()
@@ -213,7 +242,9 @@ def repair(articles_dir: Path, redirects_path: Path, live_slugs: Iterable[str]) 
                 new = slug
         if not new:
             continue
-        url = f"{SITE}/articles/{new}.html"
+        # The tidy address: Pages answers /articles/x.html with a 308 to
+        # /articles/x, so a .html canonical "points to a redirect".
+        url = f"{SITE}/articles/{new}"
         fixed = _CANONICAL.sub(f'<link rel="canonical" href="{url}"', text, count=1)
         if new == slug:
             fixed = _OG_URL.sub(lambda m: m.group(1) + url + m.group(2), fixed, count=1)

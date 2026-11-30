@@ -166,6 +166,21 @@ ARCHIVED_MASTHEAD_ANCHOR = '<header class="masthead">'
 ARCHIVED_SHELL_MARKER = 'data-rd-archived-shell'
 
 
+def legacy_redirect_rule(slug: str, target: str, redirects_path: Path = Path('_redirects')) -> bool:
+    """Add /articles/<slug> (and its .html form) -> /articles/<target> 301; True if added."""
+    try:
+        current = redirects_path.read_text(encoding='utf-8')
+    except OSError:
+        current = ''
+    sources = {line.split()[0] for line in current.splitlines() if line.strip() and not line.lstrip().startswith('#')}
+    wanted = [f'/articles/{slug} /articles/{target} 301', f'/articles/{slug}.html /articles/{target} 301']
+    missing = [rule for rule in wanted if rule.split()[0] not in sources]
+    if not missing:
+        return False
+    redirects_path.write_text(current.rstrip('\n') + '\n' + '\n'.join(missing) + '\n', encoding='utf-8')
+    return True
+
+
 def modernise_archived_masthead(pages_dir: Path, skip: set[str]) -> int:
     """Bring archived pages' mastheads in line with the current template.
 
@@ -187,18 +202,14 @@ def modernise_archived_masthead(pages_dir: Path, skip: set[str]) -> int:
         original = path.read_text(encoding='utf-8')
         redirect_target = LEGACY_CANONICAL_REDIRECTS.get(path.stem)
         if redirect_target:
-            target_url = f"{SITE_BASE_URL}/articles/{redirect_target}.html"
-            redirect_html = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n'
-                '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-                '<meta name="robots" content="noindex,follow">\n'
-                f'<link rel="canonical" href="{target_url}">\n'
-                f'<meta http-equiv="refresh" content="0;url={target_url}">\n'
-                '<title>Redirecting to Rochdale Daily</title>\n</head><body>\n'
-                f'<p>This story has moved. <a href="{target_url}">Read the latest version on Rochdale Daily</a>.</p>\n'
-                '</body></html>\n')
-            if redirect_html != original:
-                path.write_text(redirect_html, encoding='utf-8')
+            # A real 301, not a meta-refresh page: Ahrefs (30 Nov 2026) counted
+            # these stubs as "Meta refresh redirect" + "Noindex page" while 50
+            # internal links still pointed at them. The rule lands in
+            # _redirects and the stub is deleted; seo_link_hygiene then points
+            # every internal link straight at the story.
+            if legacy_redirect_rule(path.stem, redirect_target):
                 updated += 1
+            path.unlink()
             continue
         cleaned = original.replace(ARCHIVED_MASTHEAD_OLD, ARCHIVED_MASTHEAD_NEW)
         cleaned = SEND_US_A_STORY_MARKUP.sub('', cleaned)
@@ -1900,6 +1911,18 @@ def main() -> None:
     except Exception as exc:  # never let a hub page failure block the paper
         print(f"Roadworks page skipped: {type(exc).__name__}: {exc}")
 
+    # Last page pass (30 Nov 2026 Ahrefs audit): every public page's internal
+    # links, canonical and og:url name the final page rather than a redirect;
+    # pages missing Open Graph / X card tags get them; one-line article
+    # descriptions grow from the story's own opening; long hub titles shorten.
+    # Runs after every generator above so it sees the finished site.
+    try:
+        from seo_link_hygiene import sweep as seo_link_hygiene
+        hygiene = seo_link_hygiene(Path('.').resolve())
+        print(f'SEO link hygiene: {hygiene}')
+    except Exception as exc:  # never let the sweep block the paper
+        print(f'SEO link hygiene skipped: {type(exc).__name__}: {exc}')
+
     # Keep the full historical article archive discoverable. The normal XML
     # sitemap is not the Google News sitemap: older stories should remain in
     # Search as long as their pages are live and indexable. Only explicit
@@ -1914,6 +1937,11 @@ def main() -> None:
         except OSError:
             continue
         if re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*noindex', html, re.I):
+            continue
+        # A page whose canonical names another story is a duplicate: listing
+        # it is Ahrefs' "Non-canonical page in sitemap" (13 on 30 Nov 2026).
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+        if canonical and canonical.group(1).rstrip('/').rsplit('/', 1)[-1].removesuffix('.html') != slug:
             continue
         lastmod = archive_page_lastmod(path)
         sitemap_by_slug[slug] = lastmod
