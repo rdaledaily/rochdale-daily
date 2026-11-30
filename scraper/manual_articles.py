@@ -147,7 +147,23 @@ def _content_html(entry: dict[str, Any]) -> str:
         f"<h2>{part[3:].strip()}</h2>" if part.startswith("## ") else f"<p>{part}</p>"
         for part in linked
     ]
-    gallery = _gallery_html(entry.get("gallery"))
+    items = entry.get("gallery") if isinstance(entry.get("gallery"), list) else []
+    # A photo with "after" (the opening words of a paragraph) sits straight
+    # under that paragraph, beside the text it shows (editor, 30 Nov 2026).
+    # No match, or no "after", and it joins the gallery before the source line.
+    unplaced = []
+    for item in items:
+        anchor = _clean(item.get("after")) if isinstance(item, dict) else ""
+        figure = _gallery_html([item]) if anchor else ""
+        index = next(
+            (i for i, part in enumerate(paragraphs) if anchor and part.startswith(html.escape(anchor))),
+            None,
+        )
+        if figure and index is not None:
+            blocks[index] = blocks[index] + figure
+        else:
+            unplaced.append(item)
+    gallery = _gallery_html(unplaced)
     if gallery:
         # Before the closing source line, so the photographs sit with the story.
         at = len(blocks) - 1 if blocks and re.match(r"<p>Sources?:", blocks[-1]) else len(blocks)

@@ -69,6 +69,19 @@ class ManualGallery(unittest.TestCase):
         self.assertLess(out.index("<figure"), out.index("<p>Source:"))
         self.assertEqual(manual_articles._content_html({"body": body}), "<p>First paragraph.</p><p>Source: supplied.</p>")
 
+    def test_photo_with_after_sits_under_that_paragraph(self):
+        import manual_articles
+        body = "First paragraph.\n\nHe lived in a tent.\n\nLast paragraph.\n\nSource: supplied."
+        gallery = [
+            {"src": "assets/img/cards/rochdale_cenotaph.jpg", "caption": "The tent.", "after": "He lived in a tent"},
+            {"src": "assets/img/cards/rochdale_cenotaph.jpg", "caption": "No anchor match.", "after": "Nothing starts like this"},
+        ]
+        out = manual_articles._content_html({"body": body, "gallery": gallery})
+        self.assertIn("<p>He lived in a tent.</p><div class=\"article-gallery\"><figure", out)
+        self.assertLess(out.index("The tent."), out.index("<p>Last paragraph."))
+        self.assertLess(out.index("<p>Last paragraph."), out.index("No anchor match."))
+        self.assertLess(out.index("No anchor match."), out.index("<p>Source:"))
+
 
 if __name__ == '__main__':
     unittest.main()
