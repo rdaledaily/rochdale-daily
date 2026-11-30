@@ -241,6 +241,26 @@ def main() -> int:
     for rel, count in sweep(Path("."), sorted(set(blocklist["slugs"]))).items():
         print(f"Swept {count} listing(s) from {rel}")
 
+    # 7. The same last pass every other publishing lane runs. generate_pages
+    #    writes .html canonicals and sitemap entries; normalise_public_theme
+    #    turns them into the addresses that answer 200 and drops sitemap
+    #    entries that redirect. Without it, the takedown commit on 29 Nov 2026
+    #    (19:45) deployed 67 .html sitemap entries and .html canonicals on the
+    #    guides, my-rochdale, news-alerts and media-pack pages for 33 minutes,
+    #    which Ahrefs reported as "Canonical points to redirect".
+    if not args.skip_regenerate:
+        try:
+            from normalise_public_theme import normalise
+            count, _ = normalise(Path("."))
+            print(f"Final URL and theme pass: {count} file(s) normalised.")
+        except Exception as exc:  # noqa: BLE001 - never block a takedown
+            print(
+                f"::warning title=Takedown final pass::normalise_public_theme "
+                f"failed ({type(exc).__name__}: {exc}); the next publishing "
+                f"lane will clean the addresses.",
+                file=sys.stderr,
+            )
+
     if not removed_records and not deleted_pages:
         print(
             "NOTE: no live records or pages matched. The blocklist entries were "

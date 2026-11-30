@@ -152,6 +152,67 @@ def redirect_sources(root: Path) -> set[str]:
     return sources
 
 
+def redirect_targets(root: Path) -> dict[str, str]:
+    """_redirects as {source path: destination path}, both without .html.
+
+    The first rule for a source wins, as on Cloudflare Pages.
+    """
+    targets: dict[str, str] = {}
+    try:
+        lines = (root / "_redirects").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return targets
+    for line in lines:
+        parts = line.split()
+        if len(parts) >= 2 and not parts[0].startswith("#"):
+            source = parts[0].removesuffix(".html").rstrip("/") or "/"
+            dest = parts[1].split("#", 1)[0]
+            if dest.startswith(SITE):
+                dest = dest[len(SITE):]
+            if not dest.startswith("/"):
+                continue  # external destination: leave the canonical alone
+            targets.setdefault(source, dest.removesuffix(".html").rstrip("/") or "/")
+    return targets
+
+
+_CANONICAL_TAG_RE = re.compile(r'(<link rel="canonical" href=")(https://rochdaledaily\.co\.uk[^"]*)(")')
+_OG_URL_TAG_RE = re.compile(r'(<meta property="og:url" content=")(https://rochdaledaily\.co\.uk[^"]*)(")')
+
+
+def resolve_canonical(text: str, targets: dict[str, str]) -> str:
+    """Point a canonical (and og:url) that names a redirecting address at the
+    page the redirect ends on.
+
+    On 30 Nov 2026 Ahrefs reported nine "Canonical points to redirect" errors.
+    Two were pages that kept naming a duplicate as canonical after
+    merge_duplicates.py turned that duplicate into a 301 back to them, so
+    Google was told the authoritative copy is an address that redirects.
+    Following the chain (at most five hops, loops stop) gives the address
+    that actually answers 200, which for those pages is the page itself.
+    """
+    if not targets:
+        return text
+
+    def resolve(match: re.Match[str]) -> str:
+        url = match.group(2)
+        path = url[len(SITE):].split("#", 1)[0].split("?", 1)[0]
+        key = path.removesuffix(".html").rstrip("/") or "/"
+        seen = set()
+        while key in targets and key not in seen and len(seen) < 5:
+            seen.add(key)
+            key = targets[key]
+        if not seen:
+            return match.group(0)
+        return f"{match.group(1)}{SITE}{key if key != '/' else '/'}{match.group(3)}"
+
+    head, sep, body = text.partition("</head>")
+    if not sep:
+        return text
+    head = _CANONICAL_TAG_RE.sub(resolve, head, count=1)
+    head = _OG_URL_TAG_RE.sub(resolve, head, count=1)
+    return head + sep + body
+
+
 def is_redirected(url: str, sources: set[str]) -> bool:
     if not url.startswith(SITE):
         return False
