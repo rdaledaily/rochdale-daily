@@ -523,3 +523,12 @@ assert not source_is_trusted_local("Roch Valley Radio", "https://rochvalleyradio
 assert not source_is_trusted_local("Roch Valley Radio Local News", "")
 assert source_is_known_gm_publisher("Roch Valley Radio", "https://rochvalleyradio.com/news-features/example")
 assert detect_area("Bolton Council approves a new playground", "rochdale", "Roch Valley Radio", "https://rochvalleyradio.com/news-features/example") == ""
+
+# "Rochdale" namesakes (30 Nov 2026: New York YIMBY's "South Rochdale
+# playground in Jamaica, Queens" published as Rochdale sport).
+assert not is_local("Construction complete on South Rochdale playground in Jamaica, Queens. The reconstruction of South Rochdale Playground in Jamaica, Queens, has been completed.", "New York YIMBY", "https://newyorkyimby.com/2026/11/construction-complete-on-south-rochdale-playground.html")
+assert not is_local("Residents of Rochdale Village in South Jamaica marked the co-op's anniversary.", "QNS", "")
+assert not is_local("Obituary - Leicester/Rochdale, MA. Born in Worcester, Massachusetts.", "Legacy", "")
+assert is_local("Rochdale AFC were beaten at Edgeley Park on Saturday.", "Google News", "")
+assert is_local("A Rochdale man who moved to New York has returned to open a cafe in Heywood.", "MEN", "")
+print("Rochdale namesake tests passed.")
