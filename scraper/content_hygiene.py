@@ -55,7 +55,7 @@ MODEL_ANCHOR = re.compile(
 
 BAD_SENTENCES = re.compile(
     r"(?:^|(?<=[.!?]))\s*(?:"
-    r"as an ai(?: language model)?[^.!?]*[.!?]|"
+    r"as an ai(?: language model)?\b(?!-)[^.!?]*[.!?]|"
     r"here (?:is|are) (?:the|your) (?:article|rewrite|json)[^.!?]*[.!?]|"
     r"the source item is titled[^.!?]*[.!?]|"
     r"the update was published by[^.!?]*[.!?]|"
@@ -71,7 +71,8 @@ BAD_SENTENCES = re.compile(
 
 DETECTORS = [
     re.compile(r"oai_citation|oaicite|contentReference|(?:cite|filecite)|utm_source=chatgpt\.com", re.I),
-    re.compile(r"as an ai(?: language model)?|this automated brief|the source item is titled|readers can use the source link", re.I),
+    # "as an AI-enabled attack" is reporting, not a model disclaimer (30 Nov 2026).
+    re.compile(r"as an ai(?: language model)?\b(?!-)|this automated brief|the source item is titled|readers can use the source link", re.I),
     EMOJI_RE,
     EMOJI_COMPONENT_RE,
 ]

@@ -4,6 +4,13 @@ import content_hygiene as hygiene
 
 
 def main() -> int:
+    # Reporting about AI is not a model disclaimer; the disclaimer still is.
+    news = "The figures come as an AI-enabled attack hit the DWP."
+    assert not hygiene.public_text_findings({"body": news}), "AI-enabled flagged"
+    assert hygiene.clean_json({"body": news})["body"] == news, "AI-enabled sentence removed"
+    assert hygiene.public_text_findings({"body": "As an AI language model, I cannot."})
+    assert hygiene.public_text_findings({"body": "As an AI, I cannot browse."})
+
     payload = {
         "title": "Title \U0001f4f0",
         "body": "Body \U0001f4f0",
