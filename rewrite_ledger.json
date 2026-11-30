@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T16:56:07.738856Z",
+  "updated_at": "2026-11-30T17:37:56.252409Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 208,
+  "count": 207,
   "entries": {
     "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
       "first_attempt_at": "2026-11-24T01:58:30.242935Z",
@@ -1614,7 +1614,7 @@
     },
     "https://www.beinsports.com/en-nz/football/league-two/cheltenham-town-vs-rochdale-2026-12-01": {
       "first_attempt_at": "2026-11-29T21:55:34.549169Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://news.google.com/rss/articles/CBMiYkFVX3lxTE16VG03SmJaZWVLLTRsVTd4WjRaU3RtbjNiNkNKcG9wQ0t1a1RiRDNYSEw5RWNqRnZBMlZVRUJvM05HVVVHYkhLXzgzclFtNm0tTDlrRC1jM3BHSWdzcEFWUzBB?oc=5",
         "https://www.beinsports.com/en-nz/football/league-two/cheltenham-town-vs-rochdale-2026-12-01"
@@ -1623,13 +1623,31 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-30T16:52:57.539181Z",
+      "last_attempt_at": "2026-11-30T17:33:44.765340Z",
       "outcome": "rejected",
       "reason": "quality check: Source fidelity: the name(s) League, Two do not appear in the source. Name only people, places and organi",
       "title": "Cheltenham Town vs Rochdale - beIN SPORTS",
       "source_name": "beIN SPORTS",
       "category": "sport",
       "text_fingerprint": "7cc988d1321caf41"
+    },
+    "https://www.bicesteradvertiser.net/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge": {
+      "first_attempt_at": "2026-11-30T17:33:47.231317Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.bicesteradvertiser.net/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-11-30T17:33:47.231317Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The players showe",
+      "title": "Rochdale stun high-flying Barnet in interim Carl Magnay’s first game in charge - Bicester Advertiser",
+      "source_name": "Bicester Advertiser",
+      "category": "traffic",
+      "text_fingerprint": "c76ff6ef2ecbb392"
     },
     "https://www.burytimes.co.uk/news/26757394.bury-man-among-three-deny-rochdale-aggravated-burglary": {
       "first_attempt_at": "2026-11-28T00:24:57.454315Z",
@@ -2704,25 +2722,6 @@
       "text_fingerprint": "64144bfc4235cd06",
       "claude_switch_epoch": "2026-11-24-claude-era-v2"
     },
-    "https://www.northamptonchron.co.uk/sport/football/hogg-on-donacien-and-dyche-absences-against-rochdale-and-why-evans-took-crucial-penalty-9366065": {
-      "first_attempt_at": "2026-11-22T11:22:06.253810Z",
-      "attempts": 7,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOWV9DNzA3NllXdXpmZDQ2aC10MHVpeDVBY2dfdnJnY05SYWVHclFYWDBEdUt2SEVnamswamVYbkVmMnljLXZ1TnBMcE5tZGE4SDdoOW1GSG5kX3l2UG1NVVE5LXhYRUFEMGtCSFF1Zjg1MmRLZGVSNU9KSEZ2ZHN3b0NOMl9VdmlXb0NaMm1vd3lMdFFwSE5ZbF9mak5kSnVnUkdod2l0RmdINGE0aF8tbXNFdy0zUlg0OHg3RlBKUlhzY1puRTE1aUN3dERlVlpkUmNPdnhNaWw4ZEhlclE?oc=5",
-        "https://www.expressandstar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864",
-        "https://www.northamptonchron.co.uk/sport/football/hogg-on-donacien-and-dyche-absences-against-rochdale-and-why-evans-took-crucial-penalty-9366065",
-        "https://www.shropshirestar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T17:08:10.498912Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Hogg on Donacien and Dyche absences against Rochdale and why Evans took the penalty",
-      "source_name": "Northampton Chronicle and Echo",
-      "category": "sport",
-      "text_fingerprint": "250ee2c27f261f94"
-    },
     "https://www.northamptonchron.co.uk/sport/football/hogg-on-donacien-and-dyche-absences-against-rochdale-and-why-evans-took-crucial-penalty-9366065?__cf_chl_rt_tk=NOciTt2pMLGunAzj5zsLPwJN.P1PihvPrJGI7xYzTts-1795381064-1.0.1.1-ohVgsPm1ztuozeC2xZsdFd9tmrl6guQZ.bKldrROTj0": {
       "first_attempt_at": "2026-11-22T21:01:45.237136Z",
       "attempts": 3,
@@ -2764,25 +2763,6 @@
       "category": "community",
       "text_fingerprint": "33a912e44955e906",
       "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
-    "https://www.northamptonchron.co.uk/sport/football/rochdale-sack-their-manager-after-sixfields-defeat-9366213": {
-      "first_attempt_at": "2026-11-22T10:38:42.547291Z",
-      "attempts": 4,
-      "urls": [
-        "https://www.expressandstar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864",
-        "https://www.northamptonchron.co.uk/sport/football/hogg-on-donacien-and-dyche-absences-against-rochdale-and-why-evans-took-crucial-penalty-9366065",
-        "https://www.northamptonchron.co.uk/sport/football/rochdale-sack-their-manager-after-sixfields-defeat-9366213",
-        "https://www.shropshirestar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-22T17:08:33.916509Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError)",
-      "title": "Rochdale sack their manager after Sixfields defeat - Northampton Chronicle and Echo",
-      "source_name": "Northampton Chronicle and Echo",
-      "category": "environment",
-      "text_fingerprint": "4dd7d9172d787dc4"
     },
     "https://www.penninecare.nhs.uk/about-us/latest-news/new-mental-health-football-project-kicks-rochdale": {
       "first_attempt_at": "2026-11-23T15:23:05.166076Z",
@@ -3112,8 +3092,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-27T13:06:34.285205Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "outcome": "published",
+      "reason": "covered by an existing story",
       "title": "Crowds flock to town’s Christmas countdown - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "events",
@@ -3301,8 +3281,8 @@
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "last_attempt_at": "2026-11-30T04:08:41.717996Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "outcome": "published",
+      "reason": "covered by an existing story",
       "title": "Lighting up the town for Christmas - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "environment",
