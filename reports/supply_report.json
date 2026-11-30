@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-11-30T03:41:57.846152Z",
+  "checked_at": "2026-11-30T20:30:14.118616Z",
   "daily_target": 60,
   "daily_floor": 12,
-  "published_last_24h": 21,
-  "published_last_7d": 80,
+  "published_last_24h": 25,
+  "published_last_7d": 96,
   "rolling_days": 7,
-  "rolling_mean_per_day": 11.43,
-  "shortfall_against_target_per_day": 39,
+  "rolling_mean_per_day": 13.71,
+  "shortfall_against_target_per_day": 35,
   "published_per_day": {
     "2026-11-24": 11,
     "2026-11-25": 8,
     "2026-11-26": 15,
     "2026-11-27": 19,
-    "2026-11-28": 6,
-    "2026-11-29": 21,
-    "2026-11-30": 0
+    "2026-11-28": 8,
+    "2026-11-29": 22,
+    "2026-11-30": 13
   },
-  "live_feed_records": 795,
+  "live_feed_records": 811,
   "live_feed_routes": {
-    "editorial": 399,
+    "editorial": 411,
+    "official-record-grounded-rewrite": 16,
+    "ai-grounded-rewrite": 294,
     "unknown": 2,
-    "ai-grounded-rewrite": 295,
     "evergreen_fallback": 12,
-    "official-record-grounded-rewrite": 15,
     "editorial-live-seed": 4
   },
-  "status": "failed",
+  "status": "short",
   "failures": [
-    "rolling average is 11.4 stories/day, below the floor of 12 (newsroom target 60/day)"
+    "25 stories in the last 24 hours against a target of 60"
   ]
 }
