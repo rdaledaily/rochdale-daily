@@ -23,7 +23,17 @@ class PushRecovery(unittest.TestCase):
         # (publish.yml), so the scrape stacks on it instead of rebuilding.
         self._race(editor_touches_build=False, manual_article=True)
 
-    def _race(self, editor_touches_build, manual_article=False):
+    def test_burst_of_publishes_is_outlasted_within_the_recovery_budget(self):
+        # 30 Nov 2026: canonical publishes beat two ~7-minute rebuilds in a row
+        # and the run went red; with a recovery budget the third rebuild wins.
+        result = self._race(editor_touches_build=True, keeps_moving=2, budget='600')
+        self.assertIn('recovery 3,', result.stdout)
+
+    def test_without_a_budget_two_lost_rebuilds_still_fail_loudly(self):
+        result = self._race(editor_touches_build=True, keeps_moving=2, budget=None, expect_success=False)
+        self.assertIn('Could not publish after 2 race-safe rebuild attempt(s)', result.stderr)
+
+    def _race(self, editor_touches_build, manual_article=False, keeps_moving=0, budget=None, expect_success=True):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             remote, local, editor = [root / name for name in ('remote.git', 'local', 'editor')]
@@ -86,13 +96,28 @@ class PushRecovery(unittest.TestCase):
                 'with open(os.environ["CALLS"],"a") as f:f.write(json.dumps(sys.argv[1:])+"\\n")\n' +
                 'if sys.argv[1:2]==["scraper/content_hygiene.py"]:\n' +
                 ' open("story_blocklist.json","a").write(" ")\n' +  # build leaves an unstaged edit, as in production
+                'if sys.argv[1:2]==["scraper/generate_archive.py"] and os.environ.get("EDITOR_DIR"):\n' +
+                ' n=sum(1 for l in open(os.environ["CALLS"]) if "generate_archive.py" in l)\n' +
+                ' if n<=int(os.environ.get("KEEPS_MOVING","0")):\n' +
+                '  d=os.environ["EDITOR_DIR"]\n' +
+                '  subprocess.check_call(["git","pull","-q","origin","main"],cwd=d)\n' +
+                '  open(os.path.join(d,"archive-index.json"),"w").write(json.dumps({"publish":n}))\n' +
+                '  subprocess.check_call(["git","commit","-qam","canonical publish %d"%n],cwd=d)\n' +
+                '  subprocess.check_call(["git","push","-q","origin","main"],cwd=d)\n' +
                 'if sys.argv[1:2]==["scraper/merge_feeds.py"]:\n' +
                 ' sys.exit(subprocess.call([sys.executable,os.environ["MERGER"],*sys.argv[2:]]))\n')
             shim.chmod(0o755)
             env={**os.environ,'PATH':str(binary)+os.pathsep+os.environ['PATH'],
                  'CALLS':str(calls),'MERGER':str(ROOT/'scraper/merge_feeds.py'),
-                 'GITHUB_REF_NAME':'main','GITHUB_OUTPUT':str(root/'output')}
+                 'GITHUB_REF_NAME':'main','GITHUB_OUTPUT':str(root/'output'),
+                 'EDITOR_DIR':str(editor),'KEEPS_MOVING':str(keeps_moving)}
+            env.pop('PUSH_RECOVERY_BUDGET_SECONDS', None)
+            if budget is not None:
+                env['PUSH_RECOVERY_BUDGET_SECONDS'] = budget
             result=subprocess.run(['bash','scraper/publish_newsroom_snapshot.sh'],cwd=local,env=env,text=True,capture_output=True)
+            if not expect_success:
+                self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
+                return result
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             published=json.loads(git('--git-dir',str(remote),'show','main:articles.json'))
             commands=[json.loads(line) for line in calls.read_text().splitlines()]
@@ -100,7 +125,7 @@ class PushRecovery(unittest.TestCase):
             if editor_touches_build:
                 self.assertEqual({r['slug'] for r in published},{'editor-story','scraper-story'})
                 self.assertTrue(next(r for r in published if r['slug']=='editor-story')['editorial_lock'])
-                self.assertEqual(len(renders),1,commands)
+                self.assertEqual(len(renders),keeps_moving+1,commands)
             else:
                 # Stacked: this run's build pushed as-is on top of the editor's
                 # commit, with no rebuild, and the editor's file survives.
@@ -114,6 +139,7 @@ class PushRecovery(unittest.TestCase):
                     self.assertEqual(git('--git-dir',str(remote),'show','main:reports/email_submission_state.json'),'{"submissions": []}')
                 self.assertIn('stacking this commit on top', result.stdout)
             self.assertIn('published=true',(root/'output').read_text())
+            return result
 
 
 if __name__ == '__main__':
