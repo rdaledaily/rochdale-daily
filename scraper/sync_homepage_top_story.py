@@ -143,9 +143,26 @@ def main() -> None:
     payload = json.loads(FRONTPAGE.read_text(encoding="utf-8"))
     rows = payload.get("articles") if isinstance(payload, dict) else None
     lead = next((row for row in rows or [] if isinstance(row, dict) and clean(row.get("slug"))), None)
+
     if lead is None:
         print("Homepage top-story sync: no current frontpage article; leaving fallback unchanged")
         return
+    # The lead readers see is chosen at request time by the front-page Function
+    # (editor lead, crime block). AI crawlers only read this static HTML, so it
+    # must name the same lead (30 Nov 2026). The site root is the one that holds
+    # this frontpage.json; without the Function there, the feed's first row stays.
+    from frontpage_order import live_order
+    site = FRONTPAGE.resolve().parents[1]
+    order = live_order(site) if (site / "functions" / "articles" / "frontpage.json.js").exists() else None
+    if order:
+        pool = {clean(r.get("slug")): r for r in rows or [] if isinstance(r, dict)}
+        try:
+            for r in json.loads((site / "articles.json").read_text(encoding="utf-8")):
+                if isinstance(r, dict):
+                    pool.setdefault(clean(r.get("slug")), r)
+        except (OSError, ValueError):
+            pass
+        lead = pool.get(order[0], lead)
 
     document = INDEX.read_text(encoding="utf-8")
     document, count = LEAD_RE.subn(render_lead(lead), document, count=1)
