@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-11-30T11:45:41.321705Z",
+  "last_run_at": "2026-11-30T12:15:29.818320Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -79,26 +79,63 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 90,
-  "job_or_career_posts_rejected": 2,
+  "raw_candidates_before_job_filter": 89,
+  "job_or_career_posts_rejected": 1,
   "raw_candidates": 88,
-  "candidate_clusters": 39,
+  "candidate_clusters": 53,
   "google_news_resolution": {
-    "wrappers": 68,
-    "resolved": 28,
-    "text_recovered": 11,
-    "reattributed": 16,
-    "images_found": 13
+    "wrappers": 55,
+    "resolved": 52,
+    "text_recovered": 15,
+    "reattributed": 36,
+    "images_found": 18
   },
-  "duplicates_merged": 49,
-  "attempted_rewrites": 1,
-  "draft_rewrites_created": 0,
-  "drafted_articles": [],
-  "new_articles": 0,
-  "live_articles": 798,
-  "skipped": 1,
+  "duplicates_merged": 35,
+  "attempted_rewrites": 15,
+  "draft_rewrites_created": 8,
+  "drafted_articles": [
+    {
+      "slug": "plans-to-relocate-piccadilly-tram-stop-as-part-of-major-transport-overhaul",
+      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/moving-piccadilly-tram-stop-long-34977506"
+    },
+    {
+      "slug": "new-book-explores-lost-mansions-of-greater-manchester-including-rochdale-s-histo",
+      "source_url": "https://www.manchestereveningnews.co.uk/news/nostalgia/lost-mansion-houses-greater-manchester-34933114"
+    },
+    {
+      "slug": "charnley-house-care-home-in-hyde-faces-cqc-scrutiny-after-resident-s-death",
+      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/greater-manchester-care-home-told-34975521"
+    },
+    {
+      "slug": "rochdale-memorial-gardens-to-host-woodland-grotto-experience-this-weekend",
+      "source_url": "https://www.manchestereveningnews.co.uk/whats-on/whats-on-news/five-things-greater-manchester-weekend-34974934"
+    },
+    {
+      "slug": "the-gallows-pub-in-milnrow-under-new-management-with-plans-for-food-and-entertai",
+      "source_url": "https://rochdaledaily.co.uk/articles/gallows-milnrow-new-management-food-entertainment"
+    },
+    {
+      "slug": "rochdale-round-table-santa-sleigh-returns-for-2026",
+      "source_url": "https://rochdaledaily.co.uk/articles/rochdale-round-table-santa-sleigh-2026?__cf_chl_rt_tk=2cUubIQqqLZ4iO.GOwT5w.3NIftjFbAr6nwpHnydD.w-1796040525-1.0.1.1-sz70EUOv_jdWa0Ru9nF2L65j7vrw.eV8KMUB2d7hByc"
+    },
+    {
+      "slug": "the-white-lion-s-got-talent-auditions-take-place-in-rochdale",
+      "source_url": "https://rochdaledaily.co.uk/articles/the-white-lion-s-got-talent-auditions-rochdale"
+    },
+    {
+      "slug": "whitworth-students-showcase-talent-at-rochdale-music-service-event",
+      "source_url": "https://rochdaledaily.co.uk/articles/whitworth-students-showcase-talent-at-rochdale-music-service-event"
+    }
+  ],
+  "new_articles": 6,
+  "live_articles": 803,
+  "skipped": 7,
   "rewrite_skip_reasons": {
-    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The players showe": 1
+    "editorial gate: REJECTED_NON_NEWS": 3,
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This funding will": 1,
+    "quality gate after 4 repairs: Source fidelity: the name(s) Eve, Day, Boxing do not appear in the source. Name only peopl": 1,
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This law will hol": 1,
+    "quality gate after 4 repairs: Source fidelity: the date(s) 28 November are neither stated nor implied by the source. Use": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
@@ -113,12 +150,12 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 192,
+    "entries": 207,
     "by_outcome": {
       "editorial_twin": 2,
       "failed": 27,
-      "published": 105,
-      "rejected": 58
+      "published": 113,
+      "rejected": 65
     },
     "held_back_this_run": 21,
     "held_already_published": 12,
@@ -209,18 +246,31 @@
       "last_attempt_at": "2026-11-28T23:00:36.506460Z"
     }
   ],
-  "published_with_style_issues": {},
+  "published_with_style_issues": {
+    "The source names a road, time, figure or organisation and the draft does not. Carry the specific detail through.": 4,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 148.": 1,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 167.": 1,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 177.": 1,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 168.": 1
+  },
   "local_impact": {
-    "shown": 0,
-    "outcomes": {},
-    "points": {}
+    "shown": 1,
+    "outcomes": {
+      "writer offered no points": 5,
+      "not eligible: crime, court, police or death": 1,
+      "shown": 1,
+      "no box: fewer than two points survived": 1
+    },
+    "points": {
+      "dropped: no story sentence to correct it to": 2
+    }
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 80,
-    "website_discovery": 4,
-    "aggregator_discovery": 0,
-    "live_service_pages": 5,
+    "rss_and_google_news": 74,
+    "website_discovery": 8,
+    "aggregator_discovery": 2,
+    "live_service_pages": 4,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
@@ -233,7 +283,8 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — priority:water": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -325,16 +376,15 @@
     "rule": "Every story in the MEN MyRochdale newsletter is covered (editor, 3 Nov 2026).",
     "window_days": 7,
     "stories_in_window": 15,
-    "covered": 6,
-    "outstanding": 7,
+    "covered": 10,
+    "outstanding": 3,
     "removed_by_editor": 2,
     "by_status": {
       "already_covered": 1,
       "held": 2,
       "not_found": 1,
-      "published": 5,
-      "removed_by_editor": 2,
-      "waiting_for_text": 4
+      "published": 9,
+      "removed_by_editor": 2
     },
     "outstanding_stories": [
       {
@@ -363,75 +413,49 @@
         "reason": "already published from this source material",
         "resolved_url": "https://www.manchestereveningnews.co.uk/news/uk-news/mp-appalled-rochdale-mums-jail-34967711.amp",
         "resolved_title": "MP 'appalled' at Rochdale mum's jail term after baby son dies in horror 'satanic' child cruelty case"
-      },
-      {
-        "id": "3fa89090f6ef2977",
-        "headline": "Five things to do in Greater Manchester this weekend with plenty of festive fun",
-        "received_at": "2026-11-30T08:07:02+00:00",
-        "status": "waiting_for_text",
-        "reason": "Google News link not yet resolved to the MEN article; 0 characters of source text (needs 500) - retried next run",
-        "resolved_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLWdUS1BKN01nb19rR1lScnZCTHFGMjM3MDA3REhKeFkxR1h2MXRYcUhjNEkwaGZXX3habEo0d0ZaX3dTX1NJV0RFV0NZTzZPMDRzN1BHa1lEZ1pBSENvcm1jV25qeDhGUUhhV3FPeVFqbmFxLTN6OUpjcHBKNXYyM0pKV2ZmbkJQS2hTWXd3MVRMaEZRWEk0b1ZtYVZUanplMTJZengyUFJldEQ2Vkxz?oc=5",
-        "resolved_title": "Five things to do in Greater Manchester this weekend with Black Friday and Christmas fun"
-      },
-      {
-        "id": "6975dba34ea3c304",
-        "headline": "Greater Manchester care home told to improve by CQC after tragedy with resident",
-        "received_at": "2026-11-30T08:07:02+00:00",
-        "status": "waiting_for_text",
-        "reason": "Google News link not yet resolved to the MEN article; 0 characters of source text (needs 500) - retried next run",
-        "resolved_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPanlJODJWRkpEeTFyTnM4bGtKS0pPUG1xVUhfbUpyUmg4YVdsWnRQdEJyNEJUZkVBWXRvUFJ5Q0VGS3FkV2xxQi1uVm5zOWRFODlodXlpVzBhWkstME83bW02WHYtYkRXLVA4cVZpRU9hdW1TRnNqdEN5LUY3MTlCUFlqdHl2YUtNaTZDQjJYRmZPTnVORUlRWTRyUm9aNnBGMi02NWN1WlkyUFZBbWJBUNIBtgFBVV95cUxQLTBIeTU5aFM5UnVvOE9vSE93LThmUXJEWXpXZW9jMFhDUDZFMjNJX29tVGdPSEYzZVRRVG5VaUNHSWdFMmF3ajczX3ViTEZvaDk3RTV5dHZjMEU0MmJ4OVVXUEJmRXlJUHM0cDhYTXVLd2tXTHZnM3lLZkpRRG42NDRqV1k3ZVFQMTFZYnhyd0l0UkhBQUx6aElvVnJIVUt0MXY3T1hfZ1FuWnpLNkNTOERjWXB4UQ?oc=5",
-        "resolved_title": "Greater Manchester care home told to improve by CQC after tragedy with resident"
-      },
-      {
-        "id": "776ae07b9b74aa56",
-        "headline": "Lost mansion houses of Greater Manchester - ghosts, legends and what came next",
-        "received_at": "2026-11-30T08:07:02+00:00",
-        "status": "waiting_for_text",
-        "reason": "Google News link not yet resolved to the MEN article; 0 characters of source text (needs 500) - retried next run",
-        "resolved_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUUI2OFQxWE5sa3F5NjRmMGZNbGFFbFIzSFRJbnlnNXM2RFItY3Vzc3ZYWnFleUkwRC00Q2xESnp6UVpQa1QxVmhDQmIxRW5Hb09hZWNtbkQtWEVULTdydUdncWR0YUp3TzdWbVJfc1ktM3lZcXFmSlhIU21BQzBUenhwTFJGakxRVEpnZ2l1TmNnNlpEWGVibUZIRTQtNWttVmJZcw?oc=5",
-        "resolved_title": "Lost mansion houses of Greater Manchester - the ghost stories, legends and what came next"
-      },
-      {
-        "id": "5a05f1181b55c412",
-        "headline": "Moving Piccadilly tram stop and long-awaited link road amongst latest schemes",
-        "received_at": "2026-11-30T08:07:02+00:00",
-        "status": "waiting_for_text",
-        "reason": "Google News link not yet resolved to the MEN article; 0 characters of source text (needs 500) - retried next run",
-        "resolved_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWjd2MmdrdUJBQjdUNlRFRXRzclVobnRmem1XYno2TDFnbU83dkVRcUloSTlqZGhmcHVaYmRYSkJaMmRjdktvMFZxNzNTczFvd2FrMlFBZ21obmlkeldhcWxXUEJUOEU1TlNHMmtjcTg3UVdweW4tTnZ4SDJmZVdXa0w1dGlJT0U2Uktyd0lHTi1tbTVvUW8xdG9uaERjV01PNXJOdGVNSGs1ZEpXakNZ0gG0AUFVX3lxTE5fTDEwTEQ3dHBqUkRUN1lfOUV2TWdtT3dnQXVyQVZsT1Fxd3RicEc0SDhDaXE4bm1oMXp5bi0zelMtcWlzaGJOcEJDb3hRaVR6QzFHeV9RdFc0S0VVTEYyeUpPWlVmNktMRXh5eU9OODAwTnVtUGZydlRPOGJYVkxES21lWUV1RldDelZPaUU3SkprT1NuaGpoa2N4TXZ0SE5xaHhyWVp2am5VenVnVk8yakduag?oc=5",
-        "resolved_title": "Moving Piccadilly tram stop and long-awaited link road amongst latest Greater Manchester schemes"
       }
     ]
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 36,
-    "Rochdale Times": 18,
-    "Rochdaledaily": 14,
-    "Bee Network live travel alerts": 5,
-    "Rochdale AFC": 3,
-    "Thurrock Gazette": 2,
-    "Rochdale Borough Council": 2,
+    "Rochdaledaily": 34,
+    "Rochdale Times": 24,
+    "Barnet FC": 5,
+    "Rochdale AFC": 5,
+    "Bee Network live travel alerts": 4,
+    "Sky Sports": 2,
+    "BBC Manchester": 2,
     "Roch Valley Radio": 1,
     "Oldham Times": 1,
     "Birmingham Now": 1,
-    "The Northern Echo": 1,
-    "Eastkilbridetoday": 1,
-    "BBC Manchester": 1,
+    "Thurrock Gazette": 1,
+    "Business Up North": 1,
+    "Kilmarnocktoday": 1,
+    "Ireland Live News": 1,
+    "Stowmarket Mercury": 1,
     "Rochdale Hornets": 1,
+    "Theoldhamtimes": 1,
+    "Lancashiretelegraph": 1,
     "Food Standards Agency": 1
   },
   "selected_by_category": {
-    "traffic": 1
+    "crime": 1,
+    "environment": 3,
+    "events": 2,
+    "news": 5,
+    "politics": 1,
+    "sport": 1,
+    "traffic": 2
   },
   "published_by_category": {
-    "business": 81,
-    "community": 121,
+    "business": 82,
+    "community": 122,
     "crime": 57,
     "education": 42,
-    "environment": 57,
+    "environment": 59,
     "events": 61,
     "health": 27,
-    "news": 112,
+    "news": 114,
     "politics": 23,
     "sport": 76,
     "traffic": 61,
@@ -460,46 +484,106 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "transport-v3-9d44d660f3d8ea27534d"
+    "hard-news-v3-bfda792e580425e39dd1",
+    "hard-news-v3-3b7f5994a5352dfdd9d4",
+    "hard-news-v3-9e57cf7735061b4ce86d",
+    "hard-news-v3-8fb384f683719df6b2d3",
+    "hard-news-v3-9d3791dfdae78bf06795",
+    "transport-v3-d49a5c6c5d8fb0a26ee5",
+    "hard-news-v3-e643e00f5f522da70320",
+    "sport-v3-939ae43ca570291160d5",
+    "events-v3-807b5d50120e8857de03",
+    "environment-v3-06b00b72d5b3ee9fdb8d",
+    "hard-news-v3-51faa6a53deca515b397",
+    "environment-v3-40657e7658ee5f2d49ec",
+    "environment-v3-3be01897f26312de3861",
+    "transport-v3-1aa6c4d3a6bbabc26544",
+    "events-v3-b4dc5a65188a011135e3"
   ],
   "selected_candidate_urls": [
-    "https://www.expressandstar.com/uk-sports/rochdale-stun-high-flying-barnet-in-interim-carl-magnays-first-game-in-charge-9380350"
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/moving-piccadilly-tram-stop-long-34977506",
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/greater-manchester-care-home-told-34975521",
+    "https://www.manchestereveningnews.co.uk/news/nostalgia/lost-mansion-houses-greater-manchester-34933114",
+    "https://www.manchestereveningnews.co.uk/whats-on/whats-on-news/five-things-greater-manchester-weekend-34974934",
+    "https://rochdaledaily.co.uk/articles/rochdale-council-to-receive-450-000-for-winter-homelessness-support",
+    "https://rochdaledaily.co.uk/articles/bottomless-santa-at-the-albion-inn-whitworth-road",
+    "https://rochdaledaily.co.uk/articles/rochdale-christmas-council-tax-payment-library-opening-hours-2026",
+    "https://rochdaledaily.co.uk/articles/gtas-christmas-party-2026-at-rochdale-sports-club",
+    "https://rochdaledaily.co.uk/articles/costa-coffee-rochdale-festive-events-christmas-market-sip-and-paint-and-bingo",
+    "https://rochdaledaily.co.uk/articles/new-housing-safety-deadlines-introduced-under-awaab-s-law",
+    "https://rochdaledaily.co.uk/articles/rochdale-round-table-santa-sleigh-2026?__cf_chl_rt_tk=2cUubIQqqLZ4iO.GOwT5w.3NIftjFbAr6nwpHnydD.w-1796040525-1.0.1.1-sz70EUOv_jdWa0Ru9nF2L65j7vrw.eV8KMUB2d7hByc",
+    "https://rochdaledaily.co.uk/articles/gallows-milnrow-new-management-food-entertainment",
+    "https://www.ireland-live.ie/sport/rochdale-stun-high-flying-barnet-in-interim-carl-magnays-first-game-in-charge-9380356",
+    "https://rochdaledaily.co.uk/articles/the-white-lion-s-got-talent-auditions-rochdale",
+    "https://rochdaledaily.co.uk/articles/whitworth-students-showcase-talent-at-rochdale-music-service-event"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
-  "x_enabled": false,
-  "facebook_comments_enabled": false,
+  "x_enabled": true,
+  "facebook_comments_enabled": true,
   "locality_rule": "Single-word locality names require geographical context; person surnames are not accepted as locations.",
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
+      "crime",
+      "environment",
+      "events",
+      "news",
+      "politics",
+      "sport",
       "traffic"
     ],
     "selected_categories": [
+      "crime",
+      "environment",
+      "events",
+      "news",
+      "politics",
+      "sport",
       "traffic"
     ],
-    "available_wards": [],
-    "selected_wards": [],
-    "available_areas": [],
+    "available_wards": [
+      "Milnrow and Newhey"
+    ],
+    "selected_wards": [
+      "Milnrow and Newhey"
+    ],
+    "available_areas": [
+      "milnrow",
+      "whitworth"
+    ],
     "selected_areas": [
-      "rochdale"
+      "milnrow",
+      "rochdale",
+      "whitworth"
     ],
     "uncovered_categories": [],
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "traffic": 1
+      "crime": 1,
+      "environment": 3,
+      "events": 2,
+      "news": 1,
+      "politics": 1,
+      "sport": 1,
+      "traffic": 2
     },
-    "selected_by_ward": {},
+    "selected_by_ward": {
+      "Milnrow and Newhey": 1
+    },
     "selected_by_area": {
-      "rochdale": 1
+      "milnrow": 1,
+      "rochdale": 9,
+      "whitworth": 1
     },
     "selected_by_source": {
-      "express and star": 1
+      "ireland live news": 1,
+      "rochdaledaily": 10
     },
-    "must_cover_selected": 0
+    "must_cover_selected": 4
   },
   "official_ward_count": 20,
   "career_and_vacancy_content_banned": true,
@@ -507,7 +591,7 @@
   "search_queries": [
     {
       "label": "category:crime",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (robbery OR burglary OR assault OR appeal OR wanted OR missing OR arrest OR murder) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (robbery OR burglary OR assault OR appeal OR wanted OR missing OR arrest OR murder) when:3d",
       "category": "crime",
       "ward": "",
       "person": "",
@@ -516,7 +600,7 @@
     },
     {
       "label": "category:traffic",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (traffic OR collision OR road closure OR roadworks OR potholes OR speeding OR M62) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (traffic OR collision OR road closure OR roadworks OR potholes OR speeding OR M62) when:3d",
       "category": "traffic",
       "ward": "",
       "person": "",
@@ -525,7 +609,7 @@
     },
     {
       "label": "source:roch-valley-radio",
-      "query": "site:rochvalleyradio.com/news-features/ (Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) when:2d",
+      "query": "site:rochvalleyradio.com/news-features/ (Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) when:3d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -534,7 +618,7 @@
     },
     {
       "label": "source:manchester-evening-news",
-      "query": "site:manchestereveningnews.co.uk (Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) when:2d",
+      "query": "site:manchestereveningnews.co.uk (Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) when:3d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -543,7 +627,7 @@
     },
     {
       "label": "source:rochdale-times",
-      "query": "site:rochdaletimes.co.uk (Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) when:2d",
+      "query": "site:rochdaletimes.co.uk (Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) when:3d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -552,7 +636,7 @@
     },
     {
       "label": "priority:crime-web",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (arrested OR jailed OR charged OR police OR stabbing OR shooting OR collision OR crash) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (arrested OR jailed OR charged OR police OR stabbing OR shooting OR collision OR crash) when:3d",
       "category": "crime",
       "ward": "",
       "person": "",
@@ -561,7 +645,7 @@
     },
     {
       "label": "priority:roads",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (collision OR crash OR \"road closed\" OR \"road closure\" OR incident) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (collision OR crash OR \"road closed\" OR \"road closure\" OR incident) when:3d",
       "category": "traffic",
       "ward": "",
       "person": "",
@@ -578,53 +662,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:3d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -632,8 +671,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:3d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:3d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:3d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:3d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -641,8 +707,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:3d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:3d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -650,8 +725,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:3d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -659,8 +743,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -668,9 +752,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -860,22 +944,45 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 33,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://c.newsnow.co.uk/A/1330823027?-57568:46921",
+    "https://c.newsnow.co.uk/A/1331049181?-57568:46921",
+    "https://c.newsnow.co.uk/A/1331034996?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330943006?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330907663?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330897605?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330892014?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330887972?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330864572?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330844160?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330819172?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330808743?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330778963?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330743924?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330743923?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330734286?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330723007?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330693856?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330672433?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330770575?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330921135?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330984861?-57568:46921",
+    "https://c.newsnow.co.uk/A/1331080606?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330573786?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330995502?-57568:46921",
+    "https://c.newsnow.co.uk/A/1330887969?-57568:46921",
+    "https://www.linkedin.com/company/groundnews"
   ],
-  "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "rochdaleafc.co.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "rochdaleafc.co.uk": 1
-  },
+  "slow_domain_failure_threshold": 3,
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -911,8 +1018,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-11-30T11:47:37.678069Z",
-  "frontpage_article_count": 23,
+  "frontpage_generated_at": "2026-11-30T12:17:41.701950Z",
+  "frontpage_article_count": 25,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -920,6 +1027,7 @@
       "community",
       "crime",
       "education",
+      "environment",
       "health",
       "news",
       "politics",
@@ -931,6 +1039,7 @@
       "community",
       "crime",
       "education",
+      "environment",
       "health",
       "news",
       "politics",
@@ -981,13 +1090,13 @@
       "politics": 1,
       "education": 2,
       "sport": 1,
-      "business": 4,
+      "business": 5,
       "community": 8,
       "health": 1,
-      "news": 3
+      "news": 4
     },
     "selected_by_ward": {
-      "borough-wide": 17,
+      "borough-wide": 19,
       "Bamford": 1,
       "Milnrow and Newhey": 1,
       "Littleborough Lakeside": 1,
@@ -1002,7 +1111,7 @@
       "littleborough": 2,
       "middleton": 2,
       "milnrow": 1,
-      "rochdale": 13,
+      "rochdale": 17,
       "whitworth": 1
     },
     "selected_by_source": {
@@ -1015,22 +1124,24 @@
       "nhs england": 1,
       "rochdale daily": 2,
       "lancashire telegraph": 1,
+      "rochdaledaily": 1,
       "the wheatsheaf, littleborough": 1,
-      "food standards agency": 2,
       "rochdale daily what's on listings": 2,
+      "manchester evening news": 1,
+      "food standards agency": 2,
       "rochdale boroughwide housing": 2,
       "rhodes middleton litter pickers": 1,
       "healey dell heritage centre: fairies' chapel history (leaflet adapted from william robertson)": 1
     },
-    "pool_size": 26,
-    "primary_pool_size": 26,
+    "pool_size": 30,
+    "primary_pool_size": 30,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 23,
+    "frontpage_count": 25,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 18,
-    "fresh_under_homepage_window": 22,
-    "short_briefs_selected": 9,
+    "fresh_under_24h": 19,
+    "fresh_under_homepage_window": 24,
+    "short_briefs_selected": 11,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -1041,7 +1152,7 @@
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 1,
-  "duplicate_articles_after_postprocessing": 798,
+  "duplicate_articles_after_postprocessing": 803,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -1052,9 +1163,16 @@
   "category_archive_count": 11,
   "area_archive_count": 29,
   "whats_on_event_count": 35,
-  "published_after_editorial_gate": 0,
-  "published_new_slugs": [],
-  "drafts_not_published": 0,
-  "publication_health": "ready",
+  "published_after_editorial_gate": 6,
+  "published_new_slugs": [
+    "plans-to-relocate-piccadilly-tram-stop-as-part-of-major-transport-overhaul",
+    "new-book-explores-lost-mansions-of-greater-manchester-including-rochdale-s-histo",
+    "charnley-house-care-home-in-hyde-faces-cqc-scrutiny-after-resident-s-death",
+    "rochdale-memorial-gardens-to-host-woodland-grotto-experience-this-weekend",
+    "the-white-lion-s-got-talent-auditions-take-place-in-rochdale",
+    "whitworth-students-showcase-talent-at-rochdale-music-service-event"
+  ],
+  "drafts_not_published": 2,
+  "publication_health": "partial",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
