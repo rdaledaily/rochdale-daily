@@ -222,10 +222,25 @@ for optional in weather.json weather_towns.json event_dates.json scraper_status.
   fi
 done
 
-for attempt in 1 2; do
-  echo "main moved during newsroom run; rebuilding on latest main (recovery ${attempt}/2)."
+# Recovery budget. Two rebuilds always. A lane can allow more by setting
+# PUSH_RECOVERY_BUDGET_SECONDS: further rebuilds start while that much time has
+# not yet passed since recovery began. Manual publishing comes in bursts, and
+# on 30 Nov 2026 two fast-lane runs went red after losing two ~7-minute rebuilds
+# to canonical publishes; a third would have won both. A run that still cannot
+# publish when the budget is spent fails loudly as before.
+recovery_budget="${PUSH_RECOVERY_BUDGET_SECONDS:-0}"
+recovery_started="$(date +%s)"
+attempt=0
+while :; do
+  attempt=$((attempt + 1))
+  elapsed=$(( $(date +%s) - recovery_started ))
+  if [ "${attempt}" -gt 2 ] && [ "${elapsed}" -ge "${recovery_budget}" ]; then
+    break
+  fi
+  echo "main moved during newsroom run; rebuilding on latest main (recovery ${attempt}, ${elapsed}s elapsed, budget ${recovery_budget}s)."
   if ! git_fetch; then
-    echo "Timed out or failed fetching latest main during recovery ${attempt}/2." >&2
+    echo "Timed out or failed fetching latest main during recovery ${attempt}." >&2
+    sleep 10
     continue
   fi
   git reset --hard "origin/${branch}"
@@ -264,5 +279,5 @@ for attempt in 1 2; do
   git show "${local_snapshot_commit}:articles.json" > "${recovery_dir}/local_articles.json"
 done
 
-echo "Could not publish after two bounded race-safe rebuild attempts." >&2
+echo "Could not publish after $((attempt - 1)) race-safe rebuild attempt(s) in $(( $(date +%s) - recovery_started ))s (budget ${recovery_budget}s)." >&2
 exit 1
