@@ -31,7 +31,10 @@ jobs:
   fast-news:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 * * * *'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # 80, not 45: the push step may spend up to 30 minutes (plus one last
+    # ~6-minute rebuild) winning a push race. Worst case measured: 24 + 8 + 2
+    # minutes of earlier step limits + 36 of recovery + 3 after = 73.
+    timeout-minutes: 80
     env:
       # rd-relay address; a secret so the account name stays out of this public repo.
       RD_RELAY_BASE_URL: ${{ secrets.RD_RELAY_BASE_URL }}
@@ -181,6 +184,11 @@ jobs:
         run: python scraper/weather_forecast.py
       - name: Commit and push race-safe newsroom snapshot
         id: publish
+        env:
+          # Keep rebuilding on latest main for up to 30 minutes when a manual
+          # publish wins the push race, instead of giving up after two tries
+          # (30 Nov 2026: both red runs would have won on a third).
+          PUSH_RECOVERY_BUDGET_SECONDS: "1800"
         run: bash scraper/publish_newsroom_snapshot.sh
       - name: Deploy published newsroom snapshot
         if: steps.publish.outputs.published == 'true'
