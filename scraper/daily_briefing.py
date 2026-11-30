@@ -357,6 +357,25 @@ def story_items(stories):
     return "".join(rows)
 
 
+def briefing_excerpt(lead: str, headlines: list[str], limit: int = 155) -> str:
+    """The lead plus as many of the day's headlines as fit in a search snippet.
+
+    "11 new stories in the Rochdale borough since yesterday morning." is 63
+    characters: Ahrefs (30 Nov 2026) flagged every briefing "Meta description
+    too short". Whole headlines only, never cut mid-way.
+    """
+    text = lead.strip()
+    named: list[str] = []
+    for headline in headlines:
+        if not headline:
+            continue
+        candidate = f"{text} Including: {'; '.join(named + [headline])}."
+        if len(candidate) > limit:
+            continue  # a long headline is skipped, a shorter one may fit
+        named.append(headline)
+    return f"{text} Including: {'; '.join(named)}." if named else text
+
+
 def plain_text(body_html: str) -> str:
     """The briefing as readable text: one paragraph per block, each list item a
     sentence ("Headline (Area). Summary."), separated by blank lines.
@@ -413,10 +432,13 @@ def build(slot: str, now_local: datetime):
         lead = (
             f"{count} new {'story' if count == 1 else 'stories'} in the Rochdale borough {since}."
         )
-        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(pick_for_briefing(fresh))}</ul>"
+        picked = pick_for_briefing(fresh)
+        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(picked)}</ul>"
+        headlines = [str(story.get("title") or "").strip() for story in picked]
     else:
         lead = f"A quiet night in the borough &mdash; nothing new published {since}."
         live = published[:5]
+        headlines = [str(story.get("title") or "").strip() for story in live]
         body = f"<p>{lead}</p>"
         if live:
             body += "<h2>Still worth reading</h2><ul>" + story_items(live) + "</ul>"
@@ -432,7 +454,7 @@ def build(slot: str, now_local: datetime):
 
     slug = slugify(f"{title_word}-{now_local.strftime('%-d-%B-%Y')}")
     stamp = now_local.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-    excerpt = lead.replace("&mdash;", "—")
+    excerpt = briefing_excerpt(lead.replace("&mdash;", "—"), headlines)
 
     return {
         "id": f"briefing-{slug}",
