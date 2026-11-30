@@ -1813,10 +1813,9 @@ def collect_rss_candidates() -> list[Candidate]:
                     entry_source_url or source_url,
                     bool(source.get('trusted_local')),
                 ),
-                category=(
-                    categorise(combined)
-                    if categorise(combined) != 'news'
-                    else source.get('query_category') or source.get('default_category', 'news')
+                category=discovery_category(
+                    combined,
+                    source.get('query_category') or source.get('default_category', 'news'),
                 ),
                 image_candidate_url=image_url,
                 source_body_excerpt=body_excerpt,
@@ -3527,6 +3526,39 @@ def categorise(text: str) -> str:
     return editorial_category(text, "news")
 
 
+# Court and crime wording that settles the section on its own, even in a
+# headline-only discovery snippet. Measured 29 Nov 2026: "Killer who hid wife's
+# body under bed is jailed for life" (Rochdale Times) scored one crime point,
+# under the two the classifier needs, so it fell back to the category of the
+# search that found it -- the roads search -- and was filed as traffic. "Man
+# admits murder of Keeley 'Kiki' Aspinall" went the same way.
+COURT_OR_CRIME_RE = re.compile(
+    r"\b(?:jailed|sentenced|convicted|charged with|charged after|pleads? (?:not )?guilty|"
+    r"admits? (?:murder|manslaughter|killing|assault|robbery|burglary|theft|fraud)|"
+    r"denies (?:murder|manslaughter|charges?)|murder(?:ed|s)?|manslaughter|killer|"
+    r"crown court|magistrates'? court|in court|on trial|trial (?:of|told|hears)|"
+    r"arrested|arrests? (?:made|after|over|following)|stabb(?:ed|ing)|robbery|burglary|assault(?:ed)?|"
+    r"rape|sexual assault|life sentence|minimum term|remanded in custody)\b",
+    re.IGNORECASE,
+)
+
+
+def discovery_category(text: str, fallback: str) -> str:
+    """Section for a newly discovered candidate.
+
+    The text decides when it can. Only when it cannot does the category of the
+    search or source that found the story apply -- and a search label never
+    files a court or crime story under traffic, transport or anything else.
+    """
+    found = categorise(text)
+    if found != 'news':
+        return found
+    clean = str(fallback or 'news').strip().lower() or 'news'
+    if clean != 'crime' and COURT_OR_CRIME_RE.search(text or ''):
+        return 'crime'
+    return clean
+
+
 def article_public_word_count(article: dict[str, Any]) -> int:
     return editorial_word_count(article)
 
@@ -4040,11 +4072,12 @@ def reconcile_rewrite_ledger_with_feed(articles: list[dict[str, Any]]) -> dict[s
     present = {
         _identity_of_url(str(url))
         for article in articles
-        for url in [article.get('source_url'), *(article.get('source_urls') or [])]
+        for url in [article.get('source_url'), *(article.get('source_urls') or []),
+                    *(article.get('absorbed_source_urls') or [])]
         if url
     }
     blocklist = load_story_blocklist()
-    diagnostics = {'missing_from_feed': 0, 'queued_for_retry': 0,
+    diagnostics = {'covered_by_existing_story': 0, 'missing_from_feed': 0, 'queued_for_retry': 0,
                    'recovery_limit_reached': 0, 'deliberately_blocked': 0,
                    'reopened_after_evidence_fix': 0,
                    'reopened_verified_official_notices': 0,
@@ -4054,6 +4087,23 @@ def reconcile_rewrite_ledger_with_feed(articles: list[dict[str, Any]]) -> dict[s
     changed = False
     with _REWRITE_LEDGER_LOCK:
         for identity, entry in ledger.items():
+            sources = {
+                _identity_of_url(str(url))
+                for url in [identity, *(entry.get('urls') or [])]
+                if url
+            }
+            # Source material the feed carries inside an existing story was
+            # covered, not lost: stop retrying it.
+            if (entry.get('outcome') in {'rejected', 'failed'}
+                    and str(entry.get('reason') or '').startswith((
+                        'missing from feed after repeated publication attempts',
+                        'recorded published but missing from feed'))
+                    and sources & present):
+                entry['outcome'] = 'published'
+                entry['reason'] = 'covered by an existing story'
+                diagnostics['covered_by_existing_story'] += 1
+                changed = True
+                continue
             # Recover exactly the council traffic records previously lost to
             # hallucinated/model-mismatched evidence quotes. A single retry
             # is allowed after the structured official-record verifier lands.
@@ -4174,11 +4224,6 @@ def reconcile_rewrite_ledger_with_feed(articles: list[dict[str, Any]]) -> dict[s
                     continue
             if entry.get('outcome') != 'published':
                 continue
-            sources = {
-                _identity_of_url(str(url))
-                for url in [identity, *(entry.get('urls') or [])]
-                if url
-            }
             if sources & present:
                 continue
             probe = {

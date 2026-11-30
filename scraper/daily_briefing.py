@@ -54,7 +54,7 @@ SLOTS = {
 # Traffic notices never take a place in the briefing (editor's rule, 9 Nov
 # 2026): the shared test lives in feature_policy.is_traffic_notice, which also
 # holds them below the top nine on the homepage.
-from feature_policy import is_traffic_notice  # noqa: E402
+from feature_policy import is_public_warning, is_reserve_feature, is_traffic_notice  # noqa: E402
 
 # Significance, not the clock, decides the order. A topic covered by several
 # stories in the window (Remembrance Sunday: seven) is the day's big story and
@@ -74,6 +74,19 @@ CATEGORY_WEIGHT = {
 }
 TOPIC_BONUS_PER_STORY = 15
 TOPIC_BONUS_CAP = 60
+FULL_LENGTH_BONUS = 10
+
+# Editor's rule, 30 Nov 2026: crime, traffic incidents, incidents and community
+# stories always carry the maximum score a story can reach. Measured that
+# morning: fourteen stories shared the word "Christmas", each took the full
+# topic bonus and scored 105-122, while a lone crime story could reach only 80
+# and would have come 18th of 38, outside the 12 the briefing lists.
+PRIORITY_CATEGORIES = {"crime", "traffic", "community"}
+MAX_SCORE = max(CATEGORY_WEIGHT.values()) + TOPIC_BONUS_CAP + FULL_LENGTH_BONUS
+
+# No single topic may fill the briefing. Same morning: thirteen of the twelve
+# places would have gone to Christmas stories.
+MAX_PER_TOPIC = 4
 # Words too common in local headlines to say two stories share a topic.
 GENERIC_WORDS = {
     "rochdale", "rochdales", "heywood", "middleton", "littleborough", "milnrow",
@@ -170,24 +183,79 @@ def rank_stories(stories):
     def score(index):
         story = stories[index]
         category = str(story.get("category") or "").strip().lower()
+        # Filler features (folklore, explainers) are never lead material
+        # (editor's rule, 24 Oct 2026), so they keep their ordinary score.
+        is_feature = (str(story.get("content_kind") or "").lower() == "feature"
+                      or is_reserve_feature(story))
+        if not is_feature and (category in PRIORITY_CATEGORIES or is_incident(story)):
+            return MAX_SCORE
         value = CATEGORY_WEIGHT.get(category, 50)
         shared = max((counts[w] for w in word_sets[index]), default=1) - 1
         value += min(TOPIC_BONUS_CAP, TOPIC_BONUS_PER_STORY * shared)
         body = str(story.get("body") or story.get("content") or "")
         if len(body.split()) >= 200:
-            value += 10
+            value += FULL_LENGTH_BONUS
         return value
 
+    # Equal scores: crime first (it leads the paper, editor's rule 9 Nov 2026),
+    # then the newer story.
     order = sorted(
         range(len(stories)),
         key=lambda i: (
             score(i),
+            str(stories[i].get("category") or "").strip().lower() == "crime",
             parse_iso(stories[i].get("first_published_at") or stories[i].get("published_at"))
             or datetime.min.replace(tzinfo=timezone.utc),
         ),
         reverse=True,
     )
     return [stories[i] for i in order]
+
+
+def is_incident(story) -> bool:
+    """A live incident or public warning: collisions closing roads, power
+    cuts, fires, school lockdowns, the red Incident card."""
+    if is_public_warning(story):
+        return True
+    try:
+        import incident_rule
+        return bool(incident_rule.wants_incident_card(story))
+    except Exception:  # noqa: BLE001 - the ranking must never fail on this
+        return False
+
+
+def topic_of(story, counts) -> str:
+    """The story's most widely shared distinctive headline word, if shared."""
+    words = _topic_words(story)
+    if not words:
+        return ""
+    word = max(sorted(words), key=lambda w: counts.get(w, 0))
+    return word if counts.get(word, 0) > 1 else ""
+
+
+def pick_for_briefing(ranked, limit=None):
+    """The top stories in ranked order, at most MAX_PER_TOPIC per shared topic."""
+    limit = MAX_ITEMS if limit is None else limit
+    counts = {}
+    for story in ranked:
+        for word in _topic_words(story):
+            counts[word] = counts.get(word, 0) + 1
+    taken, held, per_topic = [], [], {}
+    for story in ranked:
+        topic = topic_of(story, counts)
+        if topic and per_topic.get(topic, 0) >= MAX_PER_TOPIC:
+            held.append(story)
+            continue
+        if topic:
+            per_topic[topic] = per_topic.get(topic, 0) + 1
+        taken.append(story)
+        if len(taken) >= limit:
+            return taken
+    # A quiet day with little else: the held stories fill the remaining places
+    # rather than leave the briefing short.
+    taken += held[: limit - len(taken)]
+    rank = {id(story): index for index, story in enumerate(ranked)}
+    return sorted(taken, key=lambda story: rank[id(story)])
 
 
 def window_start(slot: str, now_local: datetime) -> datetime:
@@ -345,7 +413,7 @@ def build(slot: str, now_local: datetime):
         lead = (
             f"{count} new {'story' if count == 1 else 'stories'} in the Rochdale borough {since}."
         )
-        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(fresh[:MAX_ITEMS])}</ul>"
+        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(pick_for_briefing(fresh))}</ul>"
     else:
         lead = f"A quiet night in the borough &mdash; nothing new published {since}."
         live = published[:5]
