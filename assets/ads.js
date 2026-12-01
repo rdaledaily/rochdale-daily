@@ -22,6 +22,116 @@
     return item && item.start && item.end && item.start <= today && today <= item.end;
   }
 
+  // ---- Targeting: sections and wards (added 1 Dec 2026) -------------------
+  // A placement may carry "sections" (category slugs: "sport", "crime", ...)
+  // and/or "wards" (ward names exactly as in ward_areas.json). The most
+  // specific match on a page wins the slot:
+  //   ward + section  >  ward  >  section  >  untargeted (run of site)
+  // so a Sport sponsor owns the slot on sport pages, a Heywood advertiser owns
+  // it on Heywood stories and the Heywood hubs, and untargeted placements fill
+  // everything else. A placement whose targets do not match is never shown.
+  var wardMap = null;
+
+  function slugify(value) {
+    return String(value || "").toLowerCase().replace(/&[a-z#0-9]+;/g, " ")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  var context = null;
+  function pageContext() {
+    if (context) return context;
+    var path = location.pathname.replace(/\/+$/, "");
+    var section = "";
+    var meta = document.querySelector("meta[property='article:section']");
+    if (meta && meta.content) section = slugify(meta.content);
+    var hub = path.match(/^\/news\/([a-z-]+?)(?:\.html)?$/);
+    if (!section && hub && hub[1] !== "index") section = hub[1];
+    if (section === "whats-on") section = "events";
+    var areas = [];
+    document.querySelectorAll("meta[property='article:tag']").forEach(function (m) {
+      if (m.content) areas.push(slugify(m.content));
+    });
+    var ward = "";
+    var wardPage = path.match(/^\/wards\/([a-z0-9-]+?)(?:\.html)?$/);
+    if (wardPage && wardPage[1] !== "index") ward = wardPage[1];
+    // Town hub pages (/heywood.html, /middleton.html ...) count as that area.
+    var town = path.match(/^\/([a-z-]+?)(?:\.html)?$/);
+    if (town && !document.querySelector("meta[property='article:section']")) areas.push(town[1]);
+    context = {
+      section: section,
+      areas: areas,
+      ward: ward,
+      article: !!document.querySelector(".article-copy"),
+      hub: !!(wardPage || (town && /^(heywood|middleton|littleborough|milnrow|rochdale)$/.test(town[1])))
+    };
+    return context;
+  }
+
+  function wardMatches(name, ctx) {
+    if (!wardMap) return false;
+    var wslug = slugify(name);
+    if (ctx.ward && ctx.ward === wslug) return true;
+    var entry = null;
+    for (var key in wardMap) if (slugify(key) === wslug) entry = wardMap[key];
+    var areas = entry && Array.isArray(entry.areas) ? entry.areas : [];
+    for (var i = 0; i < areas.length; i++) {
+      if (ctx.areas.indexOf(slugify(areas[i])) !== -1) return true;
+    }
+    return false;
+  }
+
+  // -1 = not for this page; otherwise how specific the match is.
+  function matchLevel(item, ctx) {
+    var sections = Array.isArray(item.sections) ? item.sections : [];
+    var wards = Array.isArray(item.wards) ? item.wards : [];
+    var level = 0;
+    if (sections.length) {
+      if (!ctx.section || sections.map(slugify).indexOf(ctx.section) === -1) return -1;
+      level += 1;
+    }
+    if (wards.length) {
+      if (!wards.some(function (w) { return wardMatches(w, ctx); })) return -1;
+      level += 2;
+    }
+    return level;
+  }
+
+  function bestMatches(items, ctx) {
+    var top = -1, best = [];
+    items.forEach(function (item) {
+      var level = matchLevel(item, ctx);
+      if (level > top) { top = level; best = [item]; }
+      else if (level === top && level >= 0) best.push(item);
+    });
+    return top >= 0 ? best : [];
+  }
+
+  // The ward slot does not exist in page templates, so archived pages work
+  // too: it is created here only when a ward advert actually matches the page.
+  function ensureWardSlot(placements, ctx) {
+    if (document.querySelector('[data-ad-slot="article-ward"]')) return;
+    var sold = placements.filter(function (p) { return p.slot === "article-ward" && matchLevel(p, ctx) >= 2; });
+    if (!sold.length) return;
+    var box = document.createElement("div");
+    box.className = "ad-slot ad-slot-ward";
+    box.setAttribute("data-ad-slot", "article-ward");
+    box.setAttribute("data-ad-optional", "");
+    box.style.margin = "1.5em 0";
+    var copy = document.querySelector(".article-copy");
+    if (copy) {
+      // At the foot of the story, just above the "Sources" fold.
+      var sources = copy.querySelector(":scope > .article-sources");
+      if (sources) copy.insertBefore(box, sources);
+      else copy.appendChild(box);
+      return;
+    }
+    // Ward and town hubs: under the page's opening paragraph.
+    var heading = ctx.hub ? document.querySelector("h1") : null;
+    if (!heading) return;
+    var lede = heading.nextElementSibling;
+    (lede && lede.classList.contains("rd-lede") ? lede : heading).insertAdjacentElement("afterend", box);
+  }
+
   function pickWeighted(items) {
     var total = 0;
     items.forEach(function (i) { total += Math.max(1, Number(i.weight) || 1); });
@@ -62,6 +172,7 @@
     "home-billboard": 280,
     "article-incontent": 280,
     "article-mrec": 620,
+    "article-ward": 280,
     // Added 15 Sep 2026 with the broadsheet front. The two skins are the
     // 160x600 rails either side of the page frame; the two MPUs are the
     // 300x250 in the "Just in" column and the sponsored box in the right
@@ -129,7 +240,8 @@
       '<a href="' + esc(clickUrl(base, ad)) + '" rel="sponsored noopener" target="_blank" ' +
       'style="display:block;position:relative;line-height:0;text-align:center">' + picture +
       '<span style="position:absolute;top:0;left:0;background:#111;color:#fff;font:700 9px/1 var(--font-body);' +
-      'letter-spacing:.08em;text-transform:uppercase;padding:3px 6px">Advertisement</span></a>';
+      'letter-spacing:.08em;text-transform:uppercase;padding:3px 6px">' +
+      esc(String(ad.label || "Advertisement").slice(0, 60)) + '</span></a>';
     container.removeAttribute("aria-hidden");
     container.setAttribute("role", "complementary");
     container.setAttribute("aria-label", "Advertisement: " + (ad.advertiser || ""));
@@ -169,6 +281,8 @@
     var today = todayKey();
 
     var placements = (data.placements || []).filter(function (p) { return isActive(p, today); });
+    var ctx = pageContext();
+    ensureWardSlot(placements, ctx);
     document.querySelectorAll(selector).forEach(function (container) {
       // Already carrying a creative: leave it. Re-rendering would reroll the
       // rotation and fire a second impression for a slot nobody re-viewed.
@@ -178,7 +292,7 @@
       // Homepage top/bottom inventory is managed by the unified equal rotation.
       // Avoid double-rendering and duplicate impression counts.
       if ((slot === 'home-leaderboard' || slot === 'home-billboard') && document.querySelector('script[src*="banner-rotation.js"]')) return;
-      var candidates = placements.filter(function (p) { return p.slot === slot; });
+      var candidates = bestMatches(placements.filter(function (p) { return p.slot === slot; }), ctx);
       if (!candidates.length) {
         // A slot marked optional takes no space when it is unsold. The page
         // is laid out so these four can disappear without leaving a hole, and
@@ -445,7 +559,18 @@
 
   fetch("/adverts.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(init)
+    .then(function (data) {
+      // The ward map is only fetched when a ward-targeted advert is booked.
+      var needsWards = data && (data.placements || []).some(function (p) {
+        return Array.isArray(p.wards) && p.wards.length;
+      });
+      if (!needsWards) return init(data);
+      return fetch("/ward_areas.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (map) { wardMap = map && map.wards ? map.wards : null; })
+        .catch(function () { /* ward adverts stay unshown, never mis-shown */ })
+        .then(function () { init(data); });
+    })
     .catch(function () { /* placeholders stay */ });
 })();
 
