@@ -1851,6 +1851,11 @@ def main() -> None:
         apply_monthly_latest()
     except Exception as exc:  # never let the backfill block the paper
         print(f'Monthly latest-figures links skipped: {type(exc).__name__}: {exc}')
+    try:
+        from apply_story_updates import main as apply_story_updates
+        apply_story_updates()
+    except Exception as exc:  # never let the backfill block the paper
+        print(f'Story update links skipped: {type(exc).__name__}: {exc}')
     # Category hub pages are rebuilt here, inside the step every lane already
     # runs, so no workflow file needs to change and the sitemap below sees them.
     try:
