@@ -265,7 +265,10 @@
   "use strict";
 
   var copy = document.querySelector(".article-copy");
-  if (!copy || copy.querySelector(".rd-more-today")) return;
+  // Bail out quietly anywhere the page (or a test harness) lacks the DOM or
+  // fetch this needs; the story must never depend on the strip.
+  if (!copy || typeof copy.querySelector !== "function" || typeof fetch !== "function") return;
+  if (copy.querySelector(".rd-more-today")) return;
 
   var here = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "").split("/").pop();
   var CRIMEISH = /^(crime|court|courts|police|justice)$/i;
