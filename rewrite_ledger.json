@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T07:25:17.513848Z",
+  "updated_at": "2026-12-01T07:46:44.544123Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 210,
@@ -1500,6 +1500,24 @@
       "text_fingerprint": "e056c46edd51dbb0",
       "recovery_attempts": 2
     },
+    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-834dfcccd560d54cc6": {
+      "first_attempt_at": "2026-12-01T07:46:44.543943Z",
+      "attempts": 1,
+      "urls": [
+        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-834dfcccd560d54cc6"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-01T07:46:44.543943Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Updated: 01/12/2026 at 7:30am Live Failsworth Tram Stop - Lifts out of service Duration Tue 01 Dec, 7:30am – until further notice Stops impa",
+      "source_name": "Bee Network live travel alerts",
+      "category": "transport",
+      "text_fingerprint": "edbe52b7c73edf2f"
+    },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-c02dd50bff72c7e63b": {
       "first_attempt_at": "2026-11-29T10:09:10.086272Z",
       "attempts": 1,
@@ -2117,23 +2135,6 @@
       "source_name": "Rochdale Hornets",
       "category": "sport",
       "text_fingerprint": "533d50d579c9bf7e"
-    },
-    "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-november-21": {
-      "first_attempt_at": "2026-11-22T10:17:15.404135Z",
-      "attempts": 23,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMigAFBVV95cUxPcGZtU1M3bGZoemJreHB5VjNBM2V1Y3JzUUhPVERmYzRiTGFMZFprUkVCUnl5QkNUeVpHZW9WY2dOTlpEY2xpaEE4c0JaSEdzdVNLSlBUY3hVbGtlYy1CNHpOenpMbzk0YzI3QVEzZUozb1p5S0ZYaUdHNWxzaUdnTQ?oc=5",
-        "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-november-21"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-23T07:19:54.839487Z",
-      "outcome": "failed",
-      "reason": "OpenAI: all 4 attempts failed (RateLimitError: 429 credit_balance_exhausted)",
-      "title": "Rochdale Faith News: Saturday, November 21 - InYourArea",
-      "source_name": "InYourArea",
-      "category": "community",
-      "text_fingerprint": "c640fce1ef7de6c6"
     },
     "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-november-28": {
       "first_attempt_at": "2026-11-28T22:13:32.069853Z",
