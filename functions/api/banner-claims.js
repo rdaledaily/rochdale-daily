@@ -3,7 +3,7 @@
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 const tidy=(v,n)=>String(v||"").trim().slice(0,n);
 // Fixed launch price for a full future calendar month; payment is verified manually.
-const BANNER_PRICE_GBP=175;
+const BANNER_PRICE_GBP=60;
 const validUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password}catch{return false}};
 const emailOK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const monthOK=v=>/^20\d\d-(0[1-9]|1[0-2])$/.test(v);
@@ -45,7 +45,7 @@ export async function onRequestPost({request,env}) {
   const fields=validated(d);if(!fields)return json({error:'Check all fields, logo (max 200 KB), and background colour'},400);
   if(fields.month<firstBookableMonth())return json({error:'Only full future calendar months can be booked at the founding rate. Contact advertising for current-month quotes.'},400);
   // Cap counts bookings being processed too, to avoid overselling.
-  if(rows.filter(r=>r.month===fields.month&&['pending','approved'].includes(r.status)).length>=8)return json({error:'All eight new-advertiser spaces are reserved for this month (two existing sponsors also rotate). Choose another month.'},409);
+  if(rows.filter(r=>r.month===fields.month&&['pending','approved'].includes(r.status)).length>=3)return json({error:'All three homepage banner spaces are reserved for this month. Choose another month.'},409);
   const id='ban-'+crypto.randomUUID(),token=crypto.randomUUID()+crypto.randomUUID();
   await kv.put(logoKey(id,1),d.logo);
   await kv.put(fenceKey(id),'1');
@@ -120,7 +120,7 @@ export async function onRequestPost({request,env}) {
    row.artworkReviewedRevision=revisionOf(row);
    row.artworkReviewedFingerprint=review?.fingerprint||null;
   }
-  if(action==='approve'&&rows.filter(r=>r.month===row.month&&r.status==='approved'&&r.id!==row.id).length>=8)return json({error:'Month already full'},409);
+  if(action==='approve'&&rows.filter(r=>r.month===row.month&&r.status==='approved'&&r.id!==row.id).length>=3)return json({error:'Month already full'},409);
   if(!await isCurrent(kv,row))return json({error:'Booking changed during approval. Reload.'},409);
   row.status=action==='approve'?'approved':'rejected';row.reviewedAt=new Date().toISOString();
   await kv.put('banners:claims',JSON.stringify(rows));return json({ok:true,status:row.status});

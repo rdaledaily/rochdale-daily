@@ -1,6 +1,7 @@
 // Advertising package enquiries are leads, never bookings, payments or approvals.
 // Per-lead keys avoid races from rewriting a shared array. Stored for 180 days.
-const PRICES=Object.freeze({corporate:1200,section:350,banner:175,directory:75});
+// Monthly list price (one-off for sponsored; town is the lowest town rate).
+const PRICES=Object.freeze({story:250,crime:150,section:75,town:40,partner:99,sponsored:175,banner:60});
 const STATUSES=new Set(['new','contacted','quoted','agreed','closed']);
 const resp=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const safe=(x,max)=>String(x||'').trim().slice(0,max);
