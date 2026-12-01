@@ -239,3 +239,118 @@
   document.addEventListener("visibilitychange",update);
   update();
 })();
+
+/* Rochdale Daily — "More from ... today" strip, high in the story.
+ *
+ * Measured 24 Nov – 1 Dec 2026 (Ahrefs Web Analytics): about 80% of visits end
+ * after one page, and social arrivals bounce at 88%. The paper's onward links
+ * (Read next, More on this, the mobile Next bar) all sit at or near the END of
+ * a story, and most Facebook readers never get there: they read the top half
+ * and close the tab. Crime pages are worse, because inline_related.py rightly
+ * puts no in-text "Read more" lines on them.
+ *
+ * This puts three of today's live stories after the second paragraph, where
+ * the reader still is. Source: /articles/frontpage.json, the same ranked live
+ * set the homepage shows, read when the page loads, so it is current on every
+ * page rather than frozen at build time.
+ *
+ * Editorial rules kept:
+ *   - crime, police and court stories never appear in this strip on an ordinary
+ *     story (6 Nov rule: they stay out of ordinary stories' related boxes);
+ *   - morning/evening briefings are never offered (they repeat the paper);
+ *   - the reader's own area comes first, then front-page rank.
+ * If the feed fails, or there is nothing to offer, the page is untouched.
+ */
+(function () {
+  "use strict";
+
+  var copy = document.querySelector(".article-copy");
+  if (!copy || copy.querySelector(".rd-more-today")) return;
+
+  var here = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "").split("/").pop();
+  var CRIMEISH = /^(crime|court|courts|police|justice)$/i;
+  var BRIEFING = /^(morning briefing|evening (briefing|wrap)|rochdale at 7)/i;
+
+  function isCrime(story) {
+    return CRIMEISH.test(String(story.category || "")) || story.police_matter === true;
+  }
+  function areaName(value) {
+    return String(value || "").replace(/[_-]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function imageUrl(raw) {
+    raw = String(raw || "");
+    if (!raw) return "";
+    if (/^https:\/\//i.test(raw)) return raw;
+    if (/^[a-z]+:/i.test(raw)) return "";
+    return "/" + raw.replace(/^\/+/, "");
+  }
+
+  fetch("/articles/frontpage.json", { credentials: "omit" })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      var all = data && Array.isArray(data.articles) ? data.articles : [];
+      var self = null;
+      for (var i = 0; i < all.length; i++) if (all[i].slug === here) self = all[i];
+
+      // Context comes from the feed when the story is live, else from the page.
+      var pageCategory = (document.querySelector("meta[property='article:section']") || {}).content || "";
+      var thisIsCrime = self ? isCrime(self) : CRIMEISH.test(pageCategory);
+      var area = String((self && self.area) || "").toLowerCase();
+
+      var pool = all.filter(function (s) {
+        if (!s || !s.slug || s.slug === here || !s.title) return false;
+        if (!/^[a-z0-9-]+$/i.test(s.slug)) return false;
+        if (BRIEFING.test(String(s.title))) return false;
+        if (!thisIsCrime && isCrime(s)) return false;
+        return true;
+      });
+      if (!pool.length) return;
+
+      var local = area && area !== "rochdale" ? pool.filter(function (s) { return String(s.area || "").toLowerCase() === area; }) : [];
+      var picks = local.slice(0, 2);
+      for (var j = 0; j < pool.length && picks.length < 3; j++) {
+        if (picks.indexOf(pool[j]) === -1) picks.push(pool[j]);
+      }
+
+      var heading = local.length ? "More from " + areaName(area) + " today" : "More from Rochdale today";
+      var items = picks.map(function (s) {
+        var img = imageUrl(s.image_url || s.img);
+        return '<li><a class="rd-more-link" href="/articles/' + esc(s.slug) + '">' +
+          (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" width="72" height="54">' : "") +
+          '<span>' + esc(s.title) + "</span></a></li>";
+      }).join("");
+
+      var box = document.createElement("aside");
+      box.className = "rd-more-today";
+      box.setAttribute("aria-label", heading);
+      box.innerHTML = '<p class="rd-more-title">' + esc(heading) + "</p><ul>" + items + "</ul>";
+
+      // After the second plain paragraph of the story (skips Read more lines).
+      var paras = Array.prototype.filter.call(copy.children, function (el) {
+        return el.tagName === "P" && !el.className;
+      });
+      var anchor = paras[1] || paras[0];
+      if (!anchor) return;
+      anchor.insertAdjacentElement("afterend", box);
+
+      if (!document.getElementById("rd-more-today-css")) {
+        var css = document.createElement("style");
+        css.id = "rd-more-today-css";
+        css.textContent =
+          ".rd-more-today{margin:1.4em 0;padding:.8em 1em;border-top:3px solid var(--accent,#0b1f3a);border-bottom:1px solid var(--line,#d8e3e7);background:rgba(24,46,58,.03)}" +
+          ".rd-more-title{margin:0 0 .5em;font:700 .78rem/1.2 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5d7280)}" +
+          ".rd-more-today ul{list-style:none;margin:0;padding:0}" +
+          ".rd-more-today li+li{border-top:1px solid var(--line,#d8e3e7)}" +
+          ".rd-more-link{display:flex;gap:.75em;align-items:center;padding:.55em 0;text-decoration:none;color:inherit;font-weight:600;line-height:1.3}" +
+          ".rd-more-link:hover span,.rd-more-link:focus span{text-decoration:underline}" +
+          ".rd-more-link img{flex:0 0 72px;width:72px;height:54px;object-fit:cover;border-radius:3px}";
+        document.head.appendChild(css);
+      }
+    })
+    .catch(function () { /* feed unavailable: leave the story exactly as it was */ });
+})();

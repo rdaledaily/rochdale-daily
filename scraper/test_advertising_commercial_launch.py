@@ -17,9 +17,9 @@ class CommercialAdvertisingContracts(unittest.TestCase):
         cls.editor = (ROOT / "editor/banner-bookings.html").read_text()
 
     def test_rate_card_and_entry_points(self):
-        # The four tiers on the rate card since 13 Oct 2026 (the founding £295
-        # tier was replaced). The audience caveat must stay on the page.
-        for phrase in ("£75", "£175", "£350", "£1,200", "not an independently audited"):
+        # Rate card repriced 1 Dec 2026 by where readers are (story pages ~90%
+        # of views). The audience caveat must stay on the page.
+        for phrase in ("£250", "£150", "£99", "£60", "From £40", "not an independently audited"):
             self.assertIn(phrase, self.rate_card)
         # Clean URLs (clean_urls.py) since Oct 2026: /advertise, not /advertise.html.
         self.assertRegex(self.home, r'href="/advertise(?:\.html)?"')
@@ -30,7 +30,7 @@ class CommercialAdvertisingContracts(unittest.TestCase):
         self.assertIn('No payment is taken on this page', self.booking)
         self.assertIn('mailto:advertising@rochdaledaily.co.uk', self.booking)
         self.assertIn('paymentStatus:\'unpaid\'', self.api)
-        self.assertIn('BANNER_PRICE_GBP=175', self.api)
+        self.assertIn('BANNER_PRICE_GBP=60', self.api)
 
     def test_paid_and_approved_required_before_display(self):
         self.assertIn("row.paymentStatus!=='paid'", self.api)
@@ -40,7 +40,7 @@ class CommercialAdvertisingContracts(unittest.TestCase):
         self.assertIn('verify', self.editor.lower())
 
     def test_shared_inventory_still_capped(self):
-        self.assertGreaterEqual(self.api.count('length>=8'), 2)
+        self.assertGreaterEqual(self.api.count('length>=3'), 2)
         self.assertIn('future calendar month', self.booking)
         self.assertIn('not a promise of clicks', self.booking)
 

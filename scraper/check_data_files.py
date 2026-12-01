@@ -248,6 +248,72 @@ def advert_is_live(ad: dict, today: str | None = None) -> bool:
     return bool(start or end)
 
 
+# Section slugs ads.js can match: the article:section values the generator
+# writes, slugified (generate_pages.CATEGORY_LABELS), plus Courts.
+AD_SECTIONS = {
+    "crime", "courts", "traffic", "transport", "politics", "education", "sport",
+    "events", "business", "community", "health", "environment", "news",
+}
+AD_SLOTS_TARGETABLE = {"article-leaderboard", "article-incontent", "article-mrec", "article-ward"}
+
+
+def _dates_overlap(a: dict, b: dict) -> bool:
+    a0, a1 = str(a.get("start") or "")[:10], str(a.get("end") or "9999-12-31")[:10]
+    b0, b1 = str(b.get("start") or "")[:10], str(b.get("end") or "9999-12-31")[:10]
+    return a0 <= b1 and b0 <= a1
+
+
+def check_advert_targeting(name: str, placements: list) -> None:
+    """Section/ward targeting (ads.js, 1 Dec 2026).
+
+    A typo in a section or ward name does not error in the browser: the advert
+    simply never matches a page, so a paying advertiser gets nothing. Those are
+    failures here. "exclusive": true promises one advertiser per slot, target
+    and date; a second booking that overlaps it is a double sale.
+    """
+    ward_file = load(REPO_ROOT / "ward_areas.json") or {}
+    ward_names = {str(k).strip().lower() for k in (ward_file.get("wards") or {})}
+    real = [ad for ad in placements if isinstance(ad, dict) and not str(ad.get("id", "")).startswith("template-")]
+    for ad in real:
+        where = f"{name} ({ad.get('id')})"
+        sections = ad.get("sections")
+        wards = ad.get("wards")
+        if sections is not None:
+            if not isinstance(sections, list) or not sections:
+                fail(where, '"sections" must be a non-empty list, e.g. ["sport"]')
+            else:
+                for value in sections:
+                    if str(value).strip().lower() not in AD_SECTIONS:
+                        fail(where, f'unknown section "{value}" (use one of: {", ".join(sorted(AD_SECTIONS))})')
+        if wards is not None:
+            if not isinstance(wards, list) or not wards:
+                fail(where, '"wards" must be a non-empty list of ward names from ward_areas.json')
+            else:
+                for value in wards:
+                    if str(value).strip().lower() not in ward_names:
+                        fail(where, f'unknown ward "{value}" (spell it exactly as in ward_areas.json)')
+        if (sections or wards) and ad.get("slot") not in AD_SLOTS_TARGETABLE:
+            fail(where, f'slot "{ad.get("slot")}" cannot be targeted; use one of {sorted(AD_SLOTS_TARGETABLE)}')
+        if ad.get("slot") == "article-ward" and not wards:
+            fail(where, 'the article-ward slot only appears for a ward advert: add "wards"')
+        label = ad.get("label")
+        if label is not None and (not isinstance(label, str) or len(label) > 60):
+            fail(where, '"label" must be text of 60 characters or fewer')
+
+    def target(ad: dict) -> tuple:
+        return (
+            ad.get("slot"),
+            tuple(sorted(str(v).strip().lower() for v in ad.get("sections") or [])),
+            tuple(sorted(str(v).strip().lower() for v in ad.get("wards") or [])),
+        )
+
+    for i, a in enumerate(real):
+        for b in real[i + 1:]:
+            if target(a) == target(b) and (a.get("exclusive") or b.get("exclusive")) and _dates_overlap(a, b):
+                fail(f"{name} ({a.get('id')} / {b.get('id')})",
+                     "double booking: an exclusive placement overlaps another on the same slot, target and dates")
+
+
 def check_adverts() -> None:
     path = REPO_ROOT / "adverts.json"
     data = load(path)
@@ -285,6 +351,7 @@ def check_adverts() -> None:
                 fail(where, f"live advert has a placeholder click-through: {url}")
             else:
                 note(where, "url is still a placeholder (booking is not live)")
+    check_advert_targeting(path.name, data["placements"])
     note(path.name, f"{live} live placement(s)")
 
     # Directory listings. ads.js builds the Local services directory from this
