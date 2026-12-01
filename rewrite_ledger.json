@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T05:10:59.157061Z",
+  "updated_at": "2026-12-01T05:42:36.989515Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 211,
@@ -1966,7 +1966,7 @@
     },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67349": {
       "first_attempt_at": "2026-12-01T04:47:58.881173Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.fansnetwork.co.uk/football/rochdale/news/67349"
       ],
@@ -1974,9 +1974,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-01T05:06:49.263424Z",
+      "last_attempt_at": "2026-12-01T05:38:27.525608Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC, Completely-Suzuki, Stadium do not appear in the source.",
+      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2013; source publication timestamps are not event date",
       "title": "Refwatch - Cheltenham Town v Rochdale - FansNetwork.co.uk",
       "source_name": "Fansnetwork",
       "category": "politics",
