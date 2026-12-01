@@ -318,52 +318,63 @@ def _recirc_list(items, heading, destination=""):
     )
 
 
+_BRIEFING_TITLE = re.compile(r"^(?:morning briefing|evening (?:briefing|wrap)|rochdale at 7)", re.I)
+
+
+def _read_next_pool(article, all_articles):
+    """Same category only (Sarah, 1 Dec 2026: a Rochdale AFC sport story's Read
+    next offered "Is Rochdale Town Hall haunted?" and a Buckley Hall police
+    story). Measured that day on the newest 200 pages: 879 of 2,186 Read next
+    links were another category, 425 put a crime, police or sensitive story
+    beside an ordinary one (against the 6 Nov rule) and 238 offered a briefing.
+    Crime pages may still offer other crime stories."""
+    category = str(article.get("category") or "").strip().lower()
+    if not category:
+        return []
+    source_sensitive = _sensitive(article)
+    return [
+        c for c in _recirc_pool(article, all_articles)
+        if str(c.get("category") or "").strip().lower() == category
+        and (source_sensitive or not _sensitive(c))
+        and not _BRIEFING_TITLE.search(str(c.get("title") or ""))
+    ]
+
+
 def _newsroom_read_next_markup(article, all_articles):
-    pool = _recirc_pool(article, all_articles)
+    pool = _read_next_pool(article, all_articles)
     if not pool:
         return ""
 
     area = _area_key(article)
     category = str(article.get("category") or "").strip().lower()
+    category_name = generate_pages.category_label(category)
 
-    same_area = _newest_first([c for c in pool if _area_key(c) == area and area])
-    same_cat = _newest_first([c for c in pool if str(c.get("category") or "").lower() == category and category])
-    newest = _newest_first(pool)
-
-    # Match the subject before a generic locality: school readers should not
-    # be sent to an unrelated borough story merely because it is newer.
+    # Match the subject first, within the same kind of story.
     from reader_relevance import relevance
     lead = max(pool, key=lambda candidate: (relevance(article, candidate), _related_score(article, candidate)[1]))
     used = {lead.get("slug")}
 
-    area_rest = [c for c in same_area if c.get("slug") not in used][:5]
+    newest = [c for c in _newest_first(pool) if c.get("slug") not in used]
+    area_rest = [c for c in newest if area and _area_key(c) == area][:5]
     used.update(c.get("slug") for c in area_rest)
-    cat_rest = [c for c in same_cat if c.get("slug") not in used][:5]
-    used.update(c.get("slug") for c in cat_rest)
+    cat_rest = [c for c in newest if c.get("slug") not in used][:5]
 
-    # If this story has no locality of its own, fill the first column with the
-    # freshest news rather than showing an empty box.
-    if not area_rest:
-        area_rest = [c for c in newest if c.get("slug") not in used][:5]
-        used.update(c.get("slug") for c in area_rest)
-        area_heading, area_dest = "Latest from the borough", "/archive.html"
-    else:
-        area_heading = f"More from {_area_label(area)}"
-        area_dest = _area_destination(area)
-
-    columns = _recirc_list(area_rest, area_heading, area_dest)
+    columns = ""
+    if area_rest:
+        columns += _recirc_list(area_rest, f"More {category_name} from {_area_label(area)}",
+                                f"/news/{generate_pages.esc(category)}.html")
     if cat_rest:
         columns += _recirc_list(
             cat_rest,
-            f"More {generate_pages.category_label(category)}",
+            f"More {category_name}" if not area_rest else f"More {category_name} across the borough",
             f"/news/{generate_pages.esc(category)}.html",
         )
 
     return (
         '<section class="read-next" aria-labelledby="read-next-title">'
         '<h2 class="rn-lead-heading" id="read-next-title">Read next</h2>'
-        + _recirc_card(lead, generate_pages.category_label(lead.get("category") or "news"))
-        + f'<div class="rn-cols">{columns}</div>'
+        + _recirc_card(lead, category_name)
+        + (f'<div class="rn-cols">{columns}</div>' if columns else "")
         + '<a class="rn-all" href="/archive.html">Browse all Rochdale Daily stories &rsaquo;</a>'
         + "</section>"
     )
