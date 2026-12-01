@@ -1723,6 +1723,9 @@ def write_archive_views(
             },
         )
 
+    import category_latest
+    category_latest.write(CATEGORY_ARCHIVE_DIR.parent.parent, articles, generated_at)
+
     for area, items in build_area_archives(articles).items():
         write_json_atomic(
             AREA_ARCHIVE_DIR / f"{area}.json",

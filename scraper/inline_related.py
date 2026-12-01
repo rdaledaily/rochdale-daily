@@ -201,16 +201,31 @@ def _when(stamp: str):
     return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
+CATEGORY_LABELS = {"sport": "More sport", "news": "More news"}
+
+
+def _category_label(category: str) -> str:
+    return CATEGORY_LABELS.get(category, f"More {category} news")
+
+
 def area_links(article: dict[str, Any], all_articles: list[dict[str, Any]], taken: set[str],
                limit: int) -> list[tuple[str, str, str]]:
-    """Newest stories from the same part of the borough, for stories the
-    strict subject match leaves orphaned (measured 6 Nov 2026: 142 of the last
-    200 pages had no in-text link to another story). These are labelled
-    "More from <area>", never "Read more", so they claim a shared place, not a
-    shared subject. Targets obey the same exclusions as Read more (no crime,
-    court, sensitive, event, sponsored or briefing pages)."""
+    """Nearby stories of the SAME KIND, for stories the strict subject match
+    leaves orphaned (measured 6 Nov 2026: 142 of the last 200 pages had no
+    in-text link to another story).
+
+    1 Dec 2026 (Sarah): a sport story about Rochdale AFC's Amazon Prime
+    documentary carried "More from Rochdale: Is Rochdale Town Hall haunted?"
+    and a planning-breach story. Measured on the live feed that day, 706 of the
+    fallback links on 519 pages pointed at a different category. Targets must
+    now share the story's category; the same part of the borough ranks first,
+    then the nearest in time. The line is labelled by category ("More sport",
+    "More health news"), so it claims a shared kind of story, not a shared
+    subject. Targets obey the same exclusions as Read more (no crime, court,
+    sensitive, event, sponsored or briefing pages). No match, no line."""
+    category = str(article.get("category") or "").strip().lower()
     area = str(article.get("area") or "").strip().lower()
-    if not area or limit <= 0:
+    if not category or limit <= 0:
         return []
     own_time = _when(_published(article))
     if own_time is None:
@@ -221,24 +236,25 @@ def area_links(article: dict[str, Any], all_articles: list[dict[str, Any]], take
     for row in all_articles:
         slug = str(row.get("slug") or "")
         if (slug not in index.targets or slug in taken or slug == own
-                or str(row.get("area") or "").strip().lower() != area
+                or str(row.get("category") or "").strip().lower() != category
                 or ROUTINE_TITLE.search(str(row.get("title") or ""))):
             continue
         when = _when(_published(row))
         if when is not None and abs((when - own_time).days) <= AREA_MAX_AGE_DAYS:
-            pool.append((abs((when - own_time).total_seconds()), slug, row))
-    # Nearest in time to this story, not the newest on the site: measured
-    # 6 Nov 2026, "newest" sent 127 of 200 pages to the same roadworks notice.
-    pool.sort(key=lambda item: (item[0], item[1]))
-    pool = [row for _, _, row in pool]
-    label = f"More from {_area_label(area)}"
-    return [(str(row["slug"]), str(row.get("title") or ""), label) for row in pool[:limit]]
+            other_area = str(row.get("area") or "").strip().lower() != area
+            pool.append((other_area, abs((when - own_time).total_seconds()), slug, row))
+    # Same area first, then nearest in time to this story, not the newest on
+    # the site: measured 6 Nov 2026, "newest" sent 127 of 200 pages to the
+    # same roadworks notice.
+    pool.sort(key=lambda item: (item[0], item[1], item[2]))
+    label = _category_label(category)
+    return [(str(row["slug"]), str(row.get("title") or ""), label) for _, _, _, row in pool[:limit]]
 
 
 def insert(content_html: str, article: dict[str, Any], all_articles: list[dict[str, Any]]) -> str:
     """Place up to three in-text links after paragraphs 2, 4 and 6: genuine
-    subject matches first ("Read more"), then same-area stories ("More from
-    Middleton") so no story is left without one.
+    subject matches first ("Read more"), then stories of the same category,
+    same area first ("More sport"), never an unrelated kind of story.
 
     A crime, police, sensitive, sponsored, briefing or event story gets no
     in-text links at all: Index.related() returns none for it on purpose, and

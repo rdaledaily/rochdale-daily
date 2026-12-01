@@ -592,6 +592,9 @@ def apply(root: Path, rows=None, images=False, network_images=True):
                 value['count']=len(value['articles'])
             save(path,value)
     save(root / 'articles.json', feed)
+    import category_latest
+    from datetime import datetime as _dt, timezone as _tz
+    category_latest.write(root, feed, _dt.now(_tz.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     save(root / REVIEWS, ledger)
     from archive_seo import audit as seo_audit
     report['seo']=seo_audit(root,[final_rows[r['slug']] for r in rows])
