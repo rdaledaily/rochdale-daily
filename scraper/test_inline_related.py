@@ -130,7 +130,7 @@ def test_orphans_get_same_area_links_labelled_honestly():
     R._CACHE.clear()
     R._CACHE[id(articles)] = R.Index(articles, make_root([]))
     out = R.insert(BODY, a, articles)
-    assert out.count('class="rd-related-inline">More from Milnrow &amp; Newhey: ') == 2, out
+    assert out.count('class="rd-related-inline">More environment news: ') == 2, out
     assert "milnrow-1" in out and "milnrow-2" in out
     assert "milnrow-crime" not in out and "milnrow-old" not in out and "heywood-1" not in out
     assert "Read more:" not in out
@@ -146,6 +146,34 @@ def test_orphans_get_same_area_links_labelled_honestly():
     out = R.insert(BODY, older, articles)
     assert "milnrow-works" not in out
     assert "milnrow-9" in out and "milnrow-11" in out
+
+
+def test_fallback_links_share_the_story_category():
+    """1 Dec 2026: a Rochdale AFC documentary story (sport) linked to "Is
+    Rochdale Town Hall haunted?" and a planning breach. Fallback targets must
+    share the category; same area first, then any area; none if none match."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc)
+    stamp = lambda days: (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    a = story("dale-doc", "Dale documentary heads to streaming", area="rochdale", category="sport", first_published_at=stamp(0))
+    others = [
+        story("haunted", "Is the town hall haunted?", area="rochdale", category="community", first_published_at=stamp(0)),
+        story("garage", "Garage granted lawful use", area="rochdale", category="environment", first_published_at=stamp(0)),
+        story("darts", "Ladies darts team lift trophies", area="heywood", category="sport", first_published_at=stamp(2)),
+        story("flint", "Defender named player of the month", area="rochdale", category="sport", first_published_at=stamp(3)),
+    ]
+    articles = [a] + others + FILLER
+    R._CACHE.clear()
+    R._CACHE[id(articles)] = R.Index(articles, make_root([]))
+    out = R.insert(BODY, a, articles)
+    assert "haunted" not in out and "garage" not in out, out
+    assert out.count('class="rd-related-inline">More sport: ') == 2, out
+    assert out.index("flint") < out.index("darts"), "same area ranks first"
+    lonely = story("lonely", "Allotment society elects chair", area="rochdale", category="politics", first_published_at=stamp(0))
+    articles = [lonely] + others + FILLER
+    R._CACHE.clear()
+    R._CACHE[id(articles)] = R.Index(articles, make_root([]))
+    assert R.insert(BODY, lonely, articles) == BODY
 
 
 def test_excluded_sources_get_no_area_fallback():

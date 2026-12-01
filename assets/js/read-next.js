@@ -249,16 +249,21 @@
  * and close the tab. Crime pages are worse, because inline_related.py rightly
  * puts no in-text "Read more" lines on them.
  *
- * This puts three of today's live stories after the second paragraph, where
- * the reader still is. Source: /articles/frontpage.json, the same ranked live
- * set the homepage shows, read when the page loads, so it is current on every
- * page rather than frozen at build time.
+ * This puts up to three recent stories after the second paragraph, where the
+ * reader still is, read from the per-category feed below when the page loads,
+ * so it is current on every page rather than frozen at build time.
  *
  * Editorial rules kept:
  *   - crime, police and court stories never appear in this strip on an ordinary
  *     story (6 Nov rule: they stay out of ordinary stories' related boxes);
  *   - morning/evening briefings are never offered (they repeat the paper);
- *   - the reader's own area comes first, then front-page rank.
+ *   - the same category only; the reader's own area first, then newest.
+ * 1 Dec 2026 (Sarah): the strip must offer the same kind of story. A sport
+ * story showed a homelessness story, a breast-screening notice and a planning
+ * breach. It now reads /articles/category-latest/<category>.json (the newest
+ * 12 stories in the story's own category, written by frontpage_pipeline.py),
+ * same area first, nothing older than 30 days, and is headed "More sport" /
+ * "More health news". No same-category story, no strip.
  * If the feed fails, or there is nothing to offer, the page is untouched.
  */
 (function () {
@@ -277,9 +282,6 @@
   function isCrime(story) {
     return CRIMEISH.test(String(story.category || "")) || story.police_matter === true;
   }
-  function areaName(value) {
-    return String(value || "").replace(/[_-]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-  }
   function esc(value) {
     return String(value).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -293,34 +295,42 @@
     return "/" + raw.replace(/^\/+/, "");
   }
 
-  fetch("/articles/frontpage.json", { credentials: "omit" })
+  var pageCategory = String((document.querySelector("meta[property='article:section']") || {}).content || "").trim().toLowerCase();
+  if (!/^[a-z]+$/.test(pageCategory)) return;
+  var LABELS = { sport: "More sport", news: "More news" };
+  var MAX_AGE_MS = 30 * 24 * 3600 * 1000;
+
+  fetch("/articles/category-latest/" + pageCategory + ".json", { credentials: "omit" })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
       var all = data && Array.isArray(data.articles) ? data.articles : [];
       var self = null;
       for (var i = 0; i < all.length; i++) if (all[i].slug === here) self = all[i];
 
-      // Context comes from the feed when the story is live, else from the page.
-      var pageCategory = (document.querySelector("meta[property='article:section']") || {}).content || "";
       var thisIsCrime = self ? isCrime(self) : CRIMEISH.test(pageCategory);
       var area = String((self && self.area) || "").toLowerCase();
+      var now = Date.now();
 
       var pool = all.filter(function (s) {
         if (!s || !s.slug || s.slug === here || !s.title) return false;
         if (!/^[a-z0-9-]+$/i.test(s.slug)) return false;
+        if (String(s.category || "").toLowerCase() !== pageCategory) return false;
         if (BRIEFING.test(String(s.title))) return false;
         if (!thisIsCrime && isCrime(s)) return false;
+        var when = Date.parse(s.first_published_at || s.published_at || "");
+        if (!isFinite(when) || now - when > MAX_AGE_MS) return false;
         return true;
       });
       if (!pool.length) return;
 
-      var local = area && area !== "rochdale" ? pool.filter(function (s) { return String(s.area || "").toLowerCase() === area; }) : [];
-      var picks = local.slice(0, 2);
+      // Same part of the borough first, then newest.
+      var local = area ? pool.filter(function (s) { return String(s.area || "").toLowerCase() === area; }) : [];
+      var picks = local.slice(0, 3);
       for (var j = 0; j < pool.length && picks.length < 3; j++) {
         if (picks.indexOf(pool[j]) === -1) picks.push(pool[j]);
       }
 
-      var heading = local.length ? "More from " + areaName(area) + " today" : "More from Rochdale today";
+      var heading = LABELS[pageCategory] || "More " + pageCategory + " news";
       var items = picks.map(function (s) {
         var img = imageUrl(s.image_url || s.img);
         return '<li><a class="rd-more-link" href="/articles/' + esc(s.slug) + '">' +
