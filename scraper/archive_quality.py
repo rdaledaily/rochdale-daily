@@ -476,8 +476,18 @@ def apply(root: Path, rows=None, images=False, network_images=True):
             else:
                 page = page[:match.start(2)] + page_body + '</div>\n' + related + '\n' + page[match.end(2):]
         # Keep visible headlines and search/social/schema metadata in agreement.
-        seo_title=row['title']
-        if title_counts[original['title']]>1 or tag_counts[_tt(original['title'])]>1:
+        # An editor's search title (manual seo_title, or seo_overrides.json)
+        # wins, as in generate_pages; until 2 Dec 2026 this pass put the
+        # headline back over it on every run.
+        override={}
+        try:
+            from generate_pages import apply_seo_override
+            override=apply_seo_override({**feed_map.get(slug, {}), **row, 'slug': slug})
+        except Exception as exc:
+            print(f'SEO override skipped for {slug}: {type(exc).__name__}: {exc}')
+        chosen_title=str(override.get('seo_title') or '').strip()
+        seo_title=chosen_title or row['title']
+        if not chosen_title and (title_counts[original['title']]>1 or tag_counts[_tt(original['title'])]>1):
             from archive_integrity import _day
             day=_day(row.get('published_at',''))
             if day:seo_title+=' · '+day
@@ -487,7 +497,7 @@ def apply(root: Path, rows=None, images=False, network_images=True):
         # Descriptions follow generate_pages.meta_description's 155-character
         # cap. Until 30 Nov 2026 this pass wrote the full excerpt back after
         # generate_pages had shortened it (Ahrefs: 438 descriptions too long).
-        short_excerpt=re.sub(r'\s+',' ',str(row.get('excerpt','') or '')).strip()
+        short_excerpt=re.sub(r'\s+',' ',str(override.get('meta_description') or row.get('excerpt','') or '')).strip()
         if len(short_excerpt)>155:
             short_excerpt=short_excerpt[:152].rsplit(' ',1)[0].rstrip(' ,;:-')+'...'
         for key,value in [('og:title',row['title']),('twitter:title',row['title']),('og:description',short_excerpt),('twitter:description',short_excerpt),('description',short_excerpt)]:
