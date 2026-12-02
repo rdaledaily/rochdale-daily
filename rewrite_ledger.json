@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T20:23:55.465885Z",
+  "updated_at": "2026-12-02T20:49:17.581136Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 169,
+  "count": 168,
   "entries": {
     "https://aboutmanchester.co.uk/rochdale-mum-painted-cross-in-blood-on-her-baby-before-he-died": {
       "first_attempt_at": "2026-11-27T22:53:46.294385Z",
@@ -1411,7 +1411,7 @@
     },
     "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss": {
       "first_attempt_at": "2026-12-02T06:32:09.034338Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMitwFBVV95cUxPeWZMaTJIN0tMVms1TWYyY3U3czZoMFFmdzExVER2RWZVWVYyZVd1b2FGMGgxM3ZjcEVSWlZud2xhbkR1Q09EVktJYzhRUkZPRG8wVVhUUjNTR212NkhON0p0NnFfM3o0VFE4Ty1vaXljb3NKc2hhYUNkT0VWbk05YTN6RUlXZUV3bm1Qa3hvc2Q2T25lWXBlcGNoR0JlNVdzSmVKZGFtT0lGTU5fSkZnV04yRlJBaDA?oc=5",
         "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcVgzX1ZqYmo0a21rVkJXRWl0NHR0QWVRMFZmZG9ZX0NTVXRsZ05TTjZlWnliRUZvQ1VTR0h0cU5PbkxScWI1U1hqOG1UNDhkS19nNlB4c3E4VHVtUnhZZHI2dGFZUkE4dlo4aEtycHdGT1NaN2paVHRtVm1fSjhra0hCZWlkcnd2U0tjRkl4UFFhZ0M4Y0c2Ny1SUFBvM3dVZE1TdnRheF9weWhUc0FyQTBKbHh3NmFEWm5WMnl0OA?oc=5",
@@ -1430,9 +1430,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T20:19:46.878897Z",
+      "last_attempt_at": "2026-12-02T20:44:35.902881Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Completely-Suzuki, Stadium do not appear in the source. Name",
+      "reason": "quality check: Source fidelity: the name(s) AFC do not appear in the source. Name only people, places and organisations ",
       "title": "Josh Lillis believes a ‘excellent squad’ awaits new Rochdale boss - https://www.birmingham-now.co.uk/",
       "source_name": "Birmingham Now",
       "category": "crime",
@@ -2617,26 +2617,6 @@
       "source_name": "Rochdale Times",
       "category": "crime",
       "text_fingerprint": "a009eebabed16254"
-    },
-    "https://www.rochdaletimes.co.uk/football-project-helps-girls-tackle-mental-health-issues": {
-      "first_attempt_at": "2026-11-24T18:10:24.238042Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSGJjTzR2TWhTWWpFWHVtRllhVkJsRUlFc0l6UW8wT0I1LVpFMUhSeGR0ZHl0cGU3OFZqREg0RXJYbHk0VVMzWVZsU0VqSDRSaGtxVXFWX2ZnV0Y4THNNaUozMDBQZzBtejZUVnpIX2h4b0M4d2w5QmM5T3g1RjJyNDZfUG00Vl9ZT0VybDJfRFAzcHc?oc=5",
-        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWGpOdTZxenI3ZWFRbW5iZlgzOHZWVC1JMmo2T2FSaVJhVWtrNkNpbWNrVWxTMnZPWjBKTlV4dDBwQzdqOWRZR2pLbmFBZjJUOGRJTmFMUW5mQlBPeVc3MENvRmZDb3V5enNuRmhnX1ZhM3RyRi1sU1VuR2stQmh4Y0FFTk5JMk5iWnVjWXhZSXV1d0pad0ZoRzdKcE52eUNaSDU3N1gyQUM?oc=5",
-        "https://www.penninecare.nhs.uk/about-us/latest-news/new-mental-health-football-project-kicks-rochdale",
-        "https://www.rochdaletimes.co.uk/football-project-helps-girls-tackle-mental-health-issues"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T20:28:06.295350Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Football project helps girls tackle mental health issues - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "health",
-      "text_fingerprint": "b0a0826e183a7958"
     },
     "https://www.rochdaletimes.co.uk/help-decide-whether-awaabs-law-should-go-further": {
       "first_attempt_at": "2026-12-02T04:10:43.490187Z",
