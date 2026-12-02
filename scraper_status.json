@@ -1,55 +1,111 @@
 {
-  "last_run_at": "2026-12-02T09:15:45.093003Z",
+  "last_run_at": "2026-12-02T19:21:31.629443Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 4,
+      "offered_today": 0,
+      "listed": 41,
+      "already_seen": 23,
+      "started_long_ago": 0,
+      "too_far_ahead": 17,
+      "undated": 1,
+      "in_window": 0
     },
     "gazette_insolvency": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 12
+      "status": "error",
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "written_answers": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "listed": 5,
+      "unanswered_or_holding": 0,
+      "not_about_the_borough": 0,
+      "already_seen": 5,
+      "new": 0
     },
     "gmca_decisions": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 12
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 0,
+      "listed": 14,
+      "not_decisions": 10,
+      "no_borough_place": 0,
+      "already_seen": 3,
+      "new": 0
     },
     "ons_housing": {
-      "status": "not due",
-      "last_checked": "2026-12-01T11:31:11.003378Z",
-      "interval_hours": 24
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 0,
+      "listed": 1,
+      "already_seen": 1,
+      "new": 0
     },
     "contract_notices": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "pages": 6,
+      "releases": 532,
+      "borough_buyer": 0,
+      "not_story_type": 0,
+      "already_seen": 0,
+      "new": 0,
+      "complete": 1
     },
     "weather_warnings": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "listed": 0,
+      "not_rochdale": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "claimant_count": {
-      "status": "not due",
-      "last_checked": "2026-12-01T11:31:11.003378Z",
-      "interval_hours": 24
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 0,
+      "months": 13,
+      "already_seen": 1,
+      "new": 0
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-02T08:48:23.573617Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
-      "status": "not due",
-      "last_checked": "2026-12-02T04:06:00.359410Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 0,
+      "listed": 20,
+      "banked_new": 4,
+      "banked_total": 27,
+      "weeks_ready": 0,
+      "thin_weeks": 0,
+      "incomplete_weeks": 0,
+      "new": 0
     },
     "price_paid": {
       "status": "not due",
@@ -60,35 +116,51 @@
   "food_hygiene": {
     "status": "FSA API unavailable: 429 Client Error:  for url: https://api.ratings.food.gov.uk/Establishments?localAuthorityId=182&pageNumber=1&pageSize=500"
   },
-  "raw_candidates_before_job_filter": 85,
-  "job_or_career_posts_rejected": 0,
-  "raw_candidates": 85,
-  "candidate_clusters": 30,
+  "raw_candidates_before_job_filter": 61,
+  "job_or_career_posts_rejected": 1,
+  "raw_candidates": 60,
+  "candidate_clusters": 31,
   "google_news_resolution": {
-    "wrappers": 54,
-    "resolved": 49,
-    "text_recovered": 12,
-    "reattributed": 31,
-    "images_found": 18
+    "wrappers": 31,
+    "resolved": 23,
+    "text_recovered": 7,
+    "reattributed": 15,
+    "images_found": 8
   },
-  "duplicates_merged": 55,
-  "attempted_rewrites": 1,
-  "draft_rewrites_created": 1,
+  "duplicates_merged": 29,
+  "attempted_rewrites": 5,
+  "draft_rewrites_created": 5,
   "drafted_articles": [
     {
-      "slug": "failsworth-tram-stop-lifts-out-of-service-due-to-replacement-works",
+      "slug": "rochdale-afc-s-promotion-play-off-final-relived-in-new-documentary",
+      "source_url": "https://www.rochdaletimes.co.uk/documentary-relives-rochdale-afcs-dramatic-promotion/"
+    },
+    {
+      "slug": "failsworth-tram-stop-lifts-out-of-service-during-replacement-works",
       "source_url": "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2b662140a8fdcde849"
+    },
+    {
+      "slug": "rochdale-council-announces-changes-to-bin-collections-over-christmas-2026",
+      "source_url": "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927"
+    },
+    {
+      "slug": "amelia-khan-dies-following-crash-on-rochdale-road-in-ripponden",
+      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ3FhbFkwd3VMRzJvYkNpN0lHaWY0R2FzeTJVdmcwYUNfUFEzeEFUUVBfTmhBaVZPcHNnYUhBbjdvZUhGamtVWjVKazlWYzcxT3NLOWkxX3hFMGlUMHczX3I1eXZvRFZVYTRxcjQtWkxsS2JONGJ1dUYxLWtZMjMwOENDbkIwR0doN1ZrVjNnQThjS1hGZ0tMdHpEXzBDaktZdDZkZEFqbXNoQ29JVVZ0Nm5Jb015TnJtNUhjYTVYUW9lbnA1dmt4WWZaSXJJdnF6MkM4aGJqSnNfbHRWN3drSHJZQ2ZXZw?oc=5"
+    },
+    {
+      "slug": "rochdale-town-hall-s-hidden-restaurant-the-martlet-kitchen-gains-national-recogn",
+      "source_url": "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-town-halls-hidden-restaurant-34998537"
     }
   ],
-  "new_articles": 0,
-  "live_articles": 823,
+  "new_articles": 4,
+  "live_articles": 828,
   "skipped": 0,
   "rewrite_skip_reasons": {},
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 0,
-    "queued_for_retry": 0,
+    "missing_from_feed": 2,
+    "queued_for_retry": 2,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 2,
     "reopened_after_evidence_fix": 0,
@@ -98,16 +170,16 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 199,
+    "entries": 168,
     "by_outcome": {
       "editorial_twin": 2,
-      "failed": 18,
-      "published": 122,
-      "rejected": 57
+      "failed": 19,
+      "published": 103,
+      "rejected": 44
     },
-    "held_back_this_run": 26,
-    "held_already_published": 18,
-    "held_rejected": 8,
+    "held_back_this_run": 21,
+    "held_already_published": 14,
+    "held_rejected": 7,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
@@ -174,39 +246,38 @@
       "outcome": "rejected",
       "attempts": 3,
       "last_attempt_at": "2026-12-02T04:48:49.238649Z"
-    },
-    {
-      "url": "https://www.fansnetwork.co.uk/football/rochdale/news/67349",
-      "title": "Refwatch - Cheltenham Town v Rochdale - FansNetwork.co.uk",
-      "source_name": "Fansnetwork",
-      "held_because": "already rejected: quality gate after 4 repairs: Remove unsupported calendar year(s) 2013; source publication timestamps are not event date",
-      "outcome": "rejected",
-      "attempts": 3,
-      "last_attempt_at": "2026-12-01T05:38:27.525608Z"
     }
   ],
   "published_with_style_issues": {
-    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1
+    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1,
+    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 1,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 143.": 1,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 114.": 1,
+    "Write at least 200 body words using only facts already present in the sources; the draft currently has 172.": 1
   },
   "local_impact": {
-    "shown": 1,
+    "shown": 2,
     "outcomes": {
-      "shown": 1
+      "shown": 2,
+      "not eligible: sport category": 1,
+      "not eligible: crime, court, police or death": 1,
+      "writer offered no points": 1
     },
     "points": {
-      "dropped: no story sentence to correct it to": 1
+      "dropped: no story sentence to correct it to": 2,
+      "corrected to the story's own sentence": 1
     }
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 74,
-    "website_discovery": 7,
+    "rss_and_google_news": 51,
+    "website_discovery": 5,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
-    "gmp_email_releases": 0,
+    "gmp_email_releases": 1,
     "food_hygiene": 0,
     "inspection_registers": 0,
     "primary_data": 0,
@@ -215,7 +286,8 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — source:manchester-evening-news": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -247,6 +319,14 @@
       "http_status": 202,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
+      "bozo": false,
+      "feed_title": ""
+    },
+    "Falinge Park High School": {
+      "url": "https://www.falingepark.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.falingepark.com/feed/",
       "bozo": false,
       "feed_title": ""
     },
@@ -298,28 +378,19 @@
     "source": "MEN MyRochdale newsletter",
     "rule": "Every story in the MEN MyRochdale newsletter is covered (editor, 3 Nov 2026).",
     "window_days": 7,
-    "stories_in_window": 16,
+    "stories_in_window": 15,
     "covered": 8,
-    "outstanding": 6,
+    "outstanding": 5,
     "removed_by_editor": 2,
     "by_status": {
       "already_covered": 2,
       "held": 2,
-      "not_found": 3,
+      "not_found": 2,
       "published": 6,
       "removed_by_editor": 2,
       "waiting_for_text": 1
     },
     "outstanding_stories": [
-      {
-        "id": "9f9452f884e33c5d",
-        "headline": "BREAKING: Boy's cause of death after police called to nursery",
-        "received_at": "2026-11-25T09:57:49+00:00",
-        "status": "not_found",
-        "reason": "no MEN article matched the exact or keyword search",
-        "resolved_url": "",
-        "resolved_title": ""
-      },
       {
         "id": "f1d36b7a483126dd",
         "headline": "Boy, 3, died after choking on food at nursery as tragic details released",
@@ -369,35 +440,38 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 29,
-    "Rochdale Times": 20,
-    "Rochdale AFC": 9,
+    "Rochdale Times": 16,
+    "Rochdaledaily": 14,
+    "Rochdale AFC": 8,
     "Bee Network live travel alerts": 4,
-    "Alloa Advertiser": 3,
-    "Manchester Evening News": 3,
-    "Oxford Mail": 2,
-    "County Times": 2,
+    "Facebook": 2,
     "Sky Sports": 2,
+    "Manchester Evening News": 2,
     "rochdaledaily.co.uk": 2,
     "Roch Valley Radio": 1,
-    "Falinge Park High School": 1,
-    "Thurrock Gazette": 1,
-    "Fansnetwork": 1,
+    "Fakenham Times": 1,
+    "Alloa Advertiser": 1,
     "Id": 1,
     "Daily Echo": 1,
-    "TNT Sports": 1,
+    "The Stats Zone": 1,
+    "County Times": 1,
     "Oldham Times": 1,
-    "Roch Valley Radio Local News": 1
+    "Roch Valley Radio Local News": 1,
+    "Greater Manchester Police": 1
   },
   "selected_by_category": {
+    "business": 1,
+    "crime": 1,
+    "environment": 1,
+    "sport": 1,
     "transport": 1
   },
   "published_by_category": {
-    "business": 81,
-    "community": 122,
-    "crime": 60,
+    "business": 82,
+    "community": 123,
+    "crime": 61,
     "education": 44,
-    "environment": 60,
+    "environment": 61,
     "events": 56,
     "health": 28,
     "news": 111,
@@ -429,10 +503,18 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "transport-v3-2f64c03e5b838e958a1d"
+    "hard-news-v3-92bd2858deba05e4af9d",
+    "transport-v3-2f64c03e5b838e958a1d",
+    "sport-v3-db2f55ceae0954e131b3",
+    "business-v3-d9526ad8c0432bf16610",
+    "environment-v3-c94eefb0afcc3692eca3"
   ],
   "selected_candidate_urls": [
-    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2b662140a8fdcde849"
+    "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ3FhbFkwd3VMRzJvYkNpN0lHaWY0R2FzeTJVdmcwYUNfUFEzeEFUUVBfTmhBaVZPcHNnYUhBbjdvZUhGamtVWjVKazlWYzcxT3NLOWkxX3hFMGlUMHczX3I1eXZvRFZVYTRxcjQtWkxsS2JONGJ1dUYxLWtZMjMwOENDbkIwR0doN1ZrVjNnQThjS1hGZ0tMdHpEXzBDaktZdDZkZEFqbXNoQ29JVVZ0Nm5Jb015TnJtNUhjYTVYUW9lbnA1dmt4WWZaSXJJdnF6MkM4aGJqSnNfbHRWN3drSHJZQ2ZXZw?oc=5",
+    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2b662140a8fdcde849",
+    "https://www.rochdaletimes.co.uk/documentary-relives-rochdale-afcs-dramatic-promotion/",
+    "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-town-halls-hidden-restaurant-34998537",
+    "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -444,9 +526,17 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
+      "business",
+      "crime",
+      "environment",
+      "sport",
       "transport"
     ],
     "selected_categories": [
+      "business",
+      "crime",
+      "environment",
+      "sport",
       "transport"
     ],
     "available_wards": [],
@@ -459,14 +549,21 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
+      "business": 1,
+      "crime": 1,
+      "environment": 1,
+      "sport": 1,
       "transport": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 1
+      "rochdale": 5
     },
     "selected_by_source": {
-      "bee network live travel alerts": 1
+      "bee network live travel alerts": 1,
+      "facebook": 1,
+      "manchester evening news": 2,
+      "rochdale times": 1
     },
     "must_cover_selected": 0
   },
@@ -840,9 +937,11 @@
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [
+    "healthwatchrochdale.org.uk",
     "rochdaleafc.co.uk"
   ],
   "slow_domain_failure_counts": {
+    "healthwatchrochdale.org.uk": 1,
     "rochdaleafc.co.uk": 1
   },
   "men_rochdale_source": {
@@ -854,9 +953,9 @@
   },
   "developing_story_refresh_rule": "A developing story only renews freshness after a material change on its authoritative source; routine re-checks do not change publication freshness.",
   "evergreen_fallback_policy": "After each newsroom run: publish at most one researched evergreen when fewer than 6 qualifying new local stories exist in the trailing 12 hours, only 09:00-20:00 Europe/London, with a 24-hour publication cooldown and a 1-hour failed-attempt backoff.",
-  "evergreen_fallback_attempt_at": "2026-12-01T11:57:40.724965Z",
+  "evergreen_fallback_attempt_at": "2026-12-02T19:21:31.938152Z",
   "evergreen_fallback_attempt_reason": "thin_news_supply",
-  "evergreen_fallback_attempt_count": 3,
+  "evergreen_fallback_attempt_count": 5,
   "evergreen_fallback": {
     "enabled": true,
     "thin_threshold": 6,
@@ -864,10 +963,10 @@
     "cooldown_hours": 24,
     "publishing_window": "09:00-20:00 Europe/London",
     "last_trigger_reason": "thin_news_supply",
-    "qualifying_count": 3,
-    "last_topic_id": "town-hall-haunted",
-    "last_article_slug": "is-rochdale-town-hall-haunted",
-    "last_published_at": "2026-12-01T11:57:40Z"
+    "qualifying_count": 5,
+    "last_topic_id": "lost-rochdale-castle",
+    "last_article_slug": "there-used-to-be-a-castle-in-castleton-so-where-did-it-go",
+    "last_published_at": "2026-12-02T19:21:31Z"
   },
   "local_publishers_discovery_enabled": [
     "manchestereveningnews.co.uk",
@@ -880,8 +979,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-02T19:14:44.288808Z",
-  "frontpage_article_count": 14,
+  "frontpage_generated_at": "2026-12-02T19:36:09.485802Z",
+  "frontpage_article_count": 19,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -892,7 +991,8 @@
       "environment",
       "news",
       "sport",
-      "traffic"
+      "traffic",
+      "transport"
     ],
     "selected_categories": [
       "business",
@@ -902,20 +1002,25 @@
       "environment",
       "news",
       "sport",
-      "traffic"
+      "traffic",
+      "transport"
     ],
     "available_wards": [
       "Balderstone and Kirkholt",
+      "Castleton",
       "Central Rochdale"
     ],
     "selected_wards": [
       "Balderstone and Kirkholt",
+      "Castleton",
       "Central Rochdale"
     ],
     "available_areas": [
+      "castleton",
       "middleton"
     ],
     "selected_areas": [
+      "castleton",
       "middleton",
       "rochdale"
     ],
@@ -924,44 +1029,51 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "news": 3,
-      "crime": 5,
+      "crime": 6,
+      "transport": 1,
       "education": 1,
       "sport": 1,
-      "business": 1,
-      "community": 2,
-      "environment": 1
+      "business": 2,
+      "community": 3,
+      "environment": 2
     },
     "selected_by_ward": {
-      "borough-wide": 12,
+      "borough-wide": 16,
       "Central Rochdale": 1,
-      "Balderstone and Kirkholt": 1
+      "Balderstone and Kirkholt": 1,
+      "Castleton": 1
     },
     "selected_by_area": {
+      "castleton": 1,
       "middleton": 1,
-      "rochdale": 15
+      "rochdale": 19
     },
     "selected_by_source": {
       "lancashire fire and rescue service": 1,
       "rochdale daily newsdesk": 1,
+      "bee network live travel alerts": 1,
       "source": 1,
       "rochdale daily": 3,
-      "rochdale times": 2,
+      "manchester evening news": 2,
       "get together after serving": 1,
-      "oldham times": 1,
       "gmp press office": 1,
+      "rochdale times": 2,
+      "oldham times": 1,
+      "facebook": 1,
       "e dobbin tiktok videos": 1,
       "greater manchester police press office": 1,
+      "historic england research records (pastscape / heritage gateway)": 1,
       "historic england (national heritage list for england)": 1
     },
-    "pool_size": 16,
-    "primary_pool_size": 16,
+    "pool_size": 21,
+    "primary_pool_size": 21,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 14,
+    "frontpage_count": 19,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 5,
-    "fresh_under_homepage_window": 12,
-    "short_briefs_selected": 5,
+    "fresh_under_24h": 10,
+    "fresh_under_homepage_window": 17,
+    "short_briefs_selected": 9,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -972,7 +1084,7 @@
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 0,
-  "duplicate_articles_after_postprocessing": 823,
+  "duplicate_articles_after_postprocessing": 828,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -983,9 +1095,14 @@
   "category_archive_count": 11,
   "area_archive_count": 29,
   "whats_on_event_count": 38,
-  "published_after_editorial_gate": 0,
-  "published_new_slugs": [],
+  "published_after_editorial_gate": 4,
+  "published_new_slugs": [
+    "failsworth-tram-stop-lifts-out-of-service-during-replacement-works",
+    "rochdale-council-announces-changes-to-bin-collections-over-christmas-2026",
+    "amelia-khan-dies-following-crash-on-rochdale-road-in-ripponden",
+    "rochdale-town-hall-s-hidden-restaurant-the-martlet-kitchen-gains-national-recogn"
+  ],
   "drafts_not_published": 1,
-  "publication_health": "blocked",
+  "publication_health": "partial",
   "publication_audit": "counted only in final feed AND generated article pages"
 }

@@ -1,27 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T09:15:45.088507Z",
+  "updated_at": "2026-12-02T19:21:31.623051Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 199,
+  "count": 168,
   "entries": {
-    "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g": {
-      "first_attempt_at": "2026-11-24T01:58:30.242935Z",
-      "attempts": 3,
-      "urls": [
-        "https://aboutmanchester.co.uk/parents-please-speak-to-your-children-say-police-in-heywood/?__cf_chl_rt_tk=5mn4Hdw9Y9WAh1zl_WxxnhPiIhNAdKJmXID7ROX.P9s-1795485434-1.0.1.1-gLzNNiHQZMNmWKolZ8ya0VjoYZWA.pPC6.7oFSPnx7g"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:18:37.659822Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We encourage pare",
-      "title": "Parents please speak to your children say police in Heywood - About Manchester",
-      "source_name": "About Manchester",
-      "category": "crime",
-      "text_fingerprint": "1fd0db0154d885a2"
-    },
     "https://aboutmanchester.co.uk/rochdale-mum-painted-cross-in-blood-on-her-baby-before-he-died": {
       "first_attempt_at": "2026-11-27T22:53:46.294385Z",
       "attempts": 2,
@@ -152,77 +135,6 @@
       "category": "sport",
       "text_fingerprint": "708d379ccdb36f17"
     },
-    "https://cwibc.co.id/en/rochdale-sack-ian-watson": {
-      "first_attempt_at": "2026-11-23T23:17:01.476688Z",
-      "attempts": 3,
-      "urls": [
-        "https://cwibc.co.id/en/rochdale-sack-ian-watson",
-        "https://demokratis.co.id/en/rochdale-sack-ian-watson"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T13:46:13.570833Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC do not appear in the source. Name only people, places and",
-      "title": "Rochdale Sack Ian Watson After Four Straight League Two Defeats - cwibc.co.id",
-      "source_name": "Id",
-      "category": "sport",
-      "text_fingerprint": "df23eaae2c7ab3e9"
-    },
-    "https://democracy.rochdale.gov.uk/documents/s125996/Calculation%20of%20the%20202728%20Tax%20Base.pdf": {
-      "first_attempt_at": "2026-11-23T11:09:26.204267Z",
-      "attempts": 3,
-      "urls": [
-        "https://democracy.rochdale.gov.uk/documents/s125996/Calculation%20of%20the%20202728%20Tax%20Base.pdf"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:18:37.166812Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
-      "title": "Committee Report - Rochdale Borough Council",
-      "source_name": "Rochdale Borough Council",
-      "category": "environment",
-      "text_fingerprint": "9f471b98ec305923",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
-    "https://demokratis.co.id/en/rochdale-sack-ian-watson": {
-      "first_attempt_at": "2026-11-24T14:46:28.530441Z",
-      "attempts": 1,
-      "urls": [
-        "https://demokratis.co.id/en/rochdale-sack-ian-watson"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T14:46:28.530441Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC do not appear in the source. Name only people, places and",
-      "title": "Rochdale Sack Ian Watson After Four Straight Defeats - Demokratis.co.id",
-      "source_name": "Id",
-      "category": "sport",
-      "text_fingerprint": "452e493012150a44"
-    },
-    "https://investinrochdale.co.uk/news/post/driving-stem-education-with-the-primary-engineer-vehicle-programme": {
-      "first_attempt_at": "2026-11-23T19:13:18.900437Z",
-      "attempts": 1,
-      "urls": [
-        "https://investinrochdale.co.uk/news/post/driving-stem-education-with-the-primary-engineer-vehicle-programme",
-        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcTdBYUt0RjlOTVlWenM3cE42ZG1ES0FLQ2JzSmZQandBaG00QWtBY0FqR0MtMDR0Skk5UHJ4d1pPa2JDZnZlQ0k2R0V6TDhJajdPV0NfNWF6VVhfbjdTQXdOTHA3cUYycjhsN0s5SjhGWldCUUwzY0FsWlpQQ3gyZVVxejF4c0tnakN2cUhBdU02UmJqMnQyWWV3aXV0TjFXSEpEMVFMWlZLUGIxTHJWd1laZ3llOWp1?oc=5",
-        "https://rochdaledaily.co.uk/articles/rochdale-schools-participate-in-primary-engineer-vehicle-programme-to-boost-stem"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T13:04:35.140133Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Driving STEM education with the Primary Engineer Vehicle Programme",
-      "source_name": "Rochdale Development Agency",
-      "category": "education",
-      "text_fingerprint": "b4f2adb9e701ecbe",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
     "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTWozLUlGU3h6UFg5NGNIX3FQeHAweWNHdjFxdTVVVi1vS0RmOV8xekl1UXk5NGJzc0lzTHFCSWxnMWprU2pfcHlMbW1CenJBaTNzMUE3WWlTR2FWRTc3bkg0N0M0QTFPTnVPWTEtZzBMdDM4TXBlcWtjaXVFWE1Bcm42eFNienBOTElvZTJPQXF6UWUwQjVJTVRpeTlXS0R4RnNUTTVHR3pDNnBkQy0zQ0kwandkXzRVeTJ4X2JrbFFLa0VHSGZwVGVvVEpWQ2J5eGtIbllDRjFucVJtbDZxZTRsb195UQ?oc=5": {
       "first_attempt_at": "2026-11-29T10:44:43.486522Z",
       "attempts": 1,
@@ -278,6 +190,24 @@
       "source_name": "Facebook",
       "category": "traffic",
       "text_fingerprint": "0b88283ae9f04c4a"
+    },
+    "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ3FhbFkwd3VMRzJvYkNpN0lHaWY0R2FzeTJVdmcwYUNfUFEzeEFUUVBfTmhBaVZPcHNnYUhBbjdvZUhGamtVWjVKazlWYzcxT3NLOWkxX3hFMGlUMHczX3I1eXZvRFZVYTRxcjQtWkxsS2JONGJ1dUYxLWtZMjMwOENDbkIwR0doN1ZrVjNnQThjS1hGZ0tMdHpEXzBDaktZdDZkZEFqbXNoQ29JVVZ0Nm5Jb015TnJtNUhjYTVYUW9lbnA1dmt4WWZaSXJJdnF6MkM4aGJqSnNfbHRWN3drSHJZQ2ZXZw?oc=5": {
+      "first_attempt_at": "2026-12-02T19:21:31.622641Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ3FhbFkwd3VMRzJvYkNpN0lHaWY0R2FzeTJVdmcwYUNfUFEzeEFUUVBfTmhBaVZPcHNnYUhBbjdvZUhGamtVWjVKazlWYzcxT3NLOWkxX3hFMGlUMHczX3I1eXZvRFZVYTRxcjQtWkxsS2JONGJ1dUYxLWtZMjMwOENDbkIwR0doN1ZrVjNnQThjS1hGZ0tMdHpEXzBDaktZdDZkZEFqbXNoQ29JVVZ0Nm5Jb015TnJtNUhjYTVYUW9lbnA1dmt4WWZaSXJJdnF6MkM4aGJqSnNfbHRWN3drSHJZQ2ZXZw?oc=5"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-02T19:21:31.622641Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "18-year-old Amelia Khan has sadly died three weeks after she was seriously injured in a horror crash 💔 Amelia Khan suffered life-threatening",
+      "source_name": "Facebook",
+      "category": "crime",
+      "text_fingerprint": "2d6900d20f712219"
     },
     "https://newyorkyimby.com/2026/11/construction-complete-on-south-rochdale-playground-reconstruction-in-jamaica-queens.html": {
       "first_attempt_at": "2026-11-30T14:18:33.429949Z",
@@ -444,24 +374,6 @@
       "category": "sport",
       "text_fingerprint": "81fd46a650afa31e"
     },
-    "https://rochdaleafc.co.uk/at-home-a-week-on-saturday": {
-      "first_attempt_at": "2026-11-22T19:08:00.325187Z",
-      "attempts": 1,
-      "urls": [
-        "https://rochdaleafc.co.uk/at-home-a-week-on-saturday"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T13:30:25.681307Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Dale Welcome York City - Rochdale AFC",
-      "source_name": "Rochdale AFC",
-      "category": "sport",
-      "text_fingerprint": "4550c25a59ee5700",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "recovery_attempts": 1
-    },
     "https://rochdaleafc.co.uk/dale-beat-high-flying-barnet": {
       "first_attempt_at": "2026-11-28T20:37:58.093031Z",
       "attempts": 3,
@@ -480,24 +392,6 @@
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "a6f95ac476b0450b"
-    },
-    "https://rochdaleafc.co.uk/dale-support-power-of-72": {
-      "first_attempt_at": "2026-11-23T15:58:45.555280Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5sQmVaQ3c0NGg2NlM2amdIMlVzTjVmSVV3Y0RDZnEtb2c1SU4zTm5aLTlheEJVLUhKTzdtYlpFTG52eGZhdTcyWUpVSXJvMjNuSEQ3UTd0QmE0MVpQM2ljYQ?oc=5",
-        "https://rochdaleafc.co.uk/dale-support-power-of-72"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T11:16:02.135741Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Dale Support Power Of 72 - Rochdale AFC",
-      "source_name": "Rochdale AFC",
-      "category": "sport",
-      "text_fingerprint": "610827f0ef549696",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
     },
     "https://rochdaleafc.co.uk/dale-welcome-shrewsbury-in-youth-alliance": {
       "first_attempt_at": "2026-11-28T00:46:36.973895Z",
@@ -674,23 +568,6 @@
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "9d9dbce07d1e2e46"
-    },
-    "https://rochdaleafc.co.uk/tuesday-trip-to-wrexham-for-academy": {
-      "first_attempt_at": "2026-11-23T11:09:29.000389Z",
-      "attempts": 1,
-      "urls": [
-        "https://rochdaleafc.co.uk/tuesday-trip-to-wrexham-for-academy"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:44:06.106995Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Dale Face Bolton In Midweek Cup Tie - Rochdale AFC",
-      "source_name": "Rochdale AFC",
-      "category": "sport",
-      "text_fingerprint": "f6a749613674b158",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
     },
     "https://rochdaleafc.co.uk/tvos-preview-barnet-h": {
       "first_attempt_at": "2026-11-28T00:46:36.973819Z",
@@ -896,24 +773,6 @@
       "text_fingerprint": "5ea8b6d9dd1a413b",
       "recovery_attempts": 1
     },
-    "https://rochdaledaily.co.uk/articles/police-advice-rochdale-fans-co-op-live-evacuation-don-toliver": {
-      "first_attempt_at": "2026-11-24T12:44:06.105988Z",
-      "attempts": 3,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/police-advice-rochdale-fans-co-op-live-evacuation-don-toliver"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T14:05:58.061207Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are investigat",
-      "title": "Police advice for Rochdale fans after substance forced Co-op Live evacuation during Don Toliver show - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "traffic",
-      "text_fingerprint": "f34184481425b24d",
-      "recovery_attempts": 2
-    },
     "https://rochdaledaily.co.uk/articles/rochdale-afc-come-from-behind-to-beat-barnet-2-1": {
       "first_attempt_at": "2026-11-28T22:30:26.243510Z",
       "attempts": 3,
@@ -931,23 +790,6 @@
       "source_name": "Rochdaledaily",
       "category": "sport",
       "text_fingerprint": "845f75d3b1a52617"
-    },
-    "https://rochdaledaily.co.uk/articles/rochdale-afc-supports-efl-s-power-of-72-campaign": {
-      "first_attempt_at": "2026-11-24T12:44:06.106080Z",
-      "attempts": 1,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/rochdale-afc-supports-efl-s-power-of-72-campaign"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:44:06.106080Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale AFC supports EFL's Power of 72 campaign - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "sport",
-      "text_fingerprint": "b50d4d3ce2cd0d41"
     },
     "https://rochdaledaily.co.uk/articles/rochdale-afc-to-host-barnet-in-league-two-clash-this-saturday": {
       "first_attempt_at": "2026-11-28T00:43:14.387381Z",
@@ -1039,25 +881,6 @@
       "source_name": "Rochdaledaily",
       "category": "sport",
       "text_fingerprint": "c1be6ead5e95e478"
-    },
-    "https://rochdaledaily.co.uk/articles/rochdale-deputy-council-leader-detained-twice-in-pakistan?__cf_chl_rt_tk=I3TbMbTLrzFNWftZ34V3aoGKT5UAVCgcB8UJFcxp_qY-1795485428-1.0.1.1-Ij1PbzGYHZwof4x8Tc74uUbTPRGscI_o0jIwBirQZ6Y": {
-      "first_attempt_at": "2026-11-24T02:59:07.406722Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOQVU2V1VnWlFwaWlsRE44cXZVVHZsVi11U1pCNlJPbVA5SkRLRGxLdXBFbnIwUHBlYm5Vb1JPZFBIbGVGTnh2UzNueWVoUmdRZ3dHWVdXQ25vRDllSkpiNDIzRnNjeDdUcjA0MGk4Rkpia0hyRnlPMVVDS0h0bHBranJSSGZGcEpGZXQ1ZHNLLU1JQkRuTHhic05VcDBVOXpKcVY4b2ZLWlBnMWNMaVIzVUhVQTd3SnZ6bmRHV1A0MmxXZFpkc2k5MEY3ZTRpdFFXdHNpd2hmSmtGRWhHYzNwT01JZ3FiTzQ?oc=5",
-        "https://rochdaledaily.co.uk/articles/rochdale-deputy-council-leader-detained-twice-in-pakistan?__cf_chl_rt_tk=I3TbMbTLrzFNWftZ34V3aoGKT5UAVCgcB8UJFcxp_qY-1795485428-1.0.1.1-Ij1PbzGYHZwof4x8Tc74uUbTPRGscI_o0jIwBirQZ6Y"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T13:30:25.681345Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale deputy council leader detained twice in Pakistan - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "news",
-      "text_fingerprint": "a57fc21cffc63b14",
-      "recovery_attempts": 1
     },
     "https://rochdaledaily.co.uk/articles/rochdale-hornets-unveil-2027-home-and-away-kits": {
       "first_attempt_at": "2026-11-28T22:33:56.111963Z",
@@ -1187,25 +1010,6 @@
       "text_fingerprint": "413ac2c8310d4b18",
       "recovery_attempts": 2
     },
-    "https://rochdaledaily.co.uk/articles/rochdale-riverside-free-fostering-advice-25-november-2026?__cf_chl_rt_tk=jdUD_jW_4hYh7p4x1RVumNuaa9arlI485nYqIISH0rE-1795485427-1.0.1.1-cUq2b0MFuoKimipM9jR.mbb8A0QjQX3zo3UJ._ZZpG8": {
-      "first_attempt_at": "2026-11-24T01:58:30.737321Z",
-      "attempts": 1,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/rochdale-riverside-free-fostering-advice-25-november-2026?__cf_chl_rt_tk=jdUD_jW_4hYh7p4x1RVumNuaa9arlI485nYqIISH0rE-1795485427-1.0.1.1-cUq2b0MFuoKimipM9jR.mbb8A0QjQX3zo3UJ._ZZpG8"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T13:49:05.613466Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
-      "title": "Thinking about fostering? Free advice stall at Rochdale Riverside on Wednesday - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "news",
-      "text_fingerprint": "9480dbfe8759d1f9",
-      "recovery_attempts": 2,
-      "evidence_recovery_policy": 1
-    },
     "https://rochdaledaily.co.uk/articles/rochdale-round-table-santa-sleigh-2026?__cf_chl_rt_tk=2cUubIQqqLZ4iO.GOwT5w.3NIftjFbAr6nwpHnydD.w-1796040525-1.0.1.1-sz70EUOv_jdWa0Ru9nF2L65j7vrw.eV8KMUB2d7hByc": {
       "first_attempt_at": "2026-11-30T12:15:29.811669Z",
       "attempts": 1,
@@ -1241,25 +1045,6 @@
       "source_name": "Rochdaledaily",
       "category": "sport",
       "text_fingerprint": "306b537a1b9cdbaa"
-    },
-    "https://rochdaledaily.co.uk/articles/rochdale-white-ribbon-vigil-walk-25-november-2026": {
-      "first_attempt_at": "2026-11-24T02:56:38.925528Z",
-      "attempts": 3,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/rochdale-white-ribbon-vigil-walk-25-november-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T16:18:14.050888Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) 6 do not appear in the source. Use only figures the source",
-      "title": "Rochdale White Ribbon vigil: where Wednesday's walk starts and how to join - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "health",
-      "text_fingerprint": "03d2884e72e560cf",
-      "recovery_attempts": 0,
-      "evidence_recovery_policy": 1
     },
     "https://rochdaledaily.co.uk/articles/the-white-lion-s-got-talent-auditions-rochdale": {
       "first_attempt_at": "2026-11-30T12:15:29.811719Z",
@@ -1356,34 +1141,6 @@
       "category": "sport",
       "text_fingerprint": "7be78d37283174aa"
     },
-    "https://suaragarut.id/en/rochdale-sack-ian-watson": {
-      "first_attempt_at": "2026-11-23T19:55:21.796524Z",
-      "attempts": 1,
-      "urls": [
-        "https://dave.sport/news/rochdale-ian-watson-successor",
-        "https://footballlowdown.com/the-step-up-was-too-big-rochdale-backed-over-ian-watson-sacking",
-        "https://rochdaleafc.co.uk/watson-on-northampton-defeat",
-        "https://suaragarut.id/en/rochdale-sack-ian-watson",
-        "https://the72.co.uk/2026/11/22/rochdale-managers-to-target-ian-watson-sacking",
-        "https://uk.sports.yahoo.com/news/3-managers-rochdale-must-consider-102718815.html",
-        "https://www.bbc.co.uk/sport/football/articles/cj62pz1v7zdwo",
-        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/breaking-rochdale-afc-sack-manager-34949387",
-        "https://www.northamptonchron.co.uk/sport/football/northampton-town-player-ratings-from-comeback-win-against-rochdale-9366044",
-        "https://www.northamptonchron.co.uk/sport/football/rochdale-sack-their-manager-after-sixfields-defeat-9366213",
-        "https://www.rochdaletimes.co.uk/rochdale-afc-begin-search-for-new-manager-2",
-        "https://www.yorkshirepost.co.uk/sport/football/rochdale-next-manager-favourites-sheffield-wednesday-york-city-doncaster-rovers-9367092"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:44:06.107207Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale Sack Ian Watson After Five Months in Charge - SuaraGarut.ID",
-      "source_name": "Id",
-      "category": "sport",
-      "text_fingerprint": "910efd1c56951731",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-1287ac590ebec309b3": {
       "first_attempt_at": "2026-11-28T09:30:33.653171Z",
       "attempts": 1,
@@ -1414,12 +1171,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-02T04:10:43.489835Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 01/12/2026 at 7:54pm Live Failsworth Tram Stop - Lifts out of service Duration Tue 01 Dec, 7:51pm – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "97b0e773ab0d95ee"
+      "text_fingerprint": "97b0e773ab0d95ee",
+      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2b662140a8fdcde849": {
       "first_attempt_at": "2026-12-02T09:15:45.088342Z",
@@ -1431,13 +1189,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T09:15:45.088342Z",
+      "last_attempt_at": "2026-12-02T19:21:31.622208Z",
       "outcome": "published",
       "reason": "",
       "title": "Updated: 02/12/2026 at 9:03am Live Failsworth Tram Stop - Lifts out of service Duration Wed 02 Dec, 9:02am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "5371d324d9605d3a"
+      "text_fingerprint": "5371d324d9605d3a",
+      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2d677aeb07a97bef1f": {
       "first_attempt_at": "2026-11-27T10:33:55.838448Z",
@@ -1514,24 +1273,6 @@
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
       "text_fingerprint": "8bb4aa8ffea4872f",
-      "recovery_attempts": 1
-    },
-    "https://uk.news.yahoo.com/people-missing-one-rochdale-man-180109432.html": {
-      "first_attempt_at": "2026-11-24T01:58:45.463578Z",
-      "attempts": 3,
-      "urls": [
-        "https://uk.news.yahoo.com/people-missing-one-rochdale-man-180109432.html"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T13:00:50.738223Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) 45 do not appear in the source. Use only figures the source",
-      "title": "'This is how people go missing': How one Rochdale man got trapped in Pakistan - Yahoo News UK",
-      "source_name": "Yahoo News UK",
-      "category": "events",
-      "text_fingerprint": "0885d8126647ec20",
       "recovery_attempts": 1
     },
     "https://uk.news.yahoo.com/urgent-appeal-issued-over-missing-103740510.html": {
@@ -1858,23 +1599,6 @@
       "category": "traffic",
       "text_fingerprint": "60743f2842301ccf"
     },
-    "https://www.falingepark.com/2026/11/23/ignite-fire-festival-2026": {
-      "first_attempt_at": "2026-11-23T12:12:48.332555Z",
-      "attempts": 3,
-      "urls": [
-        "https://www.falingepark.com/2026/11/23/ignite-fire-festival-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:18:46.060172Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Park, High, School, Falinge do not appear in the source. Name",
-      "title": "Ignite Fire Festival 2026",
-      "source_name": "Falinge Park High School",
-      "category": "events",
-      "text_fingerprint": "55a700330f889f42",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
     "https://www.falingepark.com/2026/11/26/comino-consortium-student-of-the-year": {
       "first_attempt_at": "2026-11-27T10:30:11.624846Z",
       "attempts": 3,
@@ -1964,45 +1688,6 @@
       "source_name": "Fansnetwork",
       "category": "politics",
       "text_fingerprint": "6c0f62a9ac587f76"
-    },
-    "https://www.find-tender.service.gov.uk/Notice/110533-2026": {
-      "first_attempt_at": "2026-11-23T14:25:43.537990Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZVRKZ3k1TDlVLXZoaG1jY2NJLW04S29vVWlESlR5UHVuZkNiRWVBZURWbmcxSG1sUS1tQVlScVBUTHk5VlZlNi1uSmdYek5zbVZrY01Pd2JoR2R1RXRLR2E4MnpNMUYxVnd1d1hveGVqaUNWaVZ1ZV9XNmNZZHJ0aFRQM0lfRF8xSGNKMjhyRWVtU2Z1NVRST1pDblhYdmJNa3c1SG9mQTRHNlJobWdrOGdINEp1OGRV?oc=5",
-        "https://rochdaledaily.co.uk/articles/rochdale-borough-council-awards-152-500-contract-for-lowerplace-primary-school-w",
-        "https://www.find-tender.service.gov.uk/Notice/110514-2026",
-        "https://www.find-tender.service.gov.uk/Notice/110533-2026",
-        "https://www.find-tender.service.gov.uk/Notice/110544-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:44:06.106118Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale Borough Council awards contract: Lowerplace Primary School Hot and Cold Water Pipework (Infants) Phase 1 of 2",
-      "source_name": "Find a Tender",
-      "category": "business",
-      "text_fingerprint": "c73b5a208fe0bbeb",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
-    "https://www.hornetsrugbyleague.co.uk/article/1930/rochdale-hornets-partner-with-10x-athletic": {
-      "first_attempt_at": "2026-11-24T01:58:34.860512Z",
-      "attempts": 1,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/rochdale-hornets-partner-with-10x-athletic-for-2027-season",
-        "https://www.hornetsrugbyleague.co.uk/article/1930/rochdale-hornets-partner-with-10x-athletic"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T13:04:35.139953Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale Hornets partner with 10X Athletic - Rochdale Hornets",
-      "source_name": "Rochdale Hornets",
-      "category": "sport",
-      "text_fingerprint": "94e1ea04f7a7b070"
     },
     "https://www.hornetsrugbyleague.co.uk/article/1931/new-look-championship-structure-confirmed-for-2027": {
       "first_attempt_at": "2026-11-27T12:06:14.342399Z",
@@ -2251,57 +1936,6 @@
       "category": "education",
       "text_fingerprint": "fe7d1091c860a809"
     },
-    "https://www.leaderlive.co.uk/sport/26754223.wrexham-u18s-win-preston-mctweed-stoppage-time-goal": {
-      "first_attempt_at": "2026-11-24T12:44:06.106792Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.leaderlive.co.uk/sport/26754223.wrexham-u18s-win-preston-mctweed-stoppage-time-goal"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:44:06.106792Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Wrexham u18's pick up late win at Preston before Rochdale clash this afternoon - Leader Live",
-      "source_name": "Leader Live",
-      "category": "environment",
-      "text_fingerprint": "d2de18b18bc9a5af"
-    },
-    "https://www.manchestereveningnews.co.uk/all-about/rochdale-council?service=responsive&pageNumber=134": {
-      "first_attempt_at": "2026-11-24T01:58:30.976115Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.manchestereveningnews.co.uk/all-about/rochdale-council?service=responsive&pageNumber=134"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:44:06.106724Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale Council - Manchester Evening News",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "57e940af0c2404d9"
-    },
-    "https://www.manchestereveningnews.co.uk/news/active-travel-scheme-designed-improve-34955765.amp": {
-      "first_attempt_at": "2026-11-24T12:44:06.106326Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.manchestereveningnews.co.uk/news/active-travel-scheme-designed-improve-34955765.amp"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:44:06.106326Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Active travel scheme designed to improve Heywood could actually 'destroy it'",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "007fb16eda6dd1a2"
-    },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/bee-network-announces-major-changes-34972302": {
       "first_attempt_at": "2026-11-27T22:56:17.467761Z",
       "attempts": 1,
@@ -2448,23 +2082,6 @@
       "category": "news",
       "text_fingerprint": "9108f204773741c1"
     },
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/this-how-people-go-missing-34955627": {
-      "first_attempt_at": "2026-11-23T18:40:37.239860Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/this-how-people-go-missing-34955627"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:44:06.106419Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "'This is how people go missing': How one Rochdale man got trapped in Pakistan",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "7ab2779fcabc319c",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/truth-power-rochdale-veteran-whose-34960892": {
       "first_attempt_at": "2026-11-27T22:56:17.467923Z",
       "attempts": 1,
@@ -2521,6 +2138,24 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "e03b3cd0d32a7118"
+    },
+    "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927": {
+      "first_attempt_at": "2026-12-02T19:21:31.622485Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-02T19:21:31.622485Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale council announces changes to bin collections over Christmas 2026",
+      "source_name": "Manchester Evening News",
+      "category": "environment",
+      "text_fingerprint": "a1a0f3df6d38dfba"
     },
     "https://www.manchestereveningnews.co.uk/news/two-iconic-landmarks-set-go-34944664": {
       "first_attempt_at": "2026-11-23T11:06:31.318227Z",
@@ -2598,22 +2233,23 @@
       "category": "news",
       "text_fingerprint": "199254314e893151"
     },
-    "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/18th-century-farmhouse-hotel-places-34938159": {
-      "first_attempt_at": "2026-11-23T11:06:32.055563Z",
+    "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-town-halls-hidden-restaurant-34998537": {
+      "first_attempt_at": "2026-12-02T19:21:31.622837Z",
       "attempts": 1,
       "urls": [
-        "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/18th-century-farmhouse-hotel-places-34938159"
+        "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-town-halls-hidden-restaurant-34998537"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T11:16:02.136185Z",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-02T19:21:31.622837Z",
       "outcome": "published",
       "reason": "",
-      "title": "The 18th-century farmhouse hotel and other places still taking bookings for Christmas Day in Greater Manchester",
+      "title": "Rochdale Town Hall's 'hidden' restaurant receives huge national honour",
       "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "ec694a4ebff1d85e",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
+      "category": "business",
+      "text_fingerprint": "e51c676f687cbf92"
     },
     "https://www.manchestereveningnews.co.uk/whats-on/whats-on-news/five-things-greater-manchester-weekend-34974934": {
       "first_attempt_at": "2026-11-30T12:15:29.811403Z",
@@ -2632,49 +2268,6 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "18aed5e30386199a"
-    },
-    "https://www.northamptonchron.co.uk/sport/football/dale-really-enjoys-playing-for-cobblers-after-standout-display-9367744": {
-      "first_attempt_at": "2026-11-23T18:41:15.252226Z",
-      "attempts": 3,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSngyUG81aVJucHN5SlpQczUzbDF4WHRMT0FWS2x5YU0wN0FmYVl0REM5akxSLUlqdnM0MExTZk04S0NpUGNpcWpmMnptTlo1QWZob2VNamRRZHFXc0lBTVFGSTdHSUZKTEoxejY3cExaNFo5cFl2OWwwUnd1RV9USWVEYTZRbmU2OExKS045R2lfSUJoQmJUaExnRWM3WGFsUFdlbV9LdmtMbVZQRExDN1cxakY3T2F2QktHcw?oc=5",
-        "https://www.northamptonchron.co.uk/sport/football/dale-really-enjoys-playing-for-cobblers-after-standout-display-9367744",
-        "https://www.northamptonchron.co.uk/sport/football/hogg-on-donacien-and-dyche-absences-against-rochdale-and-why-evans-took-crucial-penalty-9366065"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T13:27:50.918865Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Northampton do not appear in the source. Name only people, pl",
-      "title": "Dale ‘really enjoys’ playing for Cobblers after standout display",
-      "source_name": "Northampton Chronicle and Echo",
-      "category": "sport",
-      "text_fingerprint": "64144bfc4235cd06",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
-    "https://www.northamptonchron.co.uk/sport/football/hogg-reveals-angriness-in-cobblers-dressing-room-despite-rochdale-win-9367306": {
-      "first_attempt_at": "2026-11-23T11:54:30.518486Z",
-      "attempts": 3,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYVFjY1kwS0dDV3JrbVRyelc1YnZNTHgyaHItc0hMWE5IREdCZ2J3NHF4OGNPM05mRmxSc0JjbzJfYXZUaEdvQzVOVFlNQlBNdVdVb2V4X004WmxjWUlTd090U3NiVWxrY0x4U1owem03ejV3c2JZYUNLUTdxZkFDQUVKZi1td2E2LTA5WnE2cC1KZFdQbmpZdE5QME9XRVhVc0tER1RmXzhsVUJkNFJFbXh2YURtbmc1SnNHeFl0Z0lobVg2Snc?oc=5",
-        "https://www.expressandstar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864",
-        "https://www.northamptonchron.co.uk/sport/football/dale-really-enjoys-playing-for-cobblers-after-standout-display-9367744",
-        "https://www.northamptonchron.co.uk/sport/football/hogg-on-donacien-and-dyche-absences-against-rochdale-and-why-evans-took-crucial-penalty-9366065",
-        "https://www.northamptonchron.co.uk/sport/football/hogg-reveals-angriness-in-cobblers-dressing-room-despite-rochdale-win-9367306",
-        "https://www.northamptonchron.co.uk/sport/football/opposition-view-rochdale-boss-felt-penalty-call-was-really-harsh-9365538",
-        "https://www.shropshirestar.com/uk-sports/chris-hogg-hails-northampton-reaction-against-rochdale-9365864",
-        "https://www.shropshirestar.com/uk-sports/lee-evans-penalty-gives-northampton-win-in-five-goal-thriller-against-rochdale-9365783"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:18:29.152071Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Town, Jon do not appear in the source. Name only people, plac",
-      "title": "Hogg reveals ‘angriness’ in Cobblers dressing room despite Rochdale win",
-      "source_name": "Northampton Chronicle and Echo",
-      "category": "community",
-      "text_fingerprint": "33a912e44955e906",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
     },
     "https://www.rochdale.gov.uk/benefits-money/benefits-calculator": {
       "first_attempt_at": "2026-12-02T06:25:21.328332Z",
@@ -2711,42 +2304,6 @@
       "source_name": "Rochdale Borough Council",
       "category": "environment",
       "text_fingerprint": "6344c2d5850b7948"
-    },
-    "https://www.rochdale.gov.uk/directory-record/2672/letchworth-avenue-roadworks-in-rochdale-from-23-november-2026": {
-      "first_attempt_at": "2026-11-23T19:54:37.672607Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSS1iYXNMelRqeEs0VkU5V180M3E5RzFCWUxBOFY4NHpETl9qazdhblZHN2cxYlpGTF9pRTU1QWZMZVFRSHBjZXF0ZzdGVTVmZjZXZlJRWDJZcFptWGFzanN3T2Z3d2JzcHhyM2g1M3N2SWF3MDF0NHNIUXQ3RU5QOThfNmNFdmN3ZmgzMFE1a3ZCbzRoQzFFeHVNd01NUFVOc0h1NThINVU?oc=5",
-        "https://rochdaledaily.co.uk/articles/letchworth-avenue-closed-to-vehicles-for-roadworks-until-14-december",
-        "https://www.rochdale.gov.uk/directory-record/2672/letchworth-avenue-roadworks-in-rochdale-from-23-november-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T13:30:25.681248Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Letchworth Avenue, roadworks in Rochdale from 23 November 2026",
-      "source_name": "Rochdale Borough Council",
-      "category": "traffic",
-      "text_fingerprint": "f7e9b96f70d790c9",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
-    "https://www.rochdale.gov.uk/directory-record/2674/middleton-road-roadworks-in-heywood-from-23-november-2026": {
-      "first_attempt_at": "2026-11-24T15:11:58.321130Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochdale.gov.uk/directory-record/2674/middleton-road-roadworks-in-heywood-from-23-november-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T15:11:58.321130Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Middleton Road, roadworks in Heywood from 23 November 2026",
-      "source_name": "Rochdale Borough Council",
-      "category": "traffic",
-      "text_fingerprint": "0d993c9dac0bed1a"
     },
     "https://www.rochdale.gov.uk/directory-record/2678/middleton-pantomime-temporary-prohibition-of-waiting-in-middleton-from-30-november-2026": {
       "first_attempt_at": "2026-11-27T10:33:55.838565Z",
@@ -2963,6 +2520,24 @@
       "category": "environment",
       "text_fingerprint": "97ef0fc66b557e71"
     },
+    "https://www.rochdaletimes.co.uk/documentary-relives-rochdale-afcs-dramatic-promotion": {
+      "first_attempt_at": "2026-12-02T19:21:31.622013Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/documentary-relives-rochdale-afcs-dramatic-promotion"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-02T19:21:31.622013Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Documentary relives Rochdale AFC’s dramatic promotion - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "sport",
+      "text_fingerprint": "75ce63fba04bacbf"
+    },
     "https://www.rochdaletimes.co.uk/extra-450000-to-help-homeless-and-rough-sleepers": {
       "first_attempt_at": "2026-11-29T23:29:16.960761Z",
       "attempts": 1,
@@ -3038,24 +2613,6 @@
       "source_name": "Rochdale Times",
       "category": "health",
       "text_fingerprint": "b0a0826e183a7958"
-    },
-    "https://www.rochdaletimes.co.uk/free-health-checks-identify-1000-undiagnosed-conditions": {
-      "first_attempt_at": "2026-11-24T00:48:36.539405Z",
-      "attempts": 1,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/free-health-checks-in-rochdale-identify-1-000-undiagnosed-conditions",
-        "https://www.rochdaletimes.co.uk/free-health-checks-identify-1000-undiagnosed-conditions"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:44:06.106869Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Free health checks identify 1,000 undiagnosed conditions - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "health",
-      "text_fingerprint": "4d750f393077d6b4"
     },
     "https://www.rochdaletimes.co.uk/help-decide-whether-awaabs-law-should-go-further": {
       "first_attempt_at": "2026-12-02T04:10:43.490187Z",
@@ -3233,25 +2790,6 @@
       "category": "news",
       "text_fingerprint": "fb13eab10de5956d"
     },
-    "https://www.rochdaletimes.co.uk/no-ceiling-on-what-pupils-can-achieve-says-ofsted": {
-      "first_attempt_at": "2026-11-24T13:04:35.139855Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochdaletimes.co.uk/no-ceiling-on-what-pupils-can-achieve-says-ofsted"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T15:34:45.685048Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "‘No ceiling on what pupils can achieve’, says Ofsted - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "education",
-      "text_fingerprint": "0e01cca0cd18463e",
-      "recovery_attempts": 2,
-      "evidence_recovery_policy": 1
-    },
     "https://www.rochdaletimes.co.uk/organised-crime-gang-manager-jailed-for-supplying-class-a-drugs": {
       "first_attempt_at": "2026-11-27T16:08:00.270059Z",
       "attempts": 1,
@@ -3271,24 +2809,6 @@
       "source_name": "Rochdale Times",
       "category": "crime",
       "text_fingerprint": "59bf452b7b17aff3"
-    },
-    "https://www.rochdaletimes.co.uk/pensioner-jailed-for-abusing-schoolboy": {
-      "first_attempt_at": "2026-11-23T22:33:27.542502Z",
-      "attempts": 3,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMie0FVX3lxTE5Nd1pRZkxJM1F0UjJWT2I2OFgyZUlzUTBYMUZuS2VJMFFrbW9wTlRvTHY3bXI1aTU4SHZKc3FmMnBoQ0gxZDJQazRjdkdwbU9qeVVVTDBqWFppRlFRTFYxZlZ4aEZXOGthZTA2YkdoWTY1QjJteHlMSl9MUQ?oc=5",
-        "https://www.rochdaletimes.co.uk/pensioner-jailed-for-abusing-schoolboy"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:18:18.674113Z",
-      "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_LOCAL",
-      "title": "Pensioner jailed for abusing schoolboy - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "crime",
-      "text_fingerprint": "ef5c8887a3f87c31"
     },
     "https://www.rochdaletimes.co.uk/rise-in-council-staff-off-with-stress-and-depression": {
       "first_attempt_at": "2026-11-27T10:33:55.838813Z",
@@ -3500,25 +3020,6 @@
       "category": "business",
       "text_fingerprint": "b96e8e6431a8ee7e"
     },
-    "https://www.rochvalleyradio.com/news-features/3/politics/1463/rochdale-councillor-shares-scary-detainment-experience-in-pakistan": {
-      "first_attempt_at": "2026-11-23T17:05:02.708490Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiygFBVV95cUxNUXUzU2hwMllfWVR4ZTREbXVoUVpaZGR3dElpZ25USHotMTVzODYyamo2MDhtVV90d2FxVWFQaGpvVEtvUUxlNjhEemdwYktoY001V0hHMVBVNGZ5WWZKMnIwTGtzZUJiSDZ4ZEZ6SzJDMWhEUHF3QTUzekM2cmRlczF5N1U2LU93dVFKM2taLTVUN3VBTXpnRERUQmJ6V3BFRDZMU0F4eFhoVUtxX3dmU0tEMlhIWXpyRlRTcEtSdHZZRVlEYlNLaFRR?oc=5",
-        "https://www.oldham-chronicle.co.uk/news-features/3/politics/552/rochdale-councillor-shares-scary-detainment-experience-in-pakistan?__cf_chl_rt_tk=CTcIAN4N.oHvU7x3WHvDk2DbbX3GjMO4HNipR22ahSk-1795485426-1.0.1.1-UEd1Xe9_NBfGH0HRWhSQx8Rwo0YJN3a04FBM0Ki4_fQ",
-        "https://www.rochvalleyradio.com/news-features/3/politics/1463/rochdale-councillor-shares-scary-detainment-experience-in-pakistan"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-24T12:44:06.107044Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale councillor shares ‘scary’ detainment experience in Pakistan",
-      "source_name": "Roch Valley Radio Local News",
-      "category": "news",
-      "text_fingerprint": "5bd8eec9ebcc24f3",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2"
-    },
     "https://www.shropshirestar.com/uk-sports/rochdale-beat-cheltenham-to-secure-back-to-back-victories-9386670": {
       "first_attempt_at": "2026-12-02T05:13:37.463545Z",
       "attempts": 1,
@@ -3602,41 +3103,6 @@
       "category": "sport",
       "text_fingerprint": "c37d38f31f73bcb5"
     },
-    "https://www.thegazette.co.uk/notice/5257653": {
-      "first_attempt_at": "2026-11-24T05:31:02.339940Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY3FpQ3NvWlg4SEJHUmFreFM2LW9QT2UyemFwNmc3OVVuWF9CODYyWmVPRzFZS2JuV2UxNnc2VGJuUWJGMVNEdktWZWtyZFJSNGhBRHN4Z3JiM21jMmU2OHN6VXdJc2VJeUVrLXB6NVpObVJESmVRY2NDbG00QzZOOTdWYWZfMmJOUHJJN1liMXJwUnZkeWNSN0pKaw?oc=5",
-        "https://www.thegazette.co.uk/notice/5257653"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T13:30:25.681036Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "GOLDEN TANDOORI LIMITED: Winding-Up Orders",
-      "source_name": "The Gazette",
-      "category": "business",
-      "text_fingerprint": "f39a65b2ad36d58b"
-    },
-    "https://www.thegazette.co.uk/notice/5258170": {
-      "first_attempt_at": "2026-11-24T05:31:03.385911Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.thegazette.co.uk/notice/5258170"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T11:16:02.135857Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "CLOVER SECURITY SERVICES LTD: Resolutions for Winding-up",
-      "source_name": "The Gazette",
-      "category": "business",
-      "text_fingerprint": "6b5ce2098d67142f"
-    },
     "https://www.theleaguepaper.com/latest-news/football-league-division-two/rochdale/471177/angry-dean-blasts-bees/?__cf_chl_rt_tk=tsFRVbmO0lmb4OBBQedHybQ0s8x0zWdFtF5RG2cSlro-1795989298-1.0.1.1-czgh57V7rEtqmvzC6wfhXIJG3YWpEoSpoQeem_MK0e4": {
       "first_attempt_at": "2026-11-29T21:58:54.245866Z",
       "attempts": 1,
@@ -3655,24 +3121,6 @@
       "source_name": "The League Paper",
       "category": "sport",
       "text_fingerprint": "c3efd043451f2c5e"
-    },
-    "https://www.theoldhamtimes.co.uk/news/26755401.rochdale-councillor-daalat-ali-detained-twice-pakistan": {
-      "first_attempt_at": "2026-11-24T01:58:45.912635Z",
-      "attempts": 3,
-      "urls": [
-        "https://www.theoldhamtimes.co.uk/news/26755401.rochdale-councillor-daalat-ali-detained-twice-pakistan"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T12:40:29.859506Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Pakistani do not appear in the source. Name only people, plac",
-      "title": "'I worried I wasn't going to come back' - Rochdale councillor on Pakistan ordeal - Oldham Times",
-      "source_name": "Oldham Times",
-      "category": "traffic",
-      "text_fingerprint": "81daacc686918224",
-      "recovery_attempts": 1
     },
     "https://www.theoldhamtimes.co.uk/news/26759512.rochdale-man-admits-sneaking-cannabis-resin-forest-bank-prison": {
       "first_attempt_at": "2026-11-27T23:58:15.313495Z",
@@ -3770,23 +3218,6 @@
       "source_name": "TNT Sports",
       "category": "sport",
       "text_fingerprint": "7ded96e26173cdbc"
-    },
-    "https://www.yorkshirepost.co.uk/sport/football/rochdale-next-manager-favourites-sheffield-wednesday-york-city-doncaster-rovers-9367092": {
-      "first_attempt_at": "2026-11-24T15:11:58.321173Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.yorkshirepost.co.uk/sport/football/rochdale-next-manager-favourites-sheffield-wednesday-york-city-doncaster-rovers-9367092"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "last_attempt_at": "2026-11-24T15:11:58.321173Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Ex-Sheffield Wednesday and York City men emerge as favourites for Rochdale job",
-      "source_name": "Yorkshire Post",
-      "category": "sport",
-      "text_fingerprint": "80412f33c14d477f"
     },
     "https://www.yourtrustrochdale.co.uk/news/christmas-opening-hours-2026": {
       "first_attempt_at": "2026-11-27T10:33:55.838762Z",
