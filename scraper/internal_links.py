@@ -82,6 +82,19 @@ HUBS: list[dict] = [
      "pattern": r"roadworks|road closures?"},
     {"slug": "transport", "name": "Buses, trams and trains", "kind": "topic", "page": "news/transport.html", "full_list": True,
      "pattern": r"Bee Network|Metrolink"},
+    # Annual events with an evergreen guide at a fixed address (Ahrefs/Search
+    # Console, 2 Dec 2026): each year's articles had the year in the URL, so the
+    # ranking they earned was lost every November. Stories that mention the
+    # event link to the guide, and the guide lists every story.
+    {"slug": "christmas-lights", "name": "Christmas lights switch-on", "kind": "topic",
+     "page": "guides/christmas-lights-switch-on-rochdale.html", "full_list": True,
+     "pattern": r"(?:Christmas )?lights? switch-on|Christmas lights event|Ignite Fire Festival"},
+    {"slug": "bonfire-night", "name": "Bonfire Night", "kind": "topic",
+     "page": "guides/bonfire-night-fireworks-rochdale.html", "full_list": True,
+     "pattern": r"Bonfire Night|bonfire and fireworks? display|fireworks? displays?"},
+    {"slug": "remembrance-sunday", "name": "Remembrance Sunday", "kind": "topic",
+     "page": "guides/remembrance-sunday-rochdale.html", "full_list": True,
+     "pattern": r"Remembrance Sunday|Ring of Red"},
     # Umbrella topics with no page of their own: built at /news/topics/<slug>.
     {"slug": "rochdale-borough-council", "name": "Rochdale Borough Council", "kind": "topic", "page": None,
      "pattern": r"Rochdale Borough Council|Rochdale Council"},
@@ -265,6 +278,35 @@ LIST_CSS = (
 )
 
 
+def topic_json_ld(hub: dict, items: list[dict]) -> str:
+    """CollectionPage markup for a topic hub, dated by its newest story.
+
+    Topic hubs carried no structured data, and Ahrefs (2 Dec 2026) listed them
+    under "Date modified missing or not updated after content change".
+    """
+    canonical = f"{SITE}/news/topics/{hub['slug']}"
+    graph: dict = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": f"{hub['name']}: Rochdale news and coverage",
+        "inLanguage": "en-GB",
+        "isPartOf": {"@type": "WebSite", "name": "Rochdale Daily", "url": SITE},
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/articles/{item.get('slug')}",
+             "name": str(item.get("title") or "")[:110]}
+            for i, item in enumerate(items[:20])
+        ]},
+    }
+    dates = [str(item.get("published_at") or "") for item in items]
+    newest = max((d for d in dates if re.match(r"\d{4}-\d{2}-\d{2}", d)), default="")
+    if newest:
+        graph["dateModified"] = newest
+    payload = json.dumps(graph, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
 def topic_page(hub: dict, items: list[dict], css: str) -> str:
     name = hub["name"]
     noun = "Rochdale" if hub["kind"] != "party" else "Rochdale borough"
@@ -272,7 +314,7 @@ def topic_page(hub: dict, items: list[dict], css: str) -> str:
     head = chrome_head(title, f"Every Rochdale Daily story about {name}: {len(items)} reports from across Rochdale borough, newest first.",
                        f"{SITE}/news/topics/{hub['slug']}", css, back_href="/news/topics/", back_label="All topics")
     return paste_friendly(
-        head.replace("</head>", LIST_CSS + "</head>", 1)
+        head.replace("</head>", LIST_CSS + topic_json_ld(hub, items) + "</head>", 1)
         + f'<span class="rd-kicker">Topic</span><h1>{esc(name)}</h1>'
         + f'<p class="rd-lede">Every Rochdale Daily story that mentions {esc(name)}: {len(items)} reports, newest first. '
         + 'Stories are listed because they mention the subject; inclusion is not a judgement about it.</p>'
@@ -283,7 +325,7 @@ def topic_page(hub: dict, items: list[dict], css: str) -> str:
 
 
 def topics_index(live_hubs: list[tuple[dict, int]], css: str) -> str:
-    head = chrome_head("Rochdale news by topic and place", "Rochdale Daily's coverage gathered by place and by subject.",
+    head = chrome_head("Rochdale news by topic and place", "Rochdale news by topic and place: every story we have published, by township, ward and subject, from Heywood and Middleton to the council and Rochdale AFC.",
                        f"{SITE}/news/topics/", css, back_href="/news/archive/", back_label="Archive by month")
     groups = (("place", "Places"), ("topic", "Subjects"), ("party", "Political parties"))
     body = ""
