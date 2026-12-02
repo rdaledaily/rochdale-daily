@@ -1303,8 +1303,41 @@ NEWSLETTER_MODAL = """  <div id="rd-newsletter-modal" class="rd-newsletter-modal
   </script>"""
 
 
+SEO_OVERRIDES_JSON = Path(os.getenv('SEO_OVERRIDES_JSON', 'seo_overrides.json'))
+_SEO_OVERRIDES: dict[str, dict[str, str]] | None = None
+
+
+def seo_overrides() -> dict[str, dict[str, str]]:
+    """Search titles and descriptions set for particular stories, by slug.
+
+    Search Console (2 Dec 2026) showed stories seen hundreds of times in Google
+    and clicked under 2% of the time. Their search title and snippet can be
+    rewritten here without touching the headline or the stored record, and
+    without a scrape run putting the old ones back. Only seo_title (<= 60
+    characters) and meta_description (<= 155) are honoured.
+    """
+    global _SEO_OVERRIDES
+    if _SEO_OVERRIDES is None:
+        try:
+            data = json.loads(SEO_OVERRIDES_JSON.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            data = {}
+        rows = data.get('overrides', {}) if isinstance(data, dict) else {}
+        _SEO_OVERRIDES = {
+            str(slug): {k: str(v).strip() for k, v in row.items() if k in ('seo_title', 'meta_description') and str(v).strip()}
+            for slug, row in rows.items() if isinstance(row, dict)
+        }
+    return _SEO_OVERRIDES
+
+
+def apply_seo_override(article: dict[str, Any]) -> dict[str, Any]:
+    override = seo_overrides().get(str(article.get('slug') or ''))
+    return {**article, **override} if override else article
+
+
 def render_article_page(article: dict[str, Any], all_articles: list[dict[str, Any]]) -> str:
     article = normalise_feature(article)
+    article = apply_seo_override(article)
     # Blanket rule (editor, 9 Nov 2026): section and picture of an
     # "emergency" headline, whatever the stored record says.
     import incident_rule

@@ -253,7 +253,27 @@ def collection_json_ld(slug: str, stories: list[dict], canonical: str) -> str:
         "publisher": {"@type": "NewsMediaOrganization", "name": "Rochdale Daily", "url": SITE},
         "mainEntity": {"@type": "ItemList", "itemListElement": items},
     }
+    modified = hub_date_modified(stories[:20])
+    if modified:
+        graph["dateModified"] = modified
     return json.dumps(graph, ensure_ascii=False)
+
+
+def hub_date_modified(stories: list[dict]) -> str:
+    """When the hub's content last changed: the newest change among the stories it lists.
+
+    Ahrefs (2 Dec 2026) flagged the section hubs "Date modified missing or not
+    updated after content change": the list changes every run, but nothing told
+    crawlers so. Taken from the stories themselves, never the build time, so a
+    rebuild that changes nothing does not claim a change.
+    """
+    newest = max(
+        (parse_iso(a.get("last_updated_at") or published_at(a)) for a in stories),
+        default=None,
+    )
+    if newest is None or newest.year < 2000:
+        return ""
+    return newest.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def render_category(slug: str, stories: list[dict], slugs: list[str], css: str) -> str:
