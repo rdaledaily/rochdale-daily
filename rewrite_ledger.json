@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:10:43.490264Z",
+  "updated_at": "2026-12-02T04:32:00.439396Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 190,
@@ -392,7 +392,7 @@
     },
     "https://rochdaleafc.co.uk/a-deserved-win-ebanks-landell": {
       "first_attempt_at": "2026-12-02T04:07:54.485470Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://rochdaleafc.co.uk/a-deserved-win-ebanks-landell"
       ],
@@ -400,9 +400,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T04:07:54.485470Z",
+      "last_attempt_at": "2026-12-02T04:27:38.461434Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It was a great pe",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: That was the best",
       "title": "A Deserved Win - Ebanks-Landell",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -503,7 +503,7 @@
     },
     "https://rochdaleafc.co.uk/excellent-away-performance-lillis": {
       "first_attempt_at": "2026-12-02T04:07:45.587582Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://rochdaleafc.co.uk/excellent-away-performance-lillis"
       ],
@@ -511,9 +511,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T04:07:45.587582Z",
+      "last_attempt_at": "2026-12-02T04:27:36.028538Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these sentence(s) attribute statements the source does not contain: Lilli",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We were good valu",
       "title": "Excellent Away Performance - Lillis",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -551,9 +551,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T04:07:55.130383Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We showed great d",
+      "last_attempt_at": "2026-12-02T04:32:00.439225Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Highlights | Cheltenham Town 1-2 Dale - Rochdale AFC",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -1453,12 +1453,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-01T07:46:44.543943Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 01/12/2026 at 7:30am Live Failsworth Tram Stop - Lifts out of service Duration Tue 01 Dec, 7:30am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "edbe52b7c73edf2f"
+      "text_fingerprint": "edbe52b7c73edf2f",
+      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-c02dd50bff72c7e63b": {
       "first_attempt_at": "2026-11-29T10:09:10.086272Z",
@@ -1842,7 +1843,7 @@
     },
     "https://www.falingepark.com/2026/12/01/rehearsing-reality": {
       "first_attempt_at": "2026-12-02T04:07:35.425775Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.falingepark.com/2026/12/01/rehearsing-reality"
       ],
@@ -1850,7 +1851,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T04:07:35.425775Z",
+      "last_attempt_at": "2026-12-02T04:27:25.086482Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Rehearsing Reality",
