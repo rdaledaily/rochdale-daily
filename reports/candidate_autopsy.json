@@ -1,38 +1,38 @@
 {
-  "examined_at": "2026-11-30T19:43:29.571736Z",
+  "examined_at": "2026-12-02T03:32:58.854677Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 88,
+  "candidates_examined": 73,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 76,
-    "would publish": 7,
-    "duplicate of published story": 5
+    "age": 63,
+    "would publish": 6,
+    "duplicate of published story": 4
   },
-  "would_publish": 7,
+  "would_publish": 6,
   "age_gate_sensitivity": {
-    "6h": 6,
-    "14h": 10,
-    "24h": 12,
-    "48h": 27,
-    "72h": 58,
-    "168h": 88
+    "6h": 0,
+    "14h": 3,
+    "24h": 10,
+    "48h": 19,
+    "72h": 31,
+    "168h": 73
   },
   "gates_unavailable": [],
   "examples": {
     "duplicate of published story": [
-      "Bee Network live travel alerts: Updated: 30/11/2026 at 8:42am Live Failsworth Tram Stop - Lifts out of",
-      "FansNetwork.co.uk: Refwatch - Cheltenham Town v Rochdale - FansNetwork.co.uk",
-      "Rochdale Borough Council: Tintern Road, roadworks in Middleton on 4 December 2026"
-    ],
-    "would publish": [
-      "Manchester Evening News: Why tech industries across the globe 'all have eyes' on Bury and Rochd",
-      "Rochdale AFC: Miracle In Rochdale - Rochdale AFC",
+      "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
+      "Bee Network live travel alerts: Updated: 01/12/2026 at 7:30am Live Failsworth Tram Stop - Lifts out of",
       "Rochdale AFC: Aden Flint Wins Player of The Month - Rochdale AFC"
     ],
+    "would publish": [
+      "Roch Valley Radio Local News: Whittaker Moss Primary School joins Altus Education Partnership",
+      "Rochdale AFC: Miracle In Rochdale - Rochdale AFC",
+      "Squawka: Cheltenham vs Rochdale predictions tonight (7.45pm KO): Cheltenham to "
+    ],
     "age": [
-      "Rochdale Times: Extra £450,000 to help homeless and rough sleepers - Rochdale Times",
-      "The League Paper: Rochdale 2-1 Barnet: Dean Brennan tears into ‘abysmal’ Bees after Spot",
-      "Rochdale Times: Killer who hid wife’s body under bed is jailed for life - Rochdale Tim"
+      "TNT Sports: Cheltenham Town - Rochdale Live - League Two: Football Scores & Highli",
+      "Rochdale Borough Council: A58 Manchester Road, roadworks in Rochdale from 7 December 2026",
+      "Rochdale Times: New National School Curriculum launched in Castleton - Rochdale Times"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
