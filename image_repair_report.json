@@ -23,22 +23,10 @@
   },
   "items": [
     {
-      "slug": "rochdale-afc-s-promotion-journey-featured-in-new-documentary",
-      "result": "source-photo-already-cached",
-      "source": "https://rochdaleafc.co.uk/miracle-in-rochdale/",
-      "after": "assets/img/cards/rochdale-afc-s-promotion-journey-featured-in-new-documentary.jpg"
-    },
-    {
       "slug": "willbutts-lane-stand-to-be-renamed-ian-henderson-stand-at-rochdale-afc",
       "result": "source-photo-already-cached",
       "source": "https://rochdaleafc.co.uk/the-ian-henderson-stand/",
       "after": "assets/img/cards/willbutts-lane-stand-to-be-renamed-ian-henderson-stand-at-rochdale-afc.jpg"
-    },
-    {
-      "slug": "rochdale-afc-to-host-barnet-in-league-two-clash-this-saturday",
-      "result": "source-photo-already-cached",
-      "source": "https://rochdaleafc.co.uk/highlights-dale-2-1-barnet/",
-      "after": "assets/img/cards/rochdale-afc-to-host-barnet-in-league-two-clash-this-saturday.jpg"
     },
     {
       "slug": "rochdale-afc-youth-team-to-face-bolton-in-pdl-cup",
@@ -76,6 +64,34 @@
       "why": {
         "page": "https://www.gmp.police.uk/news/greater-manchester/news/news/2026/november/investigation-opened-following-tragic-death-of-boy-in-middleton",
         "verdict": "page-fetch-failed: HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "slug": "new-transport-policing-command-rochdale-buses-trams-roads",
+      "result": "no-cleared-source-image",
+      "source": "https://www.gmp.police.uk/news/greater-manchester/news/news/2026/october/new-transport-policing-and-crime-command-launched-to-keep-greater-manchester-road-users-and-bee-network-passengers-safe/",
+      "after": "assets/img/cards/police.jpg",
+      "why": {
+        "page": "https://www.gmp.police.uk/news/greater-manchester/news/news/2026/october/new-transport-policing-and-crime-command-launched-to-keep-greater-manchester-road-users-and-bee-network-passengers-safe/",
+        "verdict": "page-fetch-failed: HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "slug": "rochdale-council-tax-direct-debit-delay-26-october-2026",
+      "result": "no-cleared-source-image",
+      "source": "https://www.rochdale.gov.uk/council-tax/council-tax-account-balance-enquiries",
+      "after": "assets/img/cards/rochdale-town-hall.jpg",
+      "why": {
+        "page": "https://www.rochdale.gov.uk/contactcentre",
+        "final_url": "https://www.rochdale.gov.uk/contactcentre",
+        "candidates": [
+          {
+            "url": "https://www.rochdale.gov.uk/site/dist/images/opengraph/opengraph.jpg?1.27.0",
+            "via": "og:image",
+            "verdict": "default-image-used-on-other-stories"
+          }
+        ],
+        "verdict": "no-candidate-passed"
       }
     }
   ]
