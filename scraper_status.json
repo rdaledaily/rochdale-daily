@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-03T04:12:39.161901Z",
+  "last_run_at": "2026-12-03T05:02:47.686864Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-03T03:17:50.818555Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -52,13 +61,9 @@
       "interval_hours": 6
     },
     "price_paid": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 1,
-      "offered_today": 0,
-      "already_seen": 1,
-      "rochdale_sales": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-03T04:09:59.282454Z",
+      "interval_hours": 24
     }
   },
   "food_hygiene": {
@@ -86,22 +91,29 @@
   "raw_candidates_before_job_filter": 85,
   "job_or_career_posts_rejected": 0,
   "raw_candidates": 85,
-  "candidate_clusters": 37,
+  "candidate_clusters": 38,
   "google_news_resolution": {
-    "wrappers": 54,
+    "wrappers": 52,
     "resolved": 28,
-    "text_recovered": 10,
-    "reattributed": 16,
-    "images_found": 12
+    "text_recovered": 12,
+    "reattributed": 15,
+    "images_found": 13
   },
-  "duplicates_merged": 48,
-  "attempted_rewrites": 0,
-  "draft_rewrites_created": 0,
-  "drafted_articles": [],
-  "new_articles": 0,
-  "live_articles": 831,
-  "skipped": 0,
-  "rewrite_skip_reasons": {},
+  "duplicates_merged": 47,
+  "attempted_rewrites": 2,
+  "draft_rewrites_created": 1,
+  "drafted_articles": [
+    {
+      "slug": "josh-lillis-praises-rochdale-squad-after-2-1-victory-at-cheltenham",
+      "source_url": "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss/"
+    }
+  ],
+  "new_articles": 1,
+  "live_articles": 832,
+  "skipped": 1,
+  "rewrite_skip_reasons": {
+    "editorial gate: REJECTED_NON_NEWS": 1
+  },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
@@ -116,16 +128,16 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 167,
+    "entries": 168,
     "by_outcome": {
       "editorial_twin": 2,
       "failed": 18,
-      "published": 104,
+      "published": 105,
       "rejected": 43
     },
-    "held_back_this_run": 27,
+    "held_back_this_run": 26,
     "held_already_published": 20,
-    "held_rejected": 7,
+    "held_rejected": 6,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
@@ -138,15 +150,6 @@
       "outcome": "rejected",
       "attempts": 3,
       "last_attempt_at": "2026-12-02T23:44:15.991442Z"
-    },
-    {
-      "url": "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss",
-      "title": "Josh Lillis believes a ‘excellent squad’ awaits new Rochdale boss - https://www.birmingham-now.co.uk/",
-      "source_name": "Birmingham Now",
-      "held_because": "already rejected: quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: I believe we have",
-      "outcome": "rejected",
-      "attempts": 3,
-      "last_attempt_at": "2026-12-02T21:08:28.812099Z"
     },
     {
       "url": "https://www.rochdale.gov.uk/benefits-money/benefits-calculator",
@@ -194,16 +197,20 @@
       "last_attempt_at": "2026-11-29T16:47:48.128243Z"
     }
   ],
-  "published_with_style_issues": {},
+  "published_with_style_issues": {
+    "Use at least 4 substantive paragraphs.": 1
+  },
   "local_impact": {
     "shown": 0,
-    "outcomes": {},
+    "outcomes": {
+      "not eligible: sport category": 1
+    },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 73,
-    "website_discovery": 5,
+    "rss_and_google_news": 72,
+    "website_discovery": 6,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -250,14 +257,6 @@
       "http_status": 202,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
-      "bozo": false,
-      "feed_title": ""
-    },
-    "Falinge Park High School": {
-      "url": "https://www.falingepark.com/feed/",
-      "http_status": 403,
-      "content_type": "text/html; charset=UTF-8",
-      "final_url": "https://www.falingepark.com/feed/",
       "bozo": false,
       "feed_title": ""
     },
@@ -371,27 +370,32 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdale Times": 22,
-    "Rochdaledaily": 16,
+    "Rochdale Times": 21,
+    "Rochdaledaily": 15,
     "rochdaledaily.co.uk": 12,
     "Rochdale AFC": 6,
-    "Rochdale Borough Council": 5,
     "Bee Network live travel alerts": 4,
     "Manchester Evening News": 3,
+    "Facebook": 3,
+    "County Times": 3,
     "InYourArea": 3,
-    "Facebook": 2,
+    "Rochdale Borough Council": 2,
     "The Northern Echo": 2,
     "Food Standards Agency": 2,
     "Roch Valley Radio": 1,
-    "Thurrock Gazette": 1,
-    "Stowmarket Mercury": 1,
+    "Falinge Park High School": 1,
     "Fakenham Times": 1,
+    "Thurrock Gazette": 1,
+    "Clacton Gazette": 1,
     "Surrey Comet": 1,
-    "County Times": 1,
+    "Rochdale Hornets": 1,
     "Roch Valley Radio Local News": 1,
     "Greater Manchester Police": 1
   },
-  "selected_by_category": {},
+  "selected_by_category": {
+    "crime": 1,
+    "sport": 1
+  },
   "published_by_category": {
     "business": 83,
     "community": 123,
@@ -402,7 +406,7 @@
     "health": 27,
     "news": 113,
     "politics": 22,
-    "sport": 78,
+    "sport": 79,
     "traffic": 62,
     "transport": 18
   },
@@ -428,8 +432,14 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [],
-  "selected_candidate_urls": [],
+  "selected_story_keys": [
+    "hard-news-v3-4d71f4e4aaca41a56987",
+    "sport-v3-3952026a2f37f82cd60b"
+  ],
+  "selected_candidate_urls": [
+    "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss/",
+    "https://www.hornetsrugbyleague.co.uk/article/1937/get-up-to-25%25-off-lime-challenge-cup-final-tickets"
+  ],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -439,6 +449,35 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
+    "available_categories": [
+      "crime",
+      "sport"
+    ],
+    "selected_categories": [
+      "crime",
+      "sport"
+    ],
+    "available_wards": [],
+    "selected_wards": [],
+    "available_areas": [],
+    "selected_areas": [
+      "rochdale"
+    ],
+    "uncovered_categories": [],
+    "uncovered_wards": [],
+    "uncovered_areas": [],
+    "selected_by_category": {
+      "crime": 1,
+      "sport": 1
+    },
+    "selected_by_ward": {},
+    "selected_by_area": {
+      "rochdale": 2
+    },
+    "selected_by_source": {
+      "birmingham now": 1,
+      "rochdale hornets": 1
+    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -800,14 +839,16 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 8,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcVgzX1ZqYmo0a21rVkJXRWl0NHR0QWVRMFZmZG9ZX0NTVXRsZ05TTjZlWnliRUZvQ1VTR0h0cU5PbkxScWI1U1hqOG1UNDhkS19nNlB4c3E4VHVtUnhZZHI2dGFZUkE4dlo4aEtycHdGT1NaN2paVHRtVm1fSjhra0hCZWlkcnd2U0tjRkl4UFFhZ0M4Y0c2Ny1SUFBvM3dVZE1TdnRheF9weWhUc0FyQTBKbHh3NmFEWm5WMnl0OA?oc=5",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNdFl4alAxY1g3NEN6OFVzVTBtVlZLbE5kbVNZRElhMDFqXzN2Xy0tb0hCLUctMTJpZTFRV2JaU0NfLTgxZlZscEpmUHozZlVtb1RnY3U3dUFFamk1ZWtUS0VVS1hwSUJwX1R2LTNVc0ZBbHhjZ1pEVl93YlF1MFNBaTAyUGhtclpLOHJsVmQzdTBHYjE2NVJCOURsa1c1dHFiMDktSngzMk81cGszNDdjZmxTVjZybDU2aExlTnJwTENQNXlWcTFmbw?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -847,8 +888,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-03T04:14:13.534809Z",
-  "frontpage_article_count": 15,
+  "frontpage_generated_at": "2026-12-03T05:04:16.089314Z",
+  "frontpage_article_count": 16,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -895,41 +936,42 @@
       "news": 2,
       "crime": 4,
       "transport": 1,
-      "sport": 2,
+      "sport": 3,
       "business": 2,
       "community": 2,
       "environment": 2
     },
     "selected_by_ward": {
-      "borough-wide": 14,
+      "borough-wide": 15,
       "Castleton": 1
     },
     "selected_by_area": {
       "castleton": 1,
-      "rochdale": 19
+      "rochdale": 20
     },
     "selected_by_source": {
       "lancashire fire and rescue service": 1,
       "rochdale daily newsdesk": 1,
       "bee network live travel alerts": 1,
-      "rochdale afc": 1,
+      "birmingham now": 1,
       "rochdale times": 2,
       "manchester evening news": 3,
       "rochdale daily": 2,
       "facebook": 1,
+      "rochdale afc": 1,
       "oldham times": 1,
       "e dobbin tiktok videos": 1,
       "historic england research records (pastscape / heritage gateway)": 1
     },
-    "pool_size": 20,
-    "primary_pool_size": 20,
+    "pool_size": 21,
+    "primary_pool_size": 21,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 15,
+    "frontpage_count": 16,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 10,
-    "fresh_under_homepage_window": 14,
-    "short_briefs_selected": 9,
+    "fresh_under_24h": 9,
+    "fresh_under_homepage_window": 15,
+    "short_briefs_selected": 10,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -940,7 +982,7 @@
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 1,
-  "duplicate_articles_after_postprocessing": 831,
+  "duplicate_articles_after_postprocessing": 832,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -951,8 +993,10 @@
   "category_archive_count": 11,
   "area_archive_count": 29,
   "whats_on_event_count": 38,
-  "published_after_editorial_gate": 0,
-  "published_new_slugs": [],
+  "published_after_editorial_gate": 1,
+  "published_new_slugs": [
+    "josh-lillis-praises-rochdale-squad-after-2-1-victory-at-cheltenham"
+  ],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
