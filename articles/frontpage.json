@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:02:06.421958Z",
+  "generated_at": "2026-12-03T03:25:41.564362Z",
   "minimum_articles": 12,
   "target_articles": 45,
   "count": 15,
@@ -22,7 +22,7 @@
       "published_at": "2026-12-02T18:50:00Z",
       "first_published_at": "2026-12-02T18:50:00Z",
       "last_updated_at": "2026-12-02T18:50:00Z",
-      "scraped_at": "2026-12-03T03:02:06Z",
+      "scraped_at": "2026-12-03T03:25:41Z",
       "source_name": "Lancashire Fire and Rescue Service",
       "source_url": "https://www.lancsfirerescue.org.uk/latest-incidents",
       "source_names": [
@@ -82,7 +82,7 @@
       "published_at": "2026-12-01T09:20:00Z",
       "first_published_at": "2026-12-01T09:20:00Z",
       "last_updated_at": "2026-12-01T09:20:00Z",
-      "scraped_at": "2026-12-03T03:02:06Z",
+      "scraped_at": "2026-12-03T03:25:41Z",
       "source_name": "Rochdale Daily newsdesk",
       "source_url": "https://rochdaledaily.co.uk/",
       "source_names": [
@@ -210,8 +210,8 @@
         "source_sha": {
           "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/i-want-become-palliative-care-35001158": "fb0501b2e8541002"
         },
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 9
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 10
       },
       "ingested_at": "2026-12-02T19:59:01Z",
       "first_published_at": "2026-12-02T19:29:48Z",
@@ -342,8 +342,8 @@
         "source_sha": {
           "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2b662140a8fdcde849": "21818634f3dd8f75"
         },
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 10
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 11
       },
       "ingested_at": "2026-12-02T19:25:30Z",
       "first_published_at": "2026-12-02T19:12:09Z",
@@ -470,13 +470,15 @@
       "image_match_title": "Northern-Gateway.png",
       "image_match_score": 15256,
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://www.rochdaletimes.co.uk/northern-gateway-mdc-launched-to-unlock-jobs-investment-and-economic-growth/: not captured; https://news.google.com/rss/articles/CBMirAFBVV95cUxNQXU4alBYR1Y4QVhpVTFDNGppUG5XSFBrWnA0Mk1FU1BMVkR2VDJHaHJuM2hkNDhYRjFPZ1dIcml4Q1Etd3NiT2NPUktQRUJhRDVZZkpMS18teXF4bW54alJxNjQzVVRFVHZIcHRSdU85SlBra01FM3ZkSlFNaHFKUi1RblJSZldlZXhHaDY3UEpHMUNSRWhuTllJanFxVUgwZXlXSWNQU3RHTVVp?oc=5: not captured",
-        "source_sha": {},
-        "source_changed_at": "2026-12-03T02:42:33.398291Z",
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 9
+        "reason": "",
+        "source_sha": {
+          "https://www.rochdaletimes.co.uk/northern-gateway-mdc-launched-to-unlock-jobs-investment-and-economic-growth/": "6c00ae8c478d90d9",
+          "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQXU4alBYR1Y4QVhpVTFDNGppUG5XSFBrWnA0Mk1FU1BMVkR2VDJHaHJuM2hkNDhYRjFPZ1dIcml4Q1Etd3NiT2NPUktQRUJhRDVZZkpMS18teXF4bW54alJxNjQzVVRFVHZIcHRSdU85SlBra01FM3ZkSlFNaHFKUi1RblJSZldlZXhHaDY3UEpHMUNSRWhuTllJanFxVUgwZXlXSWNQU3RHTVVp?oc=5": "6c00ae8c478d90d9"
+        },
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 10
       },
       "ingested_at": "2026-12-02T19:59:01Z",
       "first_published_at": "2026-12-02T18:21:36Z",
@@ -592,13 +594,14 @@
       "core_fact_check": {
         "status": "unchecked",
         "issues": [],
-        "reason": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ3FhbFkwd3VMRzJvYkNpN0lHaWY0R2FzeTJVdmcwYUNfUFEzeEFUUVBfTmhBaVZPcHNnYUhBbjdvZUhGamtVWjVKazlWYzcxT3NLOWkxX3hFMGlUMHczX3I1eXZvRFZVYTRxcjQtWkxsS2JONGJ1dUYxLWtZMjMwOENDbkIwR0doN1ZrVjNnQThjS1hGZ0tMdHpEXzBDaktZdDZkZEFqbXNoQ29JVVZ0Nm5Jb015TnJtNUhjYTVYUW9lbnA1dmt4WWZaSXJJdnF6MkM4aGJqSnNfbHRWN3drSHJZQ2ZXZw?oc=5: capture failed (ValueError: page too large); https://news.google.com/rss/articles/CBMi5wFBVV95cUxONk4xdUEzVUtqaWFUS014QUJET0xFNzBOc2N6SV9Ldk5XRi1xdW5PejJybFd2ZmhGUDFTMGlMMHl6cU5wZW8zTHVfQjJ4VHVqUDhkTWJpa2FFX0pIZWJqaDVaSExjYy1vNG43RzVIcmZVdHN4",
+        "reason": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONk4xdUEzVUtqaWFUS014QUJET0xFNzBOc2N6SV9Ldk5XRi1xdW5PejJybFd2ZmhGUDFTMGlMMHl6cU5wZW8zTHVfQjJ4VHVqUDhkTWJpa2FFX0pIZWJqaDVaSExjYy1vNG43RzVIcmZVdHN4RTBFUTQ5ck1FLTNkNXp0R3NoTkI0dnlVcUpyd3pIUExSbXhQZ2FadzJ1NlAzbjBBUnBLQVF5T0wzaU1UYUFCOGJ0Z25UbkVPc2dRWHBDQUxTYk1iV1lPU3NmUEYzVzdqY3hpb0ZtVnNxczBMYzNVbHJqbVE?oc=5: capture is not the story",
         "source_sha": {
-          "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONk4xdUEzVUtqaWFUS014QUJET0xFNzBOc2N6SV9Ldk5XRi1xdW5PejJybFd2ZmhGUDFTMGlMMHl6cU5wZW8zTHVfQjJ4VHVqUDhkTWJpa2FFX0pIZWJqaDVaSExjYy1vNG43RzVIcmZVdHN4RTBFUTQ5ck1FLTNkNXp0R3NoTkI0dnlVcUpyd3pIUExSbXhQZ2FadzJ1NlAzbjBBUnBLQVF5T0wzaU1UYUFCOGJ0Z25UbkVPc2dRWHBDQUxTYk1iV1lPU3NmUEYzVzdqY3hpb0ZtVnNxczBMYzNVbHJqbVE?oc=5": "f0765d6b70ddc9e5"
+          "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ3FhbFkwd3VMRzJvYkNpN0lHaWY0R2FzeTJVdmcwYUNfUFEzeEFUUVBfTmhBaVZPcHNnYUhBbjdvZUhGamtVWjVKazlWYzcxT3NLOWkxX3hFMGlUMHczX3I1eXZvRFZVYTRxcjQtWkxsS2JONGJ1dUYxLWtZMjMwOENDbkIwR0doN1ZrVjNnQThjS1hGZ0tMdHpEXzBDaktZdDZkZEFqbXNoQ29JVVZ0Nm5Jb015TnJtNUhjYTVYUW9lbnA1dmt4WWZaSXJJdnF6MkM4aGJqSnNfbHRWN3drSHJZQ2ZXZw?oc=5": "1bcd0ecd9156ed1c",
+          "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONk4xdUEzVUtqaWFUS014QUJET0xFNzBOc2N6SV9Ldk5XRi1xdW5PejJybFd2ZmhGUDFTMGlMMHl6cU5wZW8zTHVfQjJ4VHVqUDhkTWJpa2FFX0pIZWJqaDVaSExjYy1vNG43RzVIcmZVdHN4RTBFUTQ5ck1FLTNkNXp0R3NoTkI0dnlVcUpyd3pIUExSbXhQZ2FadzJ1NlAzbjBBUnBLQVF5T0wzaU1UYUFCOGJ0Z25UbkVPc2dRWHBDQUxTYk1iV1lPU3NmUEYzVzdqY3hpb0ZtVnNxczBMYzNVbHJqbVE?oc=5": "15f04bc42d81cab2"
         },
-        "source_changed_at": "2026-12-03T02:42:33.398291Z",
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 9
+        "source_changed_at": "2026-12-03T03:24:47.107474Z",
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 10
       },
       "ingested_at": "2026-12-02T20:25:21Z",
       "wards": [],
@@ -700,8 +703,8 @@
         "source_sha": {
           "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-town-halls-hidden-restaurant-34998537": "bc6c87aff0db5408"
         },
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 10
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 11
       },
       "ingested_at": "2026-12-02T19:25:30Z",
       "first_published_at": "2026-12-02T12:56:47Z",
@@ -824,10 +827,11 @@
         "issues": [],
         "reason": "",
         "source_sha": {
-          "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927": "2116c8b587c98bf5"
+          "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927": "729d26e790a55d1e"
         },
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 10
+        "source_changed_at": "2026-12-03T03:24:47.107474Z",
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 11
       },
       "ingested_at": "2026-12-02T19:25:30Z",
       "first_published_at": "2026-12-02T12:41:27Z",
@@ -958,8 +962,8 @@
         "source_sha": {
           "https://www.theoldhamtimes.co.uk/news/26779304.film-crews-take-parts-rochdale-town-centre/": "df1343fa94ae5a09"
         },
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 16
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 17
       },
       "ingested_at": "2026-12-02T06:33:51Z",
       "first_published_at": "2026-12-02T05:00:00Z",
@@ -1073,8 +1077,8 @@
         "issues": [],
         "reason": "https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?resourceID=19191&uid=45159: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://historicengland.org.uk/listing/heri)",
         "source_sha": {},
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 11
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 12
       },
       "story_key": "community-v3-cf55604188a8f30fea28",
       "wards": [
@@ -1124,7 +1128,7 @@
       "published_at": "2026-12-02T09:04:50Z",
       "first_published_at": "2026-12-02T09:04:50Z",
       "last_updated_at": "2026-12-02T09:04:50Z",
-      "scraped_at": "2026-12-03T03:02:06Z",
+      "scraped_at": "2026-12-03T03:25:41Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -1239,8 +1243,8 @@
           "https://rochdaleafc.co.uk/excellent-away-performance-lillis/": "1723398ed08c5886",
           "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3T2NzU3Q2NTJpYkhOTXRKd3JOblVRLVZiUVN4MVlsYXpzNXpNQXN0QWcwSHRUVThjTUxVeEJ4dUVDdkcwcW8weFlOQ24zTnJLc2ZPbUxsZ2VQckhMZGNiY2FGT29adnRiLWVkYw?oc=5": "1723398ed08c5886"
         },
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 6
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 7
       },
       "ingested_at": "2026-12-02T23:10:40Z",
       "first_published_at": "2026-12-01T23:01:40Z",
@@ -1290,7 +1294,7 @@
       "published_at": "2026-12-01T22:05:00Z",
       "first_published_at": "2026-12-01T22:05:00Z",
       "last_updated_at": "2026-12-01T23:22:00Z",
-      "scraped_at": "2026-12-03T03:02:06Z",
+      "scraped_at": "2026-12-03T03:25:41Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -1410,7 +1414,7 @@
       "published_at": "2026-12-01T20:20:00Z",
       "first_published_at": "2026-12-01T20:20:00Z",
       "last_updated_at": "2026-12-01T20:55:00Z",
-      "scraped_at": "2026-12-03T03:02:06Z",
+      "scraped_at": "2026-12-03T03:25:41Z",
       "source_name": "E Dobbin TikTok videos",
       "source_url": "",
       "source_names": [
@@ -1543,13 +1547,17 @@
       "image_alt": "Police file photo. Not a photograph of this event.",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://www.rochdaletimes.co.uk/festive-drink-and-drug-driving-clampdown-starts-today/: not captured; https://news.google.com/rss/articles/CBMijwFBVV95cUxNTG5zV040aS1sZ3hpSTJhRDlseTF2Y01xa2VhNElNNFpuU2FoU0RtMkZJTElDMU1SM1BUQ0hrZkpPSnJRRzNIS3RNUmN0Y01IVURPTjFta3I2dEtMX2ctOEJiM211RTdBOUZCbkE0VWJpYWJmTzJfZUhQLWg3RHh2UzdIQlF4aFhBWkg4RFVGVQ?oc=5: not captured; https://www.rochdaletimes.co.uk/how-driving-under-the-influence-of-alcohol-or-drugs-affects-you/: not captured; https://news.google.com/rss/articles/CBMinAFBVV95cUxOM2RvbEtXdGdmTk5ZTlZzNlJRTWtMWXp3MlNWTDhZOWZZY2tTUE1LWUVvQnp0cnhrOW1VZUdBXzBUd",
-        "source_sha": {},
-        "source_changed_at": "2026-12-03T02:42:33.398291Z",
-        "checked_at": "2026-12-03T02:42:33.398291Z",
-        "attempts": 18
+        "reason": "",
+        "source_sha": {
+          "https://www.rochdaletimes.co.uk/festive-drink-and-drug-driving-clampdown-starts-today/": "707770e54e285e6c",
+          "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTG5zV040aS1sZ3hpSTJhRDlseTF2Y01xa2VhNElNNFpuU2FoU0RtMkZJTElDMU1SM1BUQ0hrZkpPSnJRRzNIS3RNUmN0Y01IVURPTjFta3I2dEtMX2ctOEJiM211RTdBOUZCbkE0VWJpYWJmTzJfZUhQLWg3RHh2UzdIQlF4aFhBWkg4RFVGVQ?oc=5": "707770e54e285e6c",
+          "https://www.rochdaletimes.co.uk/how-driving-under-the-influence-of-alcohol-or-drugs-affects-you/": "a38514c4020acef7",
+          "https://news.google.com/rss/articles/CBMinAFBVV95cUxOM2RvbEtXdGdmTk5ZTlZzNlJRTWtMWXp3MlNWTDhZOWZZY2tTUE1LWUVvQnp0cnhrOW1VZUdBXzBUd2ZDYjZNLVBhbENQcHZGSUEyc3dabDJTcy1jTnVtVFBsN0lkYUZQUl85bzBZWVMzS2VmSFN5U1poZDV6d2RMVjNMYzZTajM3VDdqQmwtNlJRdlZfMktNOTVkcmU?oc=5": "a38514c4020acef7"
+        },
+        "checked_at": "2026-12-03T03:24:47.107474Z",
+        "attempts": 19
       },
       "ingested_at": "2026-12-02T05:14:46Z",
       "wards": [],
@@ -1614,7 +1622,7 @@
       "event_location": "Rochdale Riverside, Rochdale town centre",
       "published_at": "2026-12-01T16:00:00Z",
       "first_published_at": "2026-12-01T16:00:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Rochdale Riverside",
       "source_url": "",
       "source_names": [
@@ -1657,7 +1665,7 @@
       "event_location": "Five routes across Rochdale: Caldershaw, Clay Lane, Shawclough, Burnedge and Nordale Park",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Rochdale Round Table",
       "source_url": "",
       "source_names": [
@@ -1700,7 +1708,7 @@
       "event_location": "Costa Coffee, Rochdale",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Costa Coffee Rochdale",
       "source_url": "",
       "source_names": [
@@ -1743,7 +1751,7 @@
       "event_location": "The Co-op, Edenfield Road, Norden",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Caravan Café",
       "source_url": "",
       "source_names": [
@@ -1790,8 +1798,8 @@
       ],
       "published_at": "2026-07-17T11:55:32Z",
       "first_published_at": "2026-07-17T11:55:32Z",
-      "last_updated_at": "2026-12-03T03:02:07.446988Z",
-      "scraped_at": "2026-12-03T03:02:07.446988Z",
+      "last_updated_at": "2026-12-03T03:02:07Z",
+      "scraped_at": "2026-12-03T03:25:43.121602Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/e5fc8c_b4074f58e7ce468e91b70fdbb18bae03~mv2.jpg/v1/fill/w_2000,h_2000,al_c,q_90/e5fc8c_b4074f58e7ce468e91b70fdbb18bae03~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -1862,7 +1870,7 @@
       "event_location": "Mayfield Rugby Club, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Mayfield Rugby Club",
       "source_url": "",
       "source_names": [
@@ -1905,7 +1913,7 @@
       "event_location": "The White Lion, 102 Yorkshire Street, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "The White Lion, Rochdale",
       "source_url": "",
       "source_names": [
@@ -1948,7 +1956,7 @@
       "event_location": "Bamford Chapel and Norden URC Church, Norden Road, Bamford, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Haslingden Concert Band",
       "source_url": "",
       "source_names": [
@@ -1995,7 +2003,7 @@
       "event_location": "Hare Hill House, Littleborough",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Hare Hill House",
       "source_url": "",
       "source_names": [
@@ -2038,7 +2046,7 @@
       "event_location": "Ashworth Valley Scout Campsite",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Ashworth Valley Scout Campsite",
       "source_url": "",
       "source_names": [
@@ -2085,7 +2093,7 @@
       "event_location": "Norden Bowling Club, Trinity Street, Norden, Rochdale OL12 7RD",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://forms.cloud.microsoft/r/R6JraT3RY5",
       "source_names": [
@@ -2134,7 +2142,7 @@
       "event_location": "Hopwood Hall College driveway, near the football pitches, Middleton",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Christmas Ride Round Hopwood Woods organisers",
       "source_url": "",
       "source_names": [
@@ -2177,7 +2185,7 @@
       "event_location": "Queen's Park Café, Queen's Park Road, Heywood",
       "published_at": "2026-11-17T20:12:10Z",
       "first_published_at": "2026-11-17T20:12:10Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Queen's Park Café",
       "source_url": "",
       "source_names": [
@@ -2220,7 +2228,7 @@
       "event_location": "Healey Dell Heritage Centre and Tearooms, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Healey Dell Heritage Centre and Tearooms",
       "source_url": "https://www.healeydelltearooms.co.uk/book-a-table/",
       "source_names": [
@@ -2269,7 +2277,7 @@
       "event_location": "RollerCity, Platting Lane, Rochdale OL11 2LS",
       "published_at": "2026-11-30T13:30:00Z",
       "first_published_at": "2026-11-30T13:30:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "RollerCity Rochdale",
       "source_url": "https://partyrochdale.com/product/family-christmas-skate/",
       "source_names": [
@@ -2323,8 +2331,8 @@
       ],
       "published_at": "2026-11-17T13:20:24Z",
       "first_published_at": "2026-11-17T13:20:24Z",
-      "last_updated_at": "2026-12-03T03:02:07.574403Z",
-      "scraped_at": "2026-12-03T03:02:07.574403Z",
+      "last_updated_at": "2026-12-03T03:25:43.233644Z",
+      "scraped_at": "2026-12-03T03:25:43.233644Z",
       "image_credit": "Kevin Waterhouse / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg/v1/fill/w_2048,h_2048,al_c,q_90/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2395,7 +2403,7 @@
       "event_location": "The Engine House, Lodge Mill, Middleton",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "The Engine House, Lodge Mill",
       "source_url": "",
       "source_names": [
@@ -2435,8 +2443,8 @@
       ],
       "published_at": "2026-11-12T23:30:44Z",
       "first_published_at": "2026-11-12T23:30:44Z",
-      "last_updated_at": "2026-12-03T03:02:07.903780Z",
-      "scraped_at": "2026-12-03T03:02:07.903780Z",
+      "last_updated_at": "2026-12-03T03:25:43.485929Z",
+      "scraped_at": "2026-12-03T03:25:43.485929Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2460,7 +2468,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-03T03:02:07.903780Z",
+      "content_updated_at": "2026-12-03T03:25:43.485929Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/c88cf4be775df99c-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Rochdale_Town_Hall,_in_the_snow.jpg",
@@ -2509,7 +2517,7 @@
       "event_location": "Rochdale Golf Club, Edenfield Road, Bagslate, Rochdale OL11 5YR",
       "published_at": "2026-11-30T16:50:00Z",
       "first_published_at": "2026-11-30T16:50:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Rochdale Golf Club",
       "source_url": "",
       "source_names": [
@@ -2564,7 +2572,7 @@
       "event_location": "Bamford Green, Bamford",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Friends of Bamford",
       "source_url": "",
       "source_names": [
@@ -2609,7 +2617,7 @@
       "published_at": "2026-10-01T19:33:20Z",
       "first_published_at": "2026-10-01T19:33:20Z",
       "last_updated_at": "2026-11-17T10:36:28Z",
-      "scraped_at": "2026-12-03T03:02:08.022141Z",
+      "scraped_at": "2026-12-03T03:25:43.600137Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg/v1/fill/w_1254,h_1254,al_c,q_85/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2680,7 +2688,7 @@
       "event_location": "The Ashcroft, Market Street, Whitworth OL12 8DP",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Rossendale Leisure Trust",
       "source_url": "",
       "source_names": [
@@ -2723,7 +2731,7 @@
       "event_location": "Rochdale Sports Club",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://www.gtascic.co.uk",
       "source_names": [
@@ -2768,7 +2776,7 @@
       "event_location": "Wardle Club, Wardle (upstairs function room)",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Wardle Club",
       "source_url": "",
       "source_names": [
@@ -2815,7 +2823,7 @@
       "event_location": "The Albion Inn, 600 Whitworth Road, Rochdale OL12 0SW",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "The Albion Inn, Rochdale",
       "source_url": "",
       "source_names": [
@@ -2870,7 +2878,7 @@
       "event_location": "The Baths, Whitworth Leisure and Wellbeing Centre, Whitworth",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Making Waves: Recovery by the Pool",
       "source_url": "",
       "source_names": [
@@ -2911,7 +2919,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-11-12T21:28:20Z",
-      "scraped_at": "2026-12-03T03:02:08.131585Z",
+      "scraped_at": "2026-12-03T03:25:43.707386Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png/v1/fill/w_1297,h_1212,al_c/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2982,7 +2990,7 @@
       "event_location": "Ian's Gate, rear of 193 Manchester Road, Heywood OL10 2PP",
       "published_at": "2026-11-18T12:48:55Z",
       "first_published_at": "2026-11-18T12:48:55Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Mustard Seed Church, Heywood",
       "source_url": "https://forms.gle/DTGQ3s8szyQj2Wbt6",
       "source_names": [
@@ -3039,7 +3047,7 @@
       "event_location": "Little Play Town, Heywood",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "Little Play Town",
       "source_url": "",
       "source_names": [
@@ -3082,7 +3090,7 @@
       "event_location": "BizzyBees, Littleborough",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-03T03:02:06.421958Z",
+      "scraped_at": "2026-12-03T03:25:41.564362Z",
       "source_name": "BizzyBees",
       "source_url": "",
       "source_names": [
@@ -3122,8 +3130,8 @@
       ],
       "published_at": "2026-10-09T15:13:55Z",
       "first_published_at": "2026-10-09T15:13:55Z",
-      "last_updated_at": "2026-12-03T03:02:08.280218Z",
-      "scraped_at": "2026-12-03T03:02:08.280218Z",
+      "last_updated_at": "2026-12-03T03:25:43.817988Z",
+      "scraped_at": "2026-12-03T03:25:43.817988Z",
       "image_credit": "BatAndBall / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg/v1/fill/w_890,h_624,al_c,q_85/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3147,7 +3155,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-03T03:02:08.280218Z",
+      "content_updated_at": "2026-12-03T03:25:43.817988Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/f4174a8ef48844b3-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Littleborough_Cricket_Club_-_geograph.org.uk_-_2498063.jpg",
@@ -3193,8 +3201,8 @@
       ],
       "published_at": "2026-10-28T19:02:26Z",
       "first_published_at": "2026-10-28T19:02:26Z",
-      "last_updated_at": "2026-12-03T03:02:08.439327Z",
-      "scraped_at": "2026-12-03T03:02:08.439327Z",
+      "last_updated_at": "2026-12-03T03:25:43.928214Z",
+      "scraped_at": "2026-12-03T03:25:43.928214Z",
       "image_credit": "R lee / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png/v1/fill/w_1206,h_1280,al_c/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3218,7 +3226,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-03T03:02:08.439327Z",
+      "content_updated_at": "2026-12-03T03:25:43.928214Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/28b4048459df187b-town-photo.jpg",
       "img": "assets/img/cards/28b4048459df187b-town-photo.jpg",
@@ -3264,7 +3272,7 @@
       "published_at": "2026-10-21T20:14:20Z",
       "first_published_at": "2026-10-21T20:14:20Z",
       "last_updated_at": "2026-11-12T21:28:24Z",
-      "scraped_at": "2026-12-03T03:02:08.551354Z",
+      "scraped_at": "2026-12-03T03:25:44.043263Z",
       "image_credit": "David Dixon / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3332,8 +3340,8 @@
       ],
       "published_at": "2026-09-28T18:06:54Z",
       "first_published_at": "2026-09-28T18:06:54Z",
-      "last_updated_at": "2026-12-03T03:02:08.649606Z",
-      "scraped_at": "2026-12-03T03:02:08.649606Z",
+      "last_updated_at": "2026-12-03T03:25:44.155140Z",
+      "scraped_at": "2026-12-03T03:25:44.155140Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg",
       "source_image_reuse_status": "commons-free-license",
@@ -3357,7 +3365,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-03T03:02:08.649606Z",
+      "content_updated_at": "2026-12-03T03:25:44.155140Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
       "img": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
@@ -3403,7 +3411,7 @@
       "published_at": "2026-07-17T04:35:37Z",
       "first_published_at": "2026-07-17T04:35:37Z",
       "last_updated_at": "2026-11-12T21:28:27Z",
-      "scraped_at": "2026-12-03T03:02:08.760381Z",
+      "scraped_at": "2026-12-03T03:25:44.258777Z",
       "image_credit": "Rochdale Daily",
       "source_image_reuse_status": "cards-only",
       "event_start_at": "2027-05-13T18:30:00Z",
@@ -3469,7 +3477,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-12-02T04:12:22Z",
-      "scraped_at": "2026-12-03T03:02:08.876354Z",
+      "scraped_at": "2026-12-03T03:25:44.386242Z",
       "image_credit": "Robert Wade / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg/v1/fill/w_1000,h_1000,al_c,q_85/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3539,7 +3547,7 @@
       "published_at": "2026-10-15T20:53:22Z",
       "first_published_at": "2026-10-15T20:53:22Z",
       "last_updated_at": "2026-12-02T04:12:22Z",
-      "scraped_at": "2026-12-03T03:02:09.013164Z",
+      "scraped_at": "2026-12-03T03:25:44.501676Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3609,7 +3617,7 @@
       "published_at": "2026-10-18T08:00:30Z",
       "first_published_at": "2026-10-18T08:00:30Z",
       "last_updated_at": "2026-11-17T11:20:30Z",
-      "scraped_at": "2026-12-03T03:02:09.207849Z",
+      "scraped_at": "2026-12-03T03:25:44.611754Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3766,7 +3774,7 @@
     "expired_same_day_deadlines_dropped": 0,
     "expired_sports_previews_dropped": 0,
     "stale_fallback_dropped": 0,
-    "enforced_at": "2026-12-03T03:03:42.941251Z"
+    "enforced_at": "2026-12-03T03:27:43.620921Z"
   },
   "source_quality_guard": {
     "marked_archive_records": 0,
@@ -3777,6 +3785,6 @@
     "fresh_hours": 36,
     "kept": 15,
     "removed": 0,
-    "enforced_at": "2026-12-03T03:03:43.203624Z"
+    "enforced_at": "2026-12-03T03:27:43.946473Z"
   }
 }
