@@ -1,38 +1,42 @@
 {
-  "examined_at": "2026-12-02T03:32:58.854677Z",
+  "examined_at": "2026-12-03T08:13:57.802329Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 73,
+  "candidates_examined": 91,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 63,
-    "would publish": 6,
-    "duplicate of published story": 4
+    "age": 74,
+    "duplicate of published story": 8,
+    "would publish": 8,
+    "not local": 1
   },
-  "would_publish": 6,
+  "would_publish": 8,
   "age_gate_sensitivity": {
-    "6h": 0,
-    "14h": 3,
-    "24h": 10,
-    "48h": 19,
-    "72h": 31,
-    "168h": 73
+    "6h": 3,
+    "14h": 10,
+    "24h": 17,
+    "48h": 72,
+    "72h": 81,
+    "168h": 91
   },
   "gates_unavailable": [],
   "examples": {
     "duplicate of published story": [
-      "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
-      "Bee Network live travel alerts: Updated: 01/12/2026 at 7:30am Live Failsworth Tram Stop - Lifts out of",
-      "Rochdale AFC: Aden Flint Wins Player of The Month - Rochdale AFC"
+      "Food Standards Agency: 66 Rochdale food businesses currently rated 0 or 1 for hygiene",
+      "Bee Network live travel alerts: Updated: 03/12/2026 at 7:15am Live Failsworth Tram Stop - Lifts out of",
+      "Facebook: 18-year-old Amelia Khan has sadly died three weeks after she was serio"
+    ],
+    "not local": [
+      "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene"
     ],
     "would publish": [
-      "Roch Valley Radio Local News: Whittaker Moss Primary School joins Altus Education Partnership",
-      "Rochdale AFC: Miracle In Rochdale - Rochdale AFC",
-      "Squawka: Cheltenham vs Rochdale predictions tonight (7.45pm KO): Cheltenham to "
+      "Rochdale Times: Man admits murder of Keeley ‘Kiki’ Aspinall - Rochdale Times",
+      "Rochdale Times: Killer who hid wife’s body under bed is jailed for life - Rochdale Tim",
+      "Rochdale Borough Council: Julia Street, roadworks in Rochdale from 18 January 2027 - Rochdale Bo"
     ],
     "age": [
-      "TNT Sports: Cheltenham Town - Rochdale Live - League Two: Football Scores & Highli",
-      "Rochdale Borough Council: A58 Manchester Road, roadworks in Rochdale from 7 December 2026",
-      "Rochdale Times: New National School Curriculum launched in Castleton - Rochdale Times"
+      "InYourArea: What's On Rochdale: Festive family fun, lunchtime concerts and creativ",
+      "InYourArea: What's On Rochdale: Festive family fun, lunchtime concerts and creativ",
+      "Rochdale AFC: Miracle In Rochdale"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
