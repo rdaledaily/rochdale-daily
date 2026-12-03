@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T18:23:50.639989Z",
+  "updated_at": "2026-12-03T18:45:01.756778Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 183,
@@ -1419,12 +1419,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-03T07:26:21.071604Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 03/12/2026 at 7:15am Live Failsworth Tram Stop - Lifts out of service Duration Thu 03 Dec, 7:15am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "32fa9d07e30aba2b"
+      "text_fingerprint": "32fa9d07e30aba2b",
+      "recovery_attempts": 1
     },
     "https://uk.news.yahoo.com/urgent-appeal-issued-over-missing-103740510.html": {
       "first_attempt_at": "2026-11-28T22:30:47.174168Z",
