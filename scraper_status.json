@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-03T23:02:37.837997Z",
+  "last_run_at": "2026-12-03T23:26:05.154105Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -79,28 +79,28 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 82,
+  "raw_candidates_before_job_filter": 78,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 82,
+  "raw_candidates": 78,
   "candidate_clusters": 38,
   "google_news_resolution": {
-    "wrappers": 52,
-    "resolved": 22,
-    "text_recovered": 8,
-    "reattributed": 14,
-    "images_found": 8
+    "wrappers": 54,
+    "resolved": 25,
+    "text_recovered": 6,
+    "reattributed": 7,
+    "images_found": 6
   },
-  "duplicates_merged": 44,
+  "duplicates_merged": 40,
   "attempted_rewrites": 1,
   "draft_rewrites_created": 1,
   "drafted_articles": [
     {
-      "slug": "josh-lillis-confident-new-rochdale-manager-will-inherit-strong-squad-after-recen",
-      "source_url": "https://www.alloaadvertiser.com/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss/"
+      "slug": "320-rock-choir-singers-to-perform-christmas-concerts-at-manchester-cathedral",
+      "source_url": "https://www.rochvalleyradio.com/news-features/156/lifestyle-music/1486/320-rock-choir-singers-to-perform-christmas-concerts-at-manchester-cathedral"
     }
   ],
   "new_articles": 1,
-  "live_articles": 846,
+  "live_articles": 847,
   "skipped": 0,
   "rewrite_skip_reasons": {},
   "rewrite_skips_unattributed": 0,
@@ -117,11 +117,11 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 186,
+    "entries": 187,
     "by_outcome": {
       "editorial_twin": 2,
       "failed": 20,
-      "published": 117,
+      "published": 118,
       "rejected": 47
     },
     "held_back_this_run": 28,
@@ -169,19 +169,19 @@
     }
   ],
   "published_with_style_issues": {
-    "The source names a road, time, figure or organisation and the draft does not. Carry the specific detail through.": 1
+    "Write at least 154 body words using only facts already present in the sources; the draft currently has 101.": 1
   },
   "local_impact": {
     "shown": 0,
     "outcomes": {
-      "not eligible: sport category": 1
+      "writer offered no points": 1
     },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 67,
-    "website_discovery": 6,
+    "rss_and_google_news": 66,
+    "website_discovery": 3,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -195,7 +195,6 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
     "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
@@ -231,20 +230,12 @@
       "bozo": false,
       "feed_title": ""
     },
-    "Falinge Park High School": {
-      "url": "https://www.falingepark.com/feed/",
-      "http_status": 403,
-      "content_type": "text/html; charset=UTF-8",
-      "final_url": "https://www.falingepark.com/feed/",
-      "bozo": false,
-      "feed_title": ""
-    },
-    "Rochdale AFC Community Trust": {
-      "url": "https://www.rochdaleafccommunity.org/feed/",
-      "http_status": 403,
-      "content_type": "text/html; charset=UTF-8",
-      "final_url": "https://www.rochdaleafccommunity.org/feed/",
-      "bozo": false,
+    "Rochdale Times": {
+      "url": "https://www.rochdaletimes.co.uk/feed/",
+      "http_status": 202,
+      "content_type": "text/html",
+      "final_url": "https://www.rochdaletimes.co.uk/feed/",
+      "bozo": true,
       "feed_title": ""
     },
     "Greater Manchester Police": {
@@ -330,25 +321,27 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdale Times": 19,
-    "rochdaledaily.co.uk": 15,
-    "Rochdaledaily": 14,
-    "Rochdale AFC": 10,
+    "Rochdale Times": 22,
+    "rochdaledaily.co.uk": 11,
+    "Rochdale AFC": 9,
+    "Rochdaledaily": 7,
+    "Manchester Evening News": 4,
+    "Alloa Advertiser": 4,
     "Bee Network live travel alerts": 4,
-    "Manchester Evening News": 3,
+    "Facebook": 3,
     "Food Standards Agency": 3,
-    "Alloa Advertiser": 2,
-    "Facebook": 2,
-    "InYourArea": 2,
-    "ToffeeWeb": 2,
+    "Falinge Park High School": 2,
     "Greater Manchester Police": 2,
+    "Roch Valley Radio": 1,
     "Your Trust Rochdale": 1,
-    "Your Trust Rochdale Articles": 1,
+    "Sky Sports": 1,
+    "Oldham Times": 1,
     "Rochdale Hornets": 1,
-    "Northern Care Alliance News": 1
+    "Your Trust Rochdale Articles": 1,
+    "Roch Valley Radio Local News": 1
   },
   "selected_by_category": {
-    "transport": 1
+    "news": 1
   },
   "published_by_category": {
     "business": 83,
@@ -358,9 +351,9 @@
     "environment": 63,
     "events": 57,
     "health": 28,
-    "news": 115,
+    "news": 116,
     "politics": 22,
-    "sport": 82,
+    "sport": 81,
     "traffic": 63,
     "transport": 18
   },
@@ -387,10 +380,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "transport-v3-7f3ca8c9dd24ccfe5c6b"
+    "hard-news-v3-6a632860d07d0316edd0"
   ],
   "selected_candidate_urls": [
-    "https://www.alloaadvertiser.com/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss/"
+    "https://www.rochvalleyradio.com/news-features/156/lifestyle-music/1486/320-rock-choir-singers-to-perform-christmas-concerts-at-manchester-cathedral"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -402,10 +395,10 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "transport"
+      "news"
     ],
     "selected_categories": [
-      "transport"
+      "news"
     ],
     "available_wards": [],
     "selected_wards": [],
@@ -417,14 +410,14 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "transport": 1
+      "news": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
       "rochdale": 1
     },
     "selected_by_source": {
-      "alloa advertiser": 1
+      "roch valley radio local news": 1
     },
     "must_cover_selected": 0
   },
@@ -505,53 +498,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -559,8 +507,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -568,8 +543,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -577,8 +561,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -586,8 +579,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -595,9 +588,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -834,8 +827,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-03T23:04:52.153615Z",
-  "frontpage_article_count": 16,
+  "frontpage_generated_at": "2026-12-03T23:27:37.445491Z",
+  "frontpage_article_count": 15,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -885,14 +878,13 @@
       "crime": 3,
       "traffic": 1,
       "transport": 1,
-      "sport": 1,
       "business": 2,
       "community": 2,
       "health": 1,
       "environment": 2
     },
     "selected_by_ward": {
-      "borough-wide": 14,
+      "borough-wide": 13,
       "Spotland and Falinge": 1,
       "Castleton": 1
     },
@@ -906,7 +898,6 @@
       "greater manchester police press office": 1,
       "rochdale borough council": 1,
       "bee network live travel alerts": 1,
-      "rochdale afc": 1,
       "rochdale times": 2,
       "manchester evening news": 3,
       "northern care alliance news": 1,
@@ -919,22 +910,22 @@
     "primary_pool_size": 21,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 16,
+    "frontpage_count": 15,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 7,
-    "fresh_under_homepage_window": 16,
-    "short_briefs_selected": 9,
+    "fresh_under_24h": 6,
+    "fresh_under_homepage_window": 15,
+    "short_briefs_selected": 8,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
   "event_ticket_source_error": "",
   "ticket_events_collected_this_run": 13,
-  "events_kept_other_source": 52,
+  "events_kept_other_source": 53,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 1,
-  "duplicate_articles_after_postprocessing": 846,
+  "duplicate_articles_after_postprocessing": 847,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -947,7 +938,7 @@
   "whats_on_event_count": 38,
   "published_after_editorial_gate": 1,
   "published_new_slugs": [
-    "rochdale-afc-miracle-in-rochdale-documentary-amazon-prime"
+    "320-rock-choir-singers-to-perform-christmas-concerts-at-manchester-cathedral"
   ],
   "drafts_not_published": 0,
   "publication_health": "ready",
