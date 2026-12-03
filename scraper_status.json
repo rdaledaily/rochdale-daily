@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-03T05:51:31.374301Z",
+  "last_run_at": "2026-12-03T06:23:25.054439Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-03T04:57:15.985384Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,32 +88,25 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 79,
+  "raw_candidates_before_job_filter": 77,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 79,
+  "raw_candidates": 77,
   "candidate_clusters": 38,
   "google_news_resolution": {
-    "wrappers": 49,
-    "resolved": 28,
-    "text_recovered": 11,
-    "reattributed": 16,
-    "images_found": 12
+    "wrappers": 47,
+    "resolved": 23,
+    "text_recovered": 8,
+    "reattributed": 15,
+    "images_found": 8
   },
-  "duplicates_merged": 41,
-  "attempted_rewrites": 2,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "josh-lillis-praises-rochdale-squad-after-2-1-victory-at-cheltenham",
-      "source_url": "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss/"
-    }
-  ],
-  "new_articles": 1,
+  "duplicates_merged": 39,
+  "attempted_rewrites": 0,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 832,
-  "skipped": 1,
-  "rewrite_skip_reasons": {
-    "editorial gate: REJECTED_NON_NEWS": 1
-  },
+  "skipped": 0,
+  "rewrite_skip_reasons": {},
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
@@ -126,13 +128,22 @@
       "published": 105,
       "rejected": 43
     },
-    "held_back_this_run": 26,
-    "held_already_published": 20,
-    "held_rejected": 6,
+    "held_back_this_run": 28,
+    "held_already_published": 21,
+    "held_rejected": 7,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
   "rewrite_ledger_held_rejected": [
+    {
+      "url": "https://www.hornetsrugbyleague.co.uk/article/1937/get-up-to-25%25-off-lime-challenge-cup-final-tickets",
+      "title": "Get up to 25% off Lime Challenge Cup final tickets",
+      "source_name": "Rochdale Hornets",
+      "held_because": "already rejected: editorial gate: REJECTED_NON_NEWS",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-03T05:45:58.500941Z"
+    },
     {
       "url": "https://rochdaleafc.co.uk/a-deserved-win-ebanks-landell",
       "title": "A Deserved Win - Ebanks-Landell",
@@ -188,19 +199,15 @@
       "last_attempt_at": "2026-11-29T16:47:48.128243Z"
     }
   ],
-  "published_with_style_issues": {
-    "Use at least 4 substantive paragraphs.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "not eligible: sport category": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 65,
+    "rss_and_google_news": 63,
     "website_discovery": 7,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
@@ -377,29 +384,26 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdale Times": 21,
-    "Rochdaledaily": 16,
+    "Rochdale Times": 22,
+    "Rochdaledaily": 15,
     "rochdaledaily.co.uk": 12,
-    "Rochdale AFC": 4,
     "Bee Network live travel alerts": 4,
     "Manchester Evening News": 3,
+    "Facebook": 3,
+    "Rochdale AFC": 3,
     "InYourArea": 3,
-    "Facebook": 2,
-    "County Times": 2,
-    "Rochdale Borough Council": 2,
     "The Northern Echo": 2,
     "Food Standards Agency": 2,
     "Roch Valley Radio": 1,
     "Fakenham Times": 1,
-    "Thurrock Gazette": 1,
+    "Rochdale Borough Council": 1,
+    "www.eastkilbridetoday.co.uk": 1,
+    "County Times": 1,
     "Roch Valley Radio Local News": 1,
     "Rochdale Hornets": 1,
     "Greater Manchester Police": 1
   },
-  "selected_by_category": {
-    "crime": 1,
-    "sport": 1
-  },
+  "selected_by_category": {},
   "published_by_category": {
     "business": 83,
     "community": 123,
@@ -436,14 +440,8 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [
-    "sport-v3-f8caed43e12c26d64fcf",
-    "sport-v3-3952026a2f37f82cd60b"
-  ],
-  "selected_candidate_urls": [
-    "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss/",
-    "https://www.hornetsrugbyleague.co.uk/article/1937/get-up-to-25%25-off-lime-challenge-cup-final-tickets"
-  ],
+  "selected_story_keys": [],
+  "selected_candidate_urls": [],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -453,35 +451,6 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
-    "available_categories": [
-      "crime",
-      "sport"
-    ],
-    "selected_categories": [
-      "crime",
-      "sport"
-    ],
-    "available_wards": [],
-    "selected_wards": [],
-    "available_areas": [],
-    "selected_areas": [
-      "rochdale"
-    ],
-    "uncovered_categories": [],
-    "uncovered_wards": [],
-    "uncovered_areas": [],
-    "selected_by_category": {
-      "crime": 1,
-      "sport": 1
-    },
-    "selected_by_ward": {},
-    "selected_by_area": {
-      "rochdale": 2
-    },
-    "selected_by_source": {
-      "birmingham now": 1,
-      "rochdale hornets": 1
-    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -843,16 +812,14 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 8,
+  "robots_denied_count": 6,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcVgzX1ZqYmo0a21rVkJXRWl0NHR0QWVRMFZmZG9ZX0NTVXRsZ05TTjZlWnliRUZvQ1VTR0h0cU5PbkxScWI1U1hqOG1UNDhkS19nNlB4c3E4VHVtUnhZZHI2dGFZUkE4dlo4aEtycHdGT1NaN2paVHRtVm1fSjhra0hCZWlkcnd2U0tjRkl4UFFhZ0M4Y0c2Ny1SUFBvM3dVZE1TdnRheF9weWhUc0FyQTBKbHh3NmFEWm5WMnl0OA?oc=5",
-    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcldJeXludjVLUGJ4anRUeExyTjhIY291Y1Q4dkV4X1VZZkFXRW82TUtxSHBncERzcWhDei1UUU9qaWFxRXc2XzJ0MnRVODF1cjNKU18yd1dfeHhacndMMXZLLUZFMS0xdlZvaUY1bDc2ZXlJb3lBWlJIcy15V01Cb3FlcnNNdlNBWUNMcEdUd0tkTlNlV3pOdGhTZFdJb3V6X2pkeUNtQlk?oc=5"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [
@@ -896,8 +863,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-03T05:53:49.648710Z",
-  "frontpage_article_count": 16,
+  "frontpage_generated_at": "2026-12-03T06:25:41.873983Z",
+  "frontpage_article_count": 15,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -942,7 +909,7 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "news": 2,
-      "crime": 4,
+      "crime": 3,
       "transport": 1,
       "sport": 3,
       "business": 2,
@@ -950,7 +917,7 @@
       "environment": 2
     },
     "selected_by_ward": {
-      "borough-wide": 15,
+      "borough-wide": 14,
       "Castleton": 1
     },
     "selected_by_area": {
@@ -962,7 +929,7 @@
       "rochdale daily newsdesk": 1,
       "bee network live travel alerts": 1,
       "birmingham now": 1,
-      "rochdale times": 2,
+      "rochdale times": 1,
       "manchester evening news": 3,
       "rochdale daily": 2,
       "facebook": 1,
@@ -975,11 +942,11 @@
     "primary_pool_size": 21,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 16,
+    "frontpage_count": 15,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 9,
-    "fresh_under_homepage_window": 15,
-    "short_briefs_selected": 10,
+    "fresh_under_homepage_window": 14,
+    "short_briefs_selected": 9,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -1001,10 +968,8 @@
   "category_archive_count": 11,
   "area_archive_count": 29,
   "whats_on_event_count": 38,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "josh-lillis-praises-rochdale-squad-after-2-1-victory-at-cheltenham"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
