@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T10:30:03.501662Z",
+  "generated_at": "2026-12-04T11:21:32.611049Z",
   "category": "sport",
   "count": 85,
   "articles": [
@@ -81,10 +81,12 @@
       "core_fact_check": {
         "status": "unchecked",
         "issues": [],
-        "reason": "https://rochdaleafc.co.uk/your-fa-cup-guide/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/your-fa-cup-gu); https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RTTUwLVRjOE1JTlByY2NvR0JLcDFhSG53VnBWMEJjMzZaT1ZWRFdNX3YwZjJNVTIxdVpLVmZyRmpEc2hnNVdubldFSmljOHVOM1VtY1paMA?oc=5: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/your-fa-cup-gu)",
-        "source_sha": {},
-        "checked_at": "2026-12-04T10:29:24.900179Z",
-        "attempts": 24
+        "reason": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RTTUwLVRjOE1JTlByY2NvR0JLcDFhSG53VnBWMEJjMzZaT1ZWRFdNX3YwZjJNVTIxdVpLVmZyRmpEc2hnNVdubldFSmljOHVOM1VtY1paMA?oc=5: capture failed (ValueError: Google News link did not resolve to a publisher page)",
+        "source_sha": {
+          "https://rochdaleafc.co.uk/your-fa-cup-guide/": "6754150b59775591"
+        },
+        "checked_at": "2026-12-04T11:18:13.418406Z",
+        "attempts": 25
       },
       "ingested_at": "2026-12-03T16:44:42Z",
       "first_published_at": "2026-12-03T15:09:23Z",
@@ -183,12 +185,14 @@
       "image_match_title": "rochdale-afc-youth-team-to-face-york-city-in-efl-youth-alliance-league.jpg",
       "image_match_score": 22020,
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://rochdaleafc.co.uk/december-begins-in-york-for-youth-team/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/december-begin)",
-        "source_sha": {},
-        "checked_at": "2026-12-04T10:29:24.900179Z",
-        "attempts": 24
+        "reason": "",
+        "source_sha": {
+          "https://rochdaleafc.co.uk/december-begins-in-york-for-youth-team/": "ef82cecea8c87b70"
+        },
+        "checked_at": "2026-12-04T11:18:13.418406Z",
+        "attempts": 25
       },
       "ingested_at": "2026-12-03T16:44:42Z",
       "first_published_at": "2026-12-02T17:56:23Z",
@@ -287,12 +291,14 @@
       "image_match_title": "rochdale_away.jpg",
       "image_match_score": -1,
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://rochdaleafc.co.uk/dale-women-go-to-altrincham-on-sunday/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/dale-women-go-)",
-        "source_sha": {},
-        "checked_at": "2026-12-04T10:29:24.900179Z",
-        "attempts": 22
+        "reason": "",
+        "source_sha": {
+          "https://rochdaleafc.co.uk/dale-women-go-to-altrincham-on-sunday/": "f0ed96767f2e55b9"
+        },
+        "checked_at": "2026-12-04T11:18:13.418406Z",
+        "attempts": 23
       },
       "ingested_at": "2026-12-03T17:22:22Z",
       "first_published_at": "2026-12-02T17:43:12Z",
@@ -405,14 +411,14 @@
       "core_fact_check": {
         "status": "unchecked",
         "issues": [],
-        "reason": "https://rochdaleafc.co.uk/tvos-preview-newport-county-h/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/tvos-preview-n); https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBjRlF5dWRjdnp1ejFRbzdsVUQ4VnNEblg2QVZyTjU4RXlybEZ3RldRZkw2NlNGNXFfcklpYmFYOG1oYTNXeVFneWFDcFpVOG5VVEVKMnZ4Nm1uYTJyTURsaTE4cTJGdkE?oc=5: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/tvos-preview-n)",
+        "reason": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBjRlF5dWRjdnp1ejFRbzdsVUQ4VnNEblg2QVZyTjU4RXlybEZ3RldRZkw2NlNGNXFfcklpYmFYOG1oYTNXeVFneWFDcFpVOG5VVEVKMnZ4Nm1uYTJyTURsaTE4cTJGdkE?oc=5: capture failed (ValueError: Google News link did not resolve to a publisher page); https://news.google.com/rss/articles/CBMivwFBVV95cUxPN2VOemZic29hUWhlQURaVlVTQVc0dXItYVpQUlhuQTl2SXBnQWh0VEsyR3NwU0FrMldXdlQyU1ROYkZyaWI4N19RWDhYcDJldzBKTEMtQnZtcWFiYzM3eWxmcnNVb2VHQ2NyaDNJdmZjWnFiM1BJdjVCbks2RlF5cUZLT2N3QzFwTndZWjBINE5TVV9GU1FMcU15MVkyZ1B4aGZmSjFqZGVXOFhBQUh6a0dnUUdJbjdLN0drcGtUQQ?oc=5: capture failed (ValueErr",
         "source_sha": {
-          "https://www.thestatszone.com/rochdale-vs-newport-preview-prediction-2026-27-english-fa-cup-second-round-243618": "b693980f2a67f402",
-          "https://news.google.com/rss/articles/CBMivwFBVV95cUxPN2VOemZic29hUWhlQURaVlVTQVc0dXItYVpQUlhuQTl2SXBnQWh0VEsyR3NwU0FrMldXdlQyU1ROYkZyaWI4N19RWDhYcDJldzBKTEMtQnZtcWFiYzM3eWxmcnNVb2VHQ2NyaDNJdmZjWnFiM1BJdjVCbks2RlF5cUZLT2N3QzFwTndZWjBINE5TVV9GU1FMcU15MVkyZ1B4aGZmSjFqZGVXOFhBQUh6a0dnUUdJbjdLN0drcGtUQQ?oc=5": "14f725b7acda1562"
+          "https://rochdaleafc.co.uk/tvos-preview-newport-county-h/": "213ce4205ece5456",
+          "https://www.thestatszone.com/rochdale-vs-newport-preview-prediction-2026-27-english-fa-cup-second-round-243618": "29cf1e1e0d67057e"
         },
-        "source_changed_at": "2026-12-04T10:29:24.900179Z",
-        "checked_at": "2026-12-04T10:29:24.900179Z",
-        "attempts": 24
+        "source_changed_at": "2026-12-04T11:18:13.418406Z",
+        "checked_at": "2026-12-04T11:18:13.418406Z",
+        "attempts": 25
       },
       "ingested_at": "2026-12-03T16:44:42Z",
       "wards": [],
@@ -449,7 +455,7 @@
       "published_at": "2026-12-01T22:05:00Z",
       "first_published_at": "2026-12-01T22:05:00Z",
       "last_updated_at": "2026-12-01T23:22:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -693,7 +699,7 @@
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
       "last_updated_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "The Bridge Inn",
       "source_url": "",
       "source_names": [
@@ -748,7 +754,7 @@
       "event_location": "Norden Bowling Club, Trinity Street, Norden, Rochdale OL12 7RD",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-04T10:30:03.501662Z",
+      "scraped_at": "2026-12-04T11:21:32.611049Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://forms.cloud.microsoft/r/R6JraT3RY5",
       "source_names": [
@@ -805,7 +811,7 @@
       "event_location": "Mayfield Rugby Club, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-04T10:30:03.501662Z",
+      "scraped_at": "2026-12-04T11:21:32.611049Z",
       "source_name": "Mayfield Rugby Club",
       "source_url": "",
       "source_names": [
@@ -1770,7 +1776,7 @@
         "evidence": ""
       },
       "related_article_slugs": [
-        "yeds-supporters-group-to-walk-from-boundary-park-to-spotland-for-fundraiser",
+        "scout-moor-ii-rooley-moor-wind-farm-guest-comment-alan-rawsterne",
         "york-city-to-face-rochdale-at-crown-oil-arena-this-saturday",
         "rochdale-fc-secures-1-0-victory-over-swindon-town-at-crown-oil-arena"
       ],
@@ -3975,7 +3981,7 @@
       "published_at": "2026-11-09T18:55:23Z",
       "first_published_at": "2026-11-09T18:55:23Z",
       "last_updated_at": "2026-11-09T18:55:23Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Owen Webster",
       "source_url": "https://www.fightmag.com/bkfc-96-glasgow-weir-vs-cohoon-live-results/",
       "source_names": [
@@ -5669,7 +5675,7 @@
       "published_at": "2026-10-24T22:33:36Z",
       "first_published_at": "2026-10-24T22:33:36Z",
       "last_updated_at": "2026-10-24T22:33:36Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale AFC",
       "source_url": "",
       "source_names": [
@@ -7298,7 +7304,7 @@
       "published_at": "2026-10-15T19:20:34Z",
       "first_published_at": "2026-10-15T19:20:34Z",
       "last_updated_at": "2026-10-15T19:20:34Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "BKFC / Owen Webster",
       "source_url": "https://www.bkfc.com/events/bkfc-glasgow",
       "source_names": [
@@ -8084,7 +8090,7 @@
       "published_at": "2026-10-08T20:40:00Z",
       "first_published_at": "2026-10-08T20:40:00Z",
       "last_updated_at": "2026-10-08T20:40:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale Boroughwide Housing",
       "source_url": "",
       "source_names": [
@@ -8140,7 +8146,7 @@
       "published_at": "2026-10-08T20:30:00Z",
       "first_published_at": "2026-10-08T20:30:00Z",
       "last_updated_at": "2026-10-08T20:30:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale Golf Club; Woodhall Spa Golf Club",
       "source_url": "https://www.woodhallspagolf.com/visitors/central-england-foursomes/",
       "source_names": [
@@ -8198,7 +8204,7 @@
       "published_at": "2026-09-22T19:27:00Z",
       "first_published_at": "2026-09-22T19:27:00Z",
       "last_updated_at": "2026-11-30T14:45:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Sky Sports",
       "source_url": "https://www.skysports.com/football/rochdale-vs-liverpool-u21/577524",
       "source_names": [
@@ -8261,7 +8267,7 @@
       "published_at": "2026-08-31T09:30:00Z",
       "first_published_at": "2026-08-31T09:30:00Z",
       "last_updated_at": "2026-08-31T09:30:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale AFC, Prostate Cancer UK and phs Group",
       "source_url": "https://rochdaleafc.co.uk/dale-launch-back-in-the-game/",
       "source_names": [
@@ -8320,7 +8326,7 @@
       "published_at": "2026-08-15T16:29:00Z",
       "first_published_at": "2026-08-15T16:29:00Z",
       "last_updated_at": "2026-08-15T16:29:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Norden Cricket Club",
       "source_url": "",
       "source_names": [
@@ -8380,7 +8386,7 @@
       "published_at": "2026-08-13T20:02:00Z",
       "first_published_at": "2026-08-13T20:02:00Z",
       "last_updated_at": "2026-08-13T20:02:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale AFC Community Trust",
       "source_url": "https://www.rochdaleafccommunity.org/rochdale-afc-netball-launched-as-rochdale-netball-club-joins-the-rochdale-afc-family/",
       "source_names": [
@@ -8434,7 +8440,7 @@
       "published_at": "2026-08-10T15:00:00Z",
       "first_published_at": "2026-08-10T15:00:00Z",
       "last_updated_at": "2026-08-10T15:00:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Councillor Daniel Meredith",
       "source_url": "",
       "source_names": [
@@ -8492,7 +8498,7 @@
       "published_at": "2026-08-06T22:10:00Z",
       "first_published_at": "2026-08-06T22:10:00Z",
       "last_updated_at": "2026-08-06T22:10:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale AFC",
       "source_url": "https://rochdaleafc.co.uk/job-vacancies-040826/",
       "source_names": [
@@ -8548,7 +8554,7 @@
       "published_at": "2026-08-06T22:00:00Z",
       "first_published_at": "2026-08-06T22:00:00Z",
       "last_updated_at": "2026-08-06T22:00:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Heywood Hurricanes FC",
       "source_url": "",
       "source_names": [
@@ -8604,7 +8610,7 @@
       "published_at": "2026-08-02T22:45:00Z",
       "first_published_at": "2026-08-02T22:45:00Z",
       "last_updated_at": "2026-08-02T22:45:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Littleborough RUFC",
       "source_url": "https://www.facebook.com/",
       "source_names": [
@@ -8671,7 +8677,7 @@
       "published_at": "2026-08-01T14:15:00Z",
       "first_published_at": "2026-08-01T14:15:00Z",
       "last_updated_at": "2026-08-01T14:15:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Rochdale Borough Council",
       "source_url": "",
       "source_names": [
@@ -8723,7 +8729,7 @@
       "published_at": "2026-08-01T11:55:00Z",
       "first_published_at": "2026-08-01T11:55:00Z",
       "last_updated_at": "2026-08-01T11:55:00Z",
-      "scraped_at": "2026-12-04T10:30:03Z",
+      "scraped_at": "2026-12-04T11:21:32Z",
       "source_name": "Syke Bowling Club",
       "source_url": "https://www.facebook.com/",
       "source_names": [
