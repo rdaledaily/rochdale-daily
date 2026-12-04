@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:16:27.980551Z",
+  "updated_at": "2026-12-04T20:47:23.469194Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 202,
@@ -248,7 +248,7 @@
     },
     "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSEtsZWVvNXF3WUxJcFRIZDA1d19tMUk3Zi05MUphMUhYakpycG55bFJrU0NZd3RSS3h2elZRT2s2Y29pOEE0R1ZMQnV0eGxJUWxPdk1mWC1Yal92M1o2NloxbjRBVU1JZHFFZHlfUVNVVHdSa3VBdjkteTBZSE0wUXdkU0tnUVN1VnpoOXNKZzY5b015blRfR3dNZGYwOEl2TUQ0VjRsb1ZaYkprYWRLV0dpVUMxZlhhVWM3WVF5TnVNM1ZFRGplMHdjTF9kZlhKcF9BVUFzYnNEWjNELWJPVUkwZFpCVXc?oc=5": {
       "first_attempt_at": "2026-12-04T20:16:27.980299Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSEtsZWVvNXF3WUxJcFRIZDA1d19tMUk3Zi05MUphMUhYakpycG55bFJrU0NZd3RSS3h2elZRT2s2Y29pOEE0R1ZMQnV0eGxJUWxPdk1mWC1Yal92M1o2NloxbjRBVU1JZHFFZHlfUVNVVHdSa3VBdjkteTBZSE0wUXdkU0tnUVN1VnpoOXNKZzY5b015blRfR3dNZGYwOEl2TUQ0VjRsb1ZaYkprYWRLV0dpVUMxZlhhVWM3WVF5TnVNM1ZFRGplMHdjTF9kZlhKcF9BVUFzYnNEWjNELWJPVUkwZFpCVXc?oc=5"
       ],
@@ -256,7 +256,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T20:16:27.980299Z",
+      "last_attempt_at": "2026-12-04T20:47:23.468773Z",
       "outcome": "rejected",
       "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
       "title": "Meet Mia, a 16-year-old who has been inspired to become a palliative care nurse after seeing her grandad spend time at Springhill Hospice in",
@@ -2960,8 +2960,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-04T20:16:27.980225Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "A58 Halifax Road, roadworks in Wardle on 6 December 2026",
       "source_name": "Rochdale Borough Council",
       "category": "traffic",
