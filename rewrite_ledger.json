@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:47:23.469194Z",
+  "updated_at": "2026-12-04T21:12:08.395698Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 202,
@@ -248,7 +248,7 @@
     },
     "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSEtsZWVvNXF3WUxJcFRIZDA1d19tMUk3Zi05MUphMUhYakpycG55bFJrU0NZd3RSS3h2elZRT2s2Y29pOEE0R1ZMQnV0eGxJUWxPdk1mWC1Yal92M1o2NloxbjRBVU1JZHFFZHlfUVNVVHdSa3VBdjkteTBZSE0wUXdkU0tnUVN1VnpoOXNKZzY5b015blRfR3dNZGYwOEl2TUQ0VjRsb1ZaYkprYWRLV0dpVUMxZlhhVWM3WVF5TnVNM1ZFRGplMHdjTF9kZlhKcF9BVUFzYnNEWjNELWJPVUkwZFpCVXc?oc=5": {
       "first_attempt_at": "2026-12-04T20:16:27.980299Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSEtsZWVvNXF3WUxJcFRIZDA1d19tMUk3Zi05MUphMUhYakpycG55bFJrU0NZd3RSS3h2elZRT2s2Y29pOEE0R1ZMQnV0eGxJUWxPdk1mWC1Yal92M1o2NloxbjRBVU1JZHFFZHlfUVNVVHdSa3VBdjkteTBZSE0wUXdkU0tnUVN1VnpoOXNKZzY5b015blRfR3dNZGYwOEl2TUQ0VjRsb1ZaYkprYWRLV0dpVUMxZlhhVWM3WVF5TnVNM1ZFRGplMHdjTF9kZlhKcF9BVUFzYnNEWjNELWJPVUkwZFpCVXc?oc=5"
       ],
@@ -256,7 +256,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T20:47:23.468773Z",
+      "last_attempt_at": "2026-12-04T21:12:08.395275Z",
       "outcome": "rejected",
       "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
       "title": "Meet Mia, a 16-year-old who has been inspired to become a palliative care nurse after seeing her grandad spend time at Springhill Hospice in",
@@ -2959,15 +2959,16 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T20:16:27.980225Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "last_attempt_at": "2026-12-04T21:12:08.395654Z",
+      "outcome": "published",
+      "reason": "",
       "title": "A58 Halifax Road, roadworks in Wardle on 6 December 2026",
       "source_name": "Rochdale Borough Council",
       "category": "traffic",
       "text_fingerprint": "a8ed2d3a6aa6a72a",
-      "recovery_attempts": 2,
-      "structured_official_notice_recovery": 1
+      "recovery_attempts": 0,
+      "structured_official_notice_recovery": 1,
+      "evidence_recovery_policy": 1
     },
     "https://www.rochdaletimes.co.uk/awaabs-legacy-continues-to-protect-tenants": {
       "first_attempt_at": "2026-11-30T10:01:43.839392Z",
