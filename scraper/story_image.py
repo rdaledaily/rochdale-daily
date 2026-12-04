@@ -172,6 +172,12 @@ def _library_cached(directory: str, _directory_stamp: int, _alias_stamp: int) ->
         # nothing and say nothing, which is the worst kind of failure.
         stem = _normalise(re.sub(r"-\d+$", "", path.stem))
         pools.setdefault(stem, []).append(path)
+        # The full name is also a key, so a file named after a slug that ends
+        # in a number (...-man-of-rochdale-2026.jpg) still matches its story.
+        # Stripping the "-2026" as a variant suffix used to hide it (4 Dec 2026).
+        full = _normalise(path.stem)
+        if full != stem:
+            pools.setdefault(full, []).append(path)
     # Editor-curated alias groups: assets/img/cards/aliases.json maps one pool
     # of photographs to several headline phrases, for subjects the headlines
     # name in many ways (Rochdale AFC is "Rochdale A.F.C.", "Rochdale vs X",
