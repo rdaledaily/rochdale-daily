@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-04T04:29:32.469848Z",
+  "last_run_at": "2026-12-04T04:55:24.119141Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -92,18 +92,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 77,
+  "raw_candidates_before_job_filter": 76,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 77,
+  "raw_candidates": 76,
   "candidate_clusters": 36,
   "google_news_resolution": {
-    "wrappers": 59,
-    "resolved": 17,
-    "text_recovered": 1,
+    "wrappers": 48,
+    "resolved": 14,
+    "text_recovered": 6,
     "reattributed": 8,
-    "images_found": 1
+    "images_found": 6
   },
-  "duplicates_merged": 41,
+  "duplicates_merged": 40,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -175,8 +175,8 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 66,
-    "website_discovery": 2,
+    "rss_and_google_news": 61,
+    "website_discovery": 6,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -190,6 +190,7 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
+    "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
     "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
@@ -225,12 +226,12 @@
       "bozo": false,
       "feed_title": ""
     },
-    "Rochdale Times": {
-      "url": "https://www.rochdaletimes.co.uk/feed/",
-      "http_status": 202,
-      "content_type": "text/html",
-      "final_url": "https://www.rochdaletimes.co.uk/feed/",
-      "bozo": true,
+    "Falinge Park High School": {
+      "url": "https://www.falingepark.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.falingepark.com/feed/",
+      "bozo": false,
       "feed_title": ""
     },
     "Rochdale AFC Community Trust": {
@@ -324,7 +325,7 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 23,
+    "rochdaledaily.co.uk": 22,
     "Rochdale Times": 17,
     "Rochdaledaily": 8,
     "Rochdale AFC": 6,
@@ -332,25 +333,25 @@
     "Manchester Evening News": 3,
     "Facebook": 3,
     "Food Standards Agency": 3,
-    "Falinge Park High School": 2,
+    "InYourArea": 2,
     "Greater Manchester Police": 2,
     "Roch Valley Radio": 1,
     "Your Trust Rochdale": 1,
     "ToffeeWeb": 1,
-    "InYourArea": 1,
     "Roch Valley Radio Local News": 1,
-    "Rochdale Hornets": 1
+    "Rochdale Hornets": 1,
+    "Northern Care Alliance News": 1
   },
   "selected_by_category": {},
   "published_by_category": {
     "business": 83,
-    "community": 124,
+    "community": 125,
     "crime": 63,
     "education": 45,
     "environment": 63,
     "events": 58,
     "health": 28,
-    "news": 115,
+    "news": 114,
     "politics": 22,
     "sport": 81,
     "traffic": 64,
@@ -797,7 +798,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-04T04:37:31.753198Z",
+  "frontpage_generated_at": "2026-12-04T04:57:11.811224Z",
   "frontpage_article_count": 14,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -891,13 +892,13 @@
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 76,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 13,
+  "events_kept_other_source": 53,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
-  "event_dates_corrected_from_ledger": 0,
+  "event_dates_corrected_from_ledger": 2,
   "duplicate_articles_after_postprocessing": 848,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
