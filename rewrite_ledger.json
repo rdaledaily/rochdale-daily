@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T08:16:46.405702Z",
+  "updated_at": "2026-12-04T19:06:32.409528Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 189,
+  "count": 197,
   "entries": {
     "https://aboutmanchester.co.uk/rochdale-mum-painted-cross-in-blood-on-her-baby-before-he-died": {
       "first_attempt_at": "2026-11-27T22:53:46.294385Z",
@@ -525,6 +525,24 @@
       "category": "sport",
       "text_fingerprint": "91ffaf96acda4519"
     },
+    "https://rochdaleafc.co.uk/head-coach-update-from-co-chair": {
+      "first_attempt_at": "2026-12-04T19:06:32.408793Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaleafc.co.uk/head-coach-update-from-co-chair"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.408793Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Head Coach Update From Co-Chair",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "bd68d601567ef500"
+    },
     "https://rochdaleafc.co.uk/highlights-cheltenham-town-1-2-dale": {
       "first_attempt_at": "2026-12-02T04:07:55.130383Z",
       "attempts": 1,
@@ -646,6 +664,24 @@
       "category": "sport",
       "text_fingerprint": "9d9dbce07d1e2e46"
     },
+    "https://rochdaleafc.co.uk/ticket-news-for-boxing-day-at-rotherham": {
+      "first_attempt_at": "2026-12-04T19:02:22.652251Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaleafc.co.uk/ticket-news-for-boxing-day-at-rotherham"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:02:22.652251Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "Rotherham Ticket Details",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "60e7c193d5fb94c5"
+    },
     "https://rochdaleafc.co.uk/tvos-preview-barnet-h": {
       "first_attempt_at": "2026-11-28T00:46:36.973819Z",
       "attempts": 1,
@@ -670,6 +706,7 @@
       "first_attempt_at": "2026-12-03T16:41:47.986007Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kR1M3SHlGb0RRTDQwZUFDdEItTDIzR2REaU9SNzAyZ3k4SXFCY2ZGSTY3NXJGOVhWbDcxdzBqd0dzU3VMaWxwbmttWUdxMkRXZ3JHb1FubzNMUVVWX3Y2Rw?oc=5",
         "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBjRlF5dWRjdnp1ejFRbzdsVUQ4VnNEblg2QVZyTjU4RXlybEZ3RldRZkw2NlNGNXFfcklpYmFYOG1oYTNXeVFneWFDcFpVOG5VVEVKMnZ4Nm1uYTJyTURsaTE4cTJGdkE?oc=5",
         "https://rochdaleafc.co.uk/tvos-preview-newport-county-h"
       ],
@@ -677,7 +714,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-03T16:41:47.986007Z",
+      "last_attempt_at": "2026-12-04T19:06:32.409424Z",
       "outcome": "published",
       "reason": "",
       "title": "TVOS Preview | Newport County (H)",
@@ -1305,12 +1342,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-03T18:23:50.639746Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 03/12/2026 at 6:13pm Live Failsworth Tram Stop - Lifts out of service Duration Thu 03 Dec, 6:13pm – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "c1b2643481b82b2f"
+      "text_fingerprint": "c1b2643481b82b2f",
+      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2b662140a8fdcde849": {
       "first_attempt_at": "2026-12-02T09:15:45.088342Z",
@@ -1349,6 +1387,24 @@
       "category": "transport",
       "text_fingerprint": "ee7640f04b32bd14",
       "recovery_attempts": 1
+    },
+    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-315f84972451945561": {
+      "first_attempt_at": "2026-12-04T19:06:32.409010Z",
+      "attempts": 1,
+      "urls": [
+        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-315f84972451945561"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.409010Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Updated: 04/12/2026 at 9:00am Live Failsworth Tram Stop - Lifts out of service Duration Fri 04 Dec, 8:59am – until further notice Stops impa",
+      "source_name": "Bee Network live travel alerts",
+      "category": "transport",
+      "text_fingerprint": "660355dc11a3d605"
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-3ecc7625112805fc58": {
       "first_attempt_at": "2026-11-30T08:58:08.135365Z",
@@ -1519,6 +1575,25 @@
       "source_name": "BBC Manchester",
       "category": "crime",
       "text_fingerprint": "38f47cf019e15f4e"
+    },
+    "https://www.bbc.co.uk/news/articles/cqrmgl07ggdlo": {
+      "first_attempt_at": "2026-12-04T19:06:32.409301Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdjI5a3FwemR1M1pVa3ZlazllanMwdVhoenRNWVBUYVZOelNkbFJQaFFhMFh4MjZQbWhjNnNGWG82aUg1NW5JVG43VGZqSXdfUkRtR1NycUJZYkc4cENHQXNpVEEzcmMzNG55M3R3OXFnUlpOWFp1OWpKT3I1bHNGY0w1ZXg1UlR6Y2tGaTZRTXZnRE9xeUNSY2tXZTVvWEtabnhoVUd1SW5uRzJTb3VjSGdJdzN4YVM0UE1OMTVkdjd1R2hrSmxtWXd0NElCSkRib3AwUUVldVpxUnJjZ2h2bVlsTEEwQkU?oc=5",
+        "https://www.bbc.co.uk/news/articles/cqrmgl07ggdlo"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.409301Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Parents of Rochdale boy, 3, killed in dog attack were warned of risk",
+      "source_name": "BBC Manchester",
+      "category": "crime",
+      "text_fingerprint": "854fe22c8ae8b38b"
     },
     "https://www.bbc.co.uk/news/articles/cr930kxyw35lo": {
       "first_attempt_at": "2026-11-27T11:10:34.314798Z",
@@ -1905,6 +1980,24 @@
       "source_name": "Fansnetwork",
       "category": "politics",
       "text_fingerprint": "6c0f62a9ac587f76"
+    },
+    "https://www.find-tender.service.gov.uk/Notice/115145-2026": {
+      "first_attempt_at": "2026-12-04T19:06:32.408654Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.find-tender.service.gov.uk/Notice/115145-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.408654Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale Borough Council awards contract: 020879 - Replacement External Doors, Windows, Internal Fire Doors at Crossgates",
+      "source_name": "Find a Tender",
+      "category": "business",
+      "text_fingerprint": "ac106abbedc67177"
     },
     "https://www.hornetsrugbyleague.co.uk/article/1931/new-look-championship-structure-confirmed-for-2027": {
       "first_attempt_at": "2026-11-27T12:06:14.342399Z",
@@ -2318,7 +2411,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/i-want-become-palliative-care-35001158": {
       "first_attempt_at": "2026-12-02T19:57:39.274484Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSEtsZWVvNXF3WUxJcFRIZDA1d19tMUk3Zi05MUphMUhYakpycG55bFJrU0NZd3RSS3h2elZRT2s2Y29pOEE0R1ZMQnV0eGxJUWxPdk1mWC1Yal92M1o2NloxbjRBVU1JZHFFZHlfUVNVVHdSa3VBdjkteTBZSE0wUXdkU0tnUVN1VnpoOXNKZzY5b015blRfR3dNZGYwOEl2TUQ0VjRsb1ZaYkprYWRLV0dpVUMxZlhhVWM3WVF5TnVNM1ZFRGplMHdjTF9kZlhKcF9BVUFzYnNEWjNELWJPVUkwZFpCVXc?oc=5",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/i-want-become-palliative-care-35001158"
@@ -2327,9 +2420,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T08:12:27.764355Z",
+      "last_attempt_at": "2026-12-04T19:02:42.817093Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) 18 do not appear in the source. Use only figures the source",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says death but the source does not. Never change a legal status",
       "title": "'I want to become a palliative care nurse after my grandad’s experience at Springhill Hospice in Rochdale'",
       "source_name": "Manchester Evening News",
       "category": "news",
@@ -2780,6 +2873,24 @@
       "source_name": "Rochdale Borough Council",
       "category": "traffic",
       "text_fingerprint": "d5bd1eb28d10d093"
+    },
+    "https://www.rochdale.gov.uk/directory-record/2689/a58-halifax-road-roadworks-in-wardle-on-6-december-2026": {
+      "first_attempt_at": "2026-12-04T19:06:32.408960Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdale.gov.uk/directory-record/2689/a58-halifax-road-roadworks-in-wardle-on-6-december-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.408960Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "A58 Halifax Road, roadworks in Wardle on 6 December 2026",
+      "source_name": "Rochdale Borough Council",
+      "category": "traffic",
+      "text_fingerprint": "a8ed2d3a6aa6a72a"
     },
     "https://www.rochdaletimes.co.uk/awaabs-legacy-continues-to-protect-tenants": {
       "first_attempt_at": "2026-11-30T10:01:43.839392Z",
@@ -3331,6 +3442,24 @@
       "recovery_attempts": 2,
       "evidence_recovery_policy": 1
     },
+    "https://www.rochvalleyradio.com/news-features/142/community/1489/christmas-bin-collection-changes-announced-by-rochdale-council": {
+      "first_attempt_at": "2026-12-04T19:06:32.409188Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/142/community/1489/christmas-bin-collection-changes-announced-by-rochdale-council"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.409188Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Christmas bin collection changes announced by Rochdale council",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "environment",
+      "text_fingerprint": "a1da0c34f8494718"
+    },
     "https://www.rochvalleyradio.com/news-features/149/education/1472/retired-castleton-headteacher-lindsay-torrance-wins-lifetime-achievement-award": {
       "first_attempt_at": "2026-11-27T11:44:16.858036Z",
       "attempts": 1,
@@ -3366,6 +3495,24 @@
       "source_name": "Roch Valley Radio Local News",
       "category": "education",
       "text_fingerprint": "0202b0fbaa3a5f9d"
+    },
+    "https://www.rochvalleyradio.com/news-features/149/education/1492/newhouse-academy-students-take-free-school-breakfast-campaign-to-parliament": {
+      "first_attempt_at": "2026-12-04T19:06:32.408841Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/149/education/1492/newhouse-academy-students-take-free-school-breakfast-campaign-to-parliament"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:06:32.408841Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Newhouse Academy students take free school breakfast campaign to Parliament",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "politics",
+      "text_fingerprint": "7e1b7401021a7edd"
     },
     "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1471/more-than-1-000-referred-to-their-gp-after-free-health-checks-in-rochdale-borough": {
       "first_attempt_at": "2026-11-27T11:44:16.857155Z",
