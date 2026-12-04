@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T19:06:32.409528Z",
+  "updated_at": "2026-12-04T19:29:18.832176Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 197,
+  "count": 200,
   "entries": {
     "https://aboutmanchester.co.uk/rochdale-mum-painted-cross-in-blood-on-her-baby-before-he-died": {
       "first_attempt_at": "2026-11-27T22:53:46.294385Z",
@@ -529,15 +529,16 @@
       "first_attempt_at": "2026-12-04T19:06:32.408793Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiakFVX3lxTE1EZmJYVnVDSTZrOXFuMDlnbTdmMkdHczlEdGh4T0N0LXh1OEVHX0xBblNIMDBJaWQydHBoV2dRRzBXZGdUZWJhTkxxdEFPZU9FZUwxNk9nNjU0U3RmUlZvdW9qZE1kTE5aY1E?oc=5",
         "https://rochdaleafc.co.uk/head-coach-update-from-co-chair"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T19:06:32.408793Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-04T19:26:05.436691Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We appreciate the",
       "title": "Head Coach Update From Co-Chair",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -668,15 +669,16 @@
       "first_attempt_at": "2026-12-04T19:02:22.652251Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YQ3hMNVdBZnZla0M1b2l3N1I3XzdLUmFBNi12bnIzdEhPUUkwcGVsNmQ2MTRQUExpeTdzZl9xNmhFRTYzU2dfY24zRUtURmZ2WW54cEJNVl81UHJ2Zlg4REpEcENQSE96QjRVWE9Fb1p5QVgx?oc=5",
         "https://rochdaleafc.co.uk/ticket-news-for-boxing-day-at-rotherham"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T19:02:22.652251Z",
+      "last_attempt_at": "2026-12-04T19:26:07.292750Z",
       "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We encourage all",
       "title": "Rotherham Ticket Details",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -1963,6 +1965,60 @@
       "category": "education",
       "text_fingerprint": "7de8ad7378d26641"
     },
+    "https://www.falingepark.com/2026/12/04/drama-news": {
+      "first_attempt_at": "2026-12-04T19:25:53.513774Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.falingepark.com/2026/12/04/drama-news"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:25:53.513774Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "Drama News",
+      "source_name": "Falinge Park High School",
+      "category": "education",
+      "text_fingerprint": "bc3b15d4d9419c5b"
+    },
+    "https://www.falingepark.com/2026/12/04/ks3-music-success": {
+      "first_attempt_at": "2026-12-04T19:26:07.874862Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.falingepark.com/2026/12/04/ks3-music-success"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:26:07.874862Z",
+      "outcome": "rejected",
+      "reason": "quality check: Source fidelity: the name(s) Park, High, School do not appear in the source. Name only people, places and",
+      "title": "KS3 Music Success",
+      "source_name": "Falinge Park High School",
+      "category": "education",
+      "text_fingerprint": "705c9d4c827df678"
+    },
+    "https://www.falingepark.com/2026/12/04/rehearsing-reality-workshop": {
+      "first_attempt_at": "2026-12-04T19:26:06.163719Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.falingepark.com/2026/12/04/rehearsing-reality-workshop"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-04T19:26:06.163719Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Park, High, School, Falinge do not appear in the source. Name",
+      "title": "Rehearsing Reality Workshop",
+      "source_name": "Falinge Park High School",
+      "category": "education",
+      "text_fingerprint": "3761b240430f73ed"
+    },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67349": {
       "first_attempt_at": "2026-12-01T04:47:58.881173Z",
       "attempts": 3,
@@ -2411,7 +2467,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/i-want-become-palliative-care-35001158": {
       "first_attempt_at": "2026-12-02T19:57:39.274484Z",
-      "attempts": 2,
+      "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSEtsZWVvNXF3WUxJcFRIZDA1d19tMUk3Zi05MUphMUhYakpycG55bFJrU0NZd3RSS3h2elZRT2s2Y29pOEE0R1ZMQnV0eGxJUWxPdk1mWC1Yal92M1o2NloxbjRBVU1JZHFFZHlfUVNVVHdSa3VBdjkteTBZSE0wUXdkU0tnUVN1VnpoOXNKZzY5b015blRfR3dNZGYwOEl2TUQ0VjRsb1ZaYkprYWRLV0dpVUMxZlhhVWM3WVF5TnVNM1ZFRGplMHdjTF9kZlhKcF9BVUFzYnNEWjNELWJPVUkwZFpCVXc?oc=5",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/i-want-become-palliative-care-35001158"
@@ -2420,13 +2476,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T19:02:42.817093Z",
+      "last_attempt_at": "2026-12-04T19:26:30.941486Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the draft says death but the source does not. Never change a legal status",
       "title": "'I want to become a palliative care nurse after my grandad’s experience at Springhill Hospice in Rochdale'",
       "source_name": "Manchester Evening News",
       "category": "news",
-      "text_fingerprint": "8bad6cbca34c369c"
+      "text_fingerprint": "32a9a25af6759580"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/moving-piccadilly-tram-stop-long-34977506": {
       "first_attempt_at": "2026-11-30T12:15:29.810649Z",
@@ -2884,13 +2940,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T19:06:32.408960Z",
+      "last_attempt_at": "2026-12-04T19:29:18.832062Z",
       "outcome": "published",
       "reason": "",
       "title": "A58 Halifax Road, roadworks in Wardle on 6 December 2026",
       "source_name": "Rochdale Borough Council",
       "category": "traffic",
-      "text_fingerprint": "a8ed2d3a6aa6a72a"
+      "text_fingerprint": "a8ed2d3a6aa6a72a",
+      "recovery_attempts": 0,
+      "structured_official_notice_recovery": 1
     },
     "https://www.rochdaletimes.co.uk/awaabs-legacy-continues-to-protect-tenants": {
       "first_attempt_at": "2026-11-30T10:01:43.839392Z",
