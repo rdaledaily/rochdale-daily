@@ -644,6 +644,11 @@ def set_curated(article: dict[str, Any], root: Path, chosen: Path) -> None:
     article["image_match_title"] = chosen.name
     article["image_match_score"] = filename_match_score(article, chosen)
     article.pop("image_placeholder_reason", None)
+    # Alt text written for a pipeline card or town photo ("Illustration: ...
+    # Not a photograph of the event.") is wrong once a real photo replaces it.
+    # Dropping it lets enhance_image_alt_text fall back to the headline.
+    if clean(article.get("image_alt")).startswith(("Illustration:", "File photo:", "File image:")):
+        article.pop("image_alt", None)
     for key in REMOTE_IMAGE_FIELDS - {"image_match_title"}:
         article.pop(key, None)
 

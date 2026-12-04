@@ -51,6 +51,23 @@ class CardFilenameMatchingTests(unittest.TestCase):
             0,
         )
 
+    def test_slug_photo_ending_in_year_matches_its_story(self):
+        # 4 Dec 2026: "-2026" was stripped as a variant number, so a photo
+        # named after a "...-2026" slug never reached its story.
+        import tempfile
+        from story_image import find_library_photo
+        slug = "andrew-o-donnell-named-springhill-hospice-man-of-rochdale-2026"
+        with tempfile.TemporaryDirectory() as tmp:
+            cards = Path(tmp)
+            (cards / "springhill_hospice.png").write_bytes(b"x")
+            (cards / f"{slug}.jpg").write_bytes(b"x")
+            (cards / "manchester_road-02.jpg").write_bytes(b"x")
+            chosen = find_library_photo("Andrew O'Donnell named Springhill Hospice Man of Rochdale 2026", slug, "community", cards)
+            self.assertEqual(chosen.name, f"{slug}.jpg")
+            # Numbered variants still pool under their base name.
+            road = find_library_photo("Delays on Manchester Road", "delays-on-manchester-road", "traffic", cards)
+            self.assertEqual(road.name, "manchester_road-02.jpg")
+
 
 if __name__ == "__main__":
     unittest.main()
