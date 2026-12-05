@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:53:43.626922Z",
+  "updated_at": "2026-12-05T10:24:41.251082Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 213,
@@ -1439,12 +1439,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-04T19:06:32.409010Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 04/12/2026 at 9:00am Live Failsworth Tram Stop - Lifts out of service Duration Fri 04 Dec, 8:59am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "660355dc11a3d605"
+      "text_fingerprint": "660355dc11a3d605",
+      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-3ecc7625112805fc58": {
       "first_attempt_at": "2026-11-30T08:58:08.135365Z",
@@ -3598,13 +3599,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T09:53:43.626828Z",
+      "last_attempt_at": "2026-12-05T10:24:41.250854Z",
       "outcome": "published",
       "reason": "",
       "title": "Special unit sets sights on illicit goods and organised crime on the high street - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "news",
-      "text_fingerprint": "86f9a0ff07e11985"
+      "text_fingerprint": "86f9a0ff07e11985",
+      "recovery_attempts": 1
     },
     "https://www.rochdaletimes.co.uk/tributes-to-springhill-hospice-man-of-rochdale-2026": {
       "first_attempt_at": "2026-11-29T15:41:58.038483Z",
