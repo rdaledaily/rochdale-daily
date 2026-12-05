@@ -1,17 +1,10 @@
 {
-  "last_run_at": "2026-12-05T19:47:19.712033Z",
+  "last_run_at": "2026-12-05T20:06:18.961105Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 4,
-      "offered_today": 0,
-      "listed": 42,
-      "already_seen": 23,
-      "started_long_ago": 0,
-      "too_far_ahead": 18,
-      "undated": 1,
-      "in_window": 0
+      "status": "not due",
+      "last_checked": "2026-12-05T19:43:19.891140Z",
+      "interval_hours": 6
     },
     "gazette_insolvency": {
       "status": "not due",
@@ -19,15 +12,9 @@
       "interval_hours": 12
     },
     "written_answers": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 3,
-      "offered_today": 0,
-      "listed": 1,
-      "unanswered_or_holding": 0,
-      "not_about_the_borough": 0,
-      "already_seen": 1,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-05T19:43:19.891140Z",
+      "interval_hours": 6
     },
     "gmca_decisions": {
       "status": "not due",
@@ -40,27 +27,14 @@
       "interval_hours": 24
     },
     "contract_notices": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 3,
-      "offered_today": 0,
-      "pages": 1,
-      "releases": 0,
-      "borough_buyer": 0,
-      "not_story_type": 0,
-      "already_seen": 0,
-      "new": 0,
-      "complete": 1
+      "status": "not due",
+      "last_checked": "2026-12-05T19:43:19.891140Z",
+      "interval_hours": 6
     },
     "weather_warnings": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "listed": 0,
-      "not_rochdale": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-05T19:43:19.891140Z",
+      "interval_hours": 6
     },
     "claimant_count": {
       "status": "not due",
@@ -73,17 +47,9 @@
       "interval_hours": 1
     },
     "fixmystreet_weekly": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 1,
-      "offered_today": 0,
-      "listed": 20,
-      "banked_new": 0,
-      "banked_total": 31,
-      "weeks_ready": 0,
-      "thin_weeks": 0,
-      "incomplete_weeks": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-05T19:43:19.891140Z",
+      "interval_hours": 6
     },
     "price_paid": {
       "status": "not due",
@@ -113,18 +79,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 85,
+  "raw_candidates_before_job_filter": 90,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 85,
-  "candidate_clusters": 44,
+  "raw_candidates": 90,
+  "candidate_clusters": 43,
   "google_news_resolution": {
-    "wrappers": 47,
-    "resolved": 32,
+    "wrappers": 51,
+    "resolved": 31,
     "text_recovered": 10,
-    "reattributed": 16,
-    "images_found": 13
+    "reattributed": 13,
+    "images_found": 10
   },
-  "duplicates_merged": 41,
+  "duplicates_merged": 47,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -153,8 +119,8 @@
       "published": 122,
       "rejected": 49
     },
-    "held_back_this_run": 35,
-    "held_already_published": 27,
+    "held_back_this_run": 33,
+    "held_already_published": 25,
     "held_rejected": 8,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -241,8 +207,8 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 66,
-    "website_discovery": 9,
+    "rss_and_google_news": 70,
+    "website_discovery": 10,
     "aggregator_discovery": 0,
     "live_service_pages": 5,
     "facebook_official": 0,
@@ -391,28 +357,33 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 16,
-    "Roch Valley Radio": 13,
-    "Rochdale Times": 7,
-    "Manchester Evening News": 7,
+    "Rochdaledaily": 13,
+    "Roch Valley Radio": 12,
+    "Rochdale Times": 9,
+    "Rochdale AFC": 8,
+    "Manchester Evening News": 6,
     "Roch Valley Radio Local News": 5,
     "Bee Network live travel alerts": 5,
     "rochdaledaily.co.uk": 4,
-    "https://www.birmingham-now.co.uk/": 3,
     "Facebook": 3,
     "Greater Manchester Police": 3,
-    "Rochdale AFC": 3,
-    "Rochdale Borough Council": 3,
     "Food Standards Agency": 3,
-    "InYourArea": 2,
-    "Sports Mole": 1,
+    "https://www.birmingham-now.co.uk/": 2,
+    "Sports Mole": 2,
+    "Rochdale Valiant": 2,
     "Kidderminster Shuttle": 1,
+    "Salisbury Journal": 1,
+    "Maldon & Burnham Standard": 1,
     "Stourbridge News": 1,
-    "www.motherwell-today.co.uk": 1,
-    "cwibc.co.id": 1,
+    "TNT Sports": 1,
+    "EDP24": 1,
+    "FansNetwork.co.uk": 1,
+    "East Anglian Daily Times": 1,
+    "South Wales Argus": 1,
+    "Somerset County Gazette": 1,
+    "Wharfedale Observer": 1,
     "BBC Manchester": 1,
-    "Rochdale Hornets": 1,
-    "Rochdale Valiant": 1
+    "Rochdale Hornets": 1
   },
   "selected_by_category": {},
   "published_by_category": {
@@ -541,53 +512,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -595,8 +521,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -604,8 +557,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -613,8 +575,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -622,8 +593,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -631,9 +602,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -834,10 +805,10 @@
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [
-    "healthwatchrochdale.org.uk"
+    "rochdaleafc.co.uk"
   ],
   "slow_domain_failure_counts": {
-    "healthwatchrochdale.org.uk": 1
+    "rochdaleafc.co.uk": 2
   },
   "men_rochdale_source": {
     "enabled": true,
@@ -874,7 +845,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-05T19:48:33.856442Z",
+  "frontpage_generated_at": "2026-12-05T20:08:07.627109Z",
   "frontpage_article_count": 18,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
