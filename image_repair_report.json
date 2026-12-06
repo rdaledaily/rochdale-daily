@@ -1,9 +1,9 @@
 {
   "eligible_placeholders": 8,
-  "repaired_with_source_photo": 1,
+  "repaired_with_source_photo": 0,
   "skipped_sensitive_stories": 0,
   "no_allowed_source": 0,
-  "no_usable_source_image": 7,
+  "no_usable_source_image": 8,
   "permission_entries": 0,
   "source_grants_active": [
     "Rochdale Borough Council",
@@ -13,7 +13,7 @@
     "Rochdale Boroughwide Housing"
   ],
   "source_grants_incomplete": [],
-  "replaced_commons_or_library_with_source_photo": 1,
+  "replaced_commons_or_library_with_source_photo": 0,
   "allowed_domains": [],
   "gmp_release_matches": {
     "mode": "report",
@@ -22,12 +22,6 @@
     "matches": []
   },
   "items": [
-    {
-      "slug": "documentary-chronicles-rochdale-afc-s-dramatic-promotion-journey",
-      "result": "licensed-source-photo",
-      "source": "https://rochdaleafc.co.uk/miracle-in-rochdale/",
-      "after": "assets/img/cards/documentary-chronicles-rochdale-afc-s-dramatic-promotion-journey.jpg"
-    },
     {
       "slug": "rochdale-borough-council-outlines-anticipated-reasons-for-restriction",
       "result": "no-cleared-source-image",
@@ -93,6 +87,16 @@
       "result": "source-photo-already-cached",
       "source": "https://rochdaleafc.co.uk/dale-welcome-shrewsbury-in-youth-alliance/",
       "after": "assets/img/cards/rochdale-afc-youth-team-to-face-bolton-in-pdl-cup.jpg"
+    },
+    {
+      "slug": "inquest-opens-into-death-of-three-year-old-thiago-wall-from-middleton",
+      "result": "no-cleared-source-image",
+      "source": "https://www.gmp.police.uk/news/greater-manchester/news/news/2026/november/investigation-opened-following-tragic-death-of-boy-in-middleton/?__cf_chl_rt_tk=vwmNJih2.7VBzH860oiHMPOLr20anY4SSAzIKcecwNw-1795084017-1.0.1.1-OacgnqpFUU1yvbROwiTWSjyCsiCUpJawREG6TKuR5eQ",
+      "after": "assets/img/cards/police.jpg",
+      "why": {
+        "page": "https://www.gmp.police.uk/news/greater-manchester/news/news/2026/november/investigation-opened-following-tragic-death-of-boy-in-middleton",
+        "verdict": "page-fetch-failed: HTTP Error 403: Forbidden"
+      }
     }
   ]
 }
