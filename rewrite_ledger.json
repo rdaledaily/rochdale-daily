@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T10:17:41.194040Z",
+  "updated_at": "2026-12-06T10:45:39.805601Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 165,
+  "count": 169,
   "entries": {
     "https://andysbetclub.co.uk/football-fixtures/rochdale-v-barnet-20261128/stats/team": {
       "first_attempt_at": "2026-11-28T22:09:29.691262Z",
@@ -96,6 +96,42 @@
       "source_name": "Id",
       "category": "sport",
       "text_fingerprint": "708d379ccdb36f17"
+    },
+    "https://cwibc.co.id/en/newport-targets-fa-cup-third-round": {
+      "first_attempt_at": "2026-12-06T10:40:36.246822Z",
+      "attempts": 1,
+      "urls": [
+        "https://cwibc.co.id/en/newport-targets-fa-cup-third-round"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T10:40:36.246822Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are excited ab",
+      "title": "Newport County Targets FA Cup Third Round Against Rochdale - cwibc.co.id",
+      "source_name": "Id",
+      "category": "events",
+      "text_fingerprint": "f63e4a2d3492fe80"
+    },
+    "https://cwibc.co.id/en/rochdale-host-newport-fa-cup?__cf_chl_rt_tk=CrotmhL2IJHTJU_YSDbMy52Zg_De7onpLHkxVWoq8QkUlbAnVxVILn_9eLjsurNkr9zWnTCizxzxIMk_vQ8nkDgHXj08e2J9XXC6uMnztN9kyijR65XqewMbIqr2qJmezdkwOEUX7RAeQ6MnOoeDrjMCk0MAUFDZggu3": {
+      "first_attempt_at": "2026-12-06T10:40:37.211740Z",
+      "attempts": 1,
+      "urls": [
+        "https://cwibc.co.id/en/rochdale-host-newport-fa-cup?__cf_chl_rt_tk=CrotmhL2IJHTJU_YSDbMy52Zg_De7onpLHkxVWoq8QkUlbAnVxVILn_9eLjsurNkr9zWnTCizxzxIMk_vQ8nkDgHXj08e2J9XXC6uMnztN9kyijR65XqewMbIqr2qJmezdkwOEUX7RAeQ6MnOoeDrjMCk0MAUFDZggu3"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T10:40:37.211740Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC, County, Spotland, Stadium do not appear in the source. N",
+      "title": "Rochdale Host Newport in FA Cup Second Round on December 5 - cwibc.co.id",
+      "source_name": "Id",
+      "category": "business",
+      "text_fingerprint": "a30f5975b57d0ae3"
     },
     "https://democracy.rochdale.gov.uk/ieListMeetings.aspx?Act=later&CId=140&D=201007281845&MD=ielistmeetings": {
       "first_attempt_at": "2026-12-03T10:41:08.396169Z",
@@ -1150,13 +1186,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-05T10:45:41.761482Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 05/12/2026 at 9:31am Live Failsworth Tram Stop - Lifts out of service Duration Sat 05 Dec, 9:31am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
       "text_fingerprint": "e6a43c40ac9024cb",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-834dfcccd560d54cc6": {
       "first_attempt_at": "2026-12-01T07:46:44.543943Z",
@@ -1314,17 +1350,18 @@
       "urls": [
         "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOT3Bla0tVeFQtbkFEVzNwakJHY2FOQjhJWU1tOTRadlRlaHNROS1EOUNuaVBubXRwVG5LSk1nXzhnb3daa2dLUGE1NHEyQ2lJTFZzUVRuZFVrWWhVQmZLaTc4dlRuUXdtUXFaSmtOMWU0dGs2d1B1TTR4VUt3cUp4Si1tSTBaM0hicDZjUUppYmJoWDVQNHZHZmJQRXNnNFJpUGdLTnpPVmJvU0VXWnR4TFp1dElHRUFoMmtmbVpvM2lMRXFGM2c1VWxEOGRYY0daTmpveXJPMWwwRGlmRnE3S0dDVlZBUQ?oc=5",
         "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdjI5a3FwemR1M1pVa3ZlazllanMwdVhoenRNWVBUYVZOelNkbFJQaFFhMFh4MjZQbWhjNnNGWG82aUg1NW5JVG43VGZqSXdfUkRtR1NycUJZYkc4cENHQXNpVEEzcmMzNG55M3R3OXFnUlpOWFp1OWpKT3I1bHNGY0w1ZXg1UlR6Y2tGaTZRTXZnRE9xeUNSY2tXZTVvWEtabnhoVUd1SW5uRzJTb3VjSGdJdzN4YVM0UE1OMTVkdjd1R2hrSmxtWXd0NElCSkRib3AwUUVldVpxUnJjZ2h2bVlsTEEwQkU?oc=5",
+        "https://uknip.co.uk/news/uk/uk-news/daniel-twigg-inquest-neglect-rochdale-dog-attack",
         "https://www.bbc.co.uk/news/articles/cqrmgl07ggdlo"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T19:47:43.123973Z",
+      "last_attempt_at": "2026-12-06T10:45:39.805459Z",
       "outcome": "published",
       "reason": "",
       "title": "Parents of Rochdale boy, 3, killed in dog attack were warned of risk",
-      "source_name": "BBC Manchester",
+      "source_name": "Bbc",
       "category": "crime",
       "text_fingerprint": "854fe22c8ae8b38b"
     },
@@ -1542,19 +1579,38 @@
       "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMickFVX3lxTE9HMEtCNkRBdHFiemJwRkdhNjRlQTVUWWVZQm1uTmxzbWUtNUdESzlvTHFMeFhLQndyRk1TUDhYWEdCYXV4OEJhVFFsOFVZNWFudXdNWGJsVGxKa01Zc29iMXROWG1oejA5YnVsbnZ2TFJfUQ?oc=5",
+        "https://www.espn.com.au/football/player-stats/_/gameId/401931105",
         "https://www.espn.com.au/football/team-stats/_/gameId/401931105"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T12:37:24.889142Z",
+      "last_attempt_at": "2026-12-06T10:45:39.804626Z",
       "outcome": "published",
       "reason": "",
       "title": "Fleetwood Town 1-2 Rochdale (8 Nov, 2026) Team Stats - ESPN (AU)",
       "source_name": "ESPN",
       "category": "sport",
       "text_fingerprint": "b816913649d002eb"
+    },
+    "https://www.espn.com.au/football/team-stats/_/gameId/401933798/league/eng.fa": {
+      "first_attempt_at": "2026-12-06T10:40:36.414341Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.espn.com.au/football/team-stats/_/gameId/401933798/league/eng.fa"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T10:40:36.414341Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Ground the report more clearly in the supplied facts.",
+      "title": "Rochdale vs. Newport (6 Dec, 2026) Team Stats - ESPN",
+      "source_name": "ESPN",
+      "category": "sport",
+      "text_fingerprint": "0c70f62789665269"
     },
     "https://www.expressandstar.com/uk-sports/rochdale-stun-high-flying-barnet-in-interim-carl-magnays-first-game-in-charge-9380350": {
       "first_attempt_at": "2026-11-29T10:26:45.711581Z",
@@ -1955,6 +2011,48 @@
       "source_name": "Kilmarnocktoday",
       "category": "health",
       "text_fingerprint": "8f9cc0605724fcda"
+    },
+    "https://www.kilmarnocktoday.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale": {
+      "first_attempt_at": "2026-12-06T10:45:39.804760Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.birmingham-now.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.clactonandfrintongazette.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.dailyecho.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.dissmercury.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.eadt.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.edp24.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.hampshirechronicle.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.hertsad.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.kidderminstershuttle.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.kilmarnocktoday.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.leighjournal.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.maldonandburnhamstandard.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.motherwell-today.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.peeblesshirenews.com/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.rhyljournal.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.runcornandwidnesworld.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.salisburyjournal.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.somersetcountygazette.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.stourbridgenews.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.stowmarketmercury.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.the-gazette.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.thenorthernecho.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.warringtonguardian.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.wharfedaleobserver.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale",
+        "https://www.whtimes.co.uk/sport/national/26792213.stunning-matty-jacob-strike-hands-newport-extra-time-win-rochdale"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T10:45:39.804760Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Stunning Matty Jacob strike hands Newport extra-time win at Rochdale - https://www.kilmarnocktoday.co.uk/",
+      "source_name": "Kilmarnocktoday",
+      "category": "environment",
+      "text_fingerprint": "044ed9fb8c402416"
     },
     "https://www.lancashiretelegraph.co.uk/news/26758915.whitworth-pupils-perform-rochdale-music-service-showcase": {
       "first_attempt_at": "2026-11-29T10:26:41.118152Z",
