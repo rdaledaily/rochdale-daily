@@ -1,43 +1,43 @@
 {
-  "examined_at": "2026-12-05T15:56:10.568107Z",
+  "examined_at": "2026-12-06T15:57:29.836112Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 125,
+  "candidates_examined": 115,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 104,
-    "would publish": 11,
-    "duplicate of published story": 8,
+    "age": 75,
+    "would publish": 35,
+    "duplicate of published story": 3,
     "not local": 2
   },
-  "would_publish": 11,
+  "would_publish": 35,
   "age_gate_sensitivity": {
-    "6h": 5,
-    "14h": 12,
-    "24h": 21,
-    "48h": 56,
-    "72h": 75,
-    "168h": 125
+    "6h": 6,
+    "14h": 9,
+    "24h": 40,
+    "48h": 60,
+    "72h": 97,
+    "168h": 115
   },
   "gates_unavailable": [],
   "examples": {
-    "duplicate of published story": [
+    "would publish": [
       "Food Standards Agency: 66 Rochdale food businesses currently rated 0 or 1 for hygiene",
-      "Bee Network live travel alerts: Updated: 05/12/2026 at 9:31am Live Failsworth Tram Stop - Lifts out of",
-      "Manchester Evening News: Mill fire LIVE as firefighters tackle blaze and road closed near Heywo"
+      "Bee Network live travel alerts: Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of",
+      "Rochdale Times: Man jailed for serious assault on boy, 14 - Rochdale Times"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
       "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene"
     ],
-    "would publish": [
-      "cwibc.co.id: Rochdale Host Newport in FA Cup Second Round on December 5 - cwibc.co.",
-      "InYourArea: Rochdale Faith News: Saturday, December 5 - InYourArea",
-      "Manchestermill: The Seven Sisters are finally coming down"
+    "duplicate of published story": [
+      "Manchester Evening News: Rochdale pub named the best in the country continues to have a real im",
+      "UKNIP: NEGLECT FINDING Daniel Twigg inquest finds neglect contributed to deat",
+      "Total Rugby League: Sam Littler seeking game time at Rochdale Hornets"
     ],
     "age": [
-      "Rochdale AFC: Head Coach Update From Co-Chair",
-      "The Gazette: XTERRABAROAR XB CORP LTD.: Winding-Up Orders",
-      "Facebook: RSPCA officers warned Daniel Twigg's parents and the police that the t"
+      "ESPN: Rochdale vs. Newport (6 Dec, 2026) Team Stats - ESPN",
+      "Id: Rochdale Host Newport in FA Cup Second Round on December 5 - cwibc.co.",
+      "Id: Newport County Targets FA Cup Third Round Against Rochdale - cwibc.co."
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
