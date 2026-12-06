@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:58:08.846021Z",
+  "updated_at": "2026-12-06T08:26:12.618055Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 165,
+  "count": 166,
   "entries": {
     "https://andysbetclub.co.uk/football-fixtures/rochdale-v-barnet-20261128/stats/team": {
       "first_attempt_at": "2026-11-28T22:09:29.691262Z",
@@ -2303,6 +2303,24 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "199254314e893151"
+    },
+    "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-pub-named-best-country-34998582": {
+      "first_attempt_at": "2026-12-06T08:20:12.660550Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-pub-named-best-country-34998582"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T08:20:12.660550Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 6 December are neither stated nor implied by the source. Use",
+      "title": "Rochdale pub named the best in the country continues to have a real impact",
+      "source_name": "Manchester Evening News",
+      "category": "events",
+      "text_fingerprint": "1797b15fecd51cf1"
     },
     "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-town-halls-hidden-restaurant-34998537": {
       "first_attempt_at": "2026-12-02T19:21:31.622837Z",
