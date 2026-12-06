@@ -1,13 +1,20 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 190,
+    "kept_cards": 191,
     "cards_library": 0,
-    "cards_generated": 586,
+    "cards_generated": 585,
     "incident_card": 6,
     "skipped": 0
   },
   "items": [
+    {
+      "slug": "did-stone-from-healey-dell-really-end-up-in-trafalgar-square",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/healey-dell.jpg",
+      "matched_filename": "healey-dell.jpg",
+      "match_score": 15251
+    },
     {
       "slug": "morning-briefing-6-december-2026",
       "result": "kept-existing",
@@ -119,13 +126,6 @@
       "image_url": "assets/img/cards/rochdale_town_hall_square.jpg",
       "matched_filename": "rochdale_town_hall_square.jpg",
       "match_score": -1
-    },
-    {
-      "slug": "91-year-old-woman-pretends-to-sleep-as-masked-burglars-search-her-rochdale-home",
-      "result": "police-photo",
-      "image_url": "assets/img/cards/police.jpg",
-      "matched_filename": "",
-      "match_score": null
     },
     {
       "slug": "rochdale-borough-council-discusses-transport-strategy-with-gmca",
@@ -2839,7 +2839,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
+      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
