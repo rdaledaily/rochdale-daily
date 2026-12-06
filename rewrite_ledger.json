@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T16:44:14.865803Z",
+  "updated_at": "2026-12-06T17:04:54.983209Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 171,
@@ -199,13 +199,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-06T09:27:39.524917Z",
+      "last_attempt_at": "2026-12-06T17:04:54.982352Z",
       "outcome": "published",
       "reason": "",
       "title": "Newport County edge Rochdale in five-goal FA Cup thriller - Dosya Haber",
       "source_name": "Dosya Haber",
       "category": "sport",
-      "text_fingerprint": "3bf7670d82914d2e"
+      "text_fingerprint": "3bf7670d82914d2e",
+      "recovery_attempts": 1
     },
     "https://manchestermill.co.uk/the-seven-sisters-rochdale-are-being-demolished": {
       "first_attempt_at": "2026-12-05T11:11:32.802109Z",
@@ -287,13 +288,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-06T14:06:26.691320Z",
+      "last_attempt_at": "2026-12-06T17:04:54.982456Z",
       "outcome": "published",
       "reason": "",
       "title": "Stunning Matty Jacob strike hands Newport extra-time win at Rochdale - Nation.Cymru",
       "source_name": "Cymru",
       "category": "sport",
-      "text_fingerprint": "dd66224a5dee6f7c"
+      "text_fingerprint": "dd66224a5dee6f7c",
+      "recovery_attempts": 1
     },
     "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTWozLUlGU3h6UFg5NGNIX3FQeHAweWNHdjFxdTVVVi1vS0RmOV8xekl1UXk5NGJzc0lzTHFCSWxnMWprU2pfcHlMbW1CenJBaTNzMUE3WWlTR2FWRTc3bkg0N0M0QTFPTnVPWTEtZzBMdDM4TXBlcWtjaXVFWE1Bcm42eFNienBOTElvZTJPQXF6UWUwQjVJTVRpeTlXS0R4RnNUTTVHR3pDNnBkQy0zQ0kwandkXzRVeTJ4X2JrbFFLa0VHSGZwVGVvVEpWQ2J5eGtIbllDRjFucVJtbDZxZTRsb195UQ?oc=5": {
       "first_attempt_at": "2026-11-29T10:44:43.486522Z",
@@ -530,12 +532,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-02T23:09:39.529653Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Excellent Away Performance - Lillis",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "f4b5cbc0c207b238"
+      "text_fingerprint": "f4b5cbc0c207b238",
+      "recovery_attempts": 1
     },
     "https://rochdaleafc.co.uk/hard-fought-win-lillis": {
       "first_attempt_at": "2026-11-29T10:26:34.075829Z",
@@ -629,13 +632,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-01T06:03:07.299898Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Miracle In Rochdale - Rochdale AFC",
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "0143245465d2fa16",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://rochdaleafc.co.uk/newport-report-facup-051226": {
       "first_attempt_at": "2026-12-06T11:05:43.019291Z",
@@ -708,12 +711,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-04T19:06:32.409424Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "TVOS Preview | Newport County (H)",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "f9ff095766141d72"
+      "text_fingerprint": "f9ff095766141d72",
+      "recovery_attempts": 1
     },
     "https://rochdaleafc.co.uk/your-fa-cup-guide": {
       "first_attempt_at": "2026-12-03T16:41:47.986088Z",
@@ -728,12 +732,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-05T04:00:12.277538Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Your FA Cup Guide",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "5ee4e2f284e228c8"
+      "text_fingerprint": "5ee4e2f284e228c8",
+      "recovery_attempts": 1
     },
     "https://rochdaledaily.co.uk/articles/barnet-fc-previews-match-against-rochdale": {
       "first_attempt_at": "2026-11-28T22:30:44.316468Z",
@@ -1230,8 +1235,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-06T16:44:14.865513Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:54am – until further notice Stops impa",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
@@ -1306,12 +1311,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-03T23:02:37.831946Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Josh Lillis believes a ‘excellent squad’ awaits new Rochdale boss - Alloa Advertiser",
       "source_name": "Alloa Advertiser",
       "category": "transport",
-      "text_fingerprint": "d74f52053fbbab64"
+      "text_fingerprint": "d74f52053fbbab64",
+      "recovery_attempts": 1
     },
     "https://www.bbc.co.uk/news/articles/c539g4d0ekzno": {
       "first_attempt_at": "2026-12-04T06:29:47.272360Z",
@@ -1454,12 +1460,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-03T05:51:31.368722Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Josh Lillis believes a ‘excellent squad’ awaits new Rochdale boss - https://www.birmingham-now.co.uk/",
       "source_name": "Birmingham Now",
       "category": "crime",
-      "text_fingerprint": "aff6d87fb61e3584"
+      "text_fingerprint": "aff6d87fb61e3584",
+      "recovery_attempts": 1
     },
     "https://www.burytimes.co.uk/news/26760494.coronation-street-stars-appear-rochdale-pantomimes": {
       "first_attempt_at": "2026-11-27T22:56:17.468116Z",
@@ -1524,12 +1531,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T00:25:44.626412Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale stun high-flying Barnet in interim Carl Magnay’s first game in charge - www.eastkilbridetoday.co.uk",
       "source_name": "Eastkilbridetoday",
       "category": "environment",
-      "text_fingerprint": "b95113f5d905062e"
+      "text_fingerprint": "b95113f5d905062e",
+      "recovery_attempts": 1
     },
     "https://www.eastkilbridetoday.co.uk/sport/national/26780498.rochdale-beat-cheltenham-secure-back-to-back-victories": {
       "first_attempt_at": "2026-12-02T06:32:09.034058Z",
@@ -1556,12 +1564,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-03T15:52:07.104732Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale beat Cheltenham to secure back-to-back victories - www.eastkilbridetoday.co.uk",
       "source_name": "Eastkilbridetoday",
       "category": "education",
-      "text_fingerprint": "665fa3b8c173dc40"
+      "text_fingerprint": "665fa3b8c173dc40",
+      "recovery_attempts": 1
     },
     "https://www.espn.co.uk/football/team-stats/_/gameId/401881246/league/eng.4": {
       "first_attempt_at": "2026-11-28T22:09:38.846808Z",
@@ -1593,13 +1602,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-06T10:45:39.804626Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-06T17:01:52.250596Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC, Highbury, Stadium do not appear in the source. Name only",
       "title": "Fleetwood Town 1-2 Rochdale (8 Nov, 2026) Team Stats - ESPN (AU)",
       "source_name": "ESPN",
       "category": "sport",
-      "text_fingerprint": "b816913649d002eb"
+      "text_fingerprint": "b816913649d002eb",
+      "recovery_attempts": 1
     },
     "https://www.espn.com.au/football/team-stats/_/gameId/401933798/league/eng.fa": {
       "first_attempt_at": "2026-12-06T10:40:36.414341Z",
@@ -1983,12 +1993,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-30T12:36:25.066588Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale stun high-flying Barnet in interim Carl Magnay’s first game in charge - Ireland Live News",
       "source_name": "Ireland Live News",
       "category": "environment",
-      "text_fingerprint": "ebdda6b6c755390d"
+      "text_fingerprint": "ebdda6b6c755390d",
+      "recovery_attempts": 1
     },
     "https://www.kilmarnocktoday.co.uk/sport/national/26771862.rochdale-stun-high-flying-barnet-interim-carl-magnays-first-game-charge": {
       "first_attempt_at": "2026-11-29T04:30:48.282018Z",
@@ -2054,12 +2065,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-06T10:45:39.804760Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Stunning Matty Jacob strike hands Newport extra-time win at Rochdale - https://www.kilmarnocktoday.co.uk/",
       "source_name": "Kilmarnocktoday",
       "category": "environment",
-      "text_fingerprint": "044ed9fb8c402416"
+      "text_fingerprint": "044ed9fb8c402416",
+      "recovery_attempts": 1
     },
     "https://www.lancashiretelegraph.co.uk/news/26758915.whitworth-pupils-perform-rochdale-music-service-showcase": {
       "first_attempt_at": "2026-11-29T10:26:41.118152Z",
@@ -2427,17 +2439,18 @@
     },
     "https://www.northamptonchron.co.uk/sport/football/rochdale-linked-to-hourihane-as-maynards-odds-shorten-further-9488561": {
       "first_attempt_at": "2026-12-06T14:01:24.939478Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMVliVmV3cE5yUExLbjltWmtORHhiSlRCcW9DSU9rbnlPanNTZGVmbjRDRlZkNUw2R3lPYWhRR3liWnFOb2FpbVNYUmRLaTBYVWlkNzFhejNHSU9PV1FIM1QxVGdDU1FxYm5NWXNqY3YyZWxHamNCX2VObmRzTnd6YlFlMVdKaUhuT0c5dEhEaE16Y25pMGRKcnFzVlQwaENKUnBDeG51Z3QyUGNMZHEzNmNUVUcyQTdTZ21j?oc=5",
         "https://www.northamptonchron.co.uk/sport/football/rochdale-linked-to-hourihane-as-maynards-odds-shorten-further-9488561"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-06T14:47:35.496854Z",
-      "outcome": "rejected",
-      "reason": "quality check: Source fidelity: the name(s) AFC do not appear in the source. Name only people, places and organisations ",
+      "last_attempt_at": "2026-12-06T17:04:54.982246Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Rochdale linked to Hourihane as Maynard’s odds shorten further",
       "source_name": "Northampton Chronicle and Echo",
       "category": "sport",
@@ -2641,14 +2654,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-02T20:23:55.465743Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-06T17:01:50.966824Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Ground the report more clearly in the supplied facts.",
       "title": "Documentary relives Rochdale AFC’s dramatic promotion - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "sport",
-      "text_fingerprint": "75ce63fba04bacbf",
-      "recovery_attempts": 1
+      "text_fingerprint": "683eec572c1e2358",
+      "recovery_attempts": 2
     },
     "https://www.rochdaletimes.co.uk/extra-450000-to-help-homeless-and-rough-sleepers": {
       "first_attempt_at": "2026-11-29T23:29:16.960761Z",
@@ -3107,12 +3120,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-02T05:58:21.656352Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale beat Cheltenham to secure back-to-back victories",
       "source_name": "Shropshire Star",
       "category": "environment",
-      "text_fingerprint": "dc848763766b6997"
+      "text_fingerprint": "dc848763766b6997",
+      "recovery_attempts": 1
     },
     "https://www.skysports.com/football/news/13612797/cheltenham-vs-rochdale": {
       "first_attempt_at": "2026-12-02T06:32:09.034687Z",
@@ -3126,12 +3140,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-02T06:32:09.034687Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Cheltenham 1-2 Rochdale - Sky Sports",
       "source_name": "Sky Sports",
       "category": "sport",
-      "text_fingerprint": "0f319c42d20c54ed"
+      "text_fingerprint": "0f319c42d20c54ed",
+      "recovery_attempts": 1
     },
     "https://www.skysports.com/football/news/13614068/rochdale-2-1-barnet": {
       "first_attempt_at": "2026-11-28T22:13:32.069949Z",
@@ -3149,12 +3164,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-11-29T22:17:24.898919Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale 2-1 Barnet - Sky Sports",
       "source_name": "Sky Sports",
       "category": "sport",
-      "text_fingerprint": "c65d555580dd022b"
+      "text_fingerprint": "c65d555580dd022b",
+      "recovery_attempts": 1
     },
     "https://www.southwalesargus.co.uk/sport/26789198.newport-county-rochdale-dreaming-fa-cup-cash-windfall": {
       "first_attempt_at": "2026-12-04T22:24:42.919184Z",
@@ -3298,12 +3314,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-04T05:24:34.493013Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale vs Newport Preview & Prediction | 2026-27 English FA Cup | Second Round - The Stats Zone",
       "source_name": "The Stats Zone",
       "category": "sport",
-      "text_fingerprint": "d1823848a8d68427"
+      "text_fingerprint": "d1823848a8d68427",
+      "recovery_attempts": 1
     },
     "https://www.tntsports.co.uk/football/league-two/2026-2027/cheltenham-town-rochdale_mtc21887885/live.shtml": {
       "first_attempt_at": "2026-12-01T04:51:26.186891Z",
@@ -3336,13 +3353,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T11:11:32.801908Z",
+      "last_attempt_at": "2026-12-06T17:04:54.982121Z",
       "outcome": "published",
       "reason": "",
       "title": "Rochdale - Newport County Live - The Emirates FA Cup: Football Scores & Highlights - 05/12/2026 - TNT Sports",
       "source_name": "TNT Sports",
       "category": "sport",
-      "text_fingerprint": "e1524bb1150c5bd6"
+      "text_fingerprint": "e1524bb1150c5bd6",
+      "recovery_attempts": 1
     },
     "https://www.toffeeweb.com/int/rochdale-vs-newport-county-predictions-picks-odds-05-12-2026": {
       "first_attempt_at": "2026-12-04T22:28:05.687472Z",
@@ -3363,12 +3381,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-05T18:13:19.819468Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale vs Newport County Predictions, Picks & Odds – 05/12/2026 - ToffeeWeb",
       "source_name": "ToffeeWeb",
       "category": "sport",
-      "text_fingerprint": "bc0f7f44deec7448"
+      "text_fingerprint": "bc0f7f44deec7448",
+      "recovery_attempts": 1
     },
     "https://www.totalrl.com/sam-littler-seeking-game-time-at-rochdale-hornets": {
       "first_attempt_at": "2026-12-06T07:33:55.849274Z",
