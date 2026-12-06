@@ -1,13 +1,20 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 191,
+    "kept_cards": 190,
     "cards_library": 0,
     "cards_generated": 585,
     "incident_card": 6,
     "skipped": 0
   },
   "items": [
+    {
+      "slug": "failsworth-tram-stop-lifts-out-of-service-until-further-notice",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/tram.jpg",
+      "matched_filename": "tram.jpg",
+      "match_score": 15124
+    },
     {
       "slug": "did-stone-from-healey-dell-really-end-up-in-trafalgar-square",
       "result": "kept-cards",
@@ -42,13 +49,6 @@
       "image_url": "assets/img/cards/police.jpg",
       "matched_filename": "",
       "match_score": null
-    },
-    {
-      "slug": "failsworth-tram-stop-lifts-out-of-service-until-further-notice",
-      "result": "kept-cards",
-      "image_url": "assets/img/cards/tram.jpg",
-      "matched_filename": "tram.jpg",
-      "match_score": 15124
     },
     {
       "slug": "is-the-paved-route-over-blackstone-edge-really-roman",
@@ -105,13 +105,6 @@
       "image_url": "assets/img/cards/6a46c565ef76-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
-    },
-    {
-      "slug": "rochdale-afc-nearing-appointment-of-new-head-coach",
-      "result": "kept-cards",
-      "image_url": "assets/img/cards/rochdale-afc-nearing-appointment-of-new-head-coach.jpg",
-      "matched_filename": "rochdale-afc-nearing-appointment-of-new-head-coach.jpg",
-      "match_score": 21250
     },
     {
       "slug": "xterrabarroar-xb-corp-ltd-faces-winding-up-order-in-rochdale",
@@ -317,7 +310,7 @@
       "match_score": 15378
     },
     {
-      "slug": "rochdale-afc-miracle-in-rochdale-documentary-amazon-prime",
+      "slug": "rochdale-afc-nearing-appointment-of-new-head-coach",
       "result": "kept-existing",
       "image_url": "assets/img/cards/rochdale-afc-miracle-in-rochdale-documentary-amazon-prime.jpg",
       "matched_filename": "rochdale-afc-miracle-in-rochdale-documentary-amazon-prime.jpg",
