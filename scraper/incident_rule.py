@@ -34,7 +34,17 @@ NOT_INCIDENT_RE = re.compile(
     r"plumb\w*|electrician\w*|locksmith\w*|repairs?|call[- ]?outs?|"
     r"planning|plans?|preparedness|resilience|update information)\b|"
     r"\b(?:climate|ecological|nature|biodiversity|housing|cost[- ]of[- ]living|planetary) emergenc(?:y|ies)\b|"
-    r"^\s*emergencies\s*[\u2013\u2014-]",
+    r"^\s*emergencies\s*[\u2013\u2014-]|"
+    # Preparing for an emergency is advice about one that has not happened
+    # (editor, 6 Dec 2026: "Rochdale residents urged to prepare for
+    # emergencies ahead of winter", the Be Ready campaign, got the red card
+    # and went to Facebook as an incident). Same for "ready for", "in case of"
+    # and "plan for" an emergency, and the kit itself ("emergency bleed control
+    # kit" donated to a Heywood pub).
+    r"\b(?:prepar\w*|ready|readiness|plan\w*)\s+(?:for|ahead of)\s+(?:\w+\s+){0,2}emergenc(?:y|ies)\b|"
+    r"\bin (?:the )?(?:case|event) of (?:an? )?(?:\w+\s+)?emergenc(?:y|ies)\b|"
+    r"\bbe ready\b|"
+    r"\bemergency (?:[\w-]+ ){0,2}(?:kits?|supplies|packs?|grab[- ]bags?|equipment)\b",
     re.IGNORECASE,
 )
 # Defined before CRIME_WORDS_RE below because is_incident_title uses it.
