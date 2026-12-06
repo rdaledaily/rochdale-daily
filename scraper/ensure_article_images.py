@@ -143,6 +143,15 @@ def existing_meaningful_image(article: dict[str, Any], root: Path) -> bool:
     value = clean(article.get("image_url") or article.get("img"))
     if not value:
         return False
+    # The red Incident card is a rule's output, never a photo to keep. When
+    # the rule stops matching (a headline corrected, or the rule narrowed, as
+    # on 6 Dec 2026 for "prepare for emergencies"), the card must go: on a
+    # manual article it would otherwise be relabelled editorial-photo below
+    # and kept for ever. enforce_article puts it back first if still wanted.
+    import incident_rule
+    if (clean(article.get("image_status")) == incident_rule.INCIDENT_STATUS
+            or cards_relative(value) == incident_rule.INCIDENT_CARD):
+        return False
     # A generic town view matched only for "<area> skyline" is not a relevant
     # image for any one story. The pipeline (not the editor) attached it, so it
     # is never protected as an editor photo; the hierarchy re-decides.

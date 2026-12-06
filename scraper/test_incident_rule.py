@@ -157,3 +157,44 @@ def test_crash_page_keeps_its_section(tmp_path):
     assert backfill.main(tmp_path)["pages"] == 1
     fixed = (tmp_path / "articles" / "b.html").read_text(encoding="utf-8")
     assert "incident-card.jpg" in fixed and ">Traffic</a>" in fixed and 'content="Traffic"' in fixed
+
+
+def test_preparing_for_emergencies_is_not_an_incident():
+    # Editor, 6 Dec 2026: "This isn't an incident" - the Be Ready winter
+    # campaign story got the red card and posted to Facebook as an incident.
+    for title in (
+        "Rochdale residents urged to prepare for emergencies ahead of winter",
+        "Rochdale residents prepare for winter emergencies with Be Ready campaign",
+        "Is your home ready for an emergency? Council launches Be Ready",
+        "What to keep in case of an emergency this winter",
+        "Heywood pub receives emergency bleed control kit from local scaffolders",
+        "Families told to plan for power cut emergencies",
+    ):
+        assert not ir.is_incident_title(title), title
+        assert not ir.wants_incident_card({"title": title, "category": "community"}), title
+    # Real incidents keep the card.
+    for title in (
+        "Emergency services respond to incident in Middleton town centre",
+        "Woman dies at Tesco in Rochdale after emergency services called",
+        "LIVE: No injuries reported after suspected gas explosion at Bamford house as emergency services remain",
+        "Residents urged to avoid area as emergency services tackle Heywood fire",
+    ):
+        assert ir.is_incident_title(title), title
+
+
+def test_stale_incident_card_is_replaced_once_rule_stops_matching():
+    # A record already carrying the card (from before the rule was narrowed)
+    # must not keep it - including a manual article, which would otherwise be
+    # relabelled editorial-photo and protected for ever.
+    import ensure_article_images as e
+    for manual in (False, True):
+        record = {"title": "Rochdale residents urged to prepare for emergencies ahead of winter",
+                  "slug": "rochdale-residents-urged-to-prepare-for-emergencies-ahead-of-winter",
+                  "category": "community", "status": "published",
+                  "content_html": "<p>The Be Ready campaign asks households to keep supplies.</p>",
+                  "manual_article": manual, "editorial_lock": manual}
+        ir.apply_incident_card(record)
+        assert not e.existing_meaningful_image(record, ROOT)
+        result = e.enforce_article(record, ROOT)
+        assert result != "incident-card", (manual, result)
+        assert record["image_url"] != ir.INCIDENT_CARD, (manual, record["image_url"])
