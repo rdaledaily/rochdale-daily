@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T15:18:45.118402Z",
+  "generated_at": "2026-12-06T15:50:29.935664Z",
   "minimum_articles": 12,
   "target_articles": 45,
-  "count": 10,
+  "count": 9,
   "breaking": "",
   "articles": [
     {
@@ -86,8 +86,8 @@
         "source_sha": {
           "https://www.manchestereveningnews.co.uk/whats-on/food-drink-news/rochdale-pub-named-best-country-34998582": "5f7327360976f5ed"
         },
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 9
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 10
       },
       "ingested_at": "2026-12-06T09:00:08Z",
       "first_published_at": "2026-12-06T07:14:31Z",
@@ -220,8 +220,8 @@
         "source_sha": {
           "https://www.totalrl.com/sam-littler-seeking-game-time-at-rochdale-hornets/": "c2d5fe66f116639f"
         },
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 11
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 12
       },
       "ingested_at": "2026-12-06T07:35:36Z",
       "first_published_at": "2026-12-06T00:00:00Z",
@@ -254,19 +254,19 @@
     },
     {
       "id": "d73d80e5c1c74f232d",
-      "story_key": "hard-news-v3-bc9373c1ac0345ff6d48",
-      "title": "Teenager jailed for vicious assault on 14-year-old boy in Rochdale",
+      "story_key": "hard-news-v3-efc7fc722c231f9f6e16",
+      "title": "Lewis White jailed for 56 months for assault on 14-year-old boy in Rochdale",
       "slug": "teenager-jailed-for-vicious-assault-on-14-year-old-boy-in-rochdale",
       "excerpt": "A teenager has been sentenced for a brutal attack on a 14-year-old boy, leaving him with serious injuries.",
       "content_html": "<p>A teenager has been sentenced to prison for a vicious assault on a 14-year-old boy in Rochdale, which left the victim with significant injuries requiring multiple medical procedures.</p><p>The court heard that the victim suffered serious injuries during the attack, which police described as a 'vicious assault'. The investigation into the incident was praised for the victim's courage in coming forward, which helped bring the case to justice.</p><p>The judge reflected on the severity of the victim's injuries when delivering the sentence.</p><p>In addition to the assault, the teenager, whose name has not been disclosed due to legal reasons, also admitted to driving offences from the same month as the attack.</p><p>The details of these offences were not disclosed in the court proceedings, but they contributed to the overall sentencing.</p><p>The police have encouraged anyone with information about similar incidents to come forward.</p>",
-      "social_headline": "Teenager sentenced for brutal attack on 14-year-old in Rochdale",
-      "area": "rochdale",
+      "social_headline": "Lewis White sentenced for assaulting a 14-year-old boy in Rochdale",
+      "area": "kirkholt",
       "category": "crime",
       "types": [
         "crime"
       ],
       "published_at": "2026-12-05T21:14:37Z",
-      "scraped_at": "2026-12-05T21:39:58Z",
+      "scraped_at": "2026-12-06T15:41:14Z",
       "image_url": "assets/img/cards/police.jpg",
       "image_credit": "Rochdale Daily",
       "image_credit_url": "https://rochdaledaily.co.uk/",
@@ -276,23 +276,35 @@
       "event_end_at": "",
       "event_location": "",
       "source_kind": "article",
-      "source_name": "Manchester Evening News",
-      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/teenage-thug-jailed-after-boy-35016836",
+      "source_name": "Rochdale Times",
+      "source_url": "https://www.rochdaletimes.co.uk/man-jailed-for-serious-assault-on-boy-14/",
       "source_names": [
+        "Rochdale Times",
         "Manchester Evening News"
       ],
       "source_urls": [
+        "https://www.rochdaletimes.co.uk/man-jailed-for-serious-assault-on-boy-14/",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/teenage-thug-jailed-after-boy-35016836"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "locality_evidence": [
         "Rochdale",
         "Kirkholt"
       ],
       "context_research": [
         {
-          "question": "Teenage thug locked up after boy 14 seriously injured in vicious attack rochdale",
+          "question": "Current comparable crime rate for the actual area",
+          "status": "requires-verified-measure-period-geography-and-denominator"
+        },
+        {
+          "question": "Man jailed for serious assault on boy 14 rochdale",
           "role": "same_incident",
+          "status": "no-additional-verified-source",
+          "sources_added": 0
+        },
+        {
+          "question": "\"rochdale\" assault before:2026-12-06",
+          "role": "historical_comparison",
           "status": "no-additional-verified-source",
           "sources_added": 0
         }
@@ -313,15 +325,18 @@
       "rewrite_quality_checked": true,
       "editorial_style_version": "rochdale-human-newsroom-v15",
       "style_rewrite_status": "generated-in-house-style",
-      "discovery_query_label": "category:transport",
+      "discovery_query_label": "priority:crime-web",
       "searched_location_slug": "",
       "searched_location_name": "",
+      "first_published_at": "2026-12-05T21:14:37Z",
+      "last_updated_at": "2026-12-06T10:58:43Z",
+      "is_ongoing": false,
+      "ongoing_label": "",
+      "update_count": 2,
       "live_story": false,
       "live_label": "",
       "breaking_news": false,
       "breaking_label": "",
-      "is_ongoing": false,
-      "ongoing_label": "",
       "commons_image_search": "no-specific-subject",
       "img": "assets/img/cards/police.jpg",
       "image_status": "standard-police-image",
@@ -333,201 +348,22 @@
         "issues": [],
         "reason": "",
         "source_sha": {
-          "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/teenage-thug-jailed-after-boy-35016836": "1bdf10cb49b73c48"
+          "https://www.rochdaletimes.co.uk/man-jailed-for-serious-assault-on-boy-14/": "ac34e13e89a1447f",
+          "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/teenage-thug-jailed-after-boy-35016836": "d2e1c7835f0b520e"
         },
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 23
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 1
       },
-      "ingested_at": "2026-12-05T21:45:44Z",
-      "first_published_at": "2026-12-05T21:14:37Z",
-      "last_updated_at": "2026-12-05T21:14:37Z",
-      "wards": [],
-      "ward_verification": {
-        "wards": [],
-        "status": "borough-or-location-unresolved",
-        "evidence": ""
-      },
-      "related_article_slugs": [
-        "seven-sisters-tower-blocks-in-rochdale-face-uncertain-future-as-residents-move-o",
-        "man-arrested-reported-assault-10-year-old-boy-whitworth",
-        "stop-and-search-powers-enforced-in-rochdale-following-stabbing-of-13-year-old-bo"
-      ],
-      "update_count": 1,
-      "evidence_sources": [
-        {
-          "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/teenage-thug-jailed-after-boy-35016836",
-          "source_type": "publisher",
-          "captured_text": "Teenage thug locked up after boy, 14, seriously injured in 'vicious' Rochdale attack - Manchester Evening News ‌ ‌ Skip to main content Manchester Evening News: Number one for news, opinion, sport & celebrity news Teenage thug locked up after boy, 14, seriously injured in 'vicious' Rochdale attack Police said the attack followed 'arguments they had online' Add to preferred sources Comments News Paul Britton Reporter 21:14, 05 Dec 2026 Locked up: Lewis White (Image: GMP) A teenager who attacked and seriously injured a 14 year-old boy in Rochdale has been locked up. ‌ Police praised the young victim's bravery after Lewis White, who admitted a series of charges, was sentenced to 56 months detention in a young offenders' institute. Greater Manchester Police said the attack came after 'arguments they had online'. ‌ White, 19, approached the boy in an alleyway near Crompton Avenue, in the Kirkholt area of the town, on June 10 this year. ‌ Click here to hear the latest from Manchester's courts in our newsletter In a statement, GMP said: \"The confrontation escalated into a physical assault where the victim was subjected to a vicious attack. \"The victim was knocked to the floor and tried crawling through bushes to escape, eventually getting back to his feet and running away to safety. He suffered significant injuries that required several medical procedures.\" ‌ Minshull Street Crown Court (Image: Manchester Evening News) Police said White, of no fixed address, pleaded guilty to assault occasioning actual bodily harm. He also admitted driving matters relating to offences in November, 2025. ‌ Don't let an algorithm decide what Manchester news you see - click here to add the MEN as your preferred Google source He was sentenced by a judge at Manchester's Minshull Street Crown Court on December 3. ‌ Inspector Chris Eardley, from GMP Rochdale 's District Investigation Team, welcomed the sentence and called the boy's injuries severe. He said: “I’d like to thank the victim for their courage going through the process of this investigation. Article continues below “The severity of these injuries and the impact on the victim have been reflected in the sentence imposed on White. Violence has no place in our communities; our residents deserve a safe place to live. \"We are committed to getting justice for victims of violent crimes and ensuring offenders answer to the law.\" GET MORE FROM US Choose Manchester Evening News as a 'Preferred Source' on Google News for quick access to the news you value. ‌ ‌ ‌ Rochdale Crime Courts ‌ At Reach and across our entities we and our partners use information collected through cookies and other identifiers from your device to improve experience on our site, analyse how it is used and to show personalised advertising. You can opt out of the sale or sharing of your data, at any time clicking the \"Do Not Sell or Share my Data\" button at the bottom of the webpage. Please note that your preferences are browser specific. Use of our website and any of our services represents your acceptance of the use of cookies and consent to the practices described in our Privacy Notice and Terms and Conditions . Accept Follow Manchester Evening News: Facebook X (Twitter) Instagram Comments ‌",
-          "captured_at": "2026-12-05T22:35:16.871959+00:00",
-          "sha256": "0e3c75c657ad1945d169417ebb288cb1d963b4ed737822238c1e8359dd34e63c"
-        }
-      ],
-      "evidence_candidates": {
-        "headline": [
-          "Teenage thug locked up after boy, 14, seriously injured in 'vicious' Rochdale attack - Manchester Evening News ‌ ‌ Skip to main content Manchester Evening News: Number one for news, opinion, sport & celebrity news Teenage thug locked up after boy, 14, seriously injured in 'vicious' Rochdale attack Police said the attack followed 'arguments they had online' Add to preferred sources Comments News Paul Britton Reporter 21:14, 05 Dec 2026 Locked up: Lewis White (Image: GMP) A teenager who attacked and seriously injured a 14 year-old boy in Rochdale has been locked up.",
-          "‌ Click here to hear the latest from Manchester's courts in our newsletter In a statement, GMP said: \"The confrontation escalated into a physical assault where the victim was subjected to a vicious attack.",
-          "He suffered significant injuries that required several medical procedures.\" ‌ Minshull Street Crown Court (Image: Manchester Evening News) Police said White, of no fixed address, pleaded guilty to assault occasioning actual bodily harm."
-        ],
-        "summary": [
-          "Teenage thug locked up after boy, 14, seriously injured in 'vicious' Rochdale attack - Manchester Evening News ‌ ‌ Skip to main content Manchester Evening News: Number one for news, opinion, sport & celebrity news Teenage thug locked up after boy, 14, seriously injured in 'vicious' Rochdale attack Police said the attack followed 'arguments they had online' Add to preferred sources Comments News Paul Britton Reporter 21:14, 05 Dec 2026 Locked up: Lewis White (Image: GMP) A teenager who attacked and seriously injured a 14 year-old boy in Rochdale has been locked up.",
-          "‌ Police praised the young victim's bravery after Lewis White, who admitted a series of charges, was sentenced to 56 months detention in a young offenders' institute.",
-          "Greater Manchester Police said the attack came after 'arguments they had online'."
-        ]
-      },
-      "verification_reasons": [
-        "Sensitive story requires human editorial approval"
-      ],
-      "source_review_verified": false,
-      "primary_source_verified": false,
+      "ingested_at": "2026-12-06T15:49:45Z",
       "frontpage_rank": 2,
       "frontpage_priority": 998,
-      "slot": "secondary-2"
-    },
-    {
-      "id": "fbfceeeb931698868a",
-      "story_key": "transport-v3-3c7bf4634a37a8b2ddb5",
-      "title": "Failsworth tram stop lifts out of service until further notice",
-      "slug": "failsworth-tram-stop-lifts-out-of-service-until-further-notice",
-      "excerpt": "The lifts at Failsworth tram stop are out of service as of 5 December 2026, impacting access for passengers travelling to and from Rochdale and East Didsbury. The lift replacement works mean there is currently no step-free access at this stop. Passengers are advised to make their way to Hollinwood tram stop to connect to services.",
-      "content_html": "<p>The lifts at Failsworth tram stop are out of service as of 5 December 2026, affecting access for passengers travelling to and from Rochdale and East Didsbury.</p><p>The lift replacement works mean there is currently no step-free access at this stop. Passengers are advised to make their way to Hollinwood tram stop to connect to services.</p><p>Customers requiring step-free access should contact the Metrolink contact centre at 0161 244 1000 for assistance with journey planning. The lines are open from 7am to 8pm on weekdays and from 8am to 8pm on weekends and bank holidays.</p><p>This service disruption is expected to remain in place until further notice, and passengers are encouraged to plan their journeys accordingly.</p><section aria-label=\"Rochdale at a glance\" class=\"rd-impact\"><h2 class=\"rd-impact-title\">Rochdale at a glance</h2><ul class=\"rd-impact-list\"><li>Passengers must travel to Hollinwood tram stop for step-free access to services.</li><li>The disruption affects all passengers using Failsworth tram stop until further notice.</li><li>Customers needing assistance should contact the Metrolink contact centre before travelling.</li></ul></section>",
-      "social_headline": "Failsworth tram stop lifts are out of service, affecting passenger access.",
-      "area": "rochdale",
-      "category": "transport",
-      "types": [
-        "transport"
-      ],
-      "published_at": "2026-12-05T10:41:23Z",
-      "scraped_at": "2026-12-06T10:13:16Z",
-      "image_url": "assets/img/cards/tram.jpg",
-      "image_credit": "Rochdale Daily",
-      "image_credit_url": "https://rochdaledaily.co.uk/",
-      "source_image_reuse_status": "cards-only",
-      "event_start_at": "",
-      "event_end_at": "",
-      "event_location": "",
-      "source_kind": "live",
-      "source_name": "Bee Network live travel alerts",
-      "source_url": "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3",
-      "source_names": [
-        "Bee Network live travel alerts"
-      ],
-      "source_urls": [
-        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3"
-      ],
-      "source_count": 1,
-      "locality_evidence": [
-        "Rochdale"
-      ],
-      "context_research": [
-        {
-          "question": "Updated 06 12 2026 at 9 55am Live Failsworth Tram Stop Lifts rochdale",
-          "status": "discovery-unavailable",
-          "reason": "ReadTimeout"
-        },
-        {
-          "question": "\"Live Failsworth Tram Stop\" rochdale public role background",
-          "status": "discovery-unavailable",
-          "reason": "ReadTimeout"
-        }
-      ],
-      "social_context_used": false,
-      "social_reaction_count": 0,
-      "official_social_update_count": 0,
-      "social_platforms": [],
-      "social_context_note": "",
-      "sensitive_story": false,
-      "police_matter": false,
-      "requires_approval": false,
-      "legal_disclaimer": "This article was compiled from identified public sources and may be updated when further verified information becomes available.",
-      "right_to_reply": "Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.",
-      "byline": "Rochdale Daily Newsdesk",
-      "status": "published",
-      "publication_route": "ai-grounded-rewrite",
-      "rewrite_quality_checked": true,
-      "editorial_style_version": "rochdale-human-newsroom-v15",
-      "style_rewrite_status": "generated-in-house-style",
-      "discovery_query_label": "",
-      "searched_location_slug": "",
-      "searched_location_name": "",
-      "first_published_at": "2026-12-05T10:41:23Z",
-      "last_updated_at": "2026-12-06T10:13:16Z",
-      "is_ongoing": true,
-      "ongoing_label": "LIVE",
-      "update_count": 2,
-      "live_story": true,
-      "live_label": "LIVE",
-      "live_updates": [
-        {
-          "timestamp": "2026-12-06T10:13:16.685010Z",
-          "text": "The lifts at Failsworth tram stop are out of service as of 6 December 2026, impacting access for passengers travelling towards Rochdale and East Didsbury. The lift replacement works mean there is currently no step-free access at this stop. Passengers needing step-free access are advised to travel to Hollinwood to connect to services instead."
-        },
-        {
-          "timestamp": "2026-12-05T10:41:23Z",
-          "text": "The lifts at Failsworth tram stop are out of service as of 5 December 2026, impacting access for passengers travelling to and from Rochdale and East Didsbury. The lift replacement works mean there is currently no step-free access at this stop. Passengers are advised to make their way to Hollinwood tram stop to connect to services."
-        }
-      ],
-      "breaking_news": false,
-      "breaking_label": "",
-      "img": "assets/img/cards/tram.jpg",
-      "image_status": "cards-library-photo",
-      "image_backfill_method": "cards-filename-match",
-      "image_match_title": "tram.jpg",
-      "image_match_score": 15124,
-      "core_fact_check": {
-        "status": "passed",
-        "issues": [],
-        "reason": "",
-        "source_sha": {
-          "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3": "c251e8090bae1542"
-        },
-        "source_changed_at": "2026-12-06T14:52:19.132044Z",
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 7
-      },
-      "ingested_at": "2026-12-06T10:19:27Z",
+      "slot": "secondary-2",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      },
-      "related_article_slugs": [
-        "metrolink-services-disrupted-for-major-upgrade-work",
-        "failsworth-tram-stop-lift-out-of-service-during-replacement-works",
-        "lift-at-derker-tram-stop-out-of-service-until-further-notice"
-      ],
-      "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
-      "commons_image_search": "no-specific-subject",
-      "image_alt": "Failsworth tram stop lifts out of service until further notice",
-      "evidence_sources": [
-        {
-          "url": "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3",
-          "source_type": "primary",
-          "captured_text": "Travel alerts | Bee Network | Powered by TfGM Skip to main content Skip to footer Powered by Transport for Greater Manchester Menu Search More Travel alerts Get updates on what's happening across the network. Check for changes to your journey or timetable. Tram Bus Train Road Filters Reset filters Search by tram stop Filter by date Today Tomorrow onwards Filter by category Lift & escalator closures Update · Updated: less than a minute ago Updated: 06/12/2026 at 9:56am Live Central Park Tram Stop - Lift out of service Duration Sun 06 Dec, 9:56am – until further notice Stops impacted Central Park tram stop The lift at Central Park, on the platform towards Rochdale via Oldham, is currently out of service. For customers travelling towards Oldham, step-free access is via lift from The Gateway to the Manchester bound platform and use the track crossing to the Oldham bound platform. More information and advice Updated: 06/12/2026 at 9:56am Live Dane Road Tram Stop - Lift out of service Duration Sun 06 Dec, 9:56am – until further notice Stops impacted Dane Road tram stop The lift at Dane Road tram stop is currently out of service. Customers requiring step-free access should telephone the Metrolink contact centre before they travel for additional journey planning support or use the customer service help point on-stop. Phone: 0161 244 1000. Lines are open from 7am to 8pm Monday to Friday and 8am to 8pm Saturday, Sunday and Bank Holidays. More information and advice Updated: 06/12/2026 at 9:55am Live Hollinwood Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:55am – until further notice Stops impacted Hollinwood tram stop The lift at Hollinwood, on the platform towards Manchester, is currently out of service. The lift at Hollinwood, on the platform towards Rochdale, is currently out of service whilst lift replacement works take place. For customers travelling towards and away from Manchester, step free access is via a ramp from Hollinwood Avenue near Tweedale Way that leads up to the platform. More information and advice Updated: 06/12/2026 at 9:55am Live Brooklands Tram Stop - Lift out of service Duration Sun 06 Dec, 9:55am – until further notice Stops impacted Brooklands tram stop The lift at Brooklands tram stop is currently out of service. Customers requiring step-free access should telephone the Metrolink contact centre before they travel for additional journey planning support or use the customer service help point on-stop. Phone: 0161 244 1000. Lines are open from 7am to 8pm Monday to Friday and 8am to 8pm Saturday, Sunday and Bank Holidays. More information and advice Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:54am – until further notice Stops impacted Failsworth tram stop The lift at Failsworth, on the platform heading to East Didsbury, is currently out of service. The lift at Failsworth, on the platform heading to Rochdale, is currently out of service whilst lift replacement works take place. There is currently no step-free access at this stop. Passengers should make their way to Hollinwood to connect to services. Customers requiring step-free access should telephone the Metrolink contact centre before they travel for additional journey planning support or use the customer service help point on-stop. Phone: 0161 244 1000. Lines are open from 7am to 8pm Monday to Friday and 8am to 8pm Saturday, Sunday and Bank Holidays. More information and advice Updated: 06/12/2026 at 9:53am Live Monsall Tram Stop - Lift out of service Duration Sun 06 Dec, 9:53am – until further notice Stops impacted Monsall tram stop The lift at Monsall tram stop is currently out of service. For customers travelling towards Manchester, step free access is via a ramp from Monsall Street then use the track crossing to access the Manchester bound platform. For customers travelling away from Manchester, step free access is via a ramp from Monsall Street straight onto the platform. More information and advice Updated: 06/12/2026 at 9:52am Live Derker Tram Stop - Lift out of service Duration Sun 06 Dec, 9:52am – until further notice Stops impacted Derker tram stop The lift at Derker tram stop is currently out of service. For customers travelling towards Manchester, step-free access is via a ramp from Cromford Street straight to the Manchester bound platform. For customers travelling away from Manchester, step-free access is via a ramp from Cromford Street and use the track crossing to access the Rochdale bound platform. More information and advice Updated: 03/12/2026 at 6:14pm Live Freehold Tram Stop - Lift Replacement Duration Mon 05 Oct, 12:00am – until further notice Stops impacted Freehold tram stop The lift on the Rochdale-bound platform at Freehold will be replaced with works taking place from Monday 5 October 2026. During this time, the lift will be out of service. The lift on the Manchester-bound platform will remain open for customers. Step-free access information is available on our dedicated webpage. During the works, the drop-off zone in the car park at Freehold will be used to house the site office and welfare facilities and will be unavailable to customers. More information and advice",
-          "captured_at": "2026-12-06T11:15:44.662823+00:00",
-          "sha256": "f0d0f388fdf8f007cdc21289b17607bb00459aba99d732406e5ec7f65d2d52d1"
-        }
-      ],
-      "evidence_candidates": {
-        "headline": [
-          "More information and advice Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:54am – until further notice Stops impacted Failsworth tram stop The lift at Failsworth, on the platform heading to East Didsbury, is currently out of service.",
-          "More information and advice Updated: 06/12/2026 at 9:55am Live Hollinwood Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:55am – until further notice Stops impacted Hollinwood tram stop The lift at Hollinwood, on the platform towards Manchester, is currently out of service.",
-          "Tram Bus Train Road Filters Reset filters Search by tram stop Filter by date Today Tomorrow onwards Filter by category Lift & escalator closures Update · Updated: less than a minute ago Updated: 06/12/2026 at 9:56am Live Central Park Tram Stop - Lift out of service Duration Sun 06 Dec, 9:56am – until further notice Stops impacted Central Park tram stop The lift at Central Park, on the platform towards Rochdale via Oldham, is currently out of service."
-        ],
-        "summary": [
-          "The lift at Hollinwood, on the platform towards Rochdale, is currently out of service whilst lift replacement works take place.",
-          "The lift at Failsworth, on the platform heading to Rochdale, is currently out of service whilst lift replacement works take place.",
-          "More information and advice Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:54am – until further notice Stops impacted Failsworth tram stop The lift at Failsworth, on the platform heading to East Didsbury, is currently out of service."
-        ]
-      },
-      "verification_reasons": [
-        "All claims are supported by the source, but the article contains no contradictory or speculative claims."
-      ],
-      "source_review_verified": false,
-      "primary_source_verified": false,
-      "frontpage_rank": 3,
-      "frontpage_priority": 997,
-      "slot": ""
+      }
     },
     {
       "id": "78f1cdf931781bf31e",
@@ -611,8 +447,8 @@
         "source_sha": {
           "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-december-5": "a1752fdf86ddb37c"
         },
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 37
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 38
       },
       "ingested_at": "2026-12-05T11:12:48Z",
       "first_published_at": "2026-12-05T09:06:19Z",
@@ -634,8 +470,8 @@
       "verification_reasons": [
         "Original URL is not an approved attributable source; editorial review required"
       ],
-      "frontpage_rank": 4,
-      "frontpage_priority": 996,
+      "frontpage_rank": 3,
+      "frontpage_priority": 997,
       "slot": ""
     },
     {
@@ -714,8 +550,8 @@
         "source_sha": {
           "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/it-used-best-school-rochdale-34990943": "9257abdf105be61d"
         },
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 43
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 44
       },
       "ingested_at": "2026-12-05T07:00:45Z",
       "first_published_at": "2026-12-05T06:20:08Z",
@@ -760,8 +596,8 @@
       ],
       "source_review_verified": false,
       "primary_source_verified": false,
-      "frontpage_rank": 5,
-      "frontpage_priority": 995,
+      "frontpage_rank": 4,
+      "frontpage_priority": 996,
       "slot": ""
     },
     {
@@ -853,8 +689,8 @@
         "issues": [],
         "reason": "https://historicengland.org.uk/images-books/publications/building-stones-england-lancashire/bse-lancashire/#page=22: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://historicengland.org.uk/images-books)",
         "source_sha": {},
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 4
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 5
       },
       "story_key": "community-v3-b475d785483eae974b39",
       "wards": [
@@ -874,8 +710,8 @@
       ],
       "image_alt": "Did stone from Healey Dell really end up in Trafalgar Square?",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
-      "frontpage_rank": 6,
-      "frontpage_priority": 994,
+      "frontpage_rank": 5,
+      "frontpage_priority": 995,
       "slot": ""
     },
     {
@@ -895,7 +731,7 @@
       "published_at": "2026-12-06T09:08:00Z",
       "first_published_at": "2026-12-06T09:08:00Z",
       "last_updated_at": "2026-12-06T09:08:00Z",
-      "scraped_at": "2026-12-06T15:18:45Z",
+      "scraped_at": "2026-12-06T15:50:29Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -917,8 +753,8 @@
       "image_status": "editorial-photo",
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
-      "frontpage_rank": 7,
-      "frontpage_priority": 993,
+      "frontpage_rank": 6,
+      "frontpage_priority": 994,
       "slot": "",
       "wards": [],
       "ward_verification": {
@@ -1010,8 +846,8 @@
         "issues": [],
         "reason": "https://historicengland.org.uk/listing/the-list/list-entry/1003746/: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://historicengland.org.uk/listing/the-)",
         "source_sha": {},
-        "checked_at": "2026-12-06T14:52:19.132044Z",
-        "attempts": 41
+        "checked_at": "2026-12-06T15:49:26.015042Z",
+        "attempts": 42
       },
       "story_key": "community-v3-5d3dc0da993e59ed720e",
       "wards": [],
@@ -1036,8 +872,8 @@
       ],
       "source_count": 1,
       "update_count": 1,
-      "frontpage_rank": 8,
-      "frontpage_priority": 992,
+      "frontpage_rank": 7,
+      "frontpage_priority": 993,
       "slot": ""
     },
     {
@@ -1057,7 +893,7 @@
       "published_at": "2026-12-05T09:06:50Z",
       "first_published_at": "2026-12-05T09:06:50Z",
       "last_updated_at": "2026-12-05T09:06:50Z",
-      "scraped_at": "2026-12-06T15:18:45Z",
+      "scraped_at": "2026-12-06T15:50:29Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -1079,8 +915,8 @@
       "image_status": "editorial-photo",
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
-      "frontpage_rank": 9,
-      "frontpage_priority": 991,
+      "frontpage_rank": 8,
+      "frontpage_priority": 992,
       "slot": "",
       "wards": [],
       "ward_verification": {
@@ -1110,7 +946,7 @@
       "event_location": "Rochdale Riverside, Rochdale town centre",
       "published_at": "2026-12-01T16:00:00Z",
       "first_published_at": "2026-12-01T16:00:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Rochdale Riverside",
       "source_url": "",
       "source_names": [
@@ -1153,7 +989,7 @@
       "event_location": "Five routes across Rochdale: Caldershaw, Clay Lane, Shawclough, Burnedge and Nordale Park",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Rochdale Round Table",
       "source_url": "",
       "source_names": [
@@ -1196,7 +1032,7 @@
       "event_location": "Costa Coffee, Rochdale",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Costa Coffee Rochdale",
       "source_url": "",
       "source_names": [
@@ -1239,7 +1075,7 @@
       "event_location": "Hare Hill House, Littleborough",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Hare Hill House",
       "source_url": "",
       "source_names": [
@@ -1282,7 +1118,7 @@
       "event_location": "Ashworth Valley Scout Campsite",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Ashworth Valley Scout Campsite",
       "source_url": "",
       "source_names": [
@@ -1329,7 +1165,7 @@
       "event_location": "Norden Bowling Club, Trinity Street, Norden, Rochdale OL12 7RD",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://forms.cloud.microsoft/r/R6JraT3RY5",
       "source_names": [
@@ -1378,7 +1214,7 @@
       "event_location": "Hopwood Hall College driveway, near the football pitches, Middleton",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Christmas Ride Round Hopwood Woods organisers",
       "source_url": "",
       "source_names": [
@@ -1421,7 +1257,7 @@
       "event_location": "Queen's Park Café, Queen's Park Road, Heywood",
       "published_at": "2026-11-17T20:12:10Z",
       "first_published_at": "2026-11-17T20:12:10Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Queen's Park Café",
       "source_url": "",
       "source_names": [
@@ -1464,7 +1300,7 @@
       "event_location": "Healey Dell Heritage Centre and Tearooms, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Healey Dell Heritage Centre and Tearooms",
       "source_url": "https://www.healeydelltearooms.co.uk/book-a-table/",
       "source_names": [
@@ -1513,7 +1349,7 @@
       "event_location": "RollerCity, Platting Lane, Rochdale OL11 2LS",
       "published_at": "2026-11-30T13:30:00Z",
       "first_published_at": "2026-11-30T13:30:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "RollerCity Rochdale",
       "source_url": "https://partyrochdale.com/product/family-christmas-skate/",
       "source_names": [
@@ -1567,8 +1403,8 @@
       ],
       "published_at": "2026-11-17T13:20:24Z",
       "first_published_at": "2026-11-17T13:20:24Z",
-      "last_updated_at": "2026-12-06T15:18:46.699944Z",
-      "scraped_at": "2026-12-06T15:18:46.699944Z",
+      "last_updated_at": "2026-12-06T15:50:31.875023Z",
+      "scraped_at": "2026-12-06T15:50:31.875023Z",
       "image_credit": "Kevin Waterhouse / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg/v1/fill/w_2048,h_2048,al_c,q_90/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -1639,7 +1475,7 @@
       "event_location": "The Engine House, Lodge Mill, Middleton",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "The Engine House, Lodge Mill",
       "source_url": "",
       "source_names": [
@@ -1679,8 +1515,8 @@
       ],
       "published_at": "2026-11-12T23:30:44Z",
       "first_published_at": "2026-11-12T23:30:44Z",
-      "last_updated_at": "2026-12-06T15:18:46.969048Z",
-      "scraped_at": "2026-12-06T15:18:46.969048Z",
+      "last_updated_at": "2026-12-06T15:50:32.135053Z",
+      "scraped_at": "2026-12-06T15:50:32.135053Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -1704,7 +1540,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-06T15:18:46.969048Z",
+      "content_updated_at": "2026-12-06T15:50:32.135053Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/c88cf4be775df99c-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Rochdale_Town_Hall,_in_the_snow.jpg",
@@ -1753,7 +1589,7 @@
       "event_location": "Rochdale Golf Club, Edenfield Road, Bagslate, Rochdale OL11 5YR",
       "published_at": "2026-11-30T16:50:00Z",
       "first_published_at": "2026-11-30T16:50:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Rochdale Golf Club",
       "source_url": "",
       "source_names": [
@@ -1808,7 +1644,7 @@
       "event_location": "Bamford Green, Bamford",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Friends of Bamford",
       "source_url": "",
       "source_names": [
@@ -1853,7 +1689,7 @@
       "published_at": "2026-10-01T19:33:20Z",
       "first_published_at": "2026-10-01T19:33:20Z",
       "last_updated_at": "2026-11-17T10:36:28Z",
-      "scraped_at": "2026-12-06T15:18:47.081778Z",
+      "scraped_at": "2026-12-06T15:50:32.251664Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg/v1/fill/w_1254,h_1254,al_c,q_85/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -1924,7 +1760,7 @@
       "event_location": "The Ashcroft, Market Street, Whitworth OL12 8DP",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Rossendale Leisure Trust",
       "source_url": "",
       "source_names": [
@@ -1967,7 +1803,7 @@
       "event_location": "Rochdale Sports Club",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://www.gtascic.co.uk",
       "source_names": [
@@ -2012,7 +1848,7 @@
       "event_location": "Wardle Club, Wardle (upstairs function room)",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Wardle Club",
       "source_url": "",
       "source_names": [
@@ -2059,7 +1895,7 @@
       "event_location": "The Albion Inn, 600 Whitworth Road, Rochdale OL12 0SW",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "The Albion Inn, Rochdale",
       "source_url": "",
       "source_names": [
@@ -2114,7 +1950,7 @@
       "event_location": "The Baths, Whitworth Leisure and Wellbeing Centre, Whitworth",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Making Waves: Recovery by the Pool",
       "source_url": "",
       "source_names": [
@@ -2155,7 +1991,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-11-12T21:28:20Z",
-      "scraped_at": "2026-12-06T15:18:47.187446Z",
+      "scraped_at": "2026-12-06T15:50:32.391561Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png/v1/fill/w_1297,h_1212,al_c/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2226,7 +2062,7 @@
       "event_location": "Ian's Gate, rear of 193 Manchester Road, Heywood OL10 2PP",
       "published_at": "2026-11-18T12:48:55Z",
       "first_published_at": "2026-11-18T12:48:55Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Mustard Seed Church, Heywood",
       "source_url": "https://forms.gle/DTGQ3s8szyQj2Wbt6",
       "source_names": [
@@ -2283,7 +2119,7 @@
       "event_location": "Little Play Town, Heywood",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "Little Play Town",
       "source_url": "",
       "source_names": [
@@ -2326,7 +2162,7 @@
       "event_location": "BizzyBees, Littleborough",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-06T15:18:45.118402Z",
+      "scraped_at": "2026-12-06T15:50:29.935664Z",
       "source_name": "BizzyBees",
       "source_url": "",
       "source_names": [
@@ -2366,8 +2202,8 @@
       ],
       "published_at": "2026-10-09T15:13:55Z",
       "first_published_at": "2026-10-09T15:13:55Z",
-      "last_updated_at": "2026-12-06T15:18:47.304615Z",
-      "scraped_at": "2026-12-06T15:18:47.304615Z",
+      "last_updated_at": "2026-12-06T15:50:32.510152Z",
+      "scraped_at": "2026-12-06T15:50:32.510152Z",
       "image_credit": "BatAndBall / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg/v1/fill/w_890,h_624,al_c,q_85/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2391,7 +2227,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-06T15:18:47.304615Z",
+      "content_updated_at": "2026-12-06T15:50:32.510152Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/f4174a8ef48844b3-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Littleborough_Cricket_Club_-_geograph.org.uk_-_2498063.jpg",
@@ -2437,8 +2273,8 @@
       ],
       "published_at": "2026-10-28T19:02:26Z",
       "first_published_at": "2026-10-28T19:02:26Z",
-      "last_updated_at": "2026-12-06T15:18:47.407433Z",
-      "scraped_at": "2026-12-06T15:18:47.407433Z",
+      "last_updated_at": "2026-12-06T15:50:32.621092Z",
+      "scraped_at": "2026-12-06T15:50:32.621092Z",
       "image_credit": "R lee / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png/v1/fill/w_1206,h_1280,al_c/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2462,7 +2298,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-06T15:18:47.407433Z",
+      "content_updated_at": "2026-12-06T15:50:32.621092Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/28b4048459df187b-town-photo.jpg",
       "img": "assets/img/cards/28b4048459df187b-town-photo.jpg",
@@ -2508,7 +2344,7 @@
       "published_at": "2026-10-21T20:14:20Z",
       "first_published_at": "2026-10-21T20:14:20Z",
       "last_updated_at": "2026-11-12T21:28:24Z",
-      "scraped_at": "2026-12-06T15:18:47.508177Z",
+      "scraped_at": "2026-12-06T15:50:32.732157Z",
       "image_credit": "David Dixon / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2576,8 +2412,8 @@
       ],
       "published_at": "2026-09-28T18:06:54Z",
       "first_published_at": "2026-09-28T18:06:54Z",
-      "last_updated_at": "2026-12-06T15:18:47.621233Z",
-      "scraped_at": "2026-12-06T15:18:47.621233Z",
+      "last_updated_at": "2026-12-06T15:50:32.852717Z",
+      "scraped_at": "2026-12-06T15:50:32.852717Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg",
       "source_image_reuse_status": "commons-free-license",
@@ -2601,7 +2437,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-06T15:18:47.621233Z",
+      "content_updated_at": "2026-12-06T15:50:32.852717Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
       "img": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
@@ -2647,7 +2483,7 @@
       "published_at": "2026-07-17T04:35:37Z",
       "first_published_at": "2026-07-17T04:35:37Z",
       "last_updated_at": "2026-11-12T21:28:27Z",
-      "scraped_at": "2026-12-06T15:18:47.728700Z",
+      "scraped_at": "2026-12-06T15:50:32.963717Z",
       "image_credit": "Rochdale Daily",
       "source_image_reuse_status": "cards-only",
       "event_start_at": "2027-05-13T18:30:00Z",
@@ -2713,7 +2549,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-12-02T04:12:22Z",
-      "scraped_at": "2026-12-06T15:18:47.836235Z",
+      "scraped_at": "2026-12-06T15:50:33.084592Z",
       "image_credit": "Robert Wade / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg/v1/fill/w_1000,h_1000,al_c,q_85/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2783,7 +2619,7 @@
       "published_at": "2026-10-15T20:53:22Z",
       "first_published_at": "2026-10-15T20:53:22Z",
       "last_updated_at": "2026-12-02T04:12:22Z",
-      "scraped_at": "2026-12-06T15:18:47.951595Z",
+      "scraped_at": "2026-12-06T15:50:33.195904Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2853,7 +2689,7 @@
       "published_at": "2026-10-18T08:00:30Z",
       "first_published_at": "2026-10-18T08:00:30Z",
       "last_updated_at": "2026-11-17T11:20:30Z",
-      "scraped_at": "2026-12-06T15:18:48.060887Z",
+      "scraped_at": "2026-12-06T15:50:33.306916Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2916,8 +2752,7 @@
       "environment",
       "news",
       "sport",
-      "traffic",
-      "transport"
+      "traffic"
     ],
     "selected_categories": [
       "business",
@@ -2927,8 +2762,7 @@
       "environment",
       "news",
       "sport",
-      "traffic",
-      "transport"
+      "traffic"
     ],
     "available_wards": [
       "Healey",
@@ -2941,12 +2775,14 @@
     "available_areas": [
       "healey",
       "heywood",
+      "kirkholt",
       "littleborough",
       "wardle"
     ],
     "selected_areas": [
       "healey",
       "heywood",
+      "kirkholt",
       "littleborough",
       "rochdale",
       "wardle"
@@ -2956,7 +2792,6 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "crime": 1,
-      "transport": 1,
       "education": 1,
       "sport": 1,
       "business": 1,
@@ -2964,34 +2799,35 @@
       "community": 3
     },
     "selected_by_ward": {
-      "borough-wide": 9,
+      "borough-wide": 8,
       "Healey": 1
     },
     "selected_by_area": {
       "healey": 1,
       "heywood": 2,
+      "kirkholt": 1,
       "littleborough": 1,
-      "rochdale": 12,
+      "rochdale": 9,
       "wardle": 1
     },
     "selected_by_source": {
-      "manchester evening news": 3,
-      "bee network live travel alerts": 1,
+      "rochdale times": 1,
+      "manchester evening news": 2,
       "total rugby league": 1,
       "rochdale daily": 2,
       "inyourarea": 1,
       "historic england — building stones of england: lancashire": 1,
       "historic england (national heritage list for england)": 1
     },
-    "pool_size": 17,
-    "primary_pool_size": 17,
+    "pool_size": 15,
+    "primary_pool_size": 15,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 10,
+    "frontpage_count": 9,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 5,
-    "fresh_under_homepage_window": 10,
-    "short_briefs_selected": 5,
+    "fresh_under_homepage_window": 9,
+    "short_briefs_selected": 4,
     "frontpage_minimum_met": false,
     "reservoir_fresh_candidates": 0,
     "reservoir_refilled": 0
@@ -3002,20 +2838,20 @@
     "fresh_hours": 36,
     "frontpage_minimum": 12,
     "frontpage_target": 45,
-    "reservoir_records": 867,
+    "reservoir_records": 866,
     "reservoir_fresh_candidates": 0,
     "reservoir_refilled": 0,
     "fresh_editor_pins": 0,
     "stale_editor_pins_retained": 0,
-    "fresh_articles": 10,
-    "fresh_substantive_articles": 10,
+    "fresh_articles": 9,
+    "fresh_substantive_articles": 9,
     "recent_live_updates": 0,
     "fresh_utility_articles": 0,
     "thin_utility_frontpage_dropped": 0,
     "expired_same_day_deadlines_dropped": 0,
     "expired_sports_previews_dropped": 0,
     "stale_fallback_dropped": 0,
-    "enforced_at": "2026-12-06T15:21:15.609753Z"
+    "enforced_at": "2026-12-06T15:53:20.061130Z"
   },
   "source_quality_guard": {
     "marked_archive_records": 0,
@@ -3024,8 +2860,8 @@
   },
   "final_live_window_guard": {
     "fresh_hours": 36,
-    "kept": 10,
+    "kept": 9,
     "removed": 0,
-    "enforced_at": "2026-12-06T15:21:15.992561Z"
+    "enforced_at": "2026-12-06T15:53:20.461354Z"
   }
 }
