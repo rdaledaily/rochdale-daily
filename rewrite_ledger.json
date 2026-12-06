@@ -1,28 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T00:13:17.293657Z",
+  "updated_at": "2026-12-06T00:33:33.154536Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 184,
+  "count": 183,
   "entries": {
-    "https://aboutmanchester.co.uk/rochdale-mum-painted-cross-in-blood-on-her-baby-before-he-died": {
-      "first_attempt_at": "2026-11-27T22:53:46.294385Z",
-      "attempts": 2,
-      "urls": [
-        "https://aboutmanchester.co.uk/rochdale-mum-painted-cross-in-blood-on-her-baby-before-he-died"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T00:19:56.547375Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the draft says charged but the source does not. Never change a legal stat",
-      "title": "Rochdale mum painted cross in blood on her baby before he died - About Manchester",
-      "source_name": "About Manchester",
-      "category": "crime",
-      "text_fingerprint": "35a0b4ecfe4dc443"
-    },
     "https://andysbetclub.co.uk/football-fixtures/rochdale-v-barnet-20261128/stats/team": {
       "first_attempt_at": "2026-11-28T22:09:29.691262Z",
       "attempts": 1,
@@ -207,6 +189,26 @@
       "category": "crime",
       "text_fingerprint": "850bdea6c24c9fcf"
     },
+    "https://dosyahaber.com/post/newport-county-edge-rochdale-in-five-goal-fa-cup-thriller-17537384595195": {
+      "first_attempt_at": "2026-12-06T00:33:33.154435Z",
+      "attempts": 1,
+      "urls": [
+        "https://dosyahaber.com/post/newport-county-edge-rochdale-in-five-goal-fa-cup-thriller-17537384595195",
+        "https://rochdaleafc.co.uk/preview-newport-county-h",
+        "https://www.elbotola.com/en/analytics/match/6ypq3nhk08npmd7?__cf_chl_rt_tk=CnfyzqbrGr6DPmtsDKmmnYLfZu-pc43xYtzmiHNDBlD3oxgpSvQq4A-Dhmt0tzehTGApwzjQY-UVC04MkxTj4ocVwaxX_-yuTMi3vcosDuC8y-WWGc_dltc6SB2PsPx9P9hOKaHMxbpHdegjxSc47lYYyc1aXAU"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T00:33:33.154435Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Newport County edge Rochdale in five-goal FA Cup thriller - Dosya Haber",
+      "source_name": "Dosya Haber",
+      "category": "sport",
+      "text_fingerprint": "3bf7670d82914d2e"
+    },
     "https://manchestermill.co.uk/the-seven-sisters-rochdale-are-being-demolished": {
       "first_attempt_at": "2026-12-05T11:11:32.802109Z",
       "attempts": 1,
@@ -224,6 +226,48 @@
       "source_name": "Manchestermill",
       "category": "community",
       "text_fingerprint": "fee503a0191f28b4"
+    },
+    "https://nation.cymru/sport/stunning-matty-jacob-strike-hands-newport-extra-time-win-at-rochdale": {
+      "first_attempt_at": "2026-12-06T00:33:33.153711Z",
+      "attempts": 1,
+      "urls": [
+        "https://nation.cymru/sport/stunning-matty-jacob-strike-hands-newport-extra-time-win-at-rochdale",
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMjBfNFRZOVFENFdtTUNWLUR0ZW5SdjhMV2ZIQmVKLXIxR1RrQ2pTT1FxRGdKZzVYYUgxVnFOYUx2MXV2c0JtenlHVEtCTFhQX1NUd0NFMFRjV1BWRXRkV1NVSEdmay1Hd3Z4ajRwRVdNRlQ2WEpJVlczQmxuVnltbkxDVl9LbnRpMDV1bDNVc1BkX2FpdExNcmVUaXo?oc=5",
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxNX3FwdUFkQ2lmOExVVjhDaXRXeUpWdEljTXJBUDI2N01jV3Z3aUprcXBIMnFldjh6NzBWQ2dqcHFMU2I0Sk1Nc0JuZk84Y2g3OFNMaXZTVWJpWXJSTVZaV2xBbmM4Y1ZZcTRaQnRGcXRyN0RWNjlqNlVoazNyVmFDR2ZIeXRLMXNjb0toN0dMWjYwSkVBZ2hxVTkxblJGUlBjSGxTUkFUbjB3UDZXUEdfMmd2aw?oc=5",
+        "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUkRfakJoZWY0aHFVNGFUSjBpM3Fhb2Q4VEF0bU8ybkFwVmFRZTFUYVVGMEhYa3ZIdGFkcnVYWEhmX1NfWnJTQmdPcnlWTnR6MXZBRkJ6ckxoZTJnaFFjd0x2cjNvbU9idVVIeFJkWU5pM2x1YVJvTEdnc3JYaFMtUmh4STVPUHUtdWo1VjZoeTlqaHdwYV9mRVZVYm50N085TGcxX2NqXzFKZmtidTQ3UFVOQlA?oc=5",
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNTh1SlFXZDN0dnNKM2w4RGpYOHp4Z3BPRzJhbHZETW5wN3dYLTIyUHNFbEp6Q0trY3NuQklZTkNNNDl6NEVoMUpxazFZclVXTXV5VV8xSlRaZUtqbEppbmtZbEZGWlJqTk55TW56cW9wb3JpVFlYMVVWaVpaRXFMZEJkN3dqNTlEM0VwbFZndUJVSjdqYlR1VmthODZyU0pqT1BSM0dia1ZVcU5XNkllR3Y3Zm12VmM?oc=5",
+        "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMFNiUEthSG5SNXpoLXZqV3ZRdnhuZUtXWG1sN0Y5YTA0anIxUlNlUnFRcHhGcnRrWUgyUFVFd3BKZHFtUXZDMGNnaFg2cFAyTFcxdmNhb1FPbWFhYjJURnpRc3dGYlg0UFdyVUxKY0xqOFRha1VKdW5ETW5iYjVTcWd3V2VuaWt2Y2RyeS1DZ0ZCVGstTFNOVXZKTS1aQXNjOTh4V0ZmaG16TVNQa2cyOHluTHZyX210aHc?oc=5",
+        "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaHNnbXpqUW1MYlpyb0xQNDhfakFYMmktME5fb0t1SURqOTA0Tkh0UzN6NlVRYllzNXVXOWJfYV93ZVJnS0RXNm9WR0czUDlhMGVfQVNReS1uWWgybEVaeWxQTlE5YlpHLXBBZTJRMElya01ESUtGMXF6RzlEOE5HZ0FIejhBeF9OaVJrYkFEcE1KWUdQbndPbUJjdWpYRVhFTFlaajZkZ0xRZ0V6cmFyeWp5Y0JIaEtDZXE4dw?oc=5",
+        "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUHJVcFZ3TTJNcW81N1ZDdG5qeW80WHBQenVObms3TnppdmFMWXBRc3lLaEdZZUktaE1Dc1VQTkRObXRDR21ISWR1SmxPbmxoLTE0NDQydGxsUjBvX1NOaTFtM19NSkthbnhkMFVWTS1Ya3lkQWhCOUdQMlpXMUdPejV1bTVmUWM0ZkwwUUU5MnJBd09BendiZWtFNHF0T0FaX1VPajZjTlVqTW8xdWVrVTVvc3hnRkRGem5OLQ?oc=5",
+        "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWDRuT09QYk00MVZmRU5jWUpMTHowU2pucHRKZUVQUmtUOWFpZXRuSWJUT21DTllVSElpcTdKSzhhUTBFWG8tVmU3ME5JT21FQkoxY3pYdWVKeVlveFlfNlJNVnFfMUFFd1BONDJ3UXJEdWVRNWdCSEF1bnRzaFFQTzV5emM1NFUwaU5aTjAzWGlHcXAwd093LTV4dzBobE55WDYxWXlNOWVjSnVfbVFvVTRZT0hYNlBaV09ZTg?oc=5",
+        "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZElGV3B4WFRVZ2dqZ2VKaFo0S190Q2hlRW1ORG9XSHk0TkZyZlVsOEJidnM4Y3ZfWHpINGc3Q1U2Qnh2ckNBdVppbHNnaDdISHR0bGFsaVo1bmVuVExzMC1ibEVpVzVEN0NBa1YxQnMtcHhTaXBDOEdJN1pwdVB3aDdjRHBteUFLZ01MZGV6SEhzNnl4RUUxZDhBeUt6V3JYVE05ckV1MG1FMWNYUTNVRnJMMnhzUUtvX3dUN0hn?oc=5",
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQV1djNDFDVUs2TklFQXJ2VW5qaXRTV2RLZ0M3ck1VZUljeXF6RFo1UXhaQ2duTTF3ZXJHdmgtNTVxalRjTjh5ZkZGU25SaTRVNmtRaEZuRW5CUVIyU2VXSWQxUzczTE9FTTlSOFhOMm9CalFhZkNHSmtPUHN6cDRIV1lQMll5MC1mcmtFR25iSG0zZWVoRl9Xb0ZKX2Rkdm4xSlFyRy1qSG02eTZ4WlhnSVhvT0FJMGVsUVcwcjZvZlE?oc=5",
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeUtqWmRUem9lNDQtYk9JMWtFeDFhSWxqWVM1MlAyODVCSm9CX3JfSlRhcm0xRWgta0pKUHpWVkpGcHRhak5JT1paTG5Fd2t0TE93cWN0dDJONnYzdlExTzNfRmMzTk9fbGpyaGxGSEZLS0xpdHB1enhPZGlCMmxld3VuSVRpZHNLNkNNemdDeDFIUTNfdkpNQ1A5UDlVNzNJVnpjUzBJTVgwX2xCTXpsNDM1VWdiUnJ6R2Q5T3FFOHQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZm5FQmtlSjZWNFczM1dGTDd1SzZxM2xZYmhtMjlkYU00b1ZLcUMwb01FWktrdy1mOW1xdERidEQ3NFQ0dUhENnNucmZ1R1FKM19yWGlvUXhRQzlCQk5XVHI3REdOUTNEbEpuV2dUMTZLM1NyQm5SemNkaXMwNkZxalRmS1hKaHFNV21pM0xvdmR2YVV4ajBVRnB1N2Y0M3lKaC1EWG9NQ0I1SXRTc01JeDJQcUIxcHBtTFdubXZMS1N5UQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYW50OU5VUW13bVZBUm5lZk1KUGVNNkM0ZzZleWR3UXdTY1Z4d3ltbHZDY3l6SGVWWUpiU1dVN3FONXBUYXRKZXZzU0Z1SDI5MW1IUTNHRktPcjJiYWtZSElZQ2RHWXBjU2k0YmlIQS1hclpsci1sVlVISXdpbkRnamZSU0pUb2lyUmJQR24ybmNYR1dQb0Nxbmw2LVNldmN4eUNiZnREU2w4THpoYWUzWXRDSDRRNURHdy1UbzBuUG9IQQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb25UMGJHMDRnT3REdnE3SnphNE1udWg3eXA0MUtza1o1cnpBXzZNeTQxeUVUZ28wNXl1eEdBUGhIVTBWa2VmRUdpaVAxSDZKSEV4WGZKQl9Cczg1ck5ncEF6Tnh2M0U2LVBxT09RZVY3am83dkJvVFNKTXp6c254STJVbGw2RUVXR3BReFdFNEVfWDdvMk9QYTRjNGlOTHhJOXlzZEp3NnNRU2prQmgwVkxYTGs1RXExX2k5YUZDcVdZZw?oc=5",
+        "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT0ZTVE0zVWpXYUJOVmUxWllLbE5GVmhlTmFIejdsY08zeTYzemFZRFRUWHFueUMxSmNOZ0R3NkJsS1k3dnlwMHFEdTVkMHg5WWExTkk4UWZxVU5aeVZqQUZlYVRaUnVzd2d0OUFmZHBJLWp2V3d2SVhpOXM0R2xRdGhKeW5OekZpdG1vNzlPQTltdzdRR0ZCOU5xb2Q1RUg0Yk1ZN3ZlNHJ3ZElORzFlUjBUMlR0cmI3N1FlaDUyNzZySVE?oc=5",
+        "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYnd3Y09kd0dPZ2czRDNFTjRJTVdyVXkyTWxKeUk3ZTBHMFZVWEt0UXFWMVR5OWNrQnFPVzJYX1dyZVhJZ2MtZzZ4Z05BV3FhaVB2dERKeXFjNXQyUjRzdTBSeFRnWmVPalNrTWRPbnJnMG10a19YYzh3aGY0TEdaVzZvdEJ2ZEdwTUhOZ1hKa2RHTThGMllteFIyeE5fcnFMTGtLSFFBTHg3Rkg4THJRVmdSbFFvMEczM3paOWZQVWZZclU?oc=5",
+        "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQnVITmhYSmsxUC1kYzU3WGJSRlFoaTlqVEk2cV9iYlVCYS1qb1ZRTlJWaWNUeXZ0VFozQ2JHd0sxRExxbnRpM051LXUtaTZQclM5RTk4ZnRpRkdmTE9iZDJyZ1RDeGxwUmNhREhrNWMzQkszZU5sbjJZM1U0cU95ZF9JaThxeHZ6VnlwdjN1aEV5dlN0OEhHQ1FHVUxXYXQ3a3laQmE4YTQ4NUUxdVd1eWx4TWwtYVlSNDZqZU0zVVo5SU03?oc=5",
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcFZrZTlPSWpDd2dONG5mZ3VPdnBfZXdxTVVCV2N1a2ZUVHAxR3RudmhmSlRmd2tMSExYUGE3Wl82alV1cWxEQlBRRWx3VUNYTnVGb28yUDFjdUpDVlR2XzRNeTI0SUUyY2R1RXR0NnlGbS1mUVdFXzBPcGRZblZnNFJwdXJHRFg4NEVuVXp2ektNVHg5SmY3b2NGclM2dFRjS3JST0FjX2N3U3dCNWRlT1o0eWE4UWdoSk91VFB1cURSTE95R2c?oc=5",
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxQODZtU0ttSkZ1MDdRc2lOMTNudWxHTENfb1pUWWR4R254Y3ZPTDhDd1A3UVdfZ2FxN2gzd2VPNUVKM2JQTzNybi0wSUVwWnlqYkVaTFQ1Ym1raFZ2d2VuYkJvVk9Db1BTblhwTEVJR3Y2UkcyVDJ0bHhPUFM5a0t2aDlFbUM0Vmc3OE9najJKeHozTnRmY0lCU1ppWUhLUEJQc3ZCa3VubHNVVWs3eXFwNGcxUWt4SXREcHIycjhfNTJGUFVOQlE?oc=5",
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbWVjQ1dUT0hsZXBzNVpUbFNObksxc3Q3SURWUFppTU5pUDU2YTNOM1VwZnNId3prS2UwV2FET05MNWtCTWRjQ1Y2Vm0zUHhQYU5sRUdyNTdWV1loYzZHSVpTS3UxY1J5cXFQQlRVc2JxZTdxYVR1ZUJzUTlYMExtaE1UR29UMnRlZkN6NmZGM1Z5NWlXZ0J2WTgzc1pBbF9fNUR2enJyRlY4aU1pTzFLOW8weFdNaW1rQTBua25xVURkbnNTaGtPNw?oc=5",
+        "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTnpXczdzOUU3dmtUblB5c1RLOHBVNi1SdllHVFlPNWxqMzE1Qnl3dWh0eVJmbXhPRThkbEd1Uk9vQ094OEhXSEJwRnNLYWNlN2ItYTByeGlXLXNTSmZMZGJJc3JwMzQ2X2ZnYVV0S19YT1pZZ0U3aElhMFFrRGRMNVBVbDlkWGdnUGRxWDZMVGQ1M0pTb0sySmFNOHZiN1VROV9vSXh6cUNaM0h4YzRRNDFTd0lTUkUwT0QwV20yZEd5SmpqUExPdVBR?oc=5",
+        "https://news.google.com/rss/articles/CBMiygFBVV95cUxPalgzNHNlSmNsTUlXbkZ6STZEdXpxQlRmcFE5dVhEcFR1UDVEYUFJd24yM2JDQmFlaVQ2T2pIQ19xLUh6WlBfcXdBaS0tWlhHSFV0Q0E3WVMwSVpSQWUwbzZxRkNJdmI3YnlRejVjc2g1ZTRsTUFYQi1xRnl1VVpZVktXUjFLZGJWUnFaOWZ2RF94VXNfRXhYSVY3bjhqTExfME1uejltSE5GakdLMmtkZHZ4ZUt2RzZKLWU0VWEzZnJnVG9meGYzNUZ3?oc=5",
+        "https://news.google.com/rss/articles/CBMizgFBVV95cUxOSGdMWE1nVndmYWlzTmZaVVJ4dEthNDd1WDQtWmlWYjNXUVdza29XRF9mQkdscmFRTW5UXzBPclhQOGV0dDhLMnhWQk5FUUVIWENEZVZ4WFRSeGljVVh0aTlBODhPZzR3VVhmSFhJT19ObVJ4am4teXN1c3RiN1ptR3kxRDhlRWo5LWVGemFXaTM2dDNxbWwwOUJxeGdZbWs0MjUxakdIaVZnd0tKYkVKaG9aNnRCTVdXTUNXRXFXcW9Xa0xLN3FuenprNzEwdw?oc=5",
+        "https://news.google.com/rss/articles/CBMizgFBVV95cUxPb1p0S0tYTjY3SXJ4VVZqLTA5bVpSVjlqb0EtRjNfZ2YtX1Rtc1JJblViXzc2RXFYdXlreFpyWm5PQVdFVThfcktvUjB0QmoxNjZLekltQWh6LW5NZ2ZOTzZ6TnBQbkgtVEc5cEUyY2hzdmRPMjhweGZvYmc4ODRTbmtvSlJaNGNvZUhRTVNra0tfOGt0MnlNYWtsVWIwY0g2NDNZYW1tZU9PbUptZ2JzV2t4aldTRWs5d3ZnaUdGZm1ZRS1lcG43VklnVUU3dw?oc=5"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T00:33:33.153711Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Stunning Matty Jacob strike hands Newport extra-time win at Rochdale",
+      "source_name": "Nation.Cymru",
+      "category": "sport",
+      "text_fingerprint": "c14cc94da3ccfc2d"
     },
     "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTWozLUlGU3h6UFg5NGNIX3FQeHAweWNHdjFxdTVVVi1vS0RmOV8xekl1UXk5NGJzc0lzTHFCSWxnMWprU2pfcHlMbW1CenJBaTNzMUE3WWlTR2FWRTc3bkg0N0M0QTFPTnVPWTEtZzBMdDM4TXBlcWtjaXVFWE1Bcm42eFNienBOTElvZTJPQXF6UWUwQjVJTVRpeTlXS0R4RnNUTTVHR3pDNnBkQy0zQ0kwandkXzRVeTJ4X2JrbFFLa0VHSGZwVGVvVEpWQ2J5eGtIbllDRjFucVJtbDZxZTRsb195UQ?oc=5": {
       "first_attempt_at": "2026-11-29T10:44:43.486522Z",
@@ -890,25 +934,6 @@
       "text_fingerprint": "d6132345579ae72b",
       "recovery_attempts": 1
     },
-    "https://rochdaledaily.co.uk/articles/nhs-north-west-families-help-patients-home-safely-winter": {
-      "first_attempt_at": "2026-11-27T22:56:17.467893Z",
-      "attempts": 3,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/nhs-north-west-families-help-patients-home-safely-winter"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T00:19:56.722831Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We want to ensure",
-      "title": "NHS asks Rochdale families to help get patients home safely from hospital this winter - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "health",
-      "text_fingerprint": "5ea8b6d9dd1a413b",
-      "recovery_attempts": 1
-    },
     "https://rochdaledaily.co.uk/articles/rochdale-afc-come-from-behind-to-beat-barnet-2-1": {
       "first_attempt_at": "2026-11-28T22:30:26.243510Z",
       "attempts": 3,
@@ -1201,24 +1226,6 @@
       "category": "traffic",
       "text_fingerprint": "8b5b7ddb7a2319c6",
       "recovery_attempts": 1
-    },
-    "https://rochdaledaily.co.uk/articles/urgent-appeal-for-missing-16-year-old-michael-from-rochdale?__cf_chl_rt_tk=JSx1heezYOsdTKp9VjxrqMZgtXPDnr.Pp5Ft8cRMsWA-1795819849-1.0.1.1-mAcat1neFtvePOR0MpnmKI.KjHrN_Pyzvz5RJ4jRzgk": {
-      "first_attempt_at": "2026-11-27T23:14:45.986412Z",
-      "attempts": 3,
-      "urls": [
-        "https://rochdaledaily.co.uk/articles/urgent-appeal-for-missing-16-year-old-michael-from-rochdale?__cf_chl_rt_tk=JSx1heezYOsdTKp9VjxrqMZgtXPDnr.Pp5Ft8cRMsWA-1795819849-1.0.1.1-mAcat1neFtvePOR0MpnmKI.KjHrN_Pyzvz5RJ4jRzgk"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T00:20:20.313267Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Any information c",
-      "title": "Urgent appeal for missing 16-year-old Michael from Rochdale - rochdaledaily.co.uk",
-      "source_name": "Rochdaledaily",
-      "category": "events",
-      "text_fingerprint": "e0d9495bfff8932d"
     },
     "https://rochdaledaily.co.uk/articles/whitworth-pupils-showcase-talent-at-rochdale-music-service-event": {
       "first_attempt_at": "2026-11-29T21:55:35.202367Z",
