@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:58:25.718985Z",
+  "updated_at": "2026-12-06T10:17:41.194040Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 165,
@@ -1043,25 +1043,6 @@
       "category": "sport",
       "text_fingerprint": "7be78d37283174aa"
     },
-    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-1287ac590ebec309b3": {
-      "first_attempt_at": "2026-11-28T09:30:33.653171Z",
-      "attempts": 1,
-      "urls": [
-        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-1287ac590ebec309b3"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-28T10:02:25.399830Z",
-      "outcome": "failed",
-      "reason": "recorded published but missing from feed; retry with current checks",
-      "title": "Updated: 28/11/2026 at 9:05am Live Failsworth Tram Stop - Lifts out of service Duration Sat 28 Nov, 9:05am – until further notice Stops impa",
-      "source_name": "Bee Network live travel alerts",
-      "category": "transport",
-      "text_fingerprint": "d36c8809cd717d81",
-      "recovery_attempts": 2
-    },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-13d86ed904eb30f696": {
       "first_attempt_at": "2026-12-02T04:10:43.489835Z",
       "attempts": 1,
@@ -1195,6 +1176,24 @@
       "category": "transport",
       "text_fingerprint": "edbe52b7c73edf2f",
       "recovery_attempts": 1
+    },
+    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3": {
+      "first_attempt_at": "2026-12-06T10:17:41.193866Z",
+      "attempts": 1,
+      "urls": [
+        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-06T10:17:41.193866Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of service Duration Sun 06 Dec, 9:54am – until further notice Stops impa",
+      "source_name": "Bee Network live travel alerts",
+      "category": "transport",
+      "text_fingerprint": "513529f00d32a6fe"
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-c02dd50bff72c7e63b": {
       "first_attempt_at": "2026-11-29T10:09:10.086272Z",
