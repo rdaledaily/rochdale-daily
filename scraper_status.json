@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-06T03:51:18.365128Z",
+  "last_run_at": "2026-12-06T04:15:43.918150Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-06T02:46:51.855514Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,18 +88,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 86,
+  "raw_candidates_before_job_filter": 88,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 86,
+  "raw_candidates": 88,
   "candidate_clusters": 37,
   "google_news_resolution": {
-    "wrappers": 45,
-    "resolved": 27,
+    "wrappers": 44,
+    "resolved": 26,
     "text_recovered": 6,
-    "reattributed": 16,
+    "reattributed": 15,
     "images_found": 8
   },
-  "duplicates_merged": 49,
+  "duplicates_merged": 51,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -112,11 +121,11 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 165,
+    "entries": 164,
     "by_outcome": {
       "editorial_twin": 1,
       "failed": 18,
-      "published": 108,
+      "published": 107,
       "rejected": 38
     },
     "held_back_this_run": 30,
@@ -198,7 +207,7 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 67,
+    "rss_and_google_news": 69,
     "website_discovery": 9,
     "aggregator_discovery": 0,
     "live_service_pages": 5,
@@ -246,14 +255,6 @@
       "http_status": 202,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
-      "bozo": false,
-      "feed_title": ""
-    },
-    "Falinge Park High School": {
-      "url": "https://www.falingepark.com/feed/",
-      "http_status": 403,
-      "content_type": "text/html; charset=UTF-8",
-      "final_url": "https://www.falingepark.com/feed/",
       "bozo": false,
       "feed_title": ""
     },
@@ -348,12 +349,13 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 16,
+    "Rochdaledaily": 15,
     "Roch Valley Radio": 14,
     "Manchester Evening News": 9,
     "rochdaledaily.co.uk": 8,
     "Bee Network live travel alerts": 6,
     "Roch Valley Radio Local News": 4,
+    "Falinge Park High School": 3,
     "Rochdale Times": 3,
     "Facebook": 3,
     "Greater Manchester Police": 3,
@@ -826,7 +828,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-06T03:53:18.201562Z",
+  "frontpage_generated_at": "2026-12-06T04:17:35.484213Z",
   "frontpage_article_count": 12,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
