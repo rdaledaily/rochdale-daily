@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-06T02:52:33.529841Z",
+  "last_run_at": "2026-12-06T03:22:05.694289Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-06T02:46:51.855514Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -67,39 +58,20 @@
     }
   },
   "food_hygiene": {
-    "single_ratings": {
-      "status": "ok",
-      "current_low": 66,
-      "new": 0,
-      "offered": 2,
-      "newly_published": 0,
-      "newly_expired": [],
-      "pending": 2
-    },
-    "five_star": {
-      "status": "baseline taken",
-      "new": 0,
-      "offered": 0,
-      "newly_published": 0,
-      "newly_expired": [],
-      "baseline_size": 1135,
-      "current_five_star": 1135,
-      "offered_this_run": 0
-    },
-    "status": "ok"
+    "status": "FSA API unavailable: 429 Client Error:  for url: https://api.ratings.food.gov.uk/Establishments?localAuthorityId=182&pageNumber=1&pageSize=500"
   },
-  "raw_candidates_before_job_filter": 83,
+  "raw_candidates_before_job_filter": 19,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 83,
-  "candidate_clusters": 37,
+  "raw_candidates": 19,
+  "candidate_clusters": 36,
   "google_news_resolution": {
-    "wrappers": 38,
-    "resolved": 17,
-    "text_recovered": 3,
-    "reattributed": 11,
-    "images_found": 4
+    "wrappers": 0,
+    "resolved": 0,
+    "text_recovered": 0,
+    "reattributed": 0,
+    "images_found": 0
   },
-  "duplicates_merged": 46,
+  "duplicates_merged": 0,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -128,8 +100,8 @@
       "published": 108,
       "rejected": 38
     },
-    "held_back_this_run": 29,
-    "held_already_published": 22,
+    "held_back_this_run": 28,
+    "held_already_published": 21,
     "held_rejected": 7,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -207,7 +179,7 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 64,
+    "rss_and_google_news": 3,
     "website_discovery": 9,
     "aggregator_discovery": 0,
     "live_service_pages": 5,
@@ -215,7 +187,7 @@
     "x_official": 0,
     "environment_agency": 0,
     "gmp_email_releases": 2,
-    "food_hygiene": 3,
+    "food_hygiene": 0,
     "inspection_registers": 0,
     "primary_data": 0,
     "men_newsletter": 1
@@ -223,7 +195,11 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:traffic": "google news block page (not RSS)",
+    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
+    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -357,29 +333,12 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Roch Valley Radio": 11,
-    "Rochdaledaily": 11,
-    "rochdaledaily.co.uk": 8,
-    "Manchester Evening News": 8,
-    "Rochdale AFC": 8,
     "Bee Network live travel alerts": 6,
-    "Rochdale Times": 4,
     "Roch Valley Radio Local News": 4,
-    "Facebook": 3,
-    "Greater Manchester Police": 3,
-    "Food Standards Agency": 3,
+    "Roch Valley Radio": 3,
     "Rochdale Valiant": 2,
-    "Herts Advertiser": 1,
-    "Runcorn and Widnes World": 1,
-    "https://www.birmingham-now.co.uk/": 1,
-    "Clacton Gazette": 1,
-    "Peeblesshire News": 1,
-    "TNT Sports": 1,
-    "Dosya Haber": 1,
-    "East Anglian Daily Times": 1,
-    "South Wales Argus": 1,
-    "Leigh Journal": 1,
-    "https://www.kilmarnocktoday.co.uk/": 1,
+    "Greater Manchester Police": 2,
+    "Rochdale Times": 1,
     "BBC Manchester": 1
   },
   "selected_by_category": {},
@@ -801,12 +760,8 @@
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "rochdaleafc.co.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "rochdaleafc.co.uk": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -842,7 +797,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-06T02:54:39.462321Z",
+  "frontpage_generated_at": "2026-12-06T03:25:14.527623Z",
   "frontpage_article_count": 14,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -960,7 +915,7 @@
   ],
   "category_archive_count": 11,
   "area_archive_count": 30,
-  "whats_on_event_count": 36,
+  "whats_on_event_count": 35,
   "published_after_editorial_gate": 0,
   "published_new_slugs": [],
   "drafts_not_published": 0,
