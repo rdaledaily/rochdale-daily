@@ -198,3 +198,67 @@ def test_stale_incident_card_is_replaced_once_rule_stops_matching():
         result = e.enforce_article(record, ROOT)
         assert result != "incident-card", (manual, result)
         assert record["image_url"] != ir.INCIDENT_CARD, (manual, record["image_url"])
+
+
+# --- Editor, 7 Dec 2026: a tribute for a July 2024 crash is not an incident.
+# "Tributes paid to Will Place, 23, killed in Heywood pub crash" got the red
+# Incident card, an immediate Facebook post as a traffic incident and the
+# Traffic section. Fresh crashes must still get all three (aftermath.py).
+import unittest  # noqa: E402
+
+import affects_today  # noqa: E402
+import aftermath  # noqa: E402
+from frontpage_pipeline import headline_category_rule  # noqa: E402
+incident_rule = ir
+
+WILL_PLACE = {
+    "title": "Tributes paid to Will Place, 23, killed in Heywood pub crash",
+    "category": "traffic",
+    "published_at": "2026-12-07T13:01:35Z",
+    "content_html": "<p>Will Place, 23, tragically died in a car crash at the White Lion pub in "
+                    "Heywood on 1 July 2024.</p><p>His mother has organised tributes.</p>",
+}
+
+
+class AftermathNotIncident(unittest.TestCase):
+    def test_will_place_tribute_gets_no_card(self):
+        self.assertFalse(incident_rule.wants_incident_card(dict(WILL_PLACE)))
+
+    def test_will_place_tribute_is_not_posted_as_today(self):
+        self.assertEqual(affects_today.today_kind(dict(WILL_PLACE)), "")
+
+    def test_will_place_tribute_is_community(self):
+        self.assertEqual(headline_category_rule(WILL_PLACE["title"]), "community")
+
+    def test_old_crash_without_tribute_words_gets_no_card(self):
+        story = dict(WILL_PLACE, title="Mum donates son's clothes to refugee charity after Heywood pub crash")
+        self.assertTrue(aftermath.event_is_past(story))
+        self.assertFalse(incident_rule.wants_incident_card(story))
+
+    def test_inquest_into_crash_gets_no_card(self):
+        self.assertFalse(incident_rule.wants_incident_card(
+            {"title": "Inquest reveals details of fatal crash into Heywood pub after police chase", "category": "news"}))
+
+    def test_fresh_crash_still_gets_card_and_today(self):
+        story = {"title": "Two men injured in Heywood crash on Moss Hall Road", "category": "traffic",
+                 "published_at": "2026-12-07T09:00:00Z",
+                 "content_html": "<p>Two men were injured in a crash on 7 December 2026.</p>"}
+        self.assertTrue(incident_rule.wants_incident_card(story))
+        self.assertEqual(affects_today.today_kind(story), "traffic-incident")
+
+    def test_fresh_emergency_still_gets_card(self):
+        story = {"title": "Woman dies at Tesco in Rochdale after emergency services called",
+                 "published_at": "2026-11-08T12:00:00Z", "content_html": "<p>On 8 November 2026 ...</p>"}
+        self.assertTrue(incident_rule.wants_incident_card(story))
+
+    def test_editor_can_still_ask_for_card(self):
+        self.assertTrue(incident_rule.wants_incident_card(dict(WILL_PLACE, incident_card=True)))
+
+    def test_crime_tribute_stays_crime(self):
+        self.assertEqual(headline_category_rule("Tributes paid to man stabbed in Rochdale"), "crime")
+
+    def test_bare_year_is_not_old(self):
+        story = {"published_at": "2026-12-07T09:00:00Z",
+                 "content_html": "<p>The crash, the third on the road since 2024, happened this morning.</p>"}
+        self.assertFalse(aftermath.event_is_past(story))
+

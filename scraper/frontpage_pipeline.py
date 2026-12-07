@@ -372,6 +372,10 @@ _HEADLINE_NOT_EMERGENCY_RE = re.compile(
     r"\b(?:crash|collision|moorland|moor|grass|wildfire|waste|landfill)\b", re.I)
 
 
+_MEMORIAL_DEATH_RE = re.compile(
+    r"\b(?:killed|died|dies|death|crash(?:es|ed)?|collisions?|fatal\w*|lost (?:his|her|their) li(?:fe|ves))\b", re.I)
+
+
 def headline_category_rule(title: str) -> str:
     title = str(title or "")
     # Blanket rule (editor, 9 Nov 2026): "emergency" in the headline is
@@ -385,6 +389,13 @@ def headline_category_rule(title: str) -> str:
         return ""
     if _HEADLINE_CRIME_RE.search(title):
         return "crime"
+    # A tribute to someone who died is a community story, even when it names
+    # the crash that took them (editor, 7 Dec 2026: the Will Place tribute for
+    # a July 2024 crash was filed as Traffic). Crime words above still win.
+    # Only deaths: "memorial" or "years on" alone say nothing about section.
+    from aftermath import is_memorial_title
+    if is_memorial_title(title) and _MEMORIAL_DEATH_RE.search(title):
+        return "community"
     for category, pattern in _HEADLINE_RULES:
         # Collisions stay traffic; moorland, grass and waste-site fires stay
         # environment, wherever those words sit in the headline.
