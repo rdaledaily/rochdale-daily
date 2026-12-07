@@ -1,10 +1,17 @@
 {
-  "last_run_at": "2026-12-07T22:04:53.977565Z",
+  "last_run_at": "2026-12-07T22:38:28.093229Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "not due",
-      "last_checked": "2026-12-07T16:08:59.189094Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 4,
+      "offered_today": 0,
+      "listed": 39,
+      "already_seen": 20,
+      "started_long_ago": 0,
+      "too_far_ahead": 18,
+      "undated": 1,
+      "in_window": 0
     },
     "gazette_insolvency": {
       "status": "ok",
@@ -20,9 +27,15 @@
       "notice_unreadable": 0
     },
     "written_answers": {
-      "status": "not due",
-      "last_checked": "2026-12-07T16:08:59.189094Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "listed": 1,
+      "unanswered_or_holding": 0,
+      "not_about_the_borough": 0,
+      "already_seen": 1,
+      "new": 0
     },
     "gmca_decisions": {
       "status": "ok",
@@ -45,14 +58,27 @@
       "new": 0
     },
     "contract_notices": {
-      "status": "not due",
-      "last_checked": "2026-12-07T16:08:59.189094Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "pages": 1,
+      "releases": 77,
+      "borough_buyer": 0,
+      "not_story_type": 0,
+      "already_seen": 0,
+      "new": 0,
+      "complete": 1
     },
     "weather_warnings": {
-      "status": "not due",
-      "last_checked": "2026-12-07T16:08:59.189094Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "listed": 0,
+      "not_rochdale": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "claimant_count": {
       "status": "ok",
@@ -78,9 +104,17 @@
       "new": 0
     },
     "fixmystreet_weekly": {
-      "status": "not due",
-      "last_checked": "2026-12-07T16:08:59.189094Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 1,
+      "listed": 20,
+      "banked_new": 1,
+      "banked_total": 37,
+      "weeks_ready": 0,
+      "thin_weeks": 0,
+      "incomplete_weeks": 0,
+      "new": 0
     },
     "price_paid": {
       "status": "not due",
@@ -110,33 +144,36 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 111,
-  "job_or_career_posts_rejected": 3,
-  "raw_candidates": 108,
-  "candidate_clusters": 28,
+  "raw_candidates_before_job_filter": 15,
+  "job_or_career_posts_rejected": 0,
+  "raw_candidates": 15,
+  "candidate_clusters": 27,
   "google_news_resolution": {
-    "wrappers": 64,
-    "resolved": 35,
-    "text_recovered": 9,
-    "reattributed": 25,
-    "images_found": 9
+    "wrappers": 0,
+    "resolved": 0,
+    "text_recovered": 0,
+    "reattributed": 0,
+    "images_found": 0
   },
-  "duplicates_merged": 80,
+  "duplicates_merged": 0,
   "attempted_rewrites": 1,
-  "draft_rewrites_created": 0,
-  "drafted_articles": [],
-  "new_articles": 0,
-  "live_articles": 885,
-  "skipped": 1,
-  "rewrite_skip_reasons": {
-    "quality gate: fact-note rebuild unavailable after source overlap": 1
-  },
+  "draft_rewrites_created": 1,
+  "drafted_articles": [
+    {
+      "slug": "police-increase-patrols-in-heywood-after-schools-go-into-lockdown",
+      "source_url": "https://www.rochdaletimes.co.uk/police-step-up-patrols-after-schools-go-into-lockdown/"
+    }
+  ],
+  "new_articles": 1,
+  "live_articles": 886,
+  "skipped": 0,
+  "rewrite_skip_reasons": {},
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
+    "missing_from_feed": 0,
     "queued_for_retry": 0,
-    "recovery_limit_reached": 1,
+    "recovery_limit_reached": 0,
     "deliberately_blocked": 1,
     "reopened_after_evidence_fix": 0,
     "reopened_verified_official_notices": 0,
@@ -145,15 +182,15 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 154,
+    "entries": 151,
     "by_outcome": {
       "editorial_twin": 1,
-      "failed": 25,
-      "published": 95,
-      "rejected": 33
+      "failed": 24,
+      "published": 94,
+      "rejected": 32
     },
-    "held_back_this_run": 21,
-    "held_already_published": 19,
+    "held_back_this_run": 20,
+    "held_already_published": 18,
     "held_rejected": 2,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -178,18 +215,22 @@
       "last_attempt_at": "2026-12-06T18:13:09.315884Z"
     }
   ],
-  "published_with_style_issues": {},
+  "published_with_style_issues": {
+    "Write at least 163 body words using only facts already present in the sources; the draft currently has 152.": 1
+  },
   "local_impact": {
     "shown": 0,
-    "outcomes": {},
+    "outcomes": {
+      "not eligible: crime, court, police or death": 1
+    },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 94,
-    "website_discovery": 9,
+    "rss_and_google_news": 4,
+    "website_discovery": 4,
     "aggregator_discovery": 0,
-    "live_service_pages": 5,
+    "live_service_pages": 4,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
@@ -201,8 +242,11 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:traffic": "google news block page (not RSS)",
+    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
+    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -235,6 +279,14 @@
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
       "bozo": false,
+      "feed_title": ""
+    },
+    "Rochdale Times": {
+      "url": "https://www.rochdaletimes.co.uk/feed/",
+      "http_status": 202,
+      "content_type": "text/html",
+      "final_url": "https://www.rochdaletimes.co.uk/feed/",
+      "bozo": true,
       "feed_title": ""
     },
     "Rochdale AFC Community Trust": {
@@ -337,23 +389,11 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdale Times": 29,
-    "Rochdaledaily": 25,
-    "rochdaledaily.co.uk": 16,
-    "Roch Valley Radio": 11,
-    "Bee Network live travel alerts": 5,
+    "Bee Network live travel alerts": 4,
     "BBC Manchester": 3,
-    "The Bury Times": 3,
+    "Roch Valley Radio": 3,
     "Food Standards Agency": 3,
-    "Facebook": 2,
-    "Liverpool Echo": 2,
-    "Total Rugby League": 2,
-    "Roch Valley Radio Local News": 2,
-    "The Mirror": 1,
-    "Yahoo": 1,
-    "Sofascore": 1,
-    "Northampton Chronicle and Echo": 1,
-    "Manchester Evening News": 1
+    "Roch Valley Radio Local News": 2
   },
   "selected_by_category": {
     "crime": 1
@@ -361,7 +401,7 @@
   "published_by_category": {
     "business": 89,
     "community": 128,
-    "crime": 68,
+    "crime": 69,
     "education": 49,
     "environment": 67,
     "events": 59,
@@ -808,10 +848,10 @@
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [
-    "rochdaleafc.co.uk"
+    "healthwatchrochdale.org.uk"
   ],
   "slow_domain_failure_counts": {
-    "rochdaleafc.co.uk": 1
+    "healthwatchrochdale.org.uk": 1
   },
   "men_rochdale_source": {
     "enabled": true,
@@ -848,8 +888,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-07T22:32:03.607230Z",
-  "frontpage_article_count": 14,
+  "frontpage_generated_at": "2026-12-07T22:46:28.583298Z",
+  "frontpage_article_count": 15,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -898,7 +938,7 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "news": 2,
-      "crime": 2,
+      "crime": 3,
       "traffic": 1,
       "sport": 2,
       "community": 5,
@@ -906,12 +946,12 @@
     },
     "selected_by_ward": {
       "Healey": 2,
-      "borough-wide": 9,
+      "borough-wide": 10,
       "Wardle, Shore and West Littleborough": 1,
       "Milnrow and Newhey": 2
     },
     "selected_by_area": {
-      "healey": 2,
+      "healey": 3,
       "heywood": 2,
       "milnrow": 1,
       "rochdale": 12,
@@ -924,22 +964,22 @@
       "tigerbond on behalf of specsavers": 1,
       "source": 2,
       "rochdale daily": 1,
-      "bbc manchester": 1,
+      "rochdale times": 2,
       "northampton chronicle and echo": 1,
-      "rochdale times": 1,
+      "bbc manchester": 1,
       "fixmystreet (mysociety)": 1,
       "manchester evening news": 1,
       "historic england — building stones of england: lancashire": 1
     },
-    "pool_size": 18,
-    "primary_pool_size": 18,
+    "pool_size": 19,
+    "primary_pool_size": 19,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 14,
+    "frontpage_count": 15,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 10,
-    "fresh_under_homepage_window": 14,
-    "short_briefs_selected": 5,
+    "fresh_under_24h": 11,
+    "fresh_under_homepage_window": 15,
+    "short_briefs_selected": 6,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -950,7 +990,7 @@
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 0,
-  "duplicate_articles_after_postprocessing": 885,
+  "duplicate_articles_after_postprocessing": 886,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -961,8 +1001,10 @@
   "category_archive_count": 11,
   "area_archive_count": 30,
   "whats_on_event_count": 33,
-  "published_after_editorial_gate": 0,
-  "published_new_slugs": [],
+  "published_after_editorial_gate": 1,
+  "published_new_slugs": [
+    "police-increase-patrols-in-heywood-after-schools-go-into-lockdown"
+  ],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
