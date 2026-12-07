@@ -72,6 +72,11 @@ def is_incident_title(title: Any) -> bool:
     # exclusion; the "emergency" rule did not.
     if _CRIME_HEADLINE_RE.search(text):
         return False
+    # Tributes, memorials, anniversaries, funerals and inquests are aftermath,
+    # not incidents (editor, 7 Dec 2026, aftermath.py).
+    from aftermath import is_memorial_title
+    if is_memorial_title(text):
+        return False
     return bool(INCIDENT_HEADLINE_RE.search(text)) and not NOT_INCIDENT_RE.search(text)
 
 
@@ -101,6 +106,12 @@ def is_crash_or_health_incident(article: Any) -> bool:
     title = _plain(article.get("title"))
     if not CRASH_HEALTH_RE.search(title) or CRASH_NOT_RE.search(title):
         return False
+    # A tribute to someone killed in a crash, or a crash the opening paragraph
+    # dates over a month back, is not an incident (editor, 7 Dec 2026: "Tributes
+    # paid to Will Place, 23, killed in Heywood pub crash", a July 2024 crash).
+    from aftermath import is_aftermath
+    if is_aftermath(article):
+        return False
     category = str(article.get("category") or "").casefold()
     # The section decides. police_matter is only consulted when there is no
     # section: archived records carry stale flags from before a recategorise.
@@ -124,7 +135,8 @@ def wants_incident_card(article: Any) -> bool:
 def is_incident(article: Any) -> bool:
     if not isinstance(article, dict):
         return False
-    return is_incident_title(article.get("title"))
+    from aftermath import event_is_past
+    return is_incident_title(article.get("title")) and not event_is_past(article)
 
 
 def apply_incident_card(article: dict[str, Any]) -> dict[str, Any]:
@@ -137,7 +149,7 @@ def apply_incident_card(article: dict[str, Any]) -> dict[str, Any]:
     article["image_status"] = INCIDENT_STATUS
     article["image_backfill_method"] = INCIDENT_STATUS
     article["source_image_reuse_status"] = "cards-only"
-    article["image_placeholder_reason"] = "Headline contains 'emergency': blanket Incident card rule"
+    article["image_placeholder_reason"] = "Incident rule: Incident card"
     for key in ("image_match_title", "image_match_score", "commons_validated_for",
                 "source_image_candidate_url", "image_source_url", "image_width", "image_height"):
         article.pop(key, None)
