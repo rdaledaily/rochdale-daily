@@ -1,43 +1,43 @@
 {
-  "examined_at": "2026-12-06T15:57:29.836112Z",
+  "examined_at": "2026-12-07T20:13:19.199591Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 115,
+  "candidates_examined": 131,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 75,
-    "would publish": 35,
-    "duplicate of published story": 3,
+    "age": 107,
+    "would publish": 16,
+    "duplicate of published story": 6,
     "not local": 2
   },
-  "would_publish": 35,
+  "would_publish": 16,
   "age_gate_sensitivity": {
-    "6h": 6,
-    "14h": 9,
-    "24h": 40,
-    "48h": 60,
-    "72h": 97,
-    "168h": 115
+    "6h": 10,
+    "14h": 22,
+    "24h": 24,
+    "48h": 42,
+    "72h": 87,
+    "168h": 131
   },
   "gates_unavailable": [],
   "examples": {
     "would publish": [
       "Food Standards Agency: 66 Rochdale food businesses currently rated 0 or 1 for hygiene",
-      "Bee Network live travel alerts: Updated: 06/12/2026 at 9:55am Live Failsworth Tram Stop - Lifts out of",
-      "Rochdale Times: Man jailed for serious assault on boy, 14 - Rochdale Times"
+      "BBC Manchester: Vandals rip out fences put in to deter 'thugs' at Rochdale park",
+      "Facebook: 🚨Multiple primary schools in Heywood were placed into lockdown this mo"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
       "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene"
     ],
     "duplicate of published story": [
-      "Manchester Evening News: Rochdale pub named the best in the country continues to have a real im",
-      "UKNIP: NEGLECT FINDING Daniel Twigg inquest finds neglect contributed to deat",
-      "Total Rugby League: Sam Littler seeking game time at Rochdale Hornets"
+      "Roch Valley Radio Local News: £45,000 funding pot opens for community groups in Smallbridge, Hurstea",
+      "Roch Valley Radio: £45,000 funding pot opens for community groups in Smallbridge, Hurstea",
+      "Roch Valley Radio Local News: Andrew O'Donnell crowned Man of Rochdale 2026 as hospice event raises "
     ],
     "age": [
-      "ESPN: Rochdale vs. Newport (6 Dec, 2026) Team Stats - ESPN",
-      "Id: Rochdale Host Newport in FA Cup Second Round on December 5 - cwibc.co.",
-      "Id: Newport County Targets FA Cup Third Round Against Rochdale - cwibc.co."
+      "Manchester Evening News: Police investigating after car smashes into garden wall",
+      "Rochdale Times: Making sure homes are ready for emergencies - Rochdale Times",
+      "Rochdale Times: Making sure homes are ready for emergencies - Rochdale Times"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
