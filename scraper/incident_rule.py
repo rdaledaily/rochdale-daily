@@ -112,6 +112,12 @@ def is_crash_or_health_incident(article: Any) -> bool:
 def wants_incident_card(article: Any) -> bool:
     """The red card: every "emergency" incident headline, plus non-crime
     crashes, collisions and health emergencies."""
+    # An editor can ask for the card on any story with "incident_card": true
+    # (editor, 7 Dec 2026: armed police at Heywood Civic Centre, "use
+    # incident image"). It brings the card only and keeps the story's section,
+    # like the crash/health path: a crime story stays in Crime.
+    if isinstance(article, dict) and article.get("incident_card") is True:
+        return True
     return is_incident(article) or is_crash_or_health_incident(article)
 
 

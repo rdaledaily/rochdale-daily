@@ -339,7 +339,7 @@ def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:
         record["featured"] = True
     if entry.get("frontpage_position"):
         record["frontpage_position"] = entry.get("frontpage_position")
-    for flag in ("is_ongoing", "breaking_news", "developing", "police_matter"):
+    for flag in ("is_ongoing", "breaking_news", "developing", "police_matter", "incident_card"):
         if entry.get(flag) is True:
             record[flag] = True
     if entry.get("ongoing_label"):
