@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-07T04:10:25.537299Z",
+  "last_run_at": "2026-12-07T04:33:35.744218Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-07T03:07:01.407697Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,18 +88,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 51,
+  "raw_candidates_before_job_filter": 12,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 51,
+  "raw_candidates": 12,
   "candidate_clusters": 23,
   "google_news_resolution": {
-    "wrappers": 28,
-    "resolved": 24,
-    "text_recovered": 11,
-    "reattributed": 13,
-    "images_found": 11
+    "wrappers": 0,
+    "resolved": 0,
+    "text_recovered": 0,
+    "reattributed": 0,
+    "images_found": 0
   },
-  "duplicates_merged": 28,
+  "duplicates_merged": 0,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -180,7 +189,7 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 39,
+    "rss_and_google_news": 0,
     "website_discovery": 3,
     "aggregator_discovery": 0,
     "live_service_pages": 5,
@@ -195,12 +204,11 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
     "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — source:manchester-evening-news": "google news block page (not RSS)",
-    "Google News — source:rochdale-times": "google news block page (not RSS)",
-    "Google News — category:business": "google news block page (not RSS)",
-    "Google News": "blocked after 3 block pages; 10 searches skipped this run"
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:traffic": "google news block page (not RSS)",
+    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
+    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -235,12 +243,20 @@
       "bozo": false,
       "feed_title": ""
     },
-    "Falinge Park High School": {
-      "url": "https://www.falingepark.com/feed/",
+    "Rochdale Times": {
+      "url": "https://www.rochdaletimes.co.uk/feed/",
+      "http_status": 202,
+      "content_type": "text/html",
+      "final_url": "https://www.rochdaletimes.co.uk/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "St Cuthbert's RC High School": {
+      "url": "https://stcuthberts.com/feed/",
       "http_status": 403,
-      "content_type": "text/html; charset=UTF-8",
-      "final_url": "https://www.falingepark.com/feed/",
-      "bozo": false,
+      "content_type": "text/html",
+      "final_url": "https://stcuthberts.com/feed/",
+      "bozo": true,
       "feed_title": ""
     },
     "Rochdale AFC Community Trust": {
@@ -249,6 +265,14 @@
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.rochdaleafccommunity.org/feed/",
       "bozo": false,
+      "feed_title": ""
+    },
+    "Hopwood Hall College": {
+      "url": "https://www.hopwood.ac.uk/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://www.hopwood.ac.uk/feed/",
+      "bozo": true,
       "feed_title": ""
     },
     "Greater Manchester Police": {
@@ -334,23 +358,9 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 11,
-    "Rochdale Times": 9,
     "Bee Network live travel alerts": 6,
-    "Manchester Evening News": 5,
-    "rochdaledaily.co.uk": 3,
-    "Roch Valley Radio": 3,
     "Food Standards Agency": 3,
-    "Leigh Journal": 1,
-    "Id": 1,
-    "Kidderminster Shuttle": 1,
-    "Birmingham Now": 1,
-    "InYourArea": 1,
-    "UKNIP": 1,
-    "Stourbridge News": 1,
-    "Rochdale AFC": 1,
-    "Total Rugby League": 1,
-    "Peeblesshire News": 1,
+    "Rochdale Valiant": 2,
     "Greater Manchester Police": 1
   },
   "selected_by_category": {},
@@ -809,7 +819,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-07T04:12:52.834104Z",
+  "frontpage_generated_at": "2026-12-07T04:34:54.917402Z",
   "frontpage_article_count": 11,
   "frontpage_minimum_met": false,
   "frontpage_coverage": {
