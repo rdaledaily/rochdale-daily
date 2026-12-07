@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-07T03:12:06.732397Z",
+  "last_run_at": "2026-12-07T03:39:01.749116Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-07T03:07:01.407697Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -91,15 +82,15 @@
   "raw_candidates_before_job_filter": 80,
   "job_or_career_posts_rejected": 0,
   "raw_candidates": 80,
-  "candidate_clusters": 26,
+  "candidate_clusters": 25,
   "google_news_resolution": {
     "wrappers": 51,
-    "resolved": 46,
+    "resolved": 45,
     "text_recovered": 17,
     "reattributed": 27,
-    "images_found": 19
+    "images_found": 18
   },
-  "duplicates_merged": 54,
+  "duplicates_merged": 55,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -128,8 +119,8 @@
       "published": 90,
       "rejected": 37
     },
-    "held_back_this_run": 24,
-    "held_already_published": 19,
+    "held_back_this_run": 23,
+    "held_already_published": 18,
     "held_rejected": 5,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -205,7 +196,9 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — priority:reform-rochdale-local": "google news block page (not RSS)",
+    "Google News — priority:planning-council": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -342,8 +335,8 @@
     "Rochdaledaily": 24,
     "Rochdale Times": 14,
     "Manchester Evening News": 8,
+    "rochdaledaily.co.uk": 6,
     "Bee Network live travel alerts": 6,
-    "rochdaledaily.co.uk": 5,
     "Roch Valley Radio": 4,
     "InYourArea": 3,
     "Food Standards Agency": 3,
@@ -356,7 +349,6 @@
     "Stourbridge News": 1,
     "The Northern Echo": 1,
     "Renfrewshire Gazette": 1,
-    "Rochdale Borough Council": 1,
     "Greater Manchester Police": 1
   },
   "selected_by_category": {},
@@ -819,7 +811,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-07T03:13:41.653657Z",
+  "frontpage_generated_at": "2026-12-07T03:41:08.243158Z",
   "frontpage_article_count": 11,
   "frontpage_minimum_met": false,
   "frontpage_coverage": {
