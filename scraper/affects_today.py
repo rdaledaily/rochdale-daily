@@ -98,6 +98,11 @@ def today_kind(article: Any) -> str:
     title = _plain(article.get("title"))
     if not title or _AFTERMATH.search(title):
         return ""
+    # Tributes, memorials and events dated over a month back (editor, 7 Dec
+    # 2026: a 2024 crash tribute was posted to Facebook as a traffic incident).
+    from aftermath import is_aftermath
+    if is_aftermath({**article, "title": title}):
+        return ""
     if _MISSING.search(title) and _PERSON.search(title) and not _MISSING_NOT.search(title):
         return "missing-person"
     if _UTILITY.search(title):
