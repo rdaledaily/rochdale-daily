@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T16:35:42.105208Z",
+  "updated_at": "2026-12-07T17:05:55.380266Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 156,
@@ -2069,6 +2069,7 @@
       "urls": [
         "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQU94SzVlVmdlR0FYYmcwcFNFZmR2a213UDkwcXRpWWs3aGdaMHZYcm13cUxwMlJEeTJEZWpCdV9CZWRTNlZkTnRNT2UzMllyY0d6WTVlajJRWXRuRWlZalFkZmZYVTRSQUY1V1c0ektMTEhOcjRrY01Yd1lJeXJMUnZvSU1lWkFkZ1ZfME02VdIBlAFBVV95cUxPamhUM2pmei1fWjRWSldoU0VWcVFldDJCWFNsZERyZmVsTTFBb25WZmp4bzBMTEpNOXd5TjdsRjB2RXctcWtGRG8wTmZDNkJkenhQUm1DZ2N2ZnhrS2d0RXRPTlFnRS1EdExBMlRsckJJcFFxMUY1cElWaW1HYzFvd19FLW1aWjN5ZW1QZF9DMlFxcnBh?oc=5",
         "https://news.google.com/rss/articles/CBMilAFBVV95cUxPamhUM2pmei1fWjRWSldoU0VWcVFldDJCWFNsZERyZmVsTTFBb25WZmp4bzBMTEpNOXd5TjdsRjB2RXctcWtGRG8wTmZDNkJkenhQUm1DZ2N2ZnhrS2d0RXRPTlFnRS1EdExBMlRsckJJcFFxMUY1cElWaW1HYzFvd19FLW1aWjN5ZW1QZF9DMlFxcnBh0gGUAUFVX3lxTE9qaFQzamZ6LV9aNFZKV2hTRVZxUWV0MkJYU2xkRHJmZWxNMUFvblZmanhvMExMSk05d3lON2xGMHZFdy1xa0ZEbzBOZkM2QmR6eFBSbUNnY3ZmeGtLZ3RFdE9OUWdFLUR0TEEyVGxyQklwUXExRjVwSVZpbUdjMW93X0UtbVpaM3llbVBkX0MyUXFycGE?oc=5",
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxNUVhNaDRVc1hLN2ZpWFhlVDFfVmtWUUdnV0duLVV1VFN5YW95VWFnd2pvVTg1VW1rTGFEZTBkYko5elpkMks5b0RNOVZkVVZ6MkVkLUg5TlhwWWRMU0RHVHc4bDVjQ1pkaElhdk1EUWVwQThRZUc1RXZZWUNuWVNTZEZqUk9MYTdnSEZVREpuc2dfeW12cXdFNzcyQzBFUdIBowFBVV95cUxNQ09tSDdiLVZ0bHA5X0ZTSmNPTzBsNWFQMGc0Q0p5WUJSLU9zekNsUEhYcmlkeWRwRkVEZk5FYnp3d0xFU1BpVm9uTGt6Tm1iOWh3TGhWWGRHN2NKMDR6U0FhMkh4aUx4cUZVYXM1b2trOEtpVTJmQl9rWng4SVd3S2oxUmhSSmxnUENuQnlvWDJEc3JiUjNESGNkTklZR3VIUmY0?oc=5",
         "https://www.bbc.co.uk/news/articles/c6x294p00q2no",
         "https://www.liverpoolecho.co.uk/news/uk-world-news/rochdale-primary-schools-put-lockdown-35021232",
         "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472"
@@ -2077,7 +2078,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-07T16:35:42.104943Z",
+      "last_attempt_at": "2026-12-07T17:05:55.379972Z",
       "outcome": "published",
       "reason": "",
       "title": "Primary schools plunged into lockdown as police hunt for 'suspicious male'",
@@ -2731,14 +2732,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-07T16:16:17.275645Z",
+      "last_attempt_at": "2026-12-07T17:05:55.379737Z",
       "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
       "title": "£45,000 funding pot opens for community groups in Smallbridge, Hurstead and Belfield",
       "source_name": "Roch Valley Radio Local News",
       "category": "health",
       "text_fingerprint": "8eb709f24d137d50",
-      "recovery_attempts": 2
+      "recovery_attempts": 0,
+      "evidence_recovery_policy": 1
     },
     "https://www.rochvalleyradio.com/news-features/149/education/1481/whittaker-moss-primary-school-joins-altus-education-partnership": {
       "first_attempt_at": "2026-12-01T15:39:33.129881Z",
@@ -3107,9 +3109,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-07T16:35:42.104770Z",
-      "outcome": "rejected",
-      "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
+      "last_attempt_at": "2026-12-07T17:05:55.379497Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Sam Littler seeking game time at Rochdale Hornets",
       "source_name": "Total Rugby League",
       "category": "sport",
