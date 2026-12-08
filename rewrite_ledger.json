@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T21:35:25.599185Z",
+  "updated_at": "2026-12-08T22:06:13.169229Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 131,
@@ -1426,11 +1426,13 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-new-update-after-35028082": {
       "first_attempt_at": "2026-12-08T19:46:41.762358Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://www.bbc.co.uk/news/articles/c6x294p00q2no",
         "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown",
+        "https://www.liverpoolecho.co.uk/news/uk-world-news/rochdale-primary-schools-put-lockdown-35021232",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-new-update-after-35028082",
+        "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472",
         "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472.amp",
         "https://www.rochdaletimes.co.uk/police-step-up-patrols-after-schools-go-into-lockdown"
       ],
@@ -1438,9 +1440,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T21:28:28.951878Z",
+      "last_attempt_at": "2026-12-08T22:01:30.640472Z",
       "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: All children and",
       "title": "Police issue new update after two schools sent into lockdown in Rochdale",
       "source_name": "Manchester Evening News",
       "category": "news",
