@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T04:03:51.408035Z",
+  "updated_at": "2026-12-08T04:23:26.386636Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 150,
@@ -1118,7 +1118,7 @@
     },
     "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown": {
       "first_attempt_at": "2026-12-08T04:00:54.868144Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown"
       ],
@@ -1126,12 +1126,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:00:54.868144Z",
+      "last_attempt_at": "2026-12-08T04:20:59.201853Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these sentence(s) attribute statements the source does not contain: A spo",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are committed",
       "title": "Police to maintain patrols near Heywood schools after lockdown incident - The Bury Times",
       "source_name": "The Bury Times",
-      "category": "traffic",
+      "category": "education",
       "text_fingerprint": "6dce165524de451e"
     },
     "https://www.eastkilbridetoday.co.uk/sport/national/26780498.rochdale-beat-cheltenham-secure-back-to-back-victories": {
@@ -1177,9 +1177,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:00:43.554778Z",
-      "outcome": "rejected",
-      "reason": "quality check: Ground the report more clearly in the supplied facts.",
+      "last_attempt_at": "2026-12-08T04:23:26.386448Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Walsall 0-0 Rochdale (13 Sep, 2026) Team Stats - ESPN (AU)",
       "source_name": "ESPN",
       "category": "sport",
@@ -1994,19 +1994,21 @@
         "https://news.google.com/rss/articles/CBMingFBVV95cUxNUVhNaDRVc1hLN2ZpWFhlVDFfVmtWUUdnV0duLVV1VFN5YW95VWFnd2pvVTg1VW1rTGFEZTBkYko5elpkMks5b0RNOVZkVVZ6MkVkLUg5TlhwWWRMU0RHVHc4bDVjQ1pkaElhdk1EUWVwQThRZUc1RXZZWUNuWVNTZEZqUk9MYTdnSEZVREpuc2dfeW12cXdFNzcyQzBFUdIBowFBVV95cUxNQ09tSDdiLVZ0bHA5X0ZTSmNPTzBsNWFQMGc0Q0p5WUJSLU9zekNsUEhYcmlkeWRwRkVEZk5FYnp3d0xFU1BpVm9uTGt6Tm1iOWh3TGhWWGRHN2NKMDR6U0FhMkh4aUx4cUZVYXM1b2trOEtpVTJmQl9rWng4SVd3S2oxUmhSSmxnUENuQnlvWDJEc3JiUjNESGNkTklZR3VIUmY0?oc=5",
         "https://www.bbc.co.uk/news/articles/c6x294p00q2no",
         "https://www.liverpoolecho.co.uk/news/uk-world-news/rochdale-primary-schools-put-lockdown-35021232",
-        "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472"
+        "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472",
+        "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472.amp",
+        "https://www.rochdaletimes.co.uk/police-step-up-patrols-after-schools-go-into-lockdown"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-07T17:05:55.379972Z",
+      "last_attempt_at": "2026-12-08T04:23:26.386496Z",
       "outcome": "published",
       "reason": "",
-      "title": "Primary schools plunged into lockdown as police hunt for 'suspicious male'",
+      "title": "Primary schools plunged into lockdown in Heywood as police hunt for 'suspicious male' - The Mirror",
       "source_name": "The Mirror",
       "category": "crime",
-      "text_fingerprint": "65cfc021f15c3c3e",
+      "text_fingerprint": "0aa056df4b1d3585",
       "recovery_attempts": 0,
       "evidence_recovery_policy": 1
     },
@@ -2314,27 +2316,22 @@
       "text_fingerprint": "0938449913482494"
     },
     "https://www.rochdaletimes.co.uk/lighting-up-the-town-for-christmas": {
-      "first_attempt_at": "2026-11-22T09:50:17.141618Z",
+      "first_attempt_at": "2026-12-08T04:23:26.386304Z",
       "attempts": 1,
       "urls": [
-        "https://news.google.com/rss/articles/CBMidkFVX3lxTE43TlgyMDJ5U2RRZzZHNmFQY19mZ05FRjBhaDdlb0lBWks2RFlLWjJMT0hoSzRoNDJyeUxZUTF2U0I1Z0l1WUNqMlk4S2RXYUdGdzRJVEpOSUEwdzNGM3c0MXZpd29MVklXcUhTQTBhS29PY01acEE?oc=5",
-        "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUllzRXJGSHUzQ21YUGhvd2EzLWdkR0hwWnlWLXFyelZNZ3hXcncwaUxFNW8xMXcyb2s5Q1ZqVjBRSnNTdW9UQ01IV3JsVU1WVXBNWHRFWkg5NDEzbEw4WjFta2ZqNzFRbW9UU2pPazF5VDJlemhLYzNlWHJNeTk3UkpzMA?oc=5",
-        "https://rochdaledaily.co.uk/articles/ignite-fire-festival-to-transform-rochdale-town-hall-area",
         "https://www.rochdaletimes.co.uk/lighting-up-the-town-for-christmas"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "last_attempt_at": "2026-11-30T04:08:41.717996Z",
-      "outcome": "published",
-      "reason": "covered by an existing story",
-      "title": "Lighting up the town for Christmas - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "environment",
-      "text_fingerprint": "76b9050508cc189b",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "recovery_attempts": 2,
-      "evidence_recovery_policy": 1
+      "last_attempt_at": "2026-12-08T04:23:26.386304Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Lighting up the town for Christmas - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "events",
+      "text_fingerprint": "76b9050508cc189b"
     },
     "https://www.rochdaletimes.co.uk/making-sure-homes-are-ready-for-emergencies": {
       "first_attempt_at": "2026-12-06T19:18:42.869836Z",
