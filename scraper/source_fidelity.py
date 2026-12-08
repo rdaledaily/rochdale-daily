@@ -346,6 +346,53 @@ def unsupported_dates(draft: str, source: str, published_on=None) -> list[str]:
     return missing
 
 
+# 8 Dec 2026: a rewrite of a named, convicted 19-year-old said his "name has
+# not been disclosed due to legal reasons" while all three sources named him,
+# and added "police have encouraged anyone with information to come forward"
+# with no appeal in any source. Both are claims about the record, not wording,
+# so they are checked deterministically rather than left to the writer.
+_WITHHELD_RE = re.compile(
+    r"\b(?:(?:name|identity)\s+(?:has|have|was|were|is|are)\s+(?:not\s+(?:been\s+)?(?:disclosed|released|revealed|published|made public|given)|been\s+withheld|withheld)"
+    r"|(?:cannot|can't|can\s*not|could\s+not|may\s+not)\s+be\s+(?:named|identified)"
+    r"|(?:was|were|has\s+not\s+been|have\s+not\s+been|is\s+not|are\s+not)\s+(?:named|identified)\s+(?:for|due\s+to|because\s+of|owing\s+to)\s+legal"
+    r"|for\s+legal\s+reasons|reporting\s+restrictions?|anonymity\s+order)",
+    re.I,
+)
+_SOURCE_WITHHELD_RE = re.compile(
+    r"\b(?:for\s+legal\s+reasons|reporting\s+restriction|anonymity|cannot\s+be\s+(?:named|identified)|"
+    r"(?:not|has\s+not\s+been)\s+(?:been\s+)?(?:named|identified|released)|withheld|"
+    r"section\s+(?:45|49)|youth\s+court|under\s+18|aged\s+(?:1[0-7]|[0-9])\b)",
+    re.I,
+)
+_APPEAL_RE = re.compile(
+    r"\b(?:appeal(?:ed|ing|s)?\s+(?:for|to)|urg(?:e|es|ed|ing)|encourag(?:e|es|ed|ing)|ask(?:s|ed|ing)?)\b[^.]{0,80}?"
+    r"\b(?:information|witness(?:es)?|come\s+forward|contact\s+(?:police|officers|them|gmp))",
+    re.I,
+)
+_SOURCE_APPEAL_RE = re.compile(
+    r"\b(?:appeal|come\s+forward|witness(?:es)?|anyone\s+with\s+information|information\s+(?:is\s+asked|should)|"
+    r"crimestoppers|101|lgim|contact\s+(?:police|gmp|officers))",
+    re.I,
+)
+_SERVICE_LINE_RE = re.compile(r"anyone with information can find greater manchester police[^.]*\.?", re.I)
+
+
+def unsupported_withheld_identity(draft: str, source: str) -> list[str]:
+    """Draft claims a name is withheld or legally protected; the source says nothing of the kind."""
+    text = _QUOTE_RE.sub(" ", _plain(draft))
+    if _SOURCE_WITHHELD_RE.search(_plain(source)):
+        return []
+    return [m.group(0) for m in _WITHHELD_RE.finditer(text)]
+
+
+def unsupported_appeal(draft: str, source: str) -> list[str]:
+    """Draft reports a police/witness appeal that no source records."""
+    text = _SERVICE_LINE_RE.sub(" ", _QUOTE_RE.sub(" ", _plain(draft)))
+    if _SOURCE_APPEAL_RE.search(_plain(source)):
+        return []
+    return [m.group(0) for m in _APPEAL_RE.finditer(text)]
+
+
 def fidelity_issues(draft_text: str, source_text: str, published_on=None) -> list[str]:
     """Integrity issues, phrased as repair instructions for the writer."""
     issues: list[str] = []
@@ -389,5 +436,20 @@ def fidelity_issues(draft_text: str, source_text: str, published_on=None) -> lis
             "Source fidelity: these sentence(s) attribute statements the source "
             "does not contain: " + " | ".join(a[:120] for a in attributions)
             + ". Remove them or report only what the source says."
+        )
+    withheld = unsupported_withheld_identity(draft_text, source_text)
+    if withheld:
+        issues.append(
+            "Source fidelity: the draft says a name is withheld or legally "
+            "protected (" + " | ".join(w[:60] for w in withheld[:3]) + ") but "
+            "the source names the person and records no restriction. Name them "
+            "as the source does; never invent a legal reason for anonymity."
+        )
+    appeal = unsupported_appeal(draft_text, source_text)
+    if appeal:
+        issues.append(
+            "Source fidelity: the draft reports an appeal for information or "
+            "witnesses (" + " | ".join(a[:80] for a in appeal[:3]) + ") that "
+            "no source records. Remove it."
         )
     return issues
