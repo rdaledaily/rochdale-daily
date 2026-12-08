@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T19:50:23.865849Z",
+  "updated_at": "2026-12-08T20:08:35.308326Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 131,
@@ -1429,19 +1429,21 @@
       "attempts": 1,
       "urls": [
         "https://www.bbc.co.uk/news/articles/c6x294p00q2no",
+        "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-new-update-after-35028082",
+        "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472.amp",
         "https://www.rochdaletimes.co.uk/police-step-up-patrols-after-schools-go-into-lockdown"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T19:46:41.762358Z",
+      "last_attempt_at": "2026-12-08T20:05:57.176876Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Police issue new update after two schools sent into lockdown in Rochdale",
       "source_name": "Manchester Evening News",
-      "category": "news",
+      "category": "traffic",
       "text_fingerprint": "6dad5bb8f8b16754"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/scabies-outbreak-not-managed-dirty-35012411": {
@@ -2096,7 +2098,7 @@
     },
     "https://www.rochdaletimes.co.uk/rochdale-passengers-to-have-say-on-bus-network-accessibility": {
       "first_attempt_at": "2026-12-08T15:38:44.338261Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.rochdaletimes.co.uk/rochdale-passengers-to-have-say-on-bus-network-accessibility"
       ],
@@ -2104,9 +2106,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T19:46:41.773390Z",
+      "last_attempt_at": "2026-12-08T20:06:04.280252Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We want our Bee N",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Our Bee Network b",
       "title": "Rochdale passengers to have say on bus network accessibility - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "news",
