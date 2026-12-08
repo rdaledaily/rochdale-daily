@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T20:36:46.544686Z",
+  "updated_at": "2026-12-08T21:35:25.599185Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 131,
@@ -1426,7 +1426,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-new-update-after-35028082": {
       "first_attempt_at": "2026-12-08T19:46:41.762358Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.bbc.co.uk/news/articles/c6x294p00q2no",
         "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown",
@@ -1438,7 +1438,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T20:30:14.683998Z",
+      "last_attempt_at": "2026-12-08T21:28:28.951878Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Police issue new update after two schools sent into lockdown in Rochdale",
@@ -1463,25 +1463,6 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "338c728e612397a2"
-    },
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tech-industries-across-globe-all-34988718": {
-      "first_attempt_at": "2026-11-30T19:54:20.946165Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdFJoWnhySUVUWDhfS2lubHZCSnRNNG1LTU4zYy1ERjgwZXFkZXVJTjBVWF9SdDZ2SVBha1JMUDd1QWFVUzktQTBDZWt2bzBSS01wOTkzZ1drOEpVX05kZUxfcWtKMnpEQlgwd3Q0MDFrYkNjdE1vaFRxLW9ieE5Udkc1al9IVVVGSG41a0lXTUV6LVJTczBpeUx5RFJGVjA2VjRpQjc2cUlkdEpPZjNF0gG0AUFVX3lxTE9TODFHTTk3VXktVWNMNE0yNjU0ckpkM2ZNb1d0R3VvTDZCX2JyZEowUFJKT1pxbXRzSm9LcEQyREFyN2RQanFRckxBQXhJbnA0bGFrb2NBTHZZeTJqcklSRFJ2QkVYMnF0UTRDdlRIWThKYjVpenRUTy0tN2pXd05ya0E5VTVlaEtrV2V4YnFxMk9kdWRoTmJ5ZlQzYndOOVdMOE9nZGJ2RDREVUgzOVpXZnBXUQ?oc=5",
-        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tech-industries-across-globe-all-34988718"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-11-30T20:27:35.628077Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Why tech industries across the globe 'all have eyes' on Bury and Rochdale",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "98b8fc4ead9da73d"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/teenage-thug-jailed-after-boy-35016836": {
       "first_attempt_at": "2026-12-05T21:44:19.366884Z",
@@ -1941,6 +1922,25 @@
       "source_name": "Rochdale Times",
       "category": "environment",
       "text_fingerprint": "c4e8c3aeeff45670"
+    },
+    "https://www.rochdaletimes.co.uk/man-arrested-over-burglary-of-91-year-old-woman-in-rochdale": {
+      "first_attempt_at": "2026-12-08T21:35:25.599001Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNeERQVUNDMEE1NGNYcHNndlV6S0dvTlZMSG84UGFBdlBEQWM5MGNIems5SHE2cjVYT2RBVUJuZHhJc2U4T04xRkZYX29OOUZaRHJVWVlkSXhXZnU4Q2lSVVRIQTYwZ0tSdk1yUGZ2dEZ5SmdwaXNMalp2NmgzSlJtNDV0WmM0S0tHVDZQdzFXTlEzNzJOdkdyTXZoUmtHblhLRmxQeDU2aVZFU0ZBUnFURXVISzdaMFZ4djk5YjFKcFVVR3BUZWlxaERfYnd5d1AtbmdUOA?oc=5",
+        "https://www.rochdaletimes.co.uk/man-arrested-over-burglary-of-91-year-old-woman-in-rochdale"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-08T21:35:25.599001Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Man arrested over burglary of 91-year-old woman in Rochdale - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "crime",
+      "text_fingerprint": "9e2bc16039022dfa"
     },
     "https://www.rochdaletimes.co.uk/man-jailed-for-serious-assault-on-boy-14": {
       "first_attempt_at": "2026-12-06T15:48:02.452660Z",
