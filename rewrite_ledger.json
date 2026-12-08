@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T15:13:19.445836Z",
+  "updated_at": "2026-12-08T15:45:36.844242Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 132,
+  "count": 133,
   "entries": {
     "https://cwibc.co.id/en/barnet-rochdale-boxing-day-tickets": {
       "first_attempt_at": "2026-12-02T06:25:35.765719Z",
@@ -2127,6 +2127,24 @@
       "source_name": "Rochdale Times",
       "category": "sport",
       "text_fingerprint": "fca02f328918f102"
+    },
+    "https://www.rochdaletimes.co.uk/rochdale-passengers-to-have-say-on-bus-network-accessibility": {
+      "first_attempt_at": "2026-12-08T15:38:44.338261Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/rochdale-passengers-to-have-say-on-bus-network-accessibility"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-08T15:38:44.338261Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Our Bee Network b",
+      "title": "Rochdale passengers to have say on bus network accessibility - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "news",
+      "text_fingerprint": "38fefd79037e44ef"
     },
     "https://www.rochdaletimes.co.uk/special-unit-sets-sights-on-illicit-goods-and-organised-crime-on-the-high-street": {
       "first_attempt_at": "2026-12-05T09:53:43.626828Z",
