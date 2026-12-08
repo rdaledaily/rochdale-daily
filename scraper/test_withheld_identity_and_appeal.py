@@ -42,3 +42,18 @@ def test_service_line_is_not_an_appeal():
     draft = ("Lewis White was jailed. Anyone with information can find Greater Manchester "
              "Police and Crimestoppers contact details at the end of this article.")
     assert not unsupported_appeal(draft, SOURCE)
+
+
+if __name__ == "__main__":
+    failures = []
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"ok   {name}")
+            except AssertionError as exc:
+                failures.append(name)
+                print(f"FAIL {name}: {exc}")
+    if failures:
+        raise SystemExit(f"{len(failures)} withheld-identity/appeal test(s) failed")
+    print("withheld-identity and invented-appeal checks passed")

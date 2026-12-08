@@ -367,6 +367,7 @@ jobs:
           PYTHONPATH=scraper python scraper/test_quality_gate_split.py
           PYTHONPATH=scraper python scraper/test_source_fidelity.py
           PYTHONPATH=scraper python scraper/test_core_fact_backstop.py
+          PYTHONPATH=scraper python scraper/test_withheld_identity_and_appeal.py
           PYTHONPATH=scraper python scraper/test_full_review.py
           PYTHONPATH=scraper python scraper/test_press_office.py
           PYTHONPATH=scraper python scraper/test_honest_modified_dates.py
