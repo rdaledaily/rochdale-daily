@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-08T10:35:55.520765Z",
+  "last_run_at": "2026-12-08T11:31:07.252332Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-08T10:12:57.858984Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,18 +88,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 80,
-  "job_or_career_posts_rejected": 1,
-  "raw_candidates": 79,
-  "candidate_clusters": 23,
+  "raw_candidates_before_job_filter": 111,
+  "job_or_career_posts_rejected": 3,
+  "raw_candidates": 108,
+  "candidate_clusters": 22,
   "google_news_resolution": {
-    "wrappers": 38,
-    "resolved": 35,
-    "text_recovered": 8,
-    "reattributed": 27,
-    "images_found": 8
+    "wrappers": 65,
+    "resolved": 57,
+    "text_recovered": 12,
+    "reattributed": 43,
+    "images_found": 13
   },
-  "duplicates_merged": 56,
+  "duplicates_merged": 86,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -119,8 +128,8 @@
       "published": 96,
       "rejected": 31
     },
-    "held_back_this_run": 21,
-    "held_already_published": 19,
+    "held_back_this_run": 20,
+    "held_already_published": 18,
     "held_rejected": 2,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -153,8 +162,8 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 63,
-    "website_discovery": 10,
+    "rss_and_google_news": 95,
+    "website_discovery": 9,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -164,16 +173,12 @@
     "food_hygiene": 3,
     "inspection_registers": 0,
     "primary_data": 0,
-    "men_newsletter": 4
+    "men_newsletter": 5
   },
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — source:manchester-evening-news": "google news block page (not RSS)",
-    "Google News — official:sites": "google news block page (not RSS)",
-    "Google News — category:sport": "google news block page (not RSS)",
-    "Google News": "blocked after 3 block pages; 11 searches skipped this run"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -205,14 +210,6 @@
       "http_status": 202,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
-      "bozo": false,
-      "feed_title": ""
-    },
-    "Falinge Park High School": {
-      "url": "https://www.falingepark.com/feed/",
-      "http_status": 403,
-      "content_type": "text/html; charset=UTF-8",
-      "final_url": "https://www.falingepark.com/feed/",
       "bozo": false,
       "feed_title": ""
     },
@@ -271,9 +268,9 @@
     "by_status": {
       "already_covered": 11,
       "held": 2,
-      "not_found": 3,
+      "not_found": 2,
       "published": 1,
-      "waiting_for_text": 2
+      "waiting_for_text": 3
     },
     "outstanding_stories": [
       {
@@ -325,10 +322,10 @@
         "id": "63e9c15456134efa",
         "headline": "Police issue update after primary schools placed on lockdown",
         "received_at": "2026-12-08T08:06:28+00:00",
-        "status": "not_found",
-        "reason": "no MEN article matched the exact or keyword search",
-        "resolved_url": "",
-        "resolved_title": ""
+        "status": "waiting_for_text",
+        "reason": "Google News link not yet resolved to the MEN article; 209 characters of source text (needs 500) - retried next run",
+        "resolved_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNHF4ei1BbXVPM0RDTkNrYzY5eTNsd3hIdndGZ3ZnZHVFeWpUSmNoc21hX0VKTWdfWWhEaVFLNXEyVzlyc1poYVVpVW1qdEdqeTA0Rm1tRkpRWWJRdWdsVTNoeTcwSlduUGxpaUttZ1F3WGs1ZjY2UG5xemhTOGJhR3ZhWHNicTExUVo1WjBFV21VNERWV2FRSEw1Y25tV01rZjhsNEtkMTE0ZEtaaHI3UdIBtgFBVV95cUxONENrM1VKWDI5WmV0TFIwMktRR1Z0dFlKVk40bWRMRGFUQmt3ZEhmN3F0MnZKNzRDb2hudlNkSzhsSHJGTkRYV2x3ZEdESGgyS0dYbDhzYTRXeVZ0VWh4VzhMNUFTSmhmb3hoOG9UUUZudkFrOXdJZnptOTRYcWxQMEpYTE5SeUk5bGVDQjA5Y3FpbG1HNXFSSTBJQTJKWmkzTHNOTlF6R0NwVUZxVDFFWmQ4TEJXQQ?oc=5",
+        "resolved_title": "Police issue update after Heywood primary schools and nursery placed on lockdown"
       },
       {
         "id": "9cec1b73212b3cc0",
@@ -343,29 +340,31 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 27,
-    "Rochdale Times": 22,
-    "Roch Valley Radio": 9,
+    "Rochdaledaily": 43,
+    "Rochdale Times": 24,
+    "Roch Valley Radio": 11,
+    "rochdaledaily.co.uk": 7,
     "Bee Network live travel alerts": 4,
     "BBC Manchester": 3,
     "The Bury Times": 3,
-    "rochdaledaily.co.uk": 3,
+    "Manchester Evening News": 3,
     "Food Standards Agency": 3,
+    "The Mirror": 2,
     "Roch Valley Radio Local News": 2,
-    "Manchester Evening News": 1,
     "Liverpool Echo": 1,
-    "The Mirror": 1
+    "Yahoo": 1,
+    "Sofascore": 1
   },
   "selected_by_category": {},
   "published_by_category": {
     "business": 89,
-    "community": 127,
+    "community": 128,
     "crime": 69,
     "education": 49,
     "environment": 68,
     "events": 59,
     "health": 29,
-    "news": 120,
+    "news": 119,
     "politics": 22,
     "sport": 87,
     "traffic": 68,
@@ -775,12 +774,8 @@
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "rochdaleafc.co.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "rochdaleafc.co.uk": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -790,7 +785,7 @@
   },
   "developing_story_refresh_rule": "A developing story only renews freshness after a material change on its authoritative source; routine re-checks do not change publication freshness.",
   "evergreen_fallback_policy": "After each newsroom run: publish at most one researched evergreen when fewer than 6 qualifying new local stories exist in the trailing 12 hours, only 09:00-20:00 Europe/London, with a 24-hour publication cooldown and a 1-hour failed-attempt backoff.",
-  "evergreen_fallback_attempt_at": "2026-12-08T10:16:43.945872Z",
+  "evergreen_fallback_attempt_at": "2026-12-08T11:31:07.551585Z",
   "evergreen_fallback_attempt_reason": "thin_news_supply",
   "evergreen_fallback_attempt_count": 2,
   "evergreen_fallback": {
@@ -802,8 +797,8 @@
     "last_trigger_reason": "thin_news_supply",
     "qualifying_count": 2,
     "last_topic_id": "queen-victoria-town-hall-toilet",
-    "last_article_slug": "rochdale-town-hall-s-royal-loo-the-lavatory-said-to-have-been-built-for-queen-victoria-and",
-    "last_published_at": "2026-12-08T10:16:43Z"
+    "last_article_slug": "why-rochdale-town-hall-has-a-lavatory-said-to-be-for-queen-victoria-and-why-she-never-used",
+    "last_published_at": "2026-12-08T11:31:07Z"
   },
   "local_publishers_discovery_enabled": [
     "manchestereveningnews.co.uk",
@@ -816,7 +811,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-08T10:47:56.360752Z",
+  "frontpage_generated_at": "2026-12-08T11:34:15.571453Z",
   "frontpage_article_count": 15,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -901,19 +896,19 @@
     "selection_window_days": 2,
     "frontpage_count": 15,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 8,
+    "fresh_under_24h": 7,
     "fresh_under_homepage_window": 14,
     "short_briefs_selected": 6,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 76,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 13,
+  "events_kept_other_source": 54,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
-  "event_dates_corrected_from_ledger": 0,
+  "event_dates_corrected_from_ledger": 1,
   "duplicate_articles_after_postprocessing": 889,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
