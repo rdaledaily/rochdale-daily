@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-08T09:52:42.083956Z",
+  "last_run_at": "2026-12-08T10:16:43.682493Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-08T08:50:09.218048Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,18 +88,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 91,
+  "raw_candidates_before_job_filter": 118,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 91,
+  "raw_candidates": 118,
   "candidate_clusters": 23,
   "google_news_resolution": {
-    "wrappers": 45,
-    "resolved": 39,
-    "text_recovered": 8,
-    "reattributed": 30,
-    "images_found": 9
+    "wrappers": 68,
+    "resolved": 56,
+    "text_recovered": 13,
+    "reattributed": 42,
+    "images_found": 14
   },
-  "duplicates_merged": 68,
+  "duplicates_merged": 95,
   "attempted_rewrites": 0,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -153,7 +162,7 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 74,
+    "rss_and_google_news": 101,
     "website_discovery": 10,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
@@ -169,9 +178,7 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — category:education": "google news block page (not RSS)",
-    "Google News — category:events": "google news block page (not RSS)"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -341,30 +348,31 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 30,
-    "Rochdale Times": 25,
-    "Roch Valley Radio": 10,
-    "rochdaledaily.co.uk": 5,
+    "Rochdaledaily": 42,
+    "Rochdale Times": 29,
+    "Roch Valley Radio": 13,
+    "rochdaledaily.co.uk": 10,
+    "The Bury Times": 4,
     "Bee Network live travel alerts": 4,
     "BBC Manchester": 3,
-    "The Bury Times": 3,
     "Food Standards Agency": 3,
     "Liverpool Echo": 2,
     "Manchester Evening News": 2,
+    "The Mirror": 2,
     "Roch Valley Radio Local News": 2,
-    "The Mirror": 1,
+    "Facebook": 1,
     "Rochdale Borough Council": 1
   },
   "selected_by_category": {},
   "published_by_category": {
     "business": 89,
-    "community": 128,
+    "community": 127,
     "crime": 69,
     "education": 49,
     "environment": 68,
     "events": 59,
     "health": 29,
-    "news": 119,
+    "news": 120,
     "politics": 22,
     "sport": 87,
     "traffic": 68,
@@ -774,12 +782,8 @@
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "rochdaleafc.co.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "rochdaleafc.co.uk": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -789,9 +793,9 @@
   },
   "developing_story_refresh_rule": "A developing story only renews freshness after a material change on its authoritative source; routine re-checks do not change publication freshness.",
   "evergreen_fallback_policy": "After each newsroom run: publish at most one researched evergreen when fewer than 6 qualifying new local stories exist in the trailing 12 hours, only 09:00-20:00 Europe/London, with a 24-hour publication cooldown and a 1-hour failed-attempt backoff.",
-  "evergreen_fallback_attempt_at": "2026-12-08T09:16:30.756066Z",
+  "evergreen_fallback_attempt_at": "2026-12-08T10:16:43.945872Z",
   "evergreen_fallback_attempt_reason": "thin_news_supply",
-  "evergreen_fallback_attempt_count": 3,
+  "evergreen_fallback_attempt_count": 2,
   "evergreen_fallback": {
     "enabled": true,
     "thin_threshold": 6,
@@ -799,10 +803,10 @@
     "cooldown_hours": 24,
     "publishing_window": "09:00-20:00 Europe/London",
     "last_trigger_reason": "thin_news_supply",
-    "qualifying_count": 3,
+    "qualifying_count": 2,
     "last_topic_id": "queen-victoria-town-hall-toilet",
-    "last_article_slug": "the-queen-s-unused-lavatory-the-rochdale-town-hall-loo-built-for-victoria-that-never-saw-h",
-    "last_published_at": "2026-12-08T09:16:30Z"
+    "last_article_slug": "rochdale-town-hall-s-royal-loo-the-lavatory-said-to-have-been-built-for-queen-victoria-and",
+    "last_published_at": "2026-12-08T10:16:43Z"
   },
   "local_publishers_discovery_enabled": [
     "manchestereveningnews.co.uk",
@@ -815,7 +819,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-08T09:55:13.657945Z",
+  "frontpage_generated_at": "2026-12-08T10:19:27.222698Z",
   "frontpage_article_count": 14,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -907,7 +911,7 @@
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
   "event_ticket_source_error": "",
-  "ticket_events_collected_this_run": 12,
+  "ticket_events_collected_this_run": 13,
   "events_kept_other_source": 54,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
