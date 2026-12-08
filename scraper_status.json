@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-08T04:52:58.445420Z",
+  "last_run_at": "2026-12-08T05:13:27.726675Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-08T04:46:50.179489Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,26 +79,21 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 116,
+  "raw_candidates_before_job_filter": 105,
   "job_or_career_posts_rejected": 3,
-  "raw_candidates": 113,
+  "raw_candidates": 102,
   "candidate_clusters": 26,
   "google_news_resolution": {
-    "wrappers": 70,
-    "resolved": 67,
-    "text_recovered": 18,
-    "reattributed": 45,
-    "images_found": 18
+    "wrappers": 78,
+    "resolved": 75,
+    "text_recovered": 9,
+    "reattributed": 38,
+    "images_found": 9
   },
-  "duplicates_merged": 87,
-  "attempted_rewrites": 1,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "police-patrols-continue-after-heywood-school-lockdown-following-suspicious-activ",
-      "source_url": "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown/"
-    }
-  ],
+  "duplicates_merged": 76,
+  "attempted_rewrites": 0,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
   "new_articles": 0,
   "live_articles": 888,
   "skipped": 0,
@@ -133,8 +119,8 @@
       "published": 95,
       "rejected": 31
     },
-    "held_back_this_run": 23,
-    "held_already_published": 21,
+    "held_back_this_run": 24,
+    "held_already_published": 22,
     "held_rejected": 2,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -159,20 +145,16 @@
       "last_attempt_at": "2026-12-06T18:13:09.315884Z"
     }
   ],
-  "published_with_style_issues": {
-    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "not eligible: crime, court, police or death": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 100,
-    "website_discovery": 9,
+    "rss_and_google_news": 94,
+    "website_discovery": 4,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -182,13 +164,12 @@
     "food_hygiene": 3,
     "inspection_registers": 0,
     "primary_data": 0,
-    "men_newsletter": 1
+    "men_newsletter": 2
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Rochdale Times": "RemoteDisconnected: Remote end closed connection without response",
     "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — official:sites": "google news block page (not RSS)"
+    "Google News — priority:environment": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -223,12 +204,36 @@
       "bozo": false,
       "feed_title": ""
     },
+    "Rochdale Times": {
+      "url": "https://www.rochdaletimes.co.uk/feed/",
+      "http_status": 202,
+      "content_type": "text/html",
+      "final_url": "https://www.rochdaletimes.co.uk/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "St Cuthbert's RC High School": {
+      "url": "https://stcuthberts.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://stcuthberts.com/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
     "Rochdale AFC Community Trust": {
       "url": "https://www.rochdaleafccommunity.org/feed/",
       "http_status": 403,
       "content_type": "text/html; charset=UTF-8",
       "final_url": "https://www.rochdaleafccommunity.org/feed/",
       "bozo": false,
+      "feed_title": ""
+    },
+    "Hopwood Hall College": {
+      "url": "https://www.hopwood.ac.uk/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://www.hopwood.ac.uk/feed/",
+      "bozo": true,
       "feed_title": ""
     },
     "Greater Manchester Police": {
@@ -278,8 +283,9 @@
     "by_status": {
       "already_covered": 11,
       "held": 1,
-      "not_found": 3,
-      "published": 1
+      "not_found": 2,
+      "published": 1,
+      "waiting_for_text": 1
     },
     "outstanding_stories": [
       {
@@ -313,17 +319,17 @@
         "id": "55aa9f65f2b32801",
         "headline": "BREAKING: Primary schools and nursery put in lockdown",
         "received_at": "2026-12-07T11:47:01+00:00",
-        "status": "not_found",
-        "reason": "its article multiple-heywood-primary-schools-placed-in-lockdown-due-to-suspicious-male is no longer live; searching again",
-        "resolved_url": "",
-        "resolved_title": "Multiple Heywood primary schools put in lockdown as police hunt for suspect seen nearby"
+        "status": "waiting_for_text",
+        "reason": "Google News link not yet resolved to the MEN article; 209 characters of source text (needs 500) - retried next run",
+        "resolved_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNHF4ei1BbXVPM0RDTkNrYzY5eTNsd3hIdndGZ3ZnZHVFeWpUSmNoc21hX0VKTWdfWWhEaVFLNXEyVzlyc1poYVVpVW1qdEdqeTA0Rm1tRkpRWWJRdWdsVTNoeTcwSlduUGxpaUttZ1F3WGs1ZjY2UG5xemhTOGJhR3ZhWHNicTExUVo1WjBFV21VNERWV2FRSEw1Y25tV01rZjhsNEtkMTE0ZEtaaHI3UdIBtgFBVV95cUxONENrM1VKWDI5WmV0TFIwMktRR1Z0dFlKVk40bWRMRGFUQmt3ZEhmN3F0MnZKNzRDb2hudlNkSzhsSHJGTkRYV2x3ZEdESGgyS0dYbDhzYTRXeVZ0VWh4VzhMNUFTSmhmb3hoOG9UUUZudkFrOXdJZnptOTRYcWxQMEpYTE5SeUk5bGVDQjA5Y3FpbG1HNXFSSTBJQTJKWmkzTHNOTlF6R0NwVUZxVDFFWmQ4TEJXQQ?oc=5",
+        "resolved_title": "Police issue update after Heywood primary schools and nursery placed on lockdown"
       }
     ]
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 45,
-    "Rochdale Times": 30,
+    "Rochdaledaily": 38,
+    "Rochdale Times": 24,
     "Roch Valley Radio": 11,
     "Bee Network live travel alerts": 4,
     "BBC Manchester": 3,
@@ -334,23 +340,23 @@
     "rochdaledaily.co.uk": 2,
     "Total Rugby League": 2,
     "Roch Valley Radio Local News": 2,
+    "The Mirror": 1,
     "Yahoo": 1,
     "Northampton Chronicle and Echo": 1,
     "Sofascore": 1,
+    "Squawka": 1,
     "ESPN": 1
   },
-  "selected_by_category": {
-    "traffic": 1
-  },
+  "selected_by_category": {},
   "published_by_category": {
     "business": 89,
-    "community": 128,
+    "community": 127,
     "crime": 69,
     "education": 49,
     "environment": 67,
     "events": 59,
     "health": 29,
-    "news": 118,
+    "news": 119,
     "politics": 22,
     "sport": 87,
     "traffic": 68,
@@ -378,12 +384,8 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [
-    "transport-v3-351299a0033fd24b29da"
-  ],
-  "selected_candidate_urls": [
-    "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown/"
-  ],
+  "selected_story_keys": [],
+  "selected_candidate_urls": [],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -393,33 +395,6 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
-    "available_categories": [
-      "traffic"
-    ],
-    "selected_categories": [
-      "traffic"
-    ],
-    "available_wards": [],
-    "selected_wards": [],
-    "available_areas": [
-      "heywood"
-    ],
-    "selected_areas": [
-      "heywood"
-    ],
-    "uncovered_categories": [],
-    "uncovered_wards": [],
-    "uncovered_areas": [],
-    "selected_by_category": {
-      "traffic": 1
-    },
-    "selected_by_ward": {},
-    "selected_by_area": {
-      "heywood": 1
-    },
-    "selected_by_source": {
-      "the bury times": 1
-    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -791,12 +766,8 @@
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "rochdaleafc.co.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "rochdaleafc.co.uk": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -832,7 +803,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-08T04:54:45.483469Z",
+  "frontpage_generated_at": "2026-12-08T05:14:52.254042Z",
   "frontpage_article_count": 14,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -946,7 +917,7 @@
   "whats_on_event_count": 33,
   "published_after_editorial_gate": 0,
   "published_new_slugs": [],
-  "drafts_not_published": 1,
-  "publication_health": "blocked",
+  "drafts_not_published": 0,
+  "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
