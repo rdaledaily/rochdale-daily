@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T21:47:58.607317Z",
+  "updated_at": "2026-12-09T22:12:39.115422Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 144,
+  "count": 145,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -1935,6 +1935,24 @@
       "recovery_attempts": 0,
       "structured_official_notice_recovery": 1,
       "evidence_recovery_policy": 1
+    },
+    "https://www.rochdaletimes.co.uk/blue-peter-recognition-for-young-guitar-virtuoso": {
+      "first_attempt_at": "2026-12-09T22:07:36.260134Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/blue-peter-recognition-for-young-guitar-virtuoso"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-09T22:07:36.260134Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: His musical skill",
+      "title": "Blue Peter recognition for young guitar virtuoso - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "news",
+      "text_fingerprint": "31ac32d41fc8673a"
     },
     "https://www.rochdaletimes.co.uk/child-obesity-plays-key-role-in-takeaway-plan-decision": {
       "first_attempt_at": "2026-12-09T11:01:29.904903Z",
