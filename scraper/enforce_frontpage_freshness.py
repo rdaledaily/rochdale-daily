@@ -294,6 +294,75 @@ def _balanced_refill(
     return selected
 
 
+def is_top_fresh(article: dict[str, Any], top_cutoff: datetime) -> bool:
+    """A story recent enough to satisfy the health check's top-three rule."""
+    if article.get("sponsored") is True or is_reserve_feature(article) or is_traffic_notice(article):
+        return False          # never pulled into the top three (see demote_sponsored)
+    return bool(
+        (first_published(article) or datetime.min.replace(tzinfo=timezone.utc)) >= top_cutoff
+        or is_recent_live_update(article, top_cutoff)
+    )
+
+
+def place_positioned_pins(ordered: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
+    """Editor-chosen slot for a pinned story (editor, 18 Nov 2026: the
+    Middleton nursery death "should be position 2 front page").
+    frontpage_position is 1-based and applies only while the pin is active."""
+    placed = [a for a in ordered if active_pin(a, now) and _position(a)]
+    if not placed:
+        return ordered
+    placed_ids = {_identity(a) for a in placed}
+    result = [a for a in ordered if _identity(a) not in placed_ids]
+    for article in sorted(placed, key=_position):
+        result.insert(min(_position(article) - 1, len(result)), article)
+    return result
+
+
+def arrange_top_stories(
+    ordered: list[dict[str, Any]],
+    reservoir_candidates: list[dict[str, Any]],
+    now: datetime,
+) -> list[dict[str, Any]]:
+    """Place editor-positioned pins, then guarantee a recent story in the top three.
+
+    The health check requires a genuinely recent story in the first three
+    whenever one is available. Older editor pins can otherwise occupy all
+    three slots despite a newer publication.
+
+    The order matters. Until 9 Dec 2026 the recent story was put at slot 3
+    and the positioned pins were placed afterwards; a pin with
+    frontpage_position 2 then pushed it down to slot 4. Every fast-lane run
+    from 8 Dec ~18:00 failed the health check on that, so nothing those runs
+    found was committed. Now the guarantee runs after the pins and only uses
+    a top-three slot that no positioned pin has claimed.
+    """
+    top_cutoff = now - timedelta(hours=int(os.getenv("SCRAPER_HEALTH_TOP_FRESH_HOURS", "6")))
+    ordered = place_positioned_pins(ordered, now)
+    if not ordered or any(is_top_fresh(a, top_cutoff) for a in ordered[:3]):
+        return ordered[:FRONTPAGE_TARGET]
+
+    recent = next((a for a in ordered[3:] if is_top_fresh(a, top_cutoff)), None)
+    if recent is None:
+        recent = next((a for a in reservoir_candidates if is_top_fresh(a, top_cutoff)), None)
+    if recent is None:
+        return ordered[:FRONTPAGE_TARGET]
+
+    def holds_editor_slot(article: dict[str, Any]) -> bool:
+        return active_pin(article, now) and 1 <= _position(article) <= 3
+
+    rest = [a for a in ordered if _identity(a) != _identity(recent)]
+    for slot in (2, 1, 0):
+        if slot < len(rest) and holds_editor_slot(rest[slot]):
+            continue
+        candidate = list(rest)
+        candidate.insert(min(slot, len(candidate)), recent)
+        candidate = place_positioned_pins(candidate, now)
+        if any(is_top_fresh(a, top_cutoff) for a in candidate[:3]):
+            return candidate[:FRONTPAGE_TARGET]
+    # All three slots are explicit editor positions: the editor's choice stands.
+    return ordered[:FRONTPAGE_TARGET]
+
+
 def main() -> None:
     payload = read_json(FRONTPAGE, {})
     articles = payload.get("articles") if isinstance(payload, dict) else None
@@ -376,39 +445,7 @@ def main() -> None:
     # leaving no recent news in the top three at all.
     ordered = demote_sponsored(ordered)
 
-    # The health check requires a genuinely recent story in the first three
-    # whenever one is available. Older editor pins and stories refreshed by a
-    # scrape can otherwise occupy all three slots despite a newer publication.
-    top_cutoff = now - timedelta(hours=int(os.getenv("SCRAPER_HEALTH_TOP_FRESH_HOURS", "6")))
-
-    def top_fresh(article: dict[str, Any]) -> bool:
-        if article.get("sponsored") is True or is_reserve_feature(article) or is_traffic_notice(article):
-            return False          # never pulled into the top three (see demote_sponsored)
-        return bool(
-            (first_published(article) or datetime.min.replace(tzinfo=timezone.utc)) >= top_cutoff
-            or is_recent_live_update(article, top_cutoff)
-        )
-
-    if ordered and not any(top_fresh(article) for article in ordered[:3]):
-        recent = next((article for article in ordered[3:] if top_fresh(article)), None)
-        if recent is None:
-            recent = next(
-                (article for article in reservoir_candidates if top_fresh(article)), None
-            )
-        if recent is not None:
-            ordered = [article for article in ordered if _identity(article) != _identity(recent)]
-            ordered.insert(min(2, len(ordered)), recent)
-            ordered = ordered[:FRONTPAGE_TARGET]
-
-    # Editor-chosen slot for a pinned story (editor, 18 Nov 2026: the
-    # Middleton nursery death "should be position 2 front page").
-    # frontpage_position is 1-based and applies only while the pin is active.
-    placed = [a for a in ordered if active_pin(a, now) and _position(a)]
-    if placed:
-        placed_ids = {_identity(a) for a in placed}
-        ordered = [a for a in ordered if _identity(a) not in placed_ids]
-        for article in sorted(placed, key=_position):
-            ordered.insert(min(_position(article) - 1, len(ordered)), article)
+    ordered = arrange_top_stories(ordered, reservoir_candidates, now)
 
     for index, article in enumerate(ordered):
         article["frontpage_rank"] = index
