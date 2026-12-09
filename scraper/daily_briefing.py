@@ -357,6 +357,58 @@ def story_items(stories):
     return "".join(rows)
 
 
+# Stories first published before the window that gained a real development in
+# it. Measured 9 Dec 2026: the briefing (and so the newsletter) carried 4
+# stories and said nothing of the two biggest developments overnight, the
+# Heywood school lockdown update and the arrest in the 91-year-old's burglary,
+# because the one-story-per-incident rule (1 Sep 2026) correctly appended them
+# to existing stories and the briefing counted first publication only. A
+# development is a timestamped live_updates entry, not a cosmetic edit.
+UPDATES_HEADING = "Updated since yesterday"
+MAX_UPDATES = 6
+
+
+def _window_updates(story, start, end):
+    rows = []
+    for entry in story.get("live_updates") or []:
+        if not isinstance(entry, dict):
+            continue
+        moment = parse_iso(entry.get("timestamp"))
+        if moment and start <= moment.astimezone(LONDON) <= end and str(entry.get("text") or "").strip():
+            rows.append((moment, str(entry.get("text")).strip()))
+    return sorted(rows)
+
+
+def updated_in_window(published, start, end):
+    """Older stories with a live update timestamped inside the window, ranked."""
+    found = []
+    for story in published:
+        first = parse_iso(story.get("first_published_at") or story.get("published_at"))
+        if not first or first.astimezone(LONDON) >= start:
+            continue  # new stories are listed as new, not as updates
+        if _window_updates(story, start, end):
+            found.append(story)
+    return rank_stories(found)[:MAX_UPDATES]
+
+
+def update_items(stories, start, end):
+    """Headline, then the latest development in the story's own published words."""
+    rows = []
+    for story in stories:
+        area = area_label(story.get("area"))
+        latest = whole_sentences(_window_updates(story, start, end)[-1][1])
+        rows.append(
+            '<li class="brief-update"><a href="/articles/{slug}.html"><strong>{title}</strong></a>'
+            '{area}{latest}</li>'.format(
+                slug=esc(story.get("slug")),
+                title=esc(story.get("title")),
+                area=f' <span class="brief-area">{esc(area)}</span>' if area else "",
+                latest=f"<br>Latest: {esc(latest)}" if latest else "",
+            )
+        )
+    return "".join(rows)
+
+
 def briefing_excerpt(lead: str, headlines: list[str], limit: int = 155) -> str:
     """The lead plus as many of the day's headlines as fit in a search snippet.
 
@@ -398,7 +450,7 @@ def plain_text(body_html: str) -> str:
         if not block:
             continue
         if block[-1] not in ".!?:…":
-            block += "." if block not in ("The stories", "Still worth reading", "On today") else ":"
+            block += "." if block not in ("The stories", "Still worth reading", "On today", UPDATES_HEADING) else ":"
         blocks.append(block)
     return "\n\n".join(blocks)
 
@@ -422,19 +474,27 @@ def build(slot: str, now_local: datetime):
         if moment and start <= moment.astimezone(LONDON) <= now_local:
             fresh.append(story)
     fresh = rank_stories(fresh)
+    updated = updated_in_window(published, start, now_local)
 
     date_text = now_local.strftime("%A %-d %B %Y") if hasattr(now_local, "strftime") else ""
     title = f"{title_word}: {date_text}"
     since = "since yesterday morning"
 
-    if fresh:
-        count = len(fresh)
-        lead = (
-            f"{count} new {'story' if count == 1 else 'stories'} in the Rochdale borough {since}."
-        )
+    if fresh or updated:
+        parts = []
+        if fresh:
+            parts.append(f"{len(fresh)} new {'story' if len(fresh) == 1 else 'stories'}")
+        if updated:
+            parts.append(f"{len(updated)} {'story' if len(updated) == 1 else 'stories'} updated")
+        lead = f"{' and '.join(parts)} in the Rochdale borough {since}."
+        lead = lead[0].upper() + lead[1:]
         picked = pick_for_briefing(fresh)
-        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(picked)}</ul>"
-        headlines = [str(story.get("title") or "").strip() for story in picked]
+        body = f"<p>{esc(lead)}</p>"
+        if picked:
+            body += f"<h2>The stories</h2><ul>{story_items(picked)}</ul>"
+        if updated:
+            body += f"<h2>{UPDATES_HEADING}</h2><ul>{update_items(updated, start, now_local)}</ul>"
+        headlines = [str(story.get("title") or "").strip() for story in picked + updated]
     else:
         lead = f"A quiet night in the borough &mdash; nothing new published {since}."
         live = published[:5]

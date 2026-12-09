@@ -70,6 +70,45 @@ class Contents(unittest.TestCase):
         self.assertIn("older-news", article["content_html"])
         self.assertNotIn("sponsored-example-plumber", article["content_html"])
 
+    def test_overnight_developments_on_older_stories_are_listed_as_updates(self) -> None:
+        # 9 Dec 2026: the arrest in an older burglary story and the Heywood
+        # lockdown update were left out, so the newsletter carried 4 stories.
+        now = london(9, 5)
+        last_night = now - timedelta(hours=11)
+        stamp = last_night.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        old = now - timedelta(days=4)
+        article = self.build([
+            story("bus-consultation", last_night),
+            story("burglary-appeal", old, live_updates=[
+                {"timestamp": old.astimezone(timezone.utc).isoformat(), "text": "Police appealed for information."},
+                {"timestamp": stamp, "text": "A man has been arrested."}]),
+            story("cosmetic-edit-only", old, last_updated_at=stamp),
+        ])
+        html = article["content_html"]
+        self.assertIn(briefing.UPDATES_HEADING, html)
+        self.assertIn("burglary-appeal", html)
+        self.assertIn("Latest: A man has been arrested.", html)
+        self.assertNotIn("Police appealed for information", html, "only the development in the window")
+        self.assertNotIn("cosmetic-edit-only", html, "an edit without a live update is not news")
+        self.assertTrue(article["excerpt"].startswith("1 new story and 1 story updated"), article["excerpt"])
+
+        import send_newsletter
+        self.assertEqual(send_newsletter.UPDATES_HEADING, briefing.UPDATES_HEADING)
+        parts = send_newsletter.briefing_parts(article, [])
+        by_slug = {s["slug"]: s for s in parts["stories"]}
+        self.assertFalse(by_slug["bus-consultation"]["update"])
+        self.assertTrue(by_slug["burglary-appeal"]["update"])
+        self.assertEqual(by_slug["burglary-appeal"]["summary"], "Latest: A man has been arrested.")
+        self.assertTrue(by_slug["burglary-appeal"]["section"].startswith("Updated: "))
+
+    def test_updates_alone_are_not_a_quiet_night(self) -> None:
+        now = london(9, 5)
+        old = now - timedelta(days=2)
+        stamp = (now - timedelta(hours=3)).astimezone(timezone.utc).isoformat()
+        article = self.build([story("lockdown", old, live_updates=[{"timestamp": stamp, "text": "Patrols continue."}])])
+        self.assertNotIn("quiet night", article["content_html"])
+        self.assertTrue(article["excerpt"].startswith("1 story updated"), article["excerpt"])
+
 
 class FastLaneIsTheClock(unittest.TestCase):
     def test_fast_lane_starts_the_briefing_and_deep_lane_restarts_the_fast_lane(self) -> None:
