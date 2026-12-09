@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T05:40:24.546271Z",
+  "updated_at": "2026-12-09T06:27:44.509137Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 126,
@@ -707,6 +707,24 @@
       "text_fingerprint": "32fa9d07e30aba2b",
       "recovery_attempts": 1
     },
+    "https://uk.sports.yahoo.com/news/watch-miracle-rochdale-football-greatest-080000962.html": {
+      "first_attempt_at": "2026-12-09T06:25:18.073081Z",
+      "attempts": 1,
+      "urls": [
+        "https://uk.sports.yahoo.com/news/watch-miracle-rochdale-football-greatest-080000962.html"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-09T06:25:18.073081Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC do not appear in the source. Name only people, places and",
+      "title": "How to watch Miracle in Rochdale: Football’s Greatest Story — live stream online from anywhere - Yahoo",
+      "source_name": "Yahoo",
+      "category": "sport",
+      "text_fingerprint": "bdd5e162aae0ad1b"
+    },
     "https://www.alloaadvertiser.com/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss": {
       "first_attempt_at": "2026-12-03T23:02:37.831946Z",
       "attempts": 1,
@@ -1014,24 +1032,6 @@
       "category": "education",
       "text_fingerprint": "3761b240430f73ed"
     },
-    "https://www.fansnetwork.co.uk/football/rochdale/news/67349": {
-      "first_attempt_at": "2026-12-01T04:47:58.881173Z",
-      "attempts": 3,
-      "urls": [
-        "https://www.fansnetwork.co.uk/football/rochdale/news/67349"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-01T05:38:27.525608Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2013; source publication timestamps are not event date",
-      "title": "Refwatch - Cheltenham Town v Rochdale - FansNetwork.co.uk",
-      "source_name": "Fansnetwork",
-      "category": "politics",
-      "text_fingerprint": "6c0f62a9ac587f76"
-    },
     "https://www.find-tender.service.gov.uk/Notice/115145-2026": {
       "first_attempt_at": "2026-12-04T19:06:32.408654Z",
       "attempts": 1,
@@ -1125,7 +1125,7 @@
     },
     "https://www.hornetsrugbyleague.co.uk/article/1941/2027-rochdale-hornets-teamwear-on-sale-now": {
       "first_attempt_at": "2026-12-09T05:35:54.451817Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.hornetsrugbyleague.co.uk/article/1941/2027-rochdale-hornets-teamwear-on-sale-now"
       ],
@@ -1133,7 +1133,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-09T05:35:54.451817Z",
+      "last_attempt_at": "2026-12-09T06:25:07.068988Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "2027 Rochdale Hornets teamwear on sale now",
