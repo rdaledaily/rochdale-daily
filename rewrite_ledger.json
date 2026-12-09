@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T12:41:24.578009Z",
+  "updated_at": "2026-12-09T13:03:56.514696Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 126,
+  "count": 127,
   "entries": {
     "https://cwibc.co.id/en/barnet-rochdale-boxing-day-tickets": {
       "first_attempt_at": "2026-12-02T06:25:35.765719Z",
@@ -1461,6 +1461,24 @@
       "source_name": "Manchester Evening News",
       "category": "transport",
       "text_fingerprint": "e8510d277d066236"
+    },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tributes-rochdales-last-surviving-second-35031492": {
+      "first_attempt_at": "2026-12-09T12:59:25.276369Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tributes-rochdales-last-surviving-second-35031492"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-09T12:59:25.276369Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: He was a true her",
+      "title": "Tributes as Rochdale's last surviving Second World War veteran dies aged 104 - Manchester Evening News",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "ca9820b665e3e065"
     },
     "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927": {
       "first_attempt_at": "2026-12-02T19:21:31.622485Z",
