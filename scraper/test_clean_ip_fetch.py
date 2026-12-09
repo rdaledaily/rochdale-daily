@@ -80,7 +80,14 @@ with tempfile.TemporaryDirectory() as tmp:
     del os.environ['RD_RELAY_BASE_URL']
 
 raw_repo_cfg = json.loads((Path(__file__).resolve().parent / 'feed_proxy.json').read_text())
-check(not raw_repo_cfg.get('base_url'), 'no relay address is committed to the public repo (use the RD_RELAY_BASE_URL secret)')
+# A workers.dev address carries the Cloudflare account name, which must never
+# be published (the editor works anonymously). Since 9 Dec 2026 the relay runs
+# on the paper's own domain, which names no account, so only that is allowed.
+from urllib.parse import urlparse
+committed = str(raw_repo_cfg.get('base_url') or '')
+committed_host = urlparse(committed).hostname or ''
+check(not committed or (committed.startswith('https://') and committed_host.endswith('.rochdaledaily.co.uk')),
+      'a committed relay address is on rochdaledaily.co.uk, never workers.dev or another account-named host')
 repo_cfg = cif.load_config()
 check('www.rochdaletimes.co.uk' in repo_cfg['hosts'], 'the Rochdale Times feed is on the relay list')
 # Editor, 17 Nov 2026: the MEN's borough feeds go through the relay.
