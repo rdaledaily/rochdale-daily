@@ -205,6 +205,7 @@ jobs:
         run: |
           python scraper/test_frontpage_pipeline.py
           PYTHONPATH=scraper python scraper/test_frontpage_freshness_guard.py
+          PYTHONPATH=scraper python scraper/test_positioned_pin_keeps_fresh_top_three.py
           PYTHONPATH=scraper python scraper/test_frontpage_source_quality.py
           PYTHONPATH=scraper python scraper/test_manual_frontpage_guard.py
           PYTHONPATH=scraper python scraper/test_manual_absorb_needs_headline.py
