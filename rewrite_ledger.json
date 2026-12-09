@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T13:56:24.909978Z",
+  "updated_at": "2026-12-09T14:17:20.663844Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 128,
+  "count": 130,
   "entries": {
     "https://cwibc.co.id/en/barnet-rochdale-boxing-day-tickets": {
       "first_attempt_at": "2026-12-02T06:25:35.765719Z",
@@ -781,6 +781,24 @@
       "source_name": "Bbc",
       "category": "crime",
       "text_fingerprint": "854fe22c8ae8b38b"
+    },
+    "https://www.bbc.co.uk/news/articles/crp3eppdy9dgo": {
+      "first_attempt_at": "2026-12-09T14:17:20.663667Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/crp3eppdy9dgo"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-09T14:17:20.663667Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Waterloo Road actor William Rush 'overwhelmed' by ADHD effects when he died",
+      "source_name": "BBC Manchester",
+      "category": "health",
+      "text_fingerprint": "b87a7c80b006075f"
     },
     "https://www.birmingham-now.co.uk/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss": {
       "first_attempt_at": "2026-12-02T06:32:09.034338Z",
@@ -2118,7 +2136,7 @@
     },
     "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran": {
       "first_attempt_at": "2026-12-09T13:53:32.640198Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran"
       ],
@@ -2126,7 +2144,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-09T13:53:32.640198Z",
+      "last_attempt_at": "2026-12-09T14:14:20.701177Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the draft says death but the source does not. Never change a legal status",
       "title": "Tributes to borough’s last-surviving VE Day veteran - Rochdale Times",
@@ -2152,6 +2170,24 @@
       "source_name": "Rochdale Times",
       "category": "news",
       "text_fingerprint": "845075546e9acc48"
+    },
+    "https://www.rochvalleyradio.com/news-features/140/business/1503/santa-gatecrashes-christmas-lunch-at-castleton-hotel": {
+      "first_attempt_at": "2026-12-09T14:14:19.189886Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/140/business/1503/santa-gatecrashes-christmas-lunch-at-castleton-hotel"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-09T14:14:19.189886Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "Santa gatecrashes Christmas lunch at Castleton hotel",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "news",
+      "text_fingerprint": "7750ec915f4dcf1c"
     },
     "https://www.rochvalleyradio.com/news-features/142/community/1489/christmas-bin-collection-changes-announced-by-rochdale-council": {
       "first_attempt_at": "2026-12-04T19:06:32.409188Z",
