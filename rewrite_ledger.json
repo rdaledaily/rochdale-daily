@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T07:43:52.386185Z",
+  "updated_at": "2026-12-09T08:13:30.663669Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 126,
+  "count": 125,
   "entries": {
     "https://cwibc.co.id/en/barnet-rochdale-boxing-day-tickets": {
       "first_attempt_at": "2026-12-02T06:25:35.765719Z",
@@ -648,25 +648,6 @@
       "category": "transport",
       "text_fingerprint": "e6a43c40ac9024cb",
       "recovery_attempts": 2
-    },
-    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-834dfcccd560d54cc6": {
-      "first_attempt_at": "2026-12-01T07:46:44.543943Z",
-      "attempts": 1,
-      "urls": [
-        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-834dfcccd560d54cc6"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-01T07:46:44.543943Z",
-      "outcome": "failed",
-      "reason": "recorded published but missing from feed; retry with current checks",
-      "title": "Updated: 01/12/2026 at 7:30am Live Failsworth Tram Stop - Lifts out of service Duration Tue 01 Dec, 7:30am – until further notice Stops impa",
-      "source_name": "Bee Network live travel alerts",
-      "category": "transport",
-      "text_fingerprint": "edbe52b7c73edf2f",
-      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3": {
       "first_attempt_at": "2026-12-06T10:17:41.193866Z",
@@ -1404,8 +1385,9 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-new-update-after-35028082": {
       "first_attempt_at": "2026-12-08T19:46:41.762358Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdkU5LTlUSktwYlg5SzdmZHBlLTBGNy1XN3hmWWZKektfQ081SHdhajF4MEhndnNXSjRiUTg1U1hsaXdQbzNsdVhleGhMMjNTTlJRMGVHWmc1NmpvalZnNG5LcnViUXJ0Q1ZNZDJSMlpydmdTb0V6ZnBJbURZOHhkX3lVOVozbzNIZkhydXBCdk02MG1qY0FKbFZCYzRZREwtcnJ6OHV2Q2xHd2vSAbABQVVfeXFMT3VGeldrQmZNdEFvQ2lJaUZ0d0NlSGlpMWxieUJVUmZaNzdwemtTOTlzSGRVWVFZUUkwV0xsYUVuOGFOcVZsb1BIN2dfWTFVdWpGMW91QjJoUy1QektseTQ2X25uY3ZmRHk2ZE1lcXVKVHlzT1Vkai1ZTlJvYnVrYWZWTEdxSmR5Y0xfekw0MHN2WFlWQzdFOHRYWS1sWUprMHR5ME9FQVA0ZERqODkzaVA?oc=5",
         "https://www.bbc.co.uk/news/articles/c6x294p00q2no",
         "https://www.burytimes.co.uk/news/26796213.police-patrols-continue-heywood-school-lockdown",
         "https://www.liverpoolecho.co.uk/news/uk-world-news/rochdale-primary-schools-put-lockdown-35021232",
@@ -1418,9 +1400,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T23:07:31.818221Z",
+      "last_attempt_at": "2026-12-09T08:06:37.470196Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the draft reports an appeal for information or witnesses (encouraged anyo",
+      "reason": "quality gate after 4 repairs: Rewrite the long verbatim source passage.",
       "title": "Police issue new update after two schools sent into lockdown in Rochdale",
       "source_name": "Manchester Evening News",
       "category": "news",
