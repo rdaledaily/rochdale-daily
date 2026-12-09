@@ -363,7 +363,16 @@ def main() -> None:
             "the public feed contains eligible news first published or materially updated in the last "
             f"{TOP_STORY_FRESH_HOURS} hours but none appears in the top three homepage stories"
         )
+    # Editor, 18 Nov 2026: every active editor pin leads, however old the
+    # story (the selector does exactly that). An old pinned lead is a decision,
+    # not a fault: it is reported as a warning naming the pin and its expiry.
+    # Until 9 Dec 2026 it failed the run, so nothing that run found was saved.
+    stale_pinned_lead = None
     if raw_candidates > 0 and new_articles > 0 and valid_articles and (
+        lead_freshness is None or lead_freshness < fresh_cutoff
+    ) and selector_active_pin(valid_articles[0], now):
+        stale_pinned_lead = valid_articles[0]
+    elif raw_candidates > 0 and new_articles > 0 and valid_articles and (
         lead_freshness is None or lead_freshness < fresh_cutoff
     ):
         failures.append(
@@ -397,6 +406,12 @@ def main() -> None:
     # so the run log is honest, while leaving publication itself unblocked --
     # the supply watchdog is what fails and notifies.
     warnings: list[str] = []
+    if stale_pinned_lead is not None:
+        warnings.append(
+            "homepage lead is an editor pin older than "
+            f"{MAX_FRESH_AGE_HOURS} hours: {str(stale_pinned_lead.get('title') or '')[:90]!r} "
+            f"(pinned until {stale_pinned_lead.get('frontpage_until')})"
+        )
     if FRONTPAGE_MIN_ARTICLES > 0 and len(valid_articles) < FRONTPAGE_MIN_ARTICLES:
         warnings.append(
             f"homepage rendered {len(valid_articles)} stories against a configured minimum of "
