@@ -1,17 +1,10 @@
 {
-  "last_run_at": "2026-12-09T20:46:30.073592Z",
+  "last_run_at": "2026-12-09T21:18:40.840412Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 4,
-      "offered_today": 0,
-      "listed": 38,
-      "already_seen": 19,
-      "started_long_ago": 0,
-      "too_far_ahead": 18,
-      "undated": 1,
-      "in_window": 0
+      "status": "not due",
+      "last_checked": "2026-12-09T20:38:38.172856Z",
+      "interval_hours": 6
     },
     "gazette_insolvency": {
       "status": "not due",
@@ -19,15 +12,9 @@
       "interval_hours": 12
     },
     "written_answers": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 3,
-      "offered_today": 0,
-      "listed": 1,
-      "unanswered_or_holding": 0,
-      "not_about_the_borough": 0,
-      "already_seen": 1,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-09T20:38:38.172856Z",
+      "interval_hours": 6
     },
     "gmca_decisions": {
       "status": "not due",
@@ -40,27 +27,14 @@
       "interval_hours": 24
     },
     "contract_notices": {
-      "status": "ok",
-      "offered": 2,
-      "daily_cap": 3,
-      "offered_today": 2,
-      "pages": 3,
-      "releases": 205,
-      "borough_buyer": 2,
-      "not_story_type": 0,
-      "already_seen": 0,
-      "new": 2,
-      "complete": 1
+      "status": "not due",
+      "last_checked": "2026-12-09T20:38:38.172856Z",
+      "interval_hours": 6
     },
     "weather_warnings": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "listed": 0,
-      "not_rochdale": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-09T20:38:38.172856Z",
+      "interval_hours": 6
     },
     "claimant_count": {
       "status": "not due",
@@ -68,22 +42,23 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-09T20:09:50.664643Z",
-      "interval_hours": 1
-    },
-    "fixmystreet_weekly": {
       "status": "ok",
       "offered": 0,
-      "daily_cap": 1,
+      "daily_cap": 2,
       "offered_today": 0,
-      "listed": 20,
-      "banked_new": 1,
-      "banked_total": 39,
-      "weeks_ready": 0,
-      "thin_weeks": 0,
-      "incomplete_weeks": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
       "new": 0
+    },
+    "fixmystreet_weekly": {
+      "status": "not due",
+      "last_checked": "2026-12-09T20:38:38.172856Z",
+      "interval_hours": 6
     },
     "price_paid": {
       "status": "not due",
@@ -113,27 +88,22 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 96,
+  "raw_candidates_before_job_filter": 104,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 96,
-  "candidate_clusters": 24,
+  "raw_candidates": 104,
+  "candidate_clusters": 26,
   "google_news_resolution": {
-    "wrappers": 51,
-    "resolved": 34,
+    "wrappers": 71,
+    "resolved": 43,
     "text_recovered": 5,
-    "reattributed": 19,
+    "reattributed": 15,
     "images_found": 5
   },
-  "duplicates_merged": 72,
-  "attempted_rewrites": 1,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "rochdale-council-awards-contract-to-access-paysuite-for-digital-services",
-      "source_url": "https://www.find-tender.service.gov.uk/Notice/116783-2026"
-    }
-  ],
-  "new_articles": 1,
+  "duplicates_merged": 78,
+  "attempted_rewrites": 0,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 903,
   "skipped": 0,
   "rewrite_skip_reasons": {},
@@ -157,8 +127,8 @@
       "published": 96,
       "rejected": 32
     },
-    "held_back_this_run": 21,
-    "held_already_published": 14,
+    "held_back_this_run": 22,
+    "held_already_published": 15,
     "held_rejected": 7,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -228,19 +198,15 @@
       "last_attempt_at": "2026-12-09T06:45:48.038664Z"
     }
   ],
-  "published_with_style_issues": {
-    "Write at least 118 body words using only facts already present in the sources; the draft currently has 109.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "writer offered no points": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 81,
+    "rss_and_google_news": 91,
     "website_discovery": 5,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
@@ -250,7 +216,7 @@
     "gmp_email_releases": 1,
     "food_hygiene": 3,
     "inspection_registers": 0,
-    "primary_data": 2,
+    "primary_data": 0,
     "men_newsletter": 3
   },
   "collector_errors": {},
@@ -352,9 +318,9 @@
       "rochdaleafc.co.uk: HTTP 403": 8,
       "www.falingepark.com: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 403": 7,
-      "www.manchestereveningnews.co.uk: HTTP 403": 14,
+      "www.manchestereveningnews.co.uk: HTTP 403": 15,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
-      "www.rochdaletimes.co.uk: HTTP 403": 23
+      "www.rochdaletimes.co.uk: HTTP 403": 18
     }
   },
   "men_newsletter": {
@@ -412,20 +378,18 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 19,
-    "rochdaledaily.co.uk": 15,
-    "Rochdale Times": 13,
+    "Rochdale Times": 20,
+    "rochdaledaily.co.uk": 19,
+    "Rochdaledaily": 15,
     "Roch Valley Radio": 10,
-    "Manchester Evening News": 9,
+    "Manchester Evening News": 10,
+    "About Manchester": 5,
     "Oldham Times": 5,
+    "Rochdale AFC": 4,
     "Bee Network live travel alerts": 4,
-    "About Manchester": 3,
-    "Rochdale AFC": 3,
     "Food Standards Agency": 3,
     "Greater Manchester Police": 2,
-    "Find a Tender": 2,
     "Facebook": 1,
-    "Squawka": 1,
     "Sofascore": 1,
     "BBC Manchester": 1,
     "Roch Valley Radio Local News": 1,
@@ -433,9 +397,7 @@
     "Northern Care Alliance Rochdale": 1,
     "Northern Care Alliance News": 1
   },
-  "selected_by_category": {
-    "business": 1
-  },
+  "selected_by_category": {},
   "published_by_category": {
     "business": 91,
     "community": 129,
@@ -472,12 +434,8 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [
-    "business-v3-fc71f1a8aeb541543cdd"
-  ],
-  "selected_candidate_urls": [
-    "https://www.find-tender.service.gov.uk/Notice/116783-2026"
-  ],
+  "selected_story_keys": [],
+  "selected_candidate_urls": [],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -487,31 +445,6 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
-    "available_categories": [
-      "business"
-    ],
-    "selected_categories": [
-      "business"
-    ],
-    "available_wards": [],
-    "selected_wards": [],
-    "available_areas": [],
-    "selected_areas": [
-      "rochdale"
-    ],
-    "uncovered_categories": [],
-    "uncovered_wards": [],
-    "uncovered_areas": [],
-    "selected_by_category": {
-      "business": 1
-    },
-    "selected_by_ward": {},
-    "selected_by_area": {
-      "rochdale": 1
-    },
-    "selected_by_source": {
-      "find a tender": 1
-    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -920,8 +853,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-09T20:48:55.888944Z",
-  "frontpage_article_count": 17,
+  "frontpage_generated_at": "2026-12-09T21:21:15.299642Z",
+  "frontpage_article_count": 16,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -979,10 +912,10 @@
       "business": 2,
       "community": 3,
       "environment": 2,
-      "news": 4
+      "news": 3
     },
     "selected_by_ward": {
-      "borough-wide": 14,
+      "borough-wide": 13,
       "Balderstone and Kirkholt": 1,
       "Castleton": 2
     },
@@ -998,7 +931,7 @@
       "theoldhamtimes": 2,
       "rochdale times": 2,
       "northern care alliance rochdale": 1,
-      "rochdale daily": 3,
+      "rochdale daily": 2,
       "find a tender": 1,
       "rochdale borough council": 3,
       "bbc manchester": 1,
@@ -1009,10 +942,10 @@
     "primary_pool_size": 20,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 17,
+    "frontpage_count": 16,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 11,
-    "fresh_under_homepage_window": 16,
+    "fresh_under_homepage_window": 15,
     "short_briefs_selected": 11,
     "frontpage_minimum_met": true
   },
@@ -1035,10 +968,8 @@
   "category_archive_count": 11,
   "area_archive_count": 30,
   "whats_on_event_count": 31,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "rochdale-council-awards-contract-to-access-paysuite-for-digital-services"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
