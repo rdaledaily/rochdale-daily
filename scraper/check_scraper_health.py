@@ -13,6 +13,8 @@ from enforce_frontpage_freshness import (
     is_thin_utility_not_frontpage,
 )
 from enforce_frontpage_freshness import first_published as selector_first_published
+from enforce_frontpage_freshness import active_pin as selector_active_pin
+from enforce_frontpage_freshness import _position as _frontpage_position
 from feature_policy import is_daily_briefing, is_reserve_feature, is_traffic_notice
 from search_queries import CATEGORY_QUERIES, ROCHDALE_WARDS
 
@@ -343,7 +345,20 @@ def main() -> None:
             "or materially updated in the last "
             f"{MAX_FRESH_AGE_HOURS} hours"
         )
-    if raw_candidates > 0 and new_articles > 0 and eligible_top_fresh and not top_three_fresh:
+    # The selector never overrides an editor's explicit slot choice; if all
+    # three top slots carry an active frontpage_position pin, that is a
+    # decision, not a fault (arrange_top_stories in the selector).
+    top_three_editor_positioned = len(top_three) == 3 and all(
+        selector_active_pin(article, now) and 1 <= _frontpage_position(article) <= 3
+        for article in top_three
+    )
+    if (
+        raw_candidates > 0
+        and new_articles > 0
+        and eligible_top_fresh
+        and not top_three_fresh
+        and not top_three_editor_positioned
+    ):
         failures.append(
             "the public feed contains eligible news first published or materially updated in the last "
             f"{TOP_STORY_FRESH_HOURS} hours but none appears in the top three homepage stories"
