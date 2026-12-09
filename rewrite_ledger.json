@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T13:34:30.300672Z",
+  "updated_at": "2026-12-09T13:56:24.909978Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 127,
+  "count": 128,
   "entries": {
     "https://cwibc.co.id/en/barnet-rochdale-boxing-day-tickets": {
       "first_attempt_at": "2026-12-02T06:25:35.765719Z",
@@ -1466,6 +1466,7 @@
       "first_attempt_at": "2026-12-09T12:59:25.276369Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNTjBUNUtxa3hxekpkWmhGakdXNGhLbFlCYzBUV2MtaVJXd0hWR2VGZlRCQnZMT0JSTHVULWFQUl9WVklBaEtkWDA1YVBMYjFzU3h5X0VHRGhzNVNGeU1BVG5fUml2azNyRjZLVnZqc0VLcEJ5UDRTZ2Q0Rk5KbTNiQUxrcEt5My1OV3Q4OWZ2N3V6MHdPcnhVRmNOOUk4QjhZSUdYa2gtb1d5cGhDOEMtY0ZIN24zVTRfRUtYcjAzTWJiYTBKMXU3UlpPaWJtTXY0cm1Xa1AwZkNqNnZGbEpEQWlmVkVLUQ?oc=5",
         "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcTRHUk5DZXRSMlpkcE5oREM1cmJVQTNUa2FUM1JGa2lKUGdyX2YwVXpQdDM0aVRVMWhLcWRwb3duZ0U4WmNtTHhOc2lZRjdqV3ZJcEhJYjBfWXBTUS1wWThIOUZPd04wMmZpZ1VXYldMNXdiU24xVUl1QmpqcGpGc21OV0JiSzBzWXc?oc=5",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/tributes-rochdales-last-surviving-second-35031492"
       ],
@@ -1473,9 +1474,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-09T13:27:28.470183Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: He was a remarkab",
+      "last_attempt_at": "2026-12-09T13:56:24.909840Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Tributes as Rochdale's last surviving Second World War veteran dies aged 104 - Manchester Evening News",
       "source_name": "Manchester Evening News",
       "category": "news",
@@ -2114,6 +2115,24 @@
       "source_name": "Rochdale Times",
       "category": "crime",
       "text_fingerprint": "b183ee213598f68f"
+    },
+    "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran": {
+      "first_attempt_at": "2026-12-09T13:53:32.640198Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-09T13:53:32.640198Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says death but the source does not. Never change a legal status",
+      "title": "Tributes to borough’s last-surviving VE Day veteran - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "news",
+      "text_fingerprint": "7008942c7276d6f2"
     },
     "https://www.rochdaletimes.co.uk/we-want-families-to-enjoy-it-not-be-terrorised-by-people-masked-up-on-bikes": {
       "first_attempt_at": "2026-12-07T10:07:18.258370Z",
