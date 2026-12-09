@@ -12,6 +12,11 @@ must not be published (the editor works anonymously). A base_url in the JSON
 is still honoured if no secret is set. With neither set the relay is off and
 nothing changes.
 
+9 Dec 2026: the Worker had never been deployed, so the relay was off in every
+lane. It now runs as rd-relay on the editor's own domain,
+relay.rochdaledaily.co.uk, which names no account, so feed_proxy.json carries
+that address and no secret is needed.
+
 No fallback: if the relay is off or a site refuses it, the feed reports a
 shortfall in scraper_status.json; nothing else stands in for it. The MEN is
 deliberately not on the list (it challenges bots on purpose).
