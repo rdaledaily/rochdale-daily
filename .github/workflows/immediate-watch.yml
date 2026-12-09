@@ -62,6 +62,7 @@ jobs:
       - name: Poll the three outlets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RD_RELAY_BASE_URL: ${{ secrets.RD_RELAY_BASE_URL }}
           PYTHONPATH: scraper
         run: python scraper/immediate_watch.py --minutes 20 --interval 120
 

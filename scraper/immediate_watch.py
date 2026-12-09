@@ -361,6 +361,26 @@ def write_report(state: dict[str, Any], now: datetime) -> dict[str, Any]:
     return report
 
 
+def relay_session() -> tuple[requests.Session, dict[str, Any]]:
+    """The same clean-IP relay the scraper uses (clean_ip_fetch.py).
+
+    9 Dec 2026: the Rochdale Times answers GitHub's IPs with HTTP 202 (a bot
+    challenge page, not a feed) and the MEN intermittently with 429. Both are
+    on the relay's host list in feed_proxy.json and the scraper already reads
+    them through it; this monitor fetched them directly, so it failed every
+    run in which the Rochdale Times never answered. With no relay configured
+    the session behaves exactly like requests.get did.
+    """
+    session = requests.Session()
+    try:
+        import clean_ip_fetch
+        config = clean_ip_fetch.install(session)
+    except Exception as exc:  # a half-landed upload must not stop the monitor
+        print(f"relay unavailable: {exc}", flush=True)
+        config = {"base_url": "", "hosts": []}
+    return session, config
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--minutes", type=float, default=20, help="how long to keep polling")
@@ -370,9 +390,11 @@ def main(argv: list[str] | None = None) -> int:
     state = load_state()
     deadline = time.monotonic() + args.minutes * 60
     answered: dict[str, int] = {source["name"]: 0 for source in MONITORED_SOURCES}
+    session, relay = relay_session()
+    print(f"relay enabled={relay.get('base_url') != ''} hosts={len(relay.get('hosts') or [])}", flush=True)
     while True:
         now = now_utc()
-        outcome = poll(state, now=now, token=token)
+        outcome = poll(state, now=now, token=token, get=session.get)
         save_state(state)
         write_report(state, now)
         ok = [f["name"] for f in outcome["feeds"] if f.get("ok")]
