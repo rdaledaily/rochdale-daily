@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-09T22:12:39.120358Z",
+  "last_run_at": "2026-12-09T22:46:06.919362Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-09T21:11:13.710321Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,18 +88,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 100,
+  "raw_candidates_before_job_filter": 98,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 100,
+  "raw_candidates": 98,
   "candidate_clusters": 26,
   "google_news_resolution": {
-    "wrappers": 53,
-    "resolved": 29,
+    "wrappers": 64,
+    "resolved": 35,
     "text_recovered": 5,
     "reattributed": 15,
     "images_found": 5
   },
-  "duplicates_merged": 74,
+  "duplicates_merged": 72,
   "attempted_rewrites": 1,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -98,7 +107,7 @@
   "live_articles": 904,
   "skipped": 1,
   "rewrite_skip_reasons": {
-    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: His musical skill": 1
+    "quality gate after 4 repairs: Source fidelity: the date(s) 9 December are neither stated nor implied by the source. Use": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
@@ -200,7 +209,7 @@
   "style_issues_block_publication": false,
   "collector_counts": {
     "rss_and_google_news": 87,
-    "website_discovery": 5,
+    "website_discovery": 3,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -311,9 +320,9 @@
       "rochdaleafc.co.uk: HTTP 403": 8,
       "www.falingepark.com: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 403": 7,
-      "www.manchestereveningnews.co.uk: HTTP 403": 15,
+      "www.manchestereveningnews.co.uk: HTTP 403": 17,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
-      "www.rochdaletimes.co.uk: HTTP 403": 19
+      "www.rochdaletimes.co.uk: HTTP 403": 12
     }
   },
   "men_newsletter": {
@@ -371,11 +380,11 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 20,
+    "rochdaledaily.co.uk": 18,
     "Rochdaledaily": 15,
     "Rochdale Times": 15,
+    "Manchester Evening News": 12,
     "Roch Valley Radio": 10,
-    "Manchester Evening News": 10,
     "About Manchester": 5,
     "Oldham Times": 5,
     "Rochdale AFC": 4,
@@ -385,22 +394,20 @@
     "Greater Manchester Police": 2,
     "Facebook": 1,
     "Roch Valley Radio Local News": 1,
-    "Rochdale Hornets": 1,
-    "Northern Care Alliance Rochdale": 1,
-    "Northern Care Alliance News": 1
+    "Rochdale Hornets": 1
   },
   "selected_by_category": {
     "news": 1
   },
   "published_by_category": {
     "business": 91,
-    "community": 129,
+    "community": 130,
     "crime": 69,
     "education": 50,
     "environment": 70,
     "events": 59,
     "health": 30,
-    "news": 123,
+    "news": 122,
     "politics": 23,
     "sport": 88,
     "traffic": 69,
@@ -829,14 +836,15 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 7,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOckl0MEVyTlB0UkZNSDVHaEZjbDNUaVJHeHdtNzlIb0R2eVlaSnBvYmNCWWxkRzdfUGNwc1ZWNGo0MkxyTTVSX1hHWUpsLTNxOEhfQlY0bk5DekpXOS1pSm1XaDFLWjZSN0VfN2E5NTMyUTFjZWFlcDJEVUwtTUZfdXMzMUJNdFBu?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -876,7 +884,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-09T22:22:46.791621Z",
+  "frontpage_generated_at": "2026-12-09T22:47:47.335804Z",
   "frontpage_article_count": 17,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -886,7 +894,6 @@
       "crime",
       "education",
       "environment",
-      "health",
       "news",
       "sport",
       "traffic",
@@ -898,7 +905,6 @@
       "crime",
       "education",
       "environment",
-      "health",
       "news",
       "sport",
       "traffic",
@@ -932,9 +938,8 @@
       "sport": 2,
       "business": 2,
       "community": 3,
-      "health": 1,
       "environment": 2,
-      "news": 2
+      "news": 3
     },
     "selected_by_ward": {
       "borough-wide": 14,
@@ -971,13 +976,13 @@
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 76,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 13,
+  "events_kept_other_source": 54,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
-  "event_dates_corrected_from_ledger": 0,
+  "event_dates_corrected_from_ledger": 1,
   "duplicate_articles_after_postprocessing": 904,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
