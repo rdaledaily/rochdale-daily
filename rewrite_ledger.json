@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T18:14:06.453138Z",
+  "updated_at": "2026-12-10T18:34:52.766921Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 143,
+  "count": 145,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -1706,6 +1706,24 @@
       "category": "news",
       "text_fingerprint": "ca9820b665e3e065"
     },
+    "https://www.manchestereveningnews.co.uk/news/how-rochdales-skyline-could-drastically-35037229": {
+      "first_attempt_at": "2026-12-10T18:30:37.766628Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/how-rochdales-skyline-could-drastically-35037229"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-10T18:30:37.766628Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these sentence(s) attribute statements the source does not contain: Local",
+      "title": "How Rochdale's skyline could drastically change if the iconic Seven Sisters tower blocks are bulldozed - Manchester Evening News",
+      "source_name": "Manchester Evening News",
+      "category": "environment",
+      "text_fingerprint": "ef8c947a50101863"
+    },
     "https://www.manchestereveningnews.co.uk/news/rochdale-council-announces-changes-bin-34998927": {
       "first_attempt_at": "2026-12-02T19:21:31.622485Z",
       "attempts": 1,
@@ -2606,6 +2624,24 @@
       "source_name": "Roch Valley Radio Local News",
       "category": "crime",
       "text_fingerprint": "f44095aa2e46f0d5"
+    },
+    "https://www.rochvalleyradio.com/news-features/4/crime/1507/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial": {
+      "first_attempt_at": "2026-12-10T18:34:52.766781Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/4/crime/1507/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-10T18:34:52.766781Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Five men found guilty of historic child sexual abuse offences in Rochdale grooming gang trial",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "crime",
+      "text_fingerprint": "3383007bfceecdb5"
     },
     "https://www.rochvalleyradio.com/news/live/firefighters-tackling-mill-fire-in-heywood": {
       "first_attempt_at": "2026-12-05T11:11:32.802021Z",
