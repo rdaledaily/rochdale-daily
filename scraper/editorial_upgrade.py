@@ -1489,6 +1489,39 @@ def extract_fact_notes(client, model: str, source_text: str, logger) -> list[str
         return []
 
 
+# A story is never written from its headline alone. Measured 10 Dec 2026: the
+# Rochdale Times page "Blue Peter recognition for young guitar virtuoso" could
+# not be read from Actions, so the only source text the model received was the
+# headline echoed back ("Blue Peter recognition for young guitar virtuoso
+# Rochdale Times"). It published a story with no name, no programme date and an
+# invented producers' tribute. Of 86 candidates in that run, 32 carried zero
+# words beyond their own headline and 43 carried 60 or more - the gap is clean,
+# so 20 distinct new words separates "has a report" from "has a headline".
+# The story is not rejected: it waits, and is retried every run (no model call
+# is spent) until a readable report of it arrives from any source.
+MIN_SOURCE_WORDS_BEYOND_HEADLINE = int(os.getenv("MIN_SOURCE_WORDS_BEYOND_HEADLINE", "20"))
+_WORD_RE = re.compile(r"[a-z0-9£%']+")
+# Only another outlet's report can arrive as a bare headline. Structured
+# registers (roadworks, tenders, hygiene ratings) and live alerts are short by
+# nature and their titles are built from the record itself, so they are exempt.
+HEADLINE_GATED_KINDS = {"article", "aggregator_discovered_article", "press_release"}
+
+
+def source_words_beyond_headlines(candidate, source_records) -> int:
+    """Distinct words the source material adds beyond its own headlines and outlet names."""
+    known: set[str] = set()
+    texts: list[str] = []
+    records = [r for r in (source_records or []) if isinstance(r, dict)]
+    for record in records:
+        known.update(_WORD_RE.findall(f"{record.get('title', '')} {record.get('source_name', '')}".lower()))
+        texts.append(f"{record.get('summary', '')} {record.get('body_excerpt', '')}")
+    known.update(_WORD_RE.findall(
+        f"{getattr(candidate, 'source_title', '')} {getattr(candidate, 'source_name', '')}".lower()))
+    if not records:
+        texts.append(f"{getattr(candidate, 'source_summary', '')} {getattr(candidate, 'source_body_excerpt', '')}")
+    return len(set(_WORD_RE.findall(" ".join(texts).lower())) - known)
+
+
 def request_article(
     *,
     client,
@@ -1521,6 +1554,15 @@ def request_article(
 
     if is_non_article_service_page(getattr(candidate, "source_url", "")):
         skip("editorial gate: REJECTED_NON_NEWS")
+        return None
+
+    novel = source_words_beyond_headlines(candidate, source_records)
+    if (str(getattr(candidate, "source_kind", "") or "article") in HEADLINE_GATED_KINDS
+            and novel < MIN_SOURCE_WORDS_BEYOND_HEADLINE):
+        skip(
+            f"waiting for source text: sources give {novel} words beyond the headline "
+            f"(needs {MIN_SOURCE_WORDS_BEYOND_HEADLINE}); not written from a headline"
+        )
         return None
 
     system_message = HOUSE_STYLE_SYSTEM
