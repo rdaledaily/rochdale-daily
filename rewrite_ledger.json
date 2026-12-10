@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:16:19.923467Z",
+  "updated_at": "2026-12-10T16:00:06.031657Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 141,
+  "count": 142,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -492,7 +492,7 @@
     },
     "https://rochdaleafc.co.uk/henderson-appointed-interim-manager": {
       "first_attempt_at": "2026-12-10T09:15:41.736056Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://news.google.com/rss/articles/CBMingFBVV95cUxPd21HVWt2V0p5b3RqbGF0aFI2YmdHdUFhOHZKYjBRbklBOE5vMWJCWG8zdmtDQjZsZUE1WU5fOS1GZTdHS0E0NUtRcFROcnNnZ29xSWs2WHREdm1sS2UyNFpzNUhjb0MxSmRxYjF1R2FDaVhLUTNyODZPeWl0c2tMYnVzS1RQX1FINFdsYjZETFNlOUlabzRlVW00cVRJZw?oc=5",
         "https://rochdaleafc.co.uk/henderson-appointed-interim-manager"
@@ -501,7 +501,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-10T15:13:38.249959Z",
+      "last_attempt_at": "2026-12-10T15:55:18.291555Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Jim do not appear in the source. Name only people, places and",
       "title": "Henderson Appointed Interim Manager - Rochdale AFC",
@@ -685,6 +685,24 @@
       "category": "transport",
       "text_fingerprint": "5371d324d9605d3a",
       "recovery_attempts": 2
+    },
+    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2fed27cc047e445148": {
+      "first_attempt_at": "2026-12-10T16:00:06.031575Z",
+      "attempts": 1,
+      "urls": [
+        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2fed27cc047e445148"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-10T16:00:06.031575Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replacement Duration Mon 05 Oct, 12:00am – until further notice Stops impacted",
+      "source_name": "Bee Network live travel alerts",
+      "category": "transport",
+      "text_fingerprint": "e319a3b5ed6d0e72"
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-315f84972451945561": {
       "first_attempt_at": "2026-12-04T19:06:32.409010Z",
@@ -2098,15 +2116,16 @@
       "first_attempt_at": "2026-12-10T15:13:39.076346Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxONWw0Q0lWQUhzNE9UVnN2TUhEcVNaeV9ENElxT0cxN1ZNT0dNZXI5cXNVQWtoWkl3WkxLWFBaMWl6YWVhZjNveERtbjdLMkF2VkQ4bzR4cDg4VkZpWWUwVy1BdjBBR3hVcHBrTVdXTUxnczJycms2RXgtM01WMVd0dnVmSlk1YTFoZTRYQ3hQYVdYQWx1bG5NU0p4SkVzRFRxSFE?oc=5",
         "https://www.rochdaletimes.co.uk/kind-hearted-siblings-donate-hundreds-more-toys-to-christmas-appeal"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-10T15:13:39.076346Z",
+      "last_attempt_at": "2026-12-10T15:55:17.264224Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) two do not appear in the source. Use only figures the sourc",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We just wanted to",
       "title": "Kind-hearted siblings donate hundreds more toys to Christmas appeal - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "news",
@@ -2153,6 +2172,7 @@
       "first_attempt_at": "2026-12-08T21:35:25.599001Z",
       "attempts": 1,
       "urls": [
+        "https://aboutmanchester.co.uk/man-arrested-over-burglary-in-rochdale-of-91-year-old-woman",
         "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNeERQVUNDMEE1NGNYcHNndlV6S0dvTlZMSG84UGFBdlBEQWM5MGNIems5SHE2cjVYT2RBVUJuZHhJc2U4T04xRkZYX29OOUZaRHJVWVlkSXhXZnU4Q2lSVVRIQTYwZ0tSdk1yUGZ2dEZ5SmdwaXNMalp2NmgzSlJtNDV0WmM0S0tHVDZQdzFXTlEzNzJOdkdyTXZoUmtHblhLRmxQeDU2aVZFU0ZBUnFURXVISzdaMFZ4djk5YjFKcFVVR3BUZWlxaERfYnd5d1AtbmdUOA?oc=5",
         "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTGpYRkI5a0xwRndtRzZnOUE1NU9nWUs4dDZRN0lLNGxheU1FeXhYQ2xkdDQ4Q1U1Zkw5SmRaa2FIckh2aGZyNWh0YWNObkZOUG1uUkktS3BqWVkydXhrQlRYN2VNSFQtUkpUNHNEb2pzMHNWN3dNQl9QUGZkQ0FUVkloRTJsbHZQdHR1WTFpRnlJMkFP?oc=5",
         "https://news.google.com/rss/articles/CBMilwFBVV95cUxONWhTRXNpSE9XdGdpTnd0NGNlWEVwSXBrWmNFZHNoSHdnZjRIbXpkVjg2LW1hcV93dFRkY1kxUHJFaUJXUGNDeVUta19vU1htLUVYa2h1clpZMDcwN3RjNFVGNkZKWEoyODJNa1VFakNuRVFyRTNUNkR0X25xMFY4X0FseTBqN3FCZDJlRUZvZ240dHlUVlVv?oc=5",
@@ -2162,7 +2182,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T23:34:54.297625Z",
+      "last_attempt_at": "2026-12-10T16:00:06.031381Z",
       "outcome": "published",
       "reason": "",
       "title": "Man arrested over burglary of 91-year-old woman in Rochdale - Rochdale Times",
