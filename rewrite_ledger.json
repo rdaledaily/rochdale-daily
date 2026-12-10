@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T14:35:46.635887Z",
+  "updated_at": "2026-12-10T15:16:19.923467Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 139,
+  "count": 141,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -492,7 +492,7 @@
     },
     "https://rochdaleafc.co.uk/henderson-appointed-interim-manager": {
       "first_attempt_at": "2026-12-10T09:15:41.736056Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMingFBVV95cUxPd21HVWt2V0p5b3RqbGF0aFI2YmdHdUFhOHZKYjBRbklBOE5vMWJCWG8zdmtDQjZsZUE1WU5fOS1GZTdHS0E0NUtRcFROcnNnZ29xSWs2WHREdm1sS2UyNFpzNUhjb0MxSmRxYjF1R2FDaVhLUTNyODZPeWl0c2tMYnVzS1RQX1FINFdsYjZETFNlOUlabzRlVW00cVRJZw?oc=5",
         "https://rochdaleafc.co.uk/henderson-appointed-interim-manager"
@@ -501,7 +501,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-10T14:31:11.179180Z",
+      "last_attempt_at": "2026-12-10T15:13:38.249959Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Jim do not appear in the source. Name only people, places and",
       "title": "Henderson Appointed Interim Manager - Rochdale AFC",
@@ -1142,6 +1142,25 @@
       "source_name": "Find a Tender",
       "category": "business",
       "text_fingerprint": "3dbc5e176b19ac86"
+    },
+    "https://www.find-tender.service.gov.uk/Notice/117003-2026": {
+      "first_attempt_at": "2026-12-10T15:16:19.923348Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.find-tender.service.gov.uk/Notice/117003-2026",
+        "https://www.find-tender.service.gov.uk/Notice/117018-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-10T15:16:19.923348Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale Borough Council awards contract: Town Hall Booking System",
+      "source_name": "Find a Tender",
+      "category": "business",
+      "text_fingerprint": "2e0f7dc64dff7358"
     },
     "https://www.fixmystreet.com/reports/Rochdale#week-2026-W49": {
       "first_attempt_at": "2026-12-07T02:51:22.466184Z",
@@ -2074,6 +2093,24 @@
       "source_name": "Rochdale Times",
       "category": "crime",
       "text_fingerprint": "0938449913482494"
+    },
+    "https://www.rochdaletimes.co.uk/kind-hearted-siblings-donate-hundreds-more-toys-to-christmas-appeal": {
+      "first_attempt_at": "2026-12-10T15:13:39.076346Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/kind-hearted-siblings-donate-hundreds-more-toys-to-christmas-appeal"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-10T15:13:39.076346Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) two do not appear in the source. Use only figures the sourc",
+      "title": "Kind-hearted siblings donate hundreds more toys to Christmas appeal - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "news",
+      "text_fingerprint": "1755c5f229b0c6b2"
     },
     "https://www.rochdaletimes.co.uk/lighting-up-the-town-for-christmas": {
       "first_attempt_at": "2026-12-08T04:23:26.386304Z",
