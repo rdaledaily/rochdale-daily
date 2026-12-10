@@ -355,7 +355,13 @@ _WITHHELD_RE = re.compile(
     r"\b(?:(?:name|identity)\s+(?:has|have|was|were|is|are)\s+(?:not\s+(?:been\s+)?(?:disclosed|released|revealed|published|made public|given)|been\s+withheld|withheld)"
     r"|(?:cannot|can't|can\s*not|could\s+not|may\s+not)\s+be\s+(?:named|identified)"
     r"|(?:was|were|has\s+not\s+been|have\s+not\s+been|is\s+not|are\s+not)\s+(?:named|identified)\s+(?:for|due\s+to|because\s+of|owing\s+to)\s+legal"
-    r"|for\s+legal\s+reasons|reporting\s+restrictions?|anonymity\s+order)",
+    r"|for\s+legal\s+reasons|reporting\s+restrictions?|anonymity\s+order"
+    # 10 Dec 2026: "The suspect, who has not been publicly identified, ..." on a
+    # story whose only source named the charged man (John Hyland, 31, of Moor
+    # Street, Heywood). The pattern above needed the word "legal" and missed it.
+    r"|(?:has|have|had|is|are|was|were)\s+not\s+(?:yet\s+)?(?:been\s+)?(?:publicly|officially|formally)\s+(?:named|identified|disclosed|released)"
+    r"|(?:has|have|had)\s+not\s+(?:yet\s+)?been\s+(?:named|identified)"
+    r"|yet\s+to\s+be\s+(?:publicly\s+|officially\s+)?(?:named|identified))",
     re.I,
 )
 _SOURCE_WITHHELD_RE = re.compile(
@@ -391,6 +397,104 @@ def unsupported_appeal(draft: str, source: str) -> list[str]:
     if _SOURCE_APPEAL_RE.search(_plain(source)):
         return []
     return [m.group(0) for m in _APPEAL_RE.finditer(text)]
+
+
+# ---------------------------------------------------------------------------
+# Omissions that change the record (10 Dec 2026, editor: "If a suspect has been
+# named by official channels why do you remove it ... the article makes zero
+# sense"). A rewrite of "Suspect named after burglary at elderly woman's home"
+# dropped the charged man's name, dropped the charge, the remand and the court
+# date, and said he "is expected to face legal proceedings". An omission of a
+# NAMED DEFENDANT or of the LEGAL STATUS is not thinness: it misstates the
+# record. These checks run in the rewrite gate (editorial_upgrade.quality_issues)
+# so the writer is told to put them back. They are deliberately NOT part of
+# fidelity_issues, which the core-fact backstop uses to DELETE stories: a story
+# missing a name is repaired, never deleted for it.
+_NAME = r"([A-Z][a-z]+(?:[-'][A-Z][a-z]+)?(?:\s+(?:Mc|Mac|O')?[A-Z][a-z]+(?:-[A-Z][a-z]+)?){1,2})"
+_DEFENDANT_RES = (
+    re.compile(_NAME + r",\s*(?:aged\s+)?(\d{1,2}),\s*(?:of|from)\b"),
+    re.compile(_NAME + r",\s*(?:of|from)\s+(?:no\s+fixed|[A-Z])"),
+    re.compile(_NAME + r"\s*\((\d{1,2})\)"),
+)
+_LEGAL_PROCESS_RE = re.compile(
+    r"\b(?:charged|convicted|sentenced|jailed|remanded|pleaded|found\s+guilty|"
+    r"imprisoned|appear(?:ed|s)?\s+(?:at|before)|court)\b", re.I)
+_NOT_A_PERSON = {
+    "Greater", "Manchester", "Police", "Court", "Crown", "Magistrates", "Street",
+    "Road", "Rochdale", "Heywood", "Middleton", "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday", "Sunday", "Detective", "Inspector",
+    "Sergeant", "Constable", "Click", "Choose", "The", "A", "An",
+}
+_OFFICER_TITLES = {
+    "PC", "PCSO", "DC", "DS", "DI", "DCI", "Sgt", "Insp", "Det", "Supt",
+    "Inspector", "Sergeant", "Constable", "Superintendent", "Cllr", "Councillor",
+    "Officer", "Chief", "Judge", "Recorder", "Dr", "Prof",
+}
+_CHARGED_RE = re.compile(r"\b(?:(?:has|have|had|was|were|been)\s+charged|charged\s+with)\b", re.I)
+_SENTENCED_RE = re.compile(r"\b(?:jailed|sentenced|imprisoned|locked\s+up)\b", re.I)
+
+
+def named_defendants(source: str) -> list[str]:
+    """Adults the source names in the course of a legal process."""
+    text = _plain(source)
+    if _SOURCE_WITHHELD_RE.search(text):
+        return []  # any restriction or a youth in the story: leave naming to the editor
+    found: list[str] = []
+    for pattern in _DEFENDANT_RES:
+        for m in pattern.finditer(text):
+            name = m.group(1).strip()
+            words = name.split()
+            if words[0] in _NOT_A_PERSON or any(w in _NOT_A_PERSON for w in words[1:]):
+                continue
+            age = m.group(2) if m.lastindex and m.lastindex >= 2 else None
+            if age and int(age) < 18:
+                continue
+            before = text[max(0, m.start() - 14): m.start()].split()
+            if before and before[-1].rstrip(".") in _OFFICER_TITLES:
+                continue  # PC Joe Cooke, of GMP's Rochdale Challenger Unit, said ...
+            window = text[max(0, m.start() - 300): m.end() + 300]
+            if not _LEGAL_PROCESS_RE.search(window):
+                continue
+            if name not in found:
+                found.append(name)
+    return found
+
+
+def omission_issues(draft: str, source: str) -> list[str]:
+    """Repair instructions for a named defendant or legal status the draft dropped."""
+    text = _plain(draft)
+    plain_source = _plain(source)
+    issues: list[str] = []
+    missing = [n for n in named_defendants(source)
+               if not re.search(r"(?<![\w])" + re.escape(n.split()[-1]) + r"(?![\w])", text)]
+    if missing:
+        issues.append(
+            "Source fidelity: the source names " + ", ".join(missing[:4])
+            + " in the legal process but the draft does not. Name them as the "
+            "source does, with age and home area where given; a named adult "
+            "defendant is never anonymised."
+        )
+    # The legal-status checks run only when the source names a defendant and the
+    # draft reports a legal matter. Captured publisher pages carry other stories'
+    # headlines in their sidebars; measured 10 Dec 2026 on the live set, an
+    # unanchored check flagged 47 of 225 stories, almost all council, school and
+    # sport pieces whose captures contained a stray "charged" or "jailed".
+    defendants = named_defendants(source)
+    legal_draft = re.search(r"\b(?:suspect|accused|arrest\w*|court|defendant|charged|jailed|sentenced|burglar\w*|police)\b", text, re.I)
+    if not (defendants and legal_draft):
+        return issues
+    if _CHARGED_RE.search(plain_source) and not re.search(r"\bcharge[ds]?\b", text, re.I):
+        issues.append(
+            "Source fidelity: the source says a person has been charged but the "
+            "draft does not. State the charge, and any remand and court date, as "
+            "the source gives them."
+        )
+    elif _SENTENCED_RE.search(plain_source) and not _SENTENCED_RE.search(text):
+        issues.append(
+            "Source fidelity: the source reports a sentence but the draft does "
+            "not. State the sentence as the source gives it."
+        )
+    return issues
 
 
 def fidelity_issues(draft_text: str, source_text: str, published_on=None) -> list[str]:
