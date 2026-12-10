@@ -1,19 +1,26 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 200,
+    "kept_cards": 201,
     "cards_library": 0,
-    "cards_generated": 617,
+    "cards_generated": 618,
     "incident_card": 9,
     "skipped": 0
   },
   "items": [
     {
-      "slug": "the-day-rochdale-council-hired-a-deep-sea-diver-to-repair-a-gas-holder-10-september-1927",
+      "slug": "the-day-rochdale-council-hired-a-deep-sea-diver-to-fix-a-gasholder",
       "result": "kept-cards",
-      "image_url": "assets/img/cards/rochdale_riverside.jpg",
-      "matched_filename": "rochdale_riverside.jpg",
+      "image_url": "assets/img/cards/rochdale_town_hall_square.jpg",
+      "matched_filename": "rochdale_town_hall_square.jpg",
       "match_score": -1
+    },
+    {
+      "slug": "pure-innovations-rochdale-space-to-thrive-sensory-room-appeal",
+      "result": "cards-generated",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
+      "matched_filename": "",
+      "match_score": null
     },
     {
       "slug": "morning-briefing-10-december-2026",
@@ -49,6 +56,13 @@
       "image_url": "assets/img/cards/police.jpg",
       "matched_filename": "",
       "match_score": null
+    },
+    {
+      "slug": "police-update-on-lockdown-at-two-rochdale-schools-due-to-weapon-report",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/police.jpg",
+      "matched_filename": "police.jpg",
+      "match_score": 15126
     },
     {
       "slug": "rochdale-young-guitarist-earns-blue-peter-recognition-for-his-talent",
