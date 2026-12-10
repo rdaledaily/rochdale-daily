@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-10T19:11:28.256812Z",
+  "last_run_at": "2026-12-10T19:36:43.611369Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-10T19:05:06.750726Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,28 +79,24 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 123,
+  "raw_candidates_before_job_filter": 130,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 123,
+  "raw_candidates": 130,
   "candidate_clusters": 37,
   "google_news_resolution": {
-    "wrappers": 83,
-    "resolved": 44,
-    "text_recovered": 7,
+    "wrappers": 72,
+    "resolved": 36,
+    "text_recovered": 8,
     "reattributed": 20,
     "images_found": 8
   },
-  "duplicates_merged": 86,
-  "attempted_rewrites": 3,
-  "draft_rewrites_created": 3,
+  "duplicates_merged": 93,
+  "attempted_rewrites": 2,
+  "draft_rewrites_created": 2,
   "drafted_articles": [
     {
-      "slug": "six-found-guilty-in-rochdale-grooming-trial-involving-three-girls",
-      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-found-guilty-rochdale-grooming-35039493"
-    },
-    {
-      "slug": "plans-to-demolish-rochdale-s-seven-sisters-tower-blocks-could-reshape-skyline",
-      "source_url": "https://www.manchestereveningnews.co.uk/news/how-rochdales-skyline-could-drastically-35037229"
+      "slug": "plans-unveiled-for-the-future-of-college-bank-in-rochdale",
+      "source_url": "https://www.rochdaletimes.co.uk/early-vision-of-how-college-bank-of-future-could-look/"
     },
     {
       "slug": "five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale",
@@ -117,14 +104,14 @@
     }
   ],
   "new_articles": 1,
-  "live_articles": 920,
+  "live_articles": 921,
   "skipped": 0,
   "rewrite_skip_reasons": {},
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
-    "queued_for_retry": 1,
+    "missing_from_feed": 0,
+    "queued_for_retry": 0,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 0,
     "reopened_after_evidence_fix": 0,
@@ -134,19 +121,29 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 146,
+    "entries": 144,
     "by_outcome": {
-      "failed": 12,
-      "published": 104,
+      "editorial_twin": 1,
+      "failed": 11,
+      "published": 102,
       "rejected": 30
     },
-    "held_back_this_run": 27,
-    "held_already_published": 20,
-    "held_rejected": 7,
+    "held_back_this_run": 29,
+    "held_already_published": 21,
+    "held_rejected": 8,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
   "rewrite_ledger_held_rejected": [
+    {
+      "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-found-guilty-rochdale-grooming-35039493",
+      "title": "Six found guilty in Rochdale grooming trial after three girls abused in 'most humiliating and degrading way imaginable' - Manchester Evening",
+      "source_name": "Manchester Evening News",
+      "held_because": "already covered by the editor: covered by the editor's story /articles/five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
+      "outcome": "editorial_twin",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-10T19:11:28.252247Z"
+    },
     {
       "url": "https://www.rochdaletimes.co.uk/kind-hearted-siblings-donate-hundreds-more-toys-to-christmas-appeal",
       "title": "Kind-hearted siblings donate hundreds more toys to Christmas appeal - Rochdale Times",
@@ -212,24 +209,23 @@
     }
   ],
   "published_with_style_issues": {
-    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1,
-    "The source names a road, time, figure or organisation and the draft does not. Carry the specific detail through.": 1,
-    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 1
+    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 1,
+    "Write at least 181 body words using only facts already present in the sources; the draft currently has 122.": 1
   },
   "local_impact": {
     "shown": 0,
     "outcomes": {
-      "not eligible: crime, court, police or death": 2,
-      "writer offered no points": 1
+      "writer offered no points": 1,
+      "not eligible: crime, court, police or death": 1
     },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 104,
-    "website_discovery": 9,
+    "rss_and_google_news": 107,
+    "website_discovery": 12,
     "aggregator_discovery": 0,
-    "live_service_pages": 4,
+    "live_service_pages": 5,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
@@ -338,9 +334,9 @@
       "rochdaleafc.co.uk: HTTP 403": 6,
       "www.falingepark.com: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 403": 5,
-      "www.manchestereveningnews.co.uk: HTTP 403": 16,
+      "www.manchestereveningnews.co.uk: HTTP 403": 15,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
-      "www.rochdaletimes.co.uk: HTTP 403": 14
+      "www.rochdaletimes.co.uk: HTTP 403": 24
     }
   },
   "men_newsletter": {
@@ -416,13 +412,13 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 29,
+    "rochdaledaily.co.uk": 33,
     "Rochdaledaily": 20,
-    "Rochdale Times": 19,
-    "Roch Valley Radio": 11,
-    "Manchester Evening News": 9,
+    "Rochdale Times": 17,
+    "Roch Valley Radio": 10,
+    "Manchester Evening News": 10,
+    "Bee Network live travel alerts": 6,
     "Oldham Times": 5,
-    "Bee Network live travel alerts": 5,
     "BBC Manchester": 3,
     "Rochdale AFC": 3,
     "Roch Valley Radio Local News": 3,
@@ -432,22 +428,25 @@
     "InYourArea": 2,
     "Rochdale Borough Council": 2,
     "Rochdale Valiant": 2,
+    "Northern Care Alliance News": 2,
+    "Oldham Evening Chronicle": 1,
     "Northern Care Alliance": 1,
+    "Northern Care Alliance Rochdale": 1,
     "Pennine Care NHS": 1
   },
   "selected_by_category": {
-    "crime": 2,
-    "environment": 1
+    "crime": 1,
+    "news": 1
   },
   "published_by_category": {
     "business": 93,
-    "community": 132,
-    "crime": 72,
+    "community": 131,
+    "crime": 71,
     "education": 50,
-    "environment": 71,
+    "environment": 72,
     "events": 59,
     "health": 34,
-    "news": 125,
+    "news": 126,
     "politics": 23,
     "sport": 89,
     "traffic": 69,
@@ -476,14 +475,12 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "hard-news-v3-1949177e49bc318e1176",
-    "environment-v3-f30193a20515f7a6447c",
-    "hard-news-v3-b7634859d3d30ac27e1d"
+    "hard-news-v3-b7634859d3d30ac27e1d",
+    "hard-news-v3-8c5aedf4a6556cafeb0a"
   ],
   "selected_candidate_urls": [
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-found-guilty-rochdale-grooming-35039493",
-    "https://www.manchestereveningnews.co.uk/news/how-rochdales-skyline-could-drastically-35037229",
-    "https://www.rochvalleyradio.com/news-features/4/crime/1507/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial"
+    "https://www.rochvalleyradio.com/news-features/4/crime/1507/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial",
+    "https://www.rochdaletimes.co.uk/early-vision-of-how-college-bank-of-future-could-look/"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -496,11 +493,11 @@
   "coverage": {
     "available_categories": [
       "crime",
-      "environment"
+      "news"
     ],
     "selected_categories": [
       "crime",
-      "environment"
+      "news"
     ],
     "available_wards": [],
     "selected_wards": [],
@@ -512,16 +509,16 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "crime": 2,
-      "environment": 1
+      "crime": 1,
+      "news": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 3
+      "rochdale": 2
     },
     "selected_by_source": {
-      "manchester evening news": 2,
-      "roch valley radio local news": 1
+      "roch valley radio local news": 1,
+      "rochdale times": 1
     },
     "must_cover_selected": 0
   },
@@ -884,14 +881,16 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 8,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNR3JDS25Fb25TLVYtZ0lTMVJmeGQ4OWxEU05aZUVBSzdjMkNOWjlucnlqa0JXUUtmSHhIWmdWRlFqaGNGTDFzVmMwZlprS0RWb25WT2MyWGtCcHZ0Q25rQmpjSHUxamxMOXptYk1nUEdEaFJGMy1KV0drbzFORU1WVGVmaEZNSDNaUGszdXJPYkltNElmOFFGdVprMTU0amRSM0dzTFlRaWVFNlowcDZUTlhiWTIzSk5JQkd4YXhFMmdHR19Oa3JHSmNyVDVrTC1CODFhQm1VQm5pQWdCNjMzSTAwNGhHTnNOVGc?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZ3d5UFZKeW1VbGVKYURQQ3d6X1p6S1U3WUgwRDhWSkE2RThoNEkxV2s1UnNZOV9IUE5rQzNEZUF6VjhVOWRiOTh1cDdDeDZzLVBMaVFiS2hPejlIQmVRVjlQUlBmYkFxVWdiQnNEQ1J3Wnh2c3dldFRXVUlBYVR4RmFaUmpkTGhscVFYWUtXSQ?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -931,7 +930,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-10T19:13:16.863990Z",
+  "frontpage_generated_at": "2026-12-10T19:38:32.490656Z",
   "frontpage_article_count": 25,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -972,13 +971,11 @@
     "available_areas": [
       "castleton",
       "heywood",
-      "middleton",
       "newhey"
     ],
     "selected_areas": [
       "castleton",
       "heywood",
-      "middleton",
       "newhey",
       "rochdale"
     ],
@@ -986,7 +983,7 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "crime": 4,
+      "crime": 3,
       "traffic": 1,
       "transport": 1,
       "education": 1,
@@ -994,7 +991,7 @@
       "business": 3,
       "community": 3,
       "health": 3,
-      "environment": 2,
+      "environment": 3,
       "news": 5
     },
     "selected_by_ward": {
@@ -1006,12 +1003,12 @@
     "selected_by_area": {
       "castleton": 1,
       "heywood": 1,
-      "middleton": 1,
       "newhey": 1,
-      "rochdale": 24
+      "rochdale": 25
     },
     "selected_by_source": {
-      "greater manchester police press office": 2,
+      "greater manchester police press office": 1,
+      "about manchester": 1,
       "theoldhamtimes": 1,
       "bee network live travel alerts": 1,
       "forward as one press office": 1,
@@ -1019,13 +1016,12 @@
       "find a tender": 2,
       "lifeways press office": 1,
       "nhs greater manchester media team": 1,
-      "manchester evening news": 3,
+      "rochdale times": 3,
       "rochdale daily": 2,
-      "about manchester": 1,
+      "manchester evening news": 3,
       "rochdale afc": 1,
       "pure innovations marketing team": 1,
       "care quality commission": 1,
-      "rochdale times": 2,
       "rochdale borough council": 2,
       "pennine care nhs": 1
     },
@@ -1037,7 +1033,7 @@
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 14,
     "fresh_under_homepage_window": 25,
-    "short_briefs_selected": 17,
+    "short_briefs_selected": 18,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -1048,7 +1044,7 @@
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
   "event_dates_corrected_from_ledger": 1,
-  "duplicate_articles_after_postprocessing": 920,
+  "duplicate_articles_after_postprocessing": 921,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -1061,9 +1057,9 @@
   "whats_on_event_count": 31,
   "published_after_editorial_gate": 1,
   "published_new_slugs": [
-    "plans-to-demolish-rochdale-s-seven-sisters-tower-blocks-could-reshape-skyline"
+    "plans-unveiled-for-the-future-of-college-bank-in-rochdale"
   ],
-  "drafts_not_published": 2,
+  "drafts_not_published": 1,
   "publication_health": "partial",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
