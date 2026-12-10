@@ -1,13 +1,27 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 198,
+    "kept_cards": 200,
     "cards_library": 0,
-    "cards_generated": 614,
+    "cards_generated": 617,
     "incident_card": 9,
     "skipped": 0
   },
   "items": [
+    {
+      "slug": "the-day-rochdale-council-hired-a-deep-sea-diver-to-repair-a-gas-holder-10-september-1927",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/rochdale_riverside.jpg",
+      "matched_filename": "rochdale_riverside.jpg",
+      "match_score": -1
+    },
+    {
+      "slug": "morning-briefing-10-december-2026",
+      "result": "kept-existing",
+      "image_url": "assets/img/cards/rochdale-town-hall.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
     {
       "slug": "cqc-rates-northern-care-alliance-nhs-foundation-trust-as-inadequate",
       "result": "nhs-infirmary-photo",
@@ -19,6 +33,13 @@
       "slug": "rochdale-appoints-ian-henderson-as-interim-manager-following-ian-watson-s-sackin",
       "result": "cards-generated",
       "image_url": "assets/img/cards/e33dc298ae50-place-generated-card.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
+    {
+      "slug": "jim-henderson-appointed-interim-manager-of-rochdale-afc",
+      "result": "kept-existing",
+      "image_url": "assets/img/cards/jim-henderson-appointed-interim-manager-of-rochdale-afc.jpg",
       "matched_filename": "",
       "match_score": null
     },
@@ -44,6 +65,13 @@
       "match_score": -1
     },
     {
+      "slug": "heywood-schools-placed-on-lockdown-after-report-of-suspicious-male-with-plastic",
+      "result": "police-photo",
+      "image_url": "assets/img/cards/police.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
+    {
       "slug": "rochdale-second-world-war-veteran-kenneth-wright-dies-aged-104",
       "result": "kept-existing",
       "image_url": "assets/img/cards/rochdale-second-world-war-veteran-kenneth-wright-dies-aged-104-supplied.jpg",
@@ -58,8 +86,15 @@
       "match_score": 21563
     },
     {
+      "slug": "rochdale-council-reviews-compulsory-purchase-order-for-148-drake-street",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/rochdale_town_hall_square.jpg",
+      "matched_filename": "rochdale_town_hall_square.jpg",
+      "match_score": -1
+    },
+    {
       "slug": "suspect-named-after-burglary-at-elderly-woman-s-home-in-rochdale",
-      "result": "police-photo",
+      "result": "kept-existing",
       "image_url": "assets/img/cards/police.jpg",
       "matched_filename": "",
       "match_score": null
@@ -3112,7 +3147,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
