@@ -1,43 +1,43 @@
 {
-  "examined_at": "2026-12-09T21:42:07.366123Z",
+  "examined_at": "2026-12-10T23:31:05.997814Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 79,
+  "candidates_examined": 89,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 52,
-    "would publish": 15,
-    "duplicate of published story": 10,
+    "age": 61,
+    "would publish": 22,
+    "duplicate of published story": 4,
     "not local": 2
   },
-  "would_publish": 15,
+  "would_publish": 22,
   "age_gate_sensitivity": {
-    "6h": 8,
+    "6h": 10,
     "14h": 22,
-    "24h": 27,
-    "48h": 43,
-    "72h": 62,
-    "168h": 79
+    "24h": 28,
+    "48h": 57,
+    "72h": 69,
+    "168h": 89
   },
   "gates_unavailable": [],
   "examples": {
     "would publish": [
-      "Food Standards Agency: 66 Rochdale food businesses currently rated 0 or 1 for hygiene",
-      "Rochdale AFC: Henderson Appointed Interim Manager - Rochdale AFC",
-      "Manchester Evening News: Police issue update on nature of 'weapon' after two schools sent into "
+      "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
+      "Bee Network live travel alerts: Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replaceme",
+      "About Manchester: Five guilty in Rochdale grooming gang trial - About Manchester"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
       "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene"
     ],
     "duplicate of published story": [
-      "Find a Tender: Rochdale Borough Council awards contract: Rochdale Council x Access Pa",
-      "Roch Valley Radio: Rochdale Second World War veteran Kenneth Wright dies aged 104",
-      "Roch Valley Radio Local News: Santa gatecrashes Christmas lunch at Castleton hotel"
+      "Manchester Evening News: How Rochdale's skyline could drastically change if the iconic Seven Si",
+      "Find a Tender: Rochdale Borough Council awards contract: Town Hall Booking System",
+      "BBC Manchester: Leadership at Northern Care Alliance NHS trust rated inadequate by CQC"
     ],
     "age": [
-      "Manchester Evening News: Police issue new update after two schools sent into lockdown in Rochda",
-      "Manchester Evening News: Police issue new update after two schools sent into lockdown in Rochda",
-      "Rochdale Times: Man arrested over burglary of 91-year-old woman in Rochdale - Rochdale"
+      "BBC Manchester: Ian Henderson: Rochdale name club legend as interim boss",
+      "Rochdale AFC: Henderson Appointed Interim Manager - Rochdale AFC",
+      "Rochdale Times: Blue Peter recognition for young guitar virtuoso - Rochdale Times"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
