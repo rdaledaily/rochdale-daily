@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-10T08:07:51.770294Z",
+  "last_run_at": "2026-12-10T08:29:52.777364Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -60,7 +60,7 @@
   "food_hygiene": {
     "single_ratings": {
       "status": "ok",
-      "current_low": 66,
+      "current_low": 65,
       "new": 0,
       "offered": 2,
       "newly_published": 0,
@@ -73,28 +73,33 @@
       "offered": 0,
       "newly_published": 0,
       "newly_expired": [],
-      "baseline_size": 1135,
-      "current_five_star": 1135,
+      "baseline_size": 1143,
+      "current_five_star": 1143,
       "offered_this_run": 0
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 97,
+  "raw_candidates_before_job_filter": 18,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 97,
+  "raw_candidates": 18,
   "candidate_clusters": 30,
   "google_news_resolution": {
-    "wrappers": 47,
-    "resolved": 25,
-    "text_recovered": 5,
-    "reattributed": 11,
-    "images_found": 5
+    "wrappers": 0,
+    "resolved": 0,
+    "text_recovered": 0,
+    "reattributed": 0,
+    "images_found": 0
   },
-  "duplicates_merged": 67,
-  "attempted_rewrites": 0,
-  "draft_rewrites_created": 0,
-  "drafted_articles": [],
-  "new_articles": 0,
+  "duplicates_merged": 0,
+  "attempted_rewrites": 1,
+  "draft_rewrites_created": 1,
+  "drafted_articles": [
+    {
+      "slug": "cqc-rates-northern-care-alliance-nhs-foundation-trust-as-inadequate",
+      "source_url": "https://www.northerncarealliance.nhs.uk/nca-news/cqc-rates-leadership-northern-care-alliance-nhs-foundation-trust-inadequate?q=%2Fnews%2Fnca-news"
+    }
+  ],
+  "new_articles": 1,
   "live_articles": 906,
   "skipped": 0,
   "rewrite_skip_reasons": {},
@@ -118,8 +123,8 @@
       "published": 95,
       "rejected": 27
     },
-    "held_back_this_run": 23,
-    "held_already_published": 18,
+    "held_back_this_run": 22,
+    "held_already_published": 17,
     "held_rejected": 5,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -171,16 +176,20 @@
       "last_attempt_at": "2026-12-09T14:56:46.915883Z"
     }
   ],
-  "published_with_style_issues": {},
+  "published_with_style_issues": {
+    "The source names a road, time, figure or organisation and the draft does not. Carry the specific detail through.": 1
+  },
   "local_impact": {
     "shown": 0,
-    "outcomes": {},
+    "outcomes": {
+      "writer offered no points": 1
+    },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 81,
-    "website_discovery": 6,
+    "rss_and_google_news": 3,
+    "website_discovery": 5,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -195,7 +204,10 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — wards:3": "google news block page (not RSS)"
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:traffic": "google news block page (not RSS)",
+    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
+    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -289,27 +301,26 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 403": 8,
+      "rochdaleafc.co.uk: HTTP 403": 4,
       "www.falingepark.com: HTTP 403": 1,
-      "www.gmp.police.uk: HTTP 403": 7,
-      "www.manchestereveningnews.co.uk: HTTP 403": 15,
+      "www.gmp.police.uk: HTTP 403": 5,
+      "www.manchestereveningnews.co.uk: HTTP 403": 4,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
-      "www.rochdaletimes.co.uk: HTTP 403": 18
+      "www.rochdaletimes.co.uk: HTTP 403": 3
     }
   },
   "men_newsletter": {
     "source": "MEN MyRochdale newsletter",
     "rule": "Every story in the MEN MyRochdale newsletter is covered (editor, 3 Nov 2026).",
     "window_days": 7,
-    "stories_in_window": 17,
-    "covered": 13,
-    "outstanding": 4,
+    "stories_in_window": 20,
+    "covered": 10,
+    "outstanding": 10,
     "removed_by_editor": 0,
     "by_status": {
-      "already_covered": 12,
+      "already_covered": 10,
       "held": 3,
-      "not_found": 1,
-      "published": 1
+      "not_found": 7
     },
     "outstanding_stories": [
       {
@@ -347,30 +358,76 @@
         "reason": "already published from this source material",
         "resolved_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/multiple-heywood-primary-schools-put-35021073",
         "resolved_title": "Multiple Heywood primary schools put in lockdown as police hunt for suspect seen nearby"
+      },
+      {
+        "id": "a125ab731bf59776",
+        "headline": "Hospital boss admits trust 'took eye off' basic care following damning report",
+        "received_at": "2026-12-10T08:08:21+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
+      },
+      {
+        "id": "cad68a4afe02db50",
+        "headline": "Police issue update on 'weapon' after two schools sent into lockdown",
+        "received_at": "2026-12-10T08:08:21+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
+      },
+      {
+        "id": "c9838dd5e9a20bb2",
+        "headline": "Tributes as Rochdale's last surviving Second World War veteran dies aged 104",
+        "received_at": "2026-12-10T08:08:21+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
+      },
+      {
+        "id": "a411e629da08f3fe",
+        "headline": "Suspect named after burglary at elderly woman's home in Rochdale",
+        "received_at": "2026-12-10T08:08:21+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
+      },
+      {
+        "id": "e56e2468733c6d78",
+        "headline": "Ex-Corrie star's son died after 'impulsive act' as pregnant partner went outside",
+        "received_at": "2026-12-10T08:08:21+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
+      },
+      {
+        "id": "8f5885ae4b2732da",
+        "headline": "Police issue new update after two schools sent into lockdown in Rochdale",
+        "received_at": "2026-12-10T08:08:21+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
       }
     ]
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 18,
-    "Rochdale Times": 15,
-    "Rochdaledaily": 11,
-    "Roch Valley Radio": 10,
-    "Manchester Evening News": 10,
-    "About Manchester": 5,
-    "Oldham Times": 5,
-    "Greater Manchester Police": 4,
-    "Rochdale AFC": 4,
     "Bee Network live travel alerts": 4,
+    "BBC Manchester": 3,
+    "Greater Manchester Police": 3,
     "Food Standards Agency": 3,
-    "BBC Manchester": 2,
-    "Northern Care Alliance News": 2,
-    "Facebook": 1,
-    "Roch Valley Radio Local News": 1,
-    "Rochdale Valiant": 1,
-    "Northern Care Alliance Rochdale": 1
+    "Roch Valley Radio": 2,
+    "Rochdale Valiant": 2,
+    "Roch Valley Radio Local News": 1
   },
-  "selected_by_category": {},
+  "selected_by_category": {
+    "health": 1
+  },
   "published_by_category": {
     "business": 91,
     "community": 129,
@@ -407,8 +464,12 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [],
-  "selected_candidate_urls": [],
+  "selected_story_keys": [
+    "health-v3-be20e1e69d2ac75fe040"
+  ],
+  "selected_candidate_urls": [
+    "https://www.northerncarealliance.nhs.uk/nca-news/cqc-rates-leadership-northern-care-alliance-nhs-foundation-trust-inadequate?q=%2Fnews%2Fnca-news"
+  ],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -418,6 +479,31 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
+    "available_categories": [
+      "health"
+    ],
+    "selected_categories": [
+      "health"
+    ],
+    "available_wards": [],
+    "selected_wards": [],
+    "available_areas": [],
+    "selected_areas": [
+      "rochdale"
+    ],
+    "uncovered_categories": [],
+    "uncovered_wards": [],
+    "uncovered_areas": [],
+    "selected_by_category": {
+      "health": 1
+    },
+    "selected_by_ward": {},
+    "selected_by_area": {
+      "rochdale": 1
+    },
+    "selected_by_source": {
+      "northern care alliance news": 1
+    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -497,36 +583,36 @@
       "location_name": ""
     },
     {
-      "label": "category:politics",
-      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
-      "category": "politics",
+      "label": "category:transport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
+      "category": "transport",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:sport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
-      "category": "sport",
+      "label": "category:education",
+      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
+      "category": "education",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:business",
-      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
-      "category": "business",
+      "label": "category:events",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
+      "category": "events",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:health",
-      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
-      "category": "health",
+      "label": "category:community",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
+      "category": "community",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -534,7 +620,7 @@
     },
     {
       "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -542,54 +628,54 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-rochdale",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:water",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "wards:1",
-      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "wards:3",
-      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "parties:sites",
-      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "label": "priority:reform-rochdale-local",
+      "query": "Rochdale \"Reform UK\" councillor when:2d",
       "category": "politics",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:planning-council",
+      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:power",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "fallback:local-public-posts-today",
+      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:2",
+      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:4",
+      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "category": "news",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -789,14 +875,8 @@
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "greatermanchester-ca.gov.uk",
-    "manchesterfire.gov.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "manchesterfire.gov.uk": 1,
-    "greatermanchester-ca.gov.uk": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -832,7 +912,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-10T08:09:40.779460Z",
+  "frontpage_generated_at": "2026-12-10T08:33:13.974164Z",
   "frontpage_article_count": 14,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -896,7 +976,7 @@
     "selected_by_area": {
       "castleton": 2,
       "middleton": 1,
-      "rochdale": 17
+      "rochdale": 16
     },
     "selected_by_source": {
       "greater manchester police press office": 1,
@@ -910,8 +990,8 @@
       "northern care alliance rochdale": 1,
       "rochdale daily": 1
     },
-    "pool_size": 20,
-    "primary_pool_size": 20,
+    "pool_size": 19,
+    "primary_pool_size": 19,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
     "frontpage_count": 14,
@@ -940,8 +1020,10 @@
   "category_archive_count": 11,
   "area_archive_count": 30,
   "whats_on_event_count": 31,
-  "published_after_editorial_gate": 0,
-  "published_new_slugs": [],
+  "published_after_editorial_gate": 1,
+  "published_new_slugs": [
+    "cqc-rates-northern-care-alliance-nhs-foundation-trust-as-inadequate"
+  ],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
