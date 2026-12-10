@@ -13,7 +13,7 @@ from house_style import HOUSE_STYLE_SYSTEM, STYLE_VERSION, style_issues
 from reader_usefulness import reader_questions_for
 from newsroom_source_policy import is_non_article_service_page
 from reader_copy import strip_filler_openers, uk_dates, uk_dates_outside_quotes
-from source_fidelity import fidelity_issues
+from source_fidelity import fidelity_issues, omission_issues
 
 
 
@@ -1235,6 +1235,13 @@ def quality_issues(draft: Any, source_text: str, source_kind: str = "") -> list[
     # arrest; invented council, RBH and GMP quotes on three others). The checks
     # above only asked whether the draft shared some words with the source.
     issues.extend(fidelity_issues(
+        ". ".join(part.strip().rstrip(".") for part in [title, excerpt, *paragraphs] if part.strip()),
+        source_text,
+    ))
+    # A named defendant or a charge the draft dropped (10 Dec 2026). Blocking:
+    # "suspect named" with no name, and "expected to face proceedings" for a
+    # man already charged and remanded, misstate the record.
+    issues.extend(omission_issues(
         ". ".join(part.strip().rstrip(".") for part in [title, excerpt, *paragraphs] if part.strip()),
         source_text,
     ))
