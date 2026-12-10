@@ -3867,7 +3867,10 @@ def save_rewrite_ledger() -> None:
 def rewrite_outcome_for_reason(reason: str) -> str:
     """Classify a skip reason: 'failed' is the provider's fault and retryable."""
     low = str(reason or '').casefold()
-    if low.startswith('openai') or low.startswith('claude') or low.startswith('worker crashed'):
+    # 'waiting for source text' is retryable: no model call was made, and the
+    # story publishes as soon as any source gives a readable report of it.
+    if (low.startswith('openai') or low.startswith('claude') or low.startswith('worker crashed')
+            or low.startswith('waiting for source text')):
         return 'failed'
     return 'rejected'
 

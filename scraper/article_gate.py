@@ -412,7 +412,11 @@ def expire_ongoing(article: dict[str, Any], now: datetime | None = None) -> bool
         return False
 
     category = str(article.get("category") or "news").strip().lower()
-    if category in NEVER_ONGOING:
+    # Editor's rule (7 Nov 2026): only crime stories may ever be developing or
+    # ongoing. Measured 10 Dec 2026: 8 of 11 ONGOING labels were on non-crime
+    # stories (a Blue Peter guitarist among them), set because two outlets
+    # covered the same story.
+    if category in NEVER_ONGOING or category != "crime":
         article["is_ongoing"] = False
         article["ongoing_label"] = ""
         return True
