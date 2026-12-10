@@ -208,7 +208,13 @@ def draft_text(row: dict[str, Any]) -> str:
 def check(row: dict[str, Any], texts: dict[str, str], errors: dict[str, str]) -> dict[str, Any]:
     urls = source_urls(row)
     title = str(row.get("title") or "")
-    missing = [u for u in urls if not texts.get(u)]
+    # A news.google.com wrapper is the same article as the publisher URL beside
+    # it. When the publisher page was captured, an unresolvable wrapper is not
+    # missing evidence (10 Dec 2026: the Hyland burglary story sat "unchecked"
+    # for 30 attempts because the wrapper alone failed).
+    have_publisher = any(texts.get(u) for u in urls if urlparse(u).hostname not in UNFETCHABLE_HOSTS)
+    missing = [u for u in urls if not texts.get(u)
+               and not (have_publisher and urlparse(u).hostname in UNFETCHABLE_HOSTS)]
     off_topic = [u for u in urls if texts.get(u) and not _relevant(texts[u], title)]
     combined = " ".join(texts[u] for u in urls if texts.get(u) and u not in off_topic)
     published = _parse(row.get("first_published_at") or row.get("published_at"))
