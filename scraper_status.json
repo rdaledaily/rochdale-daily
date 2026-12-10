@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-10T14:06:36.932464Z",
+  "last_run_at": "2026-12-10T14:35:46.640001Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-10T13:58:30.495094Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,35 +79,32 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 98,
+  "raw_candidates_before_job_filter": 108,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 98,
+  "raw_candidates": 108,
   "candidate_clusters": 29,
   "google_news_resolution": {
-    "wrappers": 49,
-    "resolved": 36,
-    "text_recovered": 6,
-    "reattributed": 18,
+    "wrappers": 59,
+    "resolved": 41,
+    "text_recovered": 5,
+    "reattributed": 22,
     "images_found": 5
   },
-  "duplicates_merged": 69,
+  "duplicates_merged": 79,
   "attempted_rewrites": 1,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "heywood-schools-placed-on-lockdown-after-suspicious-male-spotted-with-plastic-sw",
-      "source_url": "https://aboutmanchester.co.uk/suspicious-male-who-forced-schools-into-lockdown-in-heywood-was-carrying-a-plastic-sword-say-police/"
-    }
-  ],
-  "new_articles": 1,
-  "live_articles": 913,
-  "skipped": 0,
-  "rewrite_skip_reasons": {},
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
+  "live_articles": 915,
+  "skipped": 1,
+  "rewrite_skip_reasons": {
+    "quality gate after 4 repairs: Source fidelity: the name(s) Jim do not appear in the source. Name only people, places and": 1
+  },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
-    "queued_for_retry": 1,
+    "missing_from_feed": 0,
+    "queued_for_retry": 0,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 0,
     "reopened_after_evidence_fix": 0,
@@ -129,8 +117,8 @@
     "entries": 139,
     "by_outcome": {
       "failed": 12,
-      "published": 99,
-      "rejected": 28
+      "published": 98,
+      "rejected": 29
     },
     "held_back_this_run": 23,
     "held_already_published": 17,
@@ -194,20 +182,16 @@
       "last_attempt_at": "2026-12-09T14:56:46.915883Z"
     }
   ],
-  "published_with_style_issues": {
-    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "not eligible: crime, court, police or death": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 80,
-    "website_discovery": 8,
+    "rss_and_google_news": 93,
+    "website_discovery": 5,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -221,8 +205,7 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — category:sport": "google news block page (not RSS)"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -316,12 +299,12 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 403": 9,
+      "rochdaleafc.co.uk: HTTP 403": 11,
       "www.falingepark.com: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 403": 7,
       "www.manchestereveningnews.co.uk: HTTP 403": 13,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
-      "www.rochdaletimes.co.uk: HTTP 403": 20
+      "www.rochdaletimes.co.uk: HTTP 403": 21
     }
   },
   "men_newsletter": {
@@ -397,37 +380,35 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdaledaily": 18,
-    "Rochdale Times": 16,
-    "rochdaledaily.co.uk": 11,
-    "Roch Valley Radio": 8,
+    "Rochdaledaily": 22,
+    "Rochdale Times": 17,
+    "rochdaledaily.co.uk": 13,
+    "Roch Valley Radio": 10,
     "Manchester Evening News": 8,
+    "Oldham Times": 7,
+    "Rochdale AFC": 7,
     "About Manchester": 5,
-    "Oldham Times": 5,
-    "Rochdale AFC": 5,
     "Greater Manchester Police": 4,
     "Bee Network live travel alerts": 4,
     "BBC Manchester": 3,
     "Food Standards Agency": 3,
     "Rochdale Valiant": 2,
-    "Northern Care Alliance News": 2,
     "Northern Care Alliance": 1,
     "Facebook": 1,
-    "Roch Valley Radio Local News": 1,
-    "Northern Care Alliance Rochdale": 1
+    "Roch Valley Radio Local News": 1
   },
   "selected_by_category": {
-    "traffic": 1
+    "sport": 1
   },
   "published_by_category": {
     "business": 92,
-    "community": 131,
+    "community": 130,
     "crime": 70,
     "education": 49,
     "environment": 70,
     "events": 59,
     "health": 33,
-    "news": 125,
+    "news": 126,
     "politics": 23,
     "sport": 89,
     "traffic": 69,
@@ -456,10 +437,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "transport-v3-0839e6a7233d67123515"
+    "sport-v3-0fdf1a000953c7849f54"
   ],
   "selected_candidate_urls": [
-    "https://aboutmanchester.co.uk/suspicious-male-who-forced-schools-into-lockdown-in-heywood-was-carrying-a-plastic-sword-say-police/"
+    "https://rochdaleafc.co.uk/henderson-appointed-interim-manager/"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -471,31 +452,29 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "traffic"
+      "sport"
     ],
     "selected_categories": [
-      "traffic"
+      "sport"
     ],
     "available_wards": [],
     "selected_wards": [],
-    "available_areas": [
-      "heywood"
-    ],
+    "available_areas": [],
     "selected_areas": [
-      "heywood"
+      "rochdale"
     ],
     "uncovered_categories": [],
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "traffic": 1
+      "sport": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "heywood": 1
+      "rochdale": 1
     },
     "selected_by_source": {
-      "about manchester": 1
+      "rochdale afc": 1
     },
     "must_cover_selected": 0
   },
@@ -858,18 +837,23 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 7,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://news.google.com/rss/articles/CBMingFBVV95cUxPd21HVWt2V0p5b3RqbGF0aFI2YmdHdUFhOHZKYjBRbklBOE5vMWJCWG8zdmtDQjZsZUE1WU5fOS1GZTdHS0E0NUtRcFROcnNnZ29xSWs2WHREdm1sS2UyNFpzNUhjb0MxSmRxYjF1R2FDaVhLUTNyODZPeWl0c2tMYnVzS1RQX1FINFdsYjZETFNlOUlabzRlVW00cVRJZw?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [],
-  "slow_domain_failure_counts": {},
+  "slow_domains_circuit_broken_this_run": [
+    "yourtrustrochdale.co.uk"
+  ],
+  "slow_domain_failure_counts": {
+    "yourtrustrochdale.co.uk": 4
+  },
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -905,14 +889,15 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-10T14:10:11.088858Z",
-  "frontpage_article_count": 20,
+  "frontpage_generated_at": "2026-12-10T14:44:37.106899Z",
+  "frontpage_article_count": 22,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
       "business",
       "community",
       "crime",
+      "education",
       "environment",
       "health",
       "news",
@@ -923,6 +908,7 @@
       "business",
       "community",
       "crime",
+      "education",
       "environment",
       "health",
       "news",
@@ -931,21 +917,25 @@
     ],
     "available_wards": [
       "Balderstone and Kirkholt",
-      "Castleton"
+      "Castleton",
+      "Milnrow and Newhey"
     ],
     "selected_wards": [
       "Balderstone and Kirkholt",
-      "Castleton"
+      "Castleton",
+      "Milnrow and Newhey"
     ],
     "available_areas": [
       "castleton",
       "heywood",
-      "middleton"
+      "middleton",
+      "newhey"
     ],
     "selected_areas": [
       "castleton",
       "heywood",
       "middleton",
+      "newhey",
       "rochdale"
     ],
     "uncovered_categories": [],
@@ -954,15 +944,17 @@
     "selected_by_category": {
       "crime": 3,
       "traffic": 1,
+      "education": 2,
       "sport": 2,
       "business": 2,
       "community": 2,
-      "health": 2,
+      "health": 3,
       "environment": 2,
-      "news": 6
+      "news": 5
     },
     "selected_by_ward": {
       "borough-wide": 18,
+      "Milnrow and Newhey": 2,
       "Balderstone and Kirkholt": 1,
       "Castleton": 1
     },
@@ -970,12 +962,14 @@
       "castleton": 2,
       "heywood": 1,
       "middleton": 1,
+      "newhey": 1,
       "rochdale": 19
     },
     "selected_by_source": {
       "greater manchester police press office": 1,
       "about manchester": 1,
       "theoldhamtimes": 2,
+      "denford associates": 1,
       "bbc manchester": 2,
       "find a tender": 1,
       "pure innovations marketing team": 1,
@@ -983,30 +977,31 @@
       "rochdale times": 2,
       "rochdale daily": 2,
       "manchester evening news": 2,
+      "forward as one press office": 1,
       "rochdale afc": 1,
       "rochdale borough council": 3,
-      "northern care alliance news": 1
+      "care quality commission": 1
     },
-    "pool_size": 23,
-    "primary_pool_size": 23,
+    "pool_size": 24,
+    "primary_pool_size": 24,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 20,
+    "frontpage_count": 22,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 12,
-    "fresh_under_homepage_window": 20,
-    "short_briefs_selected": 14,
+    "fresh_under_24h": 14,
+    "fresh_under_homepage_window": 22,
+    "short_briefs_selected": 13,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "",
-  "ticket_events_collected_this_run": 13,
-  "events_kept_other_source": 54,
+  "event_ticket_source_error": "manual publish reused existing approved ticket events",
+  "ticket_events_collected_this_run": 0,
+  "events_kept_other_source": 76,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 13,
-  "event_dates_corrected_from_ledger": 1,
-  "duplicate_articles_after_postprocessing": 913,
+  "event_dates_corrected_from_ledger": 0,
+  "duplicate_articles_after_postprocessing": 915,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -1017,10 +1012,8 @@
   "category_archive_count": 11,
   "area_archive_count": 30,
   "whats_on_event_count": 31,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "heywood-schools-placed-on-lockdown-after-suspicious-male-spotted-with-plastic-sw"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
