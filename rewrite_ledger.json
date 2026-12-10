@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T10:29:14.524123Z",
+  "updated_at": "2026-12-10T10:56:47.800556Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 138,
+  "count": 139,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -1574,6 +1574,24 @@
       "category": "news",
       "text_fingerprint": "c3a98e6d914e662b"
     },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-update-nature-weapon-35033975": {
+      "first_attempt_at": "2026-12-10T10:56:47.800442Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-update-nature-weapon-35033975"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-10T10:56:47.800442Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Police issue update on nature of 'weapon' after two schools sent into lockdown in Rochdale",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "075e4683f5db652b"
+    },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/scabies-outbreak-not-managed-dirty-35012411": {
       "first_attempt_at": "2026-12-07T11:42:21.065071Z",
       "attempts": 1,
@@ -2211,7 +2229,7 @@
     },
     "https://www.rochdaletimes.co.uk/rochdale-afc-fans-delight-and-worries-over-hendo-appointment": {
       "first_attempt_at": "2026-12-10T10:24:25.286414Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.rochdaletimes.co.uk/rochdale-afc-fans-delight-and-worries-over-hendo-appointment"
       ],
@@ -2219,9 +2237,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-10T10:24:25.286414Z",
+      "last_attempt_at": "2026-12-10T10:52:09.073207Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 10 December are neither stated nor implied by the source. Use",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It's a fresh star",
       "title": "Rochdale AFC fans’ delight and worries over Hendo appointment - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "sport",
