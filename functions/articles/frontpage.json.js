@@ -113,7 +113,9 @@ function breakingToArticle(entry, nowIso) {
     id: `breaking:${slug}`,
     // articles/${slug}.html is how the homepage builds every card link, so
     // escaping one level up puts the reader on the Function-rendered page.
-    slug: `../breaking/${slug}`,
+    // An editor's breaking story already has a full article page: link the
+    // card straight to it instead of the thin request-time page.
+    slug: entry.article_slug ? normaliseSlug(entry.article_slug) : `../breaking/${slug}`,
     story_key: `breaking:${slug}`,
     title: String(entry.title || ''),
     excerpt: quote.slice(0, 220),
@@ -132,7 +134,7 @@ function breakingToArticle(entry, nowIso) {
     source_names: [String(entry.source_name || 'Greater Manchester Police')],
     source_urls: sourceUrl ? [sourceUrl] : [],
     image_url: String(entry.image_url || 'assets/img/cards/police.jpg'),
-    image_credit: 'Rochdale Daily',
+    image_credit: String(entry.image_credit || 'Rochdale Daily'),
     byline: String(entry.byline || 'Rochdale Daily'),
     kicker: BREAKING_KICKER,
     is_ongoing: true,
