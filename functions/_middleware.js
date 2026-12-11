@@ -586,6 +586,129 @@ export function isPageRead(request) {
   return !path.startsWith('/api/');
 }
 
+
+// --------------------------------------------------------------------------
+// Express lane (editor, 11 Dec 2026: "it shouldn't take 10 mins, it's
+// breaking news"). express.json is written at deploy time by
+// scraper/build_express.py and lists editor articles newer than the built
+// site. Their pages are served from the record straight away -- a stale page
+// is rewritten in place, a page not built yet is drawn on a built article's
+// template -- until the full publish run catches up and the entry drops out.
+// --------------------------------------------------------------------------
+const EXPRESS_SITE = 'https://rochdaledaily.co.uk';
+const EXPRESS_PATH = /^\/articles\/([a-z0-9][a-z0-9-]*)(?:\.html)?\/?$/;
+
+function expressEscape(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+export function expressBodyHtml(body) {
+  return String(body || '').split(/\n{2,}/).map(part => part.trim()).filter(Boolean)
+    .map(part => `<p>${expressEscape(part).replace(/\n/g, '<br>')
+      .replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, url => `<a href="${url}" rel="noopener">${url}</a>`)}</p>`)
+    .join('');
+}
+
+function expressImage(item) {
+  const src = String(item.image_url || item.img || '').replace(/^\/+/, '');
+  return src ? `/${src}` : '';
+}
+
+async function loadExpressItem(env, requestUrl, slug) {
+  try {
+    const response = await env.ASSETS.fetch(new URL('/express.json', requestUrl));
+    if (!response.ok) return null;
+    const data = await response.json();
+    const items = Array.isArray(data && data.items) ? data.items : [];
+    const item = items.find(entry => entry && entry.slug === slug && entry.title);
+    if (!item || Date.parse(item.published_at || '') > Date.now()) return null;
+    return { item, template: String(data.template || '') };
+  } catch (_) {
+    return null;
+  }
+}
+
+export async function expressArticle(context, response) {
+  const { request, env } = context;
+  if (request.method !== 'GET' && request.method !== 'HEAD') return response;
+  if (typeof HTMLRewriter === 'undefined' || !env || !env.ASSETS) return response;
+  const url = new URL(request.url);
+  const match = url.pathname.match(EXPRESS_PATH);
+  if (!match || match[1] === 'frontpage') return response;
+  if (response.status !== 200 && response.status !== 404) return response;
+  const found = await loadExpressItem(env, request.url, match[1]);
+  if (!found) return response;
+  const { item, template } = found;
+
+  let base = response;
+  const fresh = response.status === 404;
+  if (fresh) {
+    if (!template) return response;
+    base = await env.ASSETS.fetch(new URL(`/articles/${template}.html`, request.url));
+    if (!base.ok) return response;
+  } else if (!(response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) {
+    return response;
+  }
+
+  const slug = item.slug;
+  const pageUrl = `${EXPRESS_SITE}/articles/${slug}`;
+  const title = String(item.title);
+  const excerpt = String(item.excerpt || '');
+  const image = expressImage(item);
+  const absImage = image ? `${EXPRESS_SITE}${image}` : '';
+  const category = String(item.category || 'news');
+  const setContent = (value) => ({ element(el) { el.setAttribute('content', value); } });
+
+  let rewriter = new HTMLRewriter()
+    .on('title', { element(el) { el.setInnerContent(title); } })
+    .on('meta[name="description"]', setContent(excerpt))
+    .on('meta[property="og:title"]', setContent(title))
+    .on('meta[name="twitter:title"]', setContent(title))
+    .on('meta[property="og:description"]', setContent(excerpt))
+    .on('meta[name="twitter:description"]', setContent(excerpt))
+    .on('script[type="application/ld+json"]', { element(el) { el.remove(); } })
+    .on('.article-main h1', { element(el) { el.setInnerContent(title); } })
+    .on('p.article-standfirst', { element(el) { el.setInnerContent(excerpt); } })
+    .on('div.article-copy', { element(el) { el.setInnerContent(expressBodyHtml(item.body), { html: true }); } });
+  if (image) {
+    rewriter = rewriter
+      .on('meta[property="og:image"]', setContent(absImage))
+      .on('meta[name="twitter:image"]', setContent(absImage))
+      .on('.article-hero-image img', { element(el) {
+        el.setAttribute('src', image);
+        el.setAttribute('alt', String(item.image_alt || title));
+        el.removeAttribute('srcset');
+      } })
+      .on('.article-hero-image figcaption', { element(el) { el.setInnerContent(String(item.image_credit || '')); } });
+  }
+  if (fresh) {
+    const stamp = String(item.published_at || '');
+    rewriter = rewriter
+      .on('link[rel="canonical"]', { element(el) { el.setAttribute('href', pageUrl); } })
+      .on('meta[property="og:url"]', setContent(pageUrl))
+      .on('[data-live-slug]', { element(el) { el.setAttribute('data-live-slug', slug); } })
+      .on('[data-slug]', { element(el) { el.setAttribute('data-slug', slug); el.setAttribute('data-category', category); } })
+      .on('[data-share]', { element(el) { el.setAttribute('data-url', pageUrl); } })
+      .on('.article-breadcrumb a[href^="/news/"]', { element(el) {
+        el.setAttribute('href', `/news/${category}`);
+        el.setInnerContent(category.charAt(0).toUpperCase() + category.slice(1));
+      } })
+      .on('.article-byline span:first-child', { element(el) { el.setInnerContent(`By ${String(item.byline || 'Rochdale Daily Newsdesk')}`); } })
+      .on('.article-byline time', { element(el) { el.setAttribute('datetime', stamp); } })
+      .on('.article-updated', { element(el) { el.remove(); } })
+      .on('#rd-archive-related', { element(el) { el.remove(); } })
+      .on('section.read-next', { element(el) { el.remove(); } })
+      .on('.article-hero-image', { element(el) { if (!image) el.remove(); } });
+  }
+  const headers = new Headers(base.headers);
+  headers.set('Cache-Control', 'no-store');
+  headers.set('x-rd-express', fresh ? 'drawn' : 'refreshed');
+  for (const h of ['Content-Length', 'ETag', 'Last-Modified']) headers.delete(h);
+  return rewriter.transform(new Response(base.body, { status: 200, headers }));
+}
+
 export async function onRequest(context) {
   const { request } = context;
   const method = request.method;
@@ -595,7 +718,12 @@ export async function onRequest(context) {
   }
   const markdown = (method === 'GET' || method === 'HEAD') && wantsMarkdown(request.headers.get('Accept'));
 
-  const response = await context.next();
+  let response = await context.next();
+  try {
+    response = await expressArticle(context, response);
+  } catch (err) {
+    console.error('express article failed', request.url, err && err.stack);
+  }
   const type = response.headers.get('Content-Type') || '';
   if (!type.toLowerCase().includes('text/html')) return response;
 
