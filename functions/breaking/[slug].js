@@ -202,6 +202,9 @@ export async function onRequest(context) {
 
   // Held entries are awaiting editorial review and must not be readable.
   if (entry.status !== 'live') return notFound();
+  if (entry.article_slug) {
+    return Response.redirect(`${new URL(request.url).origin}/articles/${normaliseSlug(entry.article_slug)}.html`, 302);
+  }
 
   const expires = Date.parse(entry.expires_at || '');
   if (Number.isFinite(expires) && expires <= Date.now()) return notFound();
