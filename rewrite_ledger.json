@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T23:02:45.021691Z",
+  "updated_at": "2026-12-11T23:26:26.373616Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 144,
@@ -683,25 +683,6 @@
       "source_name": "Yahoo",
       "category": "sport",
       "text_fingerprint": "bdd5e162aae0ad1b"
-    },
-    "https://www.alloaadvertiser.com/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss": {
-      "first_attempt_at": "2026-12-03T23:02:37.831946Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.alloaadvertiser.com/sport/national/26780530.josh-lillis-believes-excellent-squad-awaits-new-rochdale-boss"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-03T23:02:37.831946Z",
-      "outcome": "failed",
-      "reason": "recorded published but missing from feed; retry with current checks",
-      "title": "Josh Lillis believes a ‘excellent squad’ awaits new Rochdale boss - Alloa Advertiser",
-      "source_name": "Alloa Advertiser",
-      "category": "transport",
-      "text_fingerprint": "d74f52053fbbab64",
-      "recovery_attempts": 1
     },
     "https://www.bbc.co.uk/news/articles/c539g4d0ekzno": {
       "first_attempt_at": "2026-12-04T06:29:47.272360Z",
@@ -1711,7 +1692,7 @@
     },
     "https://www.oldham-chronicle.co.uk/news-features/4/crime/634/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial": {
       "first_attempt_at": "2026-12-11T08:20:41.635584Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI",
         "https://news.google.com/rss/articles/CBMijwFBVV95cUxOLWEyc3FiQXFCbXZ1ZkpqMVJ3UVFkR1QyaDZuOVRoRnNFNDhGNDJLSnhaQWV4TFZ3NUV0d3JLVmRrUV84YlZvTGFUSVJnOFJBZUNZVXBYamc4em5oWHZuZDd2TjdaZ09qMFNES2o2N0t5SU1aTnVQeDNNYkZDa25paVlBVjNrek55RnNKMUhmRQ?oc=5",
@@ -1722,9 +1703,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T22:57:19.450253Z",
+      "last_attempt_at": "2026-12-11T23:23:08.264425Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 10 December are neither stated nor implied by the source. Use",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We encourage any",
       "title": "Five men found guilty of historic child sexual abuse offences in Rochdale grooming gang trial - Oldham Evening Chronicle",
       "source_name": "Oldham Evening Chronicle",
       "category": "crime",
@@ -1809,13 +1790,14 @@
       "first_attempt_at": "2026-12-11T12:04:11.532533Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxNai1leDNMMlkyQno1cnRkR0FSZEtDTWNVQjNoZEk1OTBteU9MU0ZZQzhaYnc5NUZmWlJDeUVNZUI3dkdneVo2QVB2ZEMtMTVCcXVnTk4xbmJpT3hDQkIxY2tmbWhDdnpmOXhqeVgxUlBaOVN5VnpKcEM4N3VoeGRsdEgtbHdHYWhNYmpnejdmT2p3X3JFU3cwYXNNenNYbHlBcGZJZjFUWnA0U25qWkZjazBR?oc=5",
         "https://www.rochdale.gov.uk/news/article/705/touchstones-rochdale-on-track-for-2027-re-opening-as-gallery-restoration-advances"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T15:10:03.520535Z",
+      "last_attempt_at": "2026-12-11T23:26:26.373457Z",
       "outcome": "published",
       "reason": "",
       "title": "Touchstones Rochdale on track for 2027 re-opening as gallery restoration advances – Rochdale Borough Council",
@@ -2585,6 +2567,24 @@
       "category": "crime",
       "text_fingerprint": "3383007bfceecdb5",
       "recovery_attempts": 1
+    },
+    "https://www.rochvalleyradio.com/news-features/4/crime/1512/five-guilty-in-rochdale-grooming-investigation-as-jury-makes-findings-against-sixth-man": {
+      "first_attempt_at": "2026-12-11T23:26:26.373306Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/4/crime/1512/five-guilty-in-rochdale-grooming-investigation-as-jury-makes-findings-against-sixth-man"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-11T23:26:26.373306Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Five guilty in Rochdale grooming investigation as jury makes findings against sixth man",
+      "source_name": "Roch Valley Radio",
+      "category": "sport",
+      "text_fingerprint": "b2b65b14fc812094"
     },
     "https://www.rochvalleyradio.com/news/live/firefighters-tackling-mill-fire-in-heywood": {
       "first_attempt_at": "2026-12-05T11:11:32.802021Z",
