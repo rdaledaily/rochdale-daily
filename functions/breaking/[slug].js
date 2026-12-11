@@ -54,7 +54,7 @@ function renderPage(entry) {
   const paragraphs = String(entry.quote || '')
     .split(/\n{2,}/).map(p => p.trim()).filter(Boolean)
     .map(p => `<p>${escapeHtml(p)}</p>`).join('\n');
-  const excerpt = escapeHtml(String(entry.quote || '').slice(0, 200));
+  const excerpt = escapeHtml(String(entry.excerpt || entry.quote || '').slice(0, 200));
   const canonical = `${SITE}/breaking/${escapeHtml(normaliseSlug(entry.slug))}.html`;
 
   return `<!DOCTYPE html>
@@ -71,6 +71,8 @@ function renderPage(entry) {
 <meta property="og:description" content="${excerpt}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="${BRAND}">
+<meta property="og:image" content="${SITE}/${image}">
+<meta name="twitter:image" content="${SITE}/${image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,9 +119,11 @@ figcaption{color:var(--muted);font-size:13px;padding-top:6px}
 
     <figure>
       <img src="/${image}" alt="${title}" loading="eager">
-      <figcaption>Picture: ${BRAND} library image</figcaption>
+      <figcaption>Picture: ${entry.image_credit ? escapeHtml(entry.image_credit) : BRAND + ' library image'}</figcaption>
     </figure>
-
+${entry.editorial ? `
+${paragraphs}
+` : `
     <p class="developing"><strong>This is a developing story.</strong> It carries
     ${sourceName}'s statement in full, as published, and nothing beyond it. We are
     working on a fuller report and this page will be replaced by it.</p>
@@ -128,7 +132,7 @@ figcaption{color:var(--muted);font-size:13px;padding-top:6px}
     <blockquote>
 ${paragraphs || '<p>No statement text was available.</p>'}
     </blockquote>
-
+`}
     <div class="source">
       Read the original statement:
       <a href="${sourceUrl}" rel="nofollow noopener noreferrer" target="_blank">${sourceName}</a>
@@ -202,8 +206,14 @@ export async function onRequest(context) {
 
   // Held entries are awaiting editorial review and must not be readable.
   if (entry.status !== 'live') return notFound();
+  // An editor's breaking story renders here at once; when the full article
+  // page has been built, readers are forwarded to it.
   if (entry.article_slug) {
-    return Response.redirect(`${new URL(request.url).origin}/articles/${normaliseSlug(entry.article_slug)}.html`, 302);
+    const target = new URL(`/articles/${normaliseSlug(entry.article_slug)}.html`, request.url);
+    try {
+      const built = await env.ASSETS.fetch(target);
+      if (built.ok) return Response.redirect(target.toString(), 302);
+    } catch (_) { /* not built yet: render below */ }
   }
 
   const expires = Date.parse(entry.expires_at || '');

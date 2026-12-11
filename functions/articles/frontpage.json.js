@@ -115,10 +115,11 @@ function breakingToArticle(entry, nowIso) {
     // escaping one level up puts the reader on the Function-rendered page.
     // An editor's breaking story already has a full article page: link the
     // card straight to it instead of the thin request-time page.
-    slug: entry.article_slug ? normaliseSlug(entry.article_slug) : `../breaking/${slug}`,
+    // The breaking page forwards to the full article once it has been built.
+    slug: `../breaking/${slug}`,
     story_key: `breaking:${slug}`,
     title: String(entry.title || ''),
-    excerpt: quote.slice(0, 220),
+    excerpt: String(entry.excerpt || quote.slice(0, 220)),
     content_html: `<p><strong>${escapeHtml(attribution)}</strong></p>${paragraphs}`,
     area: String(entry.area || 'rochdale'),
     category: String(entry.category || 'crime'),
@@ -582,6 +583,7 @@ export async function onRequest(context) {
   }
   const breakingArticles = breakingEntries
     .filter(entry => !publishedSourceUrls.has(String(entry.source_url || '').trim()))
+    .filter(entry => !(entry.article_slug && articles.some(a => a && a.slug === normaliseSlug(entry.article_slug))))
     .map(entry => breakingToArticle(entry, nowIso))
     .filter(article => !isBlocked(article, blocklist));
   if (breakingArticles.length) articles.unshift(...breakingArticles);
