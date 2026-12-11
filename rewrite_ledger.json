@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T13:44:27.927822Z",
+  "updated_at": "2026-12-11T14:28:45.803023Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 146,
+  "count": 147,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -785,13 +785,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T13:44:27.927299Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-11T14:23:12.209753Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 11 December are neither stated nor implied by the source. Use",
       "title": "'Sword' that prompted school lockdowns was lightsaber",
       "source_name": "BBC Manchester",
       "category": "news",
-      "text_fingerprint": "aa38a58d406caca7"
+      "text_fingerprint": "aa38a58d406caca7",
+      "recovery_attempts": 1
     },
     "https://www.bbc.co.uk/news/articles/cmreg10w7pppo": {
       "first_attempt_at": "2026-12-07T18:54:47.349961Z",
@@ -1051,8 +1052,9 @@
     },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67423/refwatch--exeter-city-v-rochdale": {
       "first_attempt_at": "2026-12-11T07:28:15.804116Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aemJOUmF3NlM5ZkU5bEIyQ2k0aVpTdTdPNTdXVmdIVzFFTmF6eUpJSGxBXzFjM0tmdExhakhLNHBMNUZmOWpDRUtoNEp1dldUOVlmd1BkRnl5MUtX?oc=5",
         "https://www.fansnetwork.co.uk/football/rochdale/amp/news/67423/refwatch--exeter-city-v-rochdale",
         "https://www.fansnetwork.co.uk/football/rochdale/news/67423/refwatch--exeter-city-v-rochdale"
       ],
@@ -1060,9 +1062,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T08:20:41.043834Z",
-      "outcome": "rejected",
-      "reason": "quality check: Source fidelity: the name(s) AFC's do not appear in the source. Name only people, places and organisation",
+      "last_attempt_at": "2026-12-11T14:28:45.802750Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Refwatch - Exeter City v Rochdale - FansNetwork.co.uk",
       "source_name": "Fansnetwork",
       "category": "sport",
@@ -1559,7 +1561,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-storm-rochdale-street-major-35042272": {
       "first_attempt_at": "2026-12-11T13:00:25.863089Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-storm-rochdale-street-major-35042272"
       ],
@@ -1567,7 +1569,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T13:38:59.932103Z",
+      "last_attempt_at": "2026-12-11T14:22:59.525222Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the draft says arrested but the source does not. Never change a legal sta",
       "title": "Police storm Rochdale street in major drugs bust - Manchester Evening News",
@@ -1971,8 +1973,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-11T13:44:27.927389Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Touchstones Rochdale on track for 2027 re-opening as gallery restoration advances – Rochdale Borough Council",
       "source_name": "Rochdale Borough Council News",
       "category": "politics",
@@ -2588,6 +2590,24 @@
       "source_name": "Roch Valley Radio Local News",
       "category": "politics",
       "text_fingerprint": "7e1b7401021a7edd"
+    },
+    "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1508/healthwatch-rochdale-to-remain-open-after-government-reverses-closure-plans": {
+      "first_attempt_at": "2026-12-11T14:23:03.769837Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1508/healthwatch-rochdale-to-remain-open-after-government-reverses-closure-plans"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-11T14:23:03.769837Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This is a signifi",
+      "title": "Healthwatch Rochdale to remain open after Government reverses closure plans",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "news",
+      "text_fingerprint": "d90d7700c664054c"
     },
     "https://www.rochvalleyradio.com/news-features/156/lifestyle-music/1486/320-rock-choir-singers-to-perform-christmas-concerts-at-manchester-cathedral": {
       "first_attempt_at": "2026-12-03T23:26:05.149956Z",
