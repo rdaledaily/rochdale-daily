@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T14:28:45.803023Z",
+  "updated_at": "2026-12-11T15:10:03.520760Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 147,
+  "count": 146,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -977,24 +977,6 @@
       "source_name": "ESPN",
       "category": "sport",
       "text_fingerprint": "0c70f62789665269"
-    },
-    "https://www.falingepark.com/2026/12/03/year-9-design-and-discover-curriculum": {
-      "first_attempt_at": "2026-12-03T12:56:36.792779Z",
-      "attempts": 3,
-      "urls": [
-        "https://www.falingepark.com/2026/12/03/year-9-design-and-discover-curriculum"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-03T14:19:19.298349Z",
-      "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_LOCAL",
-      "title": "Year 9 Design and Discover Curriculum",
-      "source_name": "Falinge Park High School",
-      "category": "education",
-      "text_fingerprint": "7de8ad7378d26641"
     },
     "https://www.falingepark.com/2026/12/04/drama-news": {
       "first_attempt_at": "2026-12-04T19:25:53.513774Z",
@@ -1972,14 +1954,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T13:44:27.927389Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "last_attempt_at": "2026-12-11T15:10:03.520535Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Touchstones Rochdale on track for 2027 re-opening as gallery restoration advances – Rochdale Borough Council",
       "source_name": "Rochdale Borough Council News",
       "category": "politics",
       "text_fingerprint": "1128be5ae4c104f6",
-      "recovery_attempts": 2
+      "recovery_attempts": 0,
+      "evidence_recovery_policy": 1
     },
     "https://www.rochdaletimes.co.uk/blue-peter-recognition-for-young-guitar-virtuoso": {
       "first_attempt_at": "2026-12-09T22:07:36.260134Z",
@@ -2023,18 +2006,19 @@
       "first_attempt_at": "2026-12-11T13:44:27.927107Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0akw0TnFvSWdxVUxqU2pWbVliT3NtZmU4Mnd4SzdkV0JoQlE1OG5JSG1CNkZiUGRndG52MTlIOEZXZXVwWnBudjAxci1YV29xVkwwV2oxdlM3YmpuTF81dE1oLXJYUDB2cDBDVkpjUUNNUDk0Slc2c0E3UQ?oc=5",
         "https://www.rochdaletimes.co.uk/childrens-toy-sparked-schools-lockdown"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T13:44:27.927107Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-11T15:05:02.431252Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says firearm but the source does not. Never change a legal stat",
       "title": "Children’s toy sparked schools lockdown - Rochdale Times",
       "source_name": "Rochdale Times",
-      "category": "traffic",
+      "category": "education",
       "text_fingerprint": "45189802ec2880ff"
     },
     "https://www.rochdaletimes.co.uk/documentary-relives-rochdale-afcs-dramatic-promotion": {
@@ -2601,9 +2585,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T14:23:03.769837Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This is a signifi",
+      "last_attempt_at": "2026-12-11T15:10:03.520355Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Healthwatch Rochdale to remain open after Government reverses closure plans",
       "source_name": "Roch Valley Radio Local News",
       "category": "news",
