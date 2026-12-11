@@ -53,6 +53,26 @@ class HeadlineCategoryRules(unittest.TestCase):
         }
         self.assertEqual(fp.apply_category_rules(dict(article))["category"], "community")
 
+    def test_integrity_audit_honours_editorial_lock(self) -> None:
+        # Editor, 11 Dec 2026: the Heywood toy lightsaber story, saved as
+        # Crime with editorial_lock, showed under Education because
+        # story_integrity_audit re-scored the "school lockdown" headline
+        # after every fast-news run.
+        import story_integrity_audit as sa
+        from editorial_contract import category_for
+        title = "Heywood school lockdown: police confirm reported 'sword' was toy lightsaber"
+        locked = {"title": title, "category": "crime", "editorial_lock": True, "status": "published"}
+        sa.apply_category(locked, [])
+        self.assertEqual(locked["category"], "crime")
+        self.assertEqual(category_for(dict(locked)), "crime")
+        # A locked generic "news" is a default, not a section choice.
+        self.assertFalse(sa.editor_category_locked({"category": "news", "editorial_lock": True}))
+        # Unlocked stories are still re-scored from the headline.
+        unlocked = {"title": title, "category": "crime", "status": "published"}
+        if sa.headline_category(unlocked):
+            sa.apply_category(unlocked, [])
+            self.assertNotEqual(unlocked["category"], "crime")
+
 
 if __name__ == "__main__":
     unittest.main()
