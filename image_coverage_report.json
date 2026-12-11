@@ -1,13 +1,27 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 202,
+    "kept_cards": 203,
     "cards_library": 0,
-    "cards_generated": 627,
+    "cards_generated": 628,
     "incident_card": 9,
     "skipped": 0
   },
   "items": [
+    {
+      "slug": "morning-briefing-11-december-2026",
+      "result": "kept-existing",
+      "image_url": "assets/img/cards/rochdale-town-hall.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
+    {
+      "slug": "rochdale-afc-fans-celebrate-ian-henderson-stand-honour",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/rochdale_away.jpg",
+      "matched_filename": "rochdale_away.jpg",
+      "match_score": -1
+    },
     {
       "slug": "rochdale-high-street-related-company-exits-study",
       "result": "kept-existing",
@@ -3231,7 +3245,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
