@@ -1,12 +1,36 @@
 {
   "policy": "Human-reviewed ambiguous-story overrides; headline-only high-confidence classification; canonical/source-backed images only; neutral Rochdale Daily card whenever a photo could create a false implication.",
   "mode": "final",
-  "article_count": 923,
-  "published_count": 923,
+  "article_count": 929,
+  "published_count": 929,
   "category_change_count": 0,
-  "image_change_count": 206,
+  "image_change_count": 208,
   "category_changes": [],
   "image_changes": [
+    {
+      "slug": "first-image-of-weapon-that-locked-down-heywood-schools",
+      "title": "First image of ‘weapon’ that locked down Heywood schools",
+      "category": "crime",
+      "reason": "education visual (school) does not match crime story",
+      "before": {
+        "image_url": "assets/img/cards/first-image-of-weapon-that-locked-down-heywood-schools-supplied.jpg",
+        "img": "assets/img/cards/first-image-of-weapon-that-locked-down-heywood-schools-supplied.jpg",
+        "status": "editorial-photo"
+      },
+      "after": "assets/img/cards/police.jpg"
+    },
+    {
+      "slug": "rochdale-afc-fans-celebrate-ian-henderson-stand-honour",
+      "title": "Rochdale AFC fans celebrate Ian Henderson stand honour",
+      "category": "sport",
+      "reason": "weak filename image match score -1; neutral card is safer",
+      "before": {
+        "image_url": "assets/img/cards/rochdale_away.jpg",
+        "img": "assets/img/cards/rochdale_away.jpg",
+        "status": "cards-library-photo"
+      },
+      "after": "assets/img/cards/e33dc298ae50-place-generated-card.jpg"
+    },
     {
       "slug": "lift-replacement-at-freehold-tram-stop-affects-rochdale-bound-platform-access",
       "title": "Lift replacement at Freehold tram stop affects Rochdale-bound platform access",
@@ -58,14 +82,14 @@
     {
       "slug": "waterloo-road-actor-william-rush-died-after-struggles-with-adhd",
       "title": "Waterloo Road actor William Rush died after struggles with ADHD",
-      "category": "news",
+      "category": "health",
       "reason": "sensitive story image lacks explicit source/editorial provenance",
       "before": {
         "image_url": "assets/img/cards/waterloo-road-actor-william-rush-died-after-struggles-with-adhd.jpg",
         "img": "assets/img/cards/waterloo-road-actor-william-rush-died-after-struggles-with-adhd.jpg",
         "status": "cards-library-photo"
       },
-      "after": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg"
+      "after": "assets/img/cards/de7d2a1f9a7e-place-generated-card.jpg"
     },
     {
       "slug": "rochdale-council-reviews-compulsory-purchase-order-for-148-drake-street",
@@ -730,7 +754,7 @@
     {
       "slug": "castleton-house-approved-for-eight-bed-care-home",
       "title": "Castleton house approved for eight-bed care home",
-      "category": "traffic",
+      "category": "community",
       "reason": "cached/library image lacks canonical/source provenance",
       "before": {
         "image_url": "assets/img/cards/castleton-house-approved-for-eight-bed-care-home.jpg",
@@ -1390,14 +1414,14 @@
     {
       "slug": "planning-approved-for-new-storage-world-building-in-middleton",
       "title": "Rochdale Council approves new Storage World building in Middleton",
-      "category": "environment",
+      "category": "news",
       "reason": "weak filename image match score -1; neutral card is safer",
       "before": {
         "image_url": "assets/img/cards/rochdale-town-square.jpg",
         "img": "assets/img/cards/rochdale-town-square.jpg",
         "status": "cards-library-photo"
       },
-      "after": "assets/img/cards/a145aae003e2-place-generated-card.jpg"
+      "after": "assets/img/cards/f0324b05b31a-place-generated-card.jpg"
     },
     {
       "slug": "rochdale-s-atom-valley-project-aims-to-create-thousands-of-jobs-and-homes",
@@ -1666,14 +1690,14 @@
     {
       "slug": "road-closures-for-wardle-remembrance-sunday-on-8-november-2026",
       "title": "Road closures for Wardle Remembrance Sunday on 8 November 2026",
-      "category": "traffic",
+      "category": "community",
       "reason": "cached/library image lacks canonical/source provenance",
       "before": {
         "image_url": "assets/img/cards/road-closures-for-wardle-remembrance-sunday-on-8-november-2026.jpg",
         "img": "assets/img/cards/road-closures-for-wardle-remembrance-sunday-on-8-november-2026.jpg",
         "status": "cards-library-photo"
       },
-      "after": "assets/img/cards/3022a86fd21a-place-generated-card.jpg"
+      "after": "assets/img/cards/a659a845aded-place-generated-card.jpg"
     },
     {
       "slug": "rochdale-vs-lionesses-match-postponed-due-to-unforeseen-circumstances",
