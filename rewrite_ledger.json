@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T18:52:24.377368Z",
+  "updated_at": "2026-12-11T19:20:58.063894Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 142,
+  "count": 143,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -1954,6 +1954,24 @@
       "source_name": "Rochdale Times",
       "category": "news",
       "text_fingerprint": "65532f78df6f661a"
+    },
+    "https://www.rochdaletimes.co.uk/eight-people-charged-in-serious-organised-crime-group-probe": {
+      "first_attempt_at": "2026-12-11T19:14:54.934078Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/eight-people-charged-in-serious-organised-crime-group-probe"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-11T19:14:54.934078Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This operation is",
+      "title": "Eight people charged in serious organised crime group probe - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "community",
+      "text_fingerprint": "66c55185ab2203f3"
     },
     "https://www.rochdaletimes.co.uk/festive-day-of-family-fun-at-rochdale-town-hall": {
       "first_attempt_at": "2026-12-03T22:12:57.951264Z",
