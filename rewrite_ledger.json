@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T19:53:17.148625Z",
+  "updated_at": "2026-12-11T20:29:38.950043Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 144,
@@ -581,12 +581,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-10T16:00:06.031575Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replacement Duration Mon 05 Oct, 12:00am – until further notice Stops impacted",
       "source_name": "Bee Network live travel alerts",
       "category": "transport",
-      "text_fingerprint": "e319a3b5ed6d0e72"
+      "text_fingerprint": "e319a3b5ed6d0e72",
+      "recovery_attempts": 1
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-315f84972451945561": {
       "first_attempt_at": "2026-12-04T19:06:32.409010Z",
