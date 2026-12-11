@@ -482,6 +482,50 @@ function liveStory(nowIso) {
   };
 }
 
+
+// --------------------------------------------------------------------------
+// Express lane (11 Dec 2026). express.json is written at deploy time by
+// scraper/build_express.py and lists editor articles that are newer than the
+// built site. They go on the front page now, not after the full rebuild.
+// --------------------------------------------------------------------------
+async function loadExpress(env, requestUrl, nowMs) {
+  try {
+    const response = await env.ASSETS.fetch(new URL('/express.json', requestUrl));
+    if (!response.ok) return [];
+    const data = await response.json();
+    const items = Array.isArray(data && data.items) ? data.items : [];
+    return items.filter(item => item && item.slug && item.title
+      && !(Date.parse(item.published_at || '') > nowMs));
+  } catch (_) {
+    return [];
+  }
+}
+
+function applyExpress(articles, items) {
+  const keys = ['title', 'excerpt', 'image_url', 'img', 'image_alt', 'image_credit', 'area',
+    'category', 'last_updated_at', 'featured', 'frontpage_until', 'breaking_news', 'police_matter'];
+  for (const item of items) {
+    const index = articles.findIndex(article => slugOf(article) === item.slug);
+    if (index >= 0) {
+      for (const key of keys) if (item[key] !== undefined) articles[index][key] = item[key];
+      continue;
+    }
+    articles.push({
+      ...item,
+      id: item.id || `express:${item.slug}`,
+      story_key: `manual-article:${item.slug}`,
+      types: [item.category || 'news'],
+      status: 'published',
+      manual_article: true,
+      source_kind: 'editorial',
+      publication_route: 'editorial',
+      rewrite_quality_checked: true,
+      img: item.img || item.image_url,
+    });
+  }
+  return articles;
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   const assetUrl = new URL(request.url);
@@ -498,6 +542,8 @@ export async function onRequest(context) {
   const nowIso = now.toISOString();
   const blocklist = await loadBlocklist(env, request.url);
   let articles = data.articles.filter(a => a && a.id !== 'feel-good-festival-2026-live' && !isBlocked(a, blocklist));
+  articles = applyExpress(articles, (await loadExpress(env, request.url, now.getTime()))
+    .filter(item => !isBlocked(item, blocklist)));
   // Editor pins (featured: true + frontpage_until in the future) go first, then
   // everything else newest-first. Until 9 Nov 2026 this sort was purely by
   // time, so a pin set in manual_articles never held the top of the live page:
@@ -537,7 +583,16 @@ export async function onRequest(context) {
     && article.sponsored !== true && isPublicWarning(article));
   const warning = warningIndex >= 0 ? articles.splice(warningIndex, 1) : [];
   articles = [...crime.block.slice(0, 1), ...warning, ...crime.block.slice(1), ...articles];
-  let fixedTop = crime.block.length + warning.length;
+  // A breaking story the editor sends leads the paper while its pin lasts
+  // (editor's rule, 18 Nov 2026), above the crime block and warnings: on
+  // 11 Dec the toy-lightsaber story, pinned and marked breaking, sat third
+  // under two older crime stories.
+  const breakingPins = articles.filter(article => article && article.breaking_news === true && pinUntil(article))
+    .sort((a, b) => storyTime(b) - storyTime(a));
+  if (breakingPins.length) {
+    articles = [...breakingPins, ...articles.filter(article => !breakingPins.includes(article))];
+  }
+  let fixedTop = Math.max(crime.block.length + warning.length, breakingPins.length);
 
   // The editor's chosen lead goes above everything.
   const leadSlug = await loadEditorLead(env, request.url, nowMs);
