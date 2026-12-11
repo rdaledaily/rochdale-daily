@@ -342,6 +342,14 @@ def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:
     for flag in ("is_ongoing", "breaking_news", "developing", "police_matter", "incident_card"):
         if entry.get(flag) is True:
             record[flag] = True
+    # "incident_card": false keeps the story's own photo (incident_rule.py).
+    if entry.get("incident_card") is False:
+        record["incident_card"] = False
+    # The editor's own photo is marked so the Incident card's crash/health
+    # path leaves it alone (editor, 18 Nov 2026: her photo over the card).
+    # A dedicated flag, because image_policy is rewritten by the image stages.
+    if _clean(entry.get("image_policy")) == "editor-supplied-photo" and image_url:
+        record["editor_photo"] = True
     if entry.get("ongoing_label"):
         record["ongoing_label"] = _clean(entry["ongoing_label"])
     # Live timeline of an updating incident (live_format.py renders it with

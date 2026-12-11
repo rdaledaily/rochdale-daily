@@ -109,7 +109,7 @@ def is_crash_or_health_incident(article: Any) -> bool:
     # The editor's own photo beats the card (editor, 18 Nov 2026: breaking
     # stories use the image she sent; 11 Dec 2026: Queens Park Road police car
     # crash lost her photo to the card).
-    if article.get("image_policy") == "editor-supplied-photo":
+    if article.get("editor_photo") is True or article.get("image_policy") == "editor-supplied-photo":
         return False
     # A tribute to someone killed in a crash, or a crash the opening paragraph
     # dates over a month back, is not an incident (editor, 7 Dec 2026: "Tributes
