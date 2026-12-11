@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T12:04:11.532746Z",
+  "updated_at": "2026-12-11T13:06:58.809948Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 141,
+  "count": 143,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -174,6 +174,24 @@
       "source_name": "Id",
       "category": "environment",
       "text_fingerprint": "d3c1698f39bc0537"
+    },
+    "https://gmp-newsroom.prgloo.com/news/update-on-heywood-enquiries-as-officers-rule-out-presence-of-sword-or-weapon": {
+      "first_attempt_at": "2026-12-11T13:00:56.819670Z",
+      "attempts": 1,
+      "urls": [
+        "https://gmp-newsroom.prgloo.com/news/update-on-heywood-enquiries-as-officers-rule-out-presence-of-sword-or-weapon"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-11T13:00:56.819670Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 5 December are neither stated nor implied by the source. Use",
+      "title": "Update on Heywood enquiries as officers rule out presence of sword or weapon",
+      "source_name": "Greater Manchester Police",
+      "category": "news",
+      "text_fingerprint": "db9bf55adcbdbcf9"
     },
     "https://manchestermill.co.uk/the-seven-sisters-rochdale-are-being-demolished": {
       "first_attempt_at": "2026-12-05T11:11:32.802109Z",
@@ -1503,6 +1521,24 @@
       "category": "news",
       "text_fingerprint": "075e4683f5db652b"
     },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-storm-rochdale-street-major-35042272": {
+      "first_attempt_at": "2026-12-11T13:00:25.863089Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-storm-rochdale-street-major-35042272"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-11T13:00:25.863089Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says arrested but the source does not. Never change a legal sta",
+      "title": "Police storm Rochdale street in major drugs bust - Manchester Evening News",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "1e9fad186eb82f0f"
+    },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/scabies-outbreak-not-managed-dirty-35012411": {
       "first_attempt_at": "2026-12-07T11:42:21.065071Z",
       "attempts": 1,
@@ -1898,13 +1934,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T12:04:11.532533Z",
+      "last_attempt_at": "2026-12-11T13:06:58.809585Z",
       "outcome": "published",
       "reason": "",
       "title": "Touchstones Rochdale on track for 2027 re-opening as gallery restoration advances – Rochdale Borough Council",
       "source_name": "Rochdale Borough Council News",
       "category": "politics",
-      "text_fingerprint": "1128be5ae4c104f6"
+      "text_fingerprint": "1128be5ae4c104f6",
+      "recovery_attempts": 1
     },
     "https://www.rochdaletimes.co.uk/blue-peter-recognition-for-young-guitar-virtuoso": {
       "first_attempt_at": "2026-12-09T22:07:36.260134Z",
@@ -2005,7 +2042,7 @@
     },
     "https://www.rochdaletimes.co.uk/homelessness-charity-wants-to-give-people-hope-this-christmas": {
       "first_attempt_at": "2026-12-11T10:17:41.194862Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdzJITkg4SjJGNmZJLWhzQ3ktZmt2VFhNcjJkYUlNQmcxdFhPQk9VejdfYW1vdXRzbVZPWUNPbnR3Z2Q3Y185R2xnbV9hMy02NVVVdlR6VjN2cklGZzRQV2VqSmU0a2dzcDE3NjVBeThlS3UwMU5DWlFDZUNCNlZQWGJlMjY0QkY1Q0xnVlR0V3BGd2xXbjJNbkd3?oc=5",
         "https://www.rochdaletimes.co.uk/homelessness-charity-wants-to-give-people-hope-this-christmas"
@@ -2014,9 +2051,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T11:59:22.939465Z",
+      "last_attempt_at": "2026-12-11T13:00:35.772542Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Our goal is to pr",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We want to give p",
       "title": "Homelessness charity wants to give people hope this Christmas - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "community",
