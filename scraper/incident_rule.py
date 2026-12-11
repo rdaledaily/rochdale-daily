@@ -106,6 +106,11 @@ def is_crash_or_health_incident(article: Any) -> bool:
     title = _plain(article.get("title"))
     if not CRASH_HEALTH_RE.search(title) or CRASH_NOT_RE.search(title):
         return False
+    # The editor's own photo beats the card (editor, 18 Nov 2026: breaking
+    # stories use the image she sent; 11 Dec 2026: Queens Park Road police car
+    # crash lost her photo to the card).
+    if article.get("image_policy") == "editor-supplied-photo":
+        return False
     # A tribute to someone killed in a crash, or a crash the opening paragraph
     # dates over a month back, is not an incident (editor, 7 Dec 2026: "Tributes
     # paid to Will Place, 23, killed in Heywood pub crash", a July 2024 crash).
@@ -129,6 +134,9 @@ def wants_incident_card(article: Any) -> bool:
     # like the crash/health path: a crime story stays in Crime.
     if isinstance(article, dict) and article.get("incident_card") is True:
         return True
+    # And "incident_card": false keeps the story's own photo.
+    if isinstance(article, dict) and article.get("incident_card") is False:
+        return False
     return is_incident(article) or is_crash_or_health_incident(article)
 
 
