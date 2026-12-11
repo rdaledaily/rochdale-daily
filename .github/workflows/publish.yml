@@ -200,11 +200,36 @@ jobs:
             exit 0
           fi
 
-          # Another writer can move main while this short editor build is
-          # running. Rebuild from the newest head rather than force-pushing.
-          for attempt in 1 2; do
-            echo "main moved during canonical rebuild; regenerating from latest main (${attempt}/2)."
-            timeout --signal=TERM 60s git fetch origin main
+          # Another writer moved main while this build ran. On 11 Dec 2026
+          # every such push threw the whole build away and regenerated the
+          # site (about 6 minutes a time), twice, then gave up: a breaking
+          # story took 40 minutes to appear. First replay this commit on top
+          # of the new main. If the newcomers touched different files (an
+          # editor's article, a breaking.json card, a function), it applies
+          # cleanly and goes out in seconds; that newcomer's own publish run
+          # follows behind it. Only a real conflict on a generated file (the
+          # fast lane rewrote articles.json) costs a rebuild.
+          replay_on_latest_main() {
+            local base
+            base=$(git rev-parse HEAD~1)
+            timeout --signal=TERM 60s git fetch origin main || return 1
+            if git rebase --onto origin/main "${base}" >/dev/null 2>&1; then
+              return 0
+            fi
+            git rebase --abort >/dev/null 2>&1 || true
+            return 1
+          }
+
+          for attempt in 1 2 3 4; do
+            if replay_on_latest_main; then
+              echo "main moved during canonical rebuild; replayed the commit on latest main (${attempt}/4)."
+              if timeout --signal=TERM 90s git push origin HEAD:main; then
+                echo "published=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              continue
+            fi
+            echo "main moved and a generated file conflicts; regenerating from latest main (${attempt}/4)."
             git reset --hard origin/main
             git clean -fd
             rebuild_from_current_main
@@ -219,6 +244,7 @@ jobs:
               exit 0
             fi
           done
+          echo "::error::Could not publish after 4 attempts: main kept moving."
           exit 1
       - name: Deploy canonical site immediately
         if: steps.commit.outputs.published == 'true'
