@@ -234,10 +234,26 @@ def category_reason(article: dict[str, Any], new_category: str) -> str:
     return f"headline strongly identifies {new_category}"
 
 
+def editor_category_locked(article: dict[str, Any]) -> bool:
+    """An editor's chosen section is a decision, not a guess.
+
+    frontpage_pipeline.apply_category_rules already honours editorial_lock,
+    but this audit runs after every fast-news run and re-scored the headline
+    regardless, so a locked crime story headlined "Heywood school lockdown"
+    was moved to Education (editor, 11 Dec 2026). A locked "news" is the
+    generic default rather than a section choice, so headline scoring may
+    still place those.
+    """
+    current = clean(article.get("category")).lower()
+    return bool(article.get("editorial_lock")) and current in ALLOWED_CATEGORIES and current != "news"
+
+
 def apply_category(article: dict[str, Any], changes: list[dict[str, Any]]) -> None:
     if clean(article.get("status")).lower() not in {"", "published"}:
         return
     current = clean(article.get("category")).lower() or "news"
+    if editor_category_locked(article):
+        return
     proposed = headline_category(article)
     if proposed is None:
         if current not in ALLOWED_CATEGORIES:

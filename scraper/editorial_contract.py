@@ -31,9 +31,11 @@ def plain(value: Any) -> str:
 
 
 def category_for(article: dict) -> str:
-    from story_integrity_audit import ALLOWED_CATEGORIES, headline_category
-    proposed = headline_category(article)
+    from story_integrity_audit import ALLOWED_CATEGORIES, editor_category_locked, headline_category
     current = str(article.get('category') or '').casefold()
+    if editor_category_locked(article):
+        return current
+    proposed = headline_category(article)
     return proposed or (current if current in ALLOWED_CATEGORIES else 'news')
 
 
