@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T08:54:20.644632Z",
+  "updated_at": "2026-12-11T09:22:41.876024Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 143,
+  "count": 144,
   "entries": {
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -1850,7 +1850,7 @@
     },
     "https://www.oldham-chronicle.co.uk/news-features/4/crime/634/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial": {
       "first_attempt_at": "2026-12-11T08:20:41.635584Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI",
         "https://www.oldham-chronicle.co.uk/news-features/4/crime/634/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial"
@@ -1859,9 +1859,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T08:47:10.039294Z",
+      "last_attempt_at": "2026-12-11T09:17:27.802661Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This case highlig",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 10 December are neither stated nor implied by the source. Use",
       "title": "Five men found guilty of historic child sexual abuse offences in Rochdale grooming gang trial - Oldham Evening Chronicle",
       "source_name": "Oldham Evening Chronicle",
       "category": "crime",
@@ -2267,6 +2267,24 @@
       "source_name": "Rochdale Times",
       "category": "sport",
       "text_fingerprint": "8511f68ce88a5fd9"
+    },
+    "https://www.rochdaletimes.co.uk/rochdale-afc-fans-praise-ian-henderson-stand-honour": {
+      "first_attempt_at": "2026-12-11T09:22:41.875915Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/rochdale-afc-fans-praise-ian-henderson-stand-honour"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-11T09:22:41.875915Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale AFC fans praise Ian Henderson stand honour - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "sport",
+      "text_fingerprint": "04709b3a86a54399"
     },
     "https://www.rochdaletimes.co.uk/rochdale-afc-to-appoint-new-head-coach-in-coming-days": {
       "first_attempt_at": "2026-12-04T19:47:43.124104Z",
