@@ -1,9 +1,9 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 209,
+    "kept_cards": 210,
     "cards_library": 0,
-    "cards_generated": 648,
+    "cards_generated": 647,
     "incident_card": 8,
     "skipped": 0
   },
@@ -66,13 +66,6 @@
     },
     {
       "slug": "five-men-convicted-of-grooming-offences-in-rochdale",
-      "result": "police-photo",
-      "image_url": "assets/img/cards/police.jpg",
-      "matched_filename": "",
-      "match_score": null
-    },
-    {
-      "slug": "six-men-convicted-in-rochdale-grooming-trial-face-long-sentences",
       "result": "police-photo",
       "image_url": "assets/img/cards/police.jpg",
       "matched_filename": "",
@@ -259,6 +252,13 @@
       "image_url": "assets/img/cards/taken_to_hospital.jpg",
       "matched_filename": "",
       "match_score": null
+    },
+    {
+      "slug": "rochdale-borough-council-awards-youth-justice-contract-to-access-uk-limited",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/rochdale-town-square.jpg",
+      "matched_filename": "rochdale-town-square.jpg",
+      "match_score": -1
     },
     {
       "slug": "rochdale-borough-council-awards-contract-for-town-hall-booking-system",
@@ -3413,7 +3413,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
