@@ -25,6 +25,7 @@ from source_presentation import clean_candidate_public_text, is_subtle_source, s
 from house_style import STYLE_VERSION
 from reader_copy import clean_social_headline, tidy_paragraphs
 from newsroom_source_policy import is_non_article_service_page
+from excerpt_clip import clip
 import editorial_upgrade
 import local_impact
 from editorial_upgrade import (
@@ -3305,7 +3306,7 @@ def rewrite_candidate(candidate: Candidate, client: OpenAI | None) -> dict[str, 
     if deterministic:
         draft = deterministic
         title = strip_markdown(draft.get('title'))[:160]
-        excerpt = strip_markdown(draft.get('excerpt'))[:360]
+        excerpt = clip(strip_markdown(draft.get('excerpt')))
         paragraphs = [strip_markdown(item) for item in draft.get('paragraphs', []) if strip_markdown(item)]
     else:
         if client is None:
@@ -3328,7 +3329,7 @@ def rewrite_candidate(candidate: Candidate, client: OpenAI | None) -> dict[str, 
             return None
 
         title = strip_markdown(draft.get('title'))[:160]
-        excerpt = strip_markdown(draft.get('excerpt'))[:360]
+        excerpt = clip(strip_markdown(draft.get('excerpt')))
         paragraphs = [strip_markdown(item) for item in draft.get('paragraphs', []) if strip_markdown(item)][:8]
     community_reaction = strip_markdown(draft.get('community_reaction', ''))[:500]
     social_context_used = bool(draft.get('social_context_used'))

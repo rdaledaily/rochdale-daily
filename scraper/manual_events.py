@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+from excerpt_clip import clip
 import json
 import os
 import re
@@ -84,11 +85,11 @@ def _content_html(entry: dict[str, Any]) -> str:
 def _excerpt(entry: dict[str, Any]) -> str:
     excerpt = _clean(entry.get("excerpt"))
     if excerpt:
-        return excerpt[:360]
+        return clip(excerpt)
     description = entry.get("description") or ""
     if isinstance(description, list):
         description = " ".join(str(part) for part in description)
-    return _clean(description)[:360]
+    return clip(_clean(description))
 
 
 def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:

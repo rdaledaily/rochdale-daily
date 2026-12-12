@@ -42,6 +42,9 @@ from html import escape
 from pathlib import Path
 from typing import Any, Callable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from excerpt_clip import clip, repair  # noqa: E402
+
 try:
     from zoneinfo import ZoneInfo
     LONDON = ZoneInfo("Europe/London")
@@ -62,6 +65,9 @@ DEFAULT_SENDER_NAME = "Rochdale Daily"
 # late, or Brevo is down past lunchtime, that day is skipped.
 SEND_FROM_HOUR = 9
 SEND_UNTIL_HOUR = 13
+
+# Newsletter summaries: enough to decide whether to click, no more.
+SUMMARY_LIMIT = 260
 
 Request = Callable[..., tuple[int, str]]
 
@@ -147,7 +153,9 @@ def briefing_parts(briefing: dict[str, Any], articles: list[dict[str, Any]]) -> 
         stories.append({
             "slug": href,
             "title": title,
-            "summary": _plain(str(record.get("excerpt") or "")),
+            # Whole sentences only: event excerpts cut at 360 characters
+            # ended mid-word in the 12 Dec 2026 email ("...or a Sant").
+            "summary": clip(repair(_plain(str(record.get("excerpt") or ""))), SUMMARY_LIMIT),
             # Real photographs only: a generated headline card is a grey box
             # with a place name on it, which reads as a broken image in email.
             "image": "" if ("generated-card" in str(record.get("image_url") or "")

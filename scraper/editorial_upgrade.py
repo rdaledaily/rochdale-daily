@@ -7,6 +7,7 @@ import os
 import re
 import time
 from collections import Counter
+from excerpt_clip import clip
 from typing import Any
 
 from house_style import HOUSE_STYLE_SYSTEM, STYLE_VERSION, style_issues
@@ -846,11 +847,9 @@ def normalise_draft(draft: Any) -> dict[str, Any]:
     clean["paragraphs"] = paragraphs
     if clean.get("title"):
         clean["title"] = uk_dates_outside_quotes(plain_text(clean.get("title")))
-    excerpt = uk_dates_outside_quotes(plain_text(clean.get("excerpt")))[:360]
+    excerpt = clip(uk_dates_outside_quotes(plain_text(clean.get("excerpt"))))
     if len(excerpt.split()) < 18 and paragraphs:
-        excerpt = plain_text(" ".join(paragraphs[:2]))[:360]
-        if len(excerpt) >= 355 and " " in excerpt:
-            excerpt = excerpt.rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+        excerpt = clip(plain_text(" ".join(paragraphs[:2])))
     clean["excerpt"] = excerpt
     if "social_headline" in clean:
         clean["social_headline"] = plain_text(clean.get("social_headline"))[:160]

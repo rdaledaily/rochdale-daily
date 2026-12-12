@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from story_identity import same_story
+from excerpt_clip import clip
 
 MANUAL_ARTICLES_PATH = Path("manual_articles.json")
 MANUAL_ARTICLES_DIR = Path("manual_articles.d")
@@ -202,10 +203,10 @@ def _gallery_html(gallery: Any) -> str:
 def _excerpt(entry: dict[str, Any]) -> str:
     explicit = _clean(entry.get("excerpt") or entry.get("summary"))
     if explicit:
-        return explicit[:360]
+        return clip(explicit)
     body = str(entry.get("body") or entry.get("content") or entry.get("description") or "")
     first = next((part.strip() for part in re.split(r"\n\s*\n", body) if part.strip()), "")
-    return _clean(first)[:360]
+    return clip(_clean(first))
 
 
 def _normalise(entry: dict[str, Any], now: datetime) -> dict[str, Any] | None:
