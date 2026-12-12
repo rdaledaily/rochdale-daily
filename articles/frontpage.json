@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:20:20.903552Z",
+  "generated_at": "2026-12-12T18:45:43.474795Z",
   "minimum_articles": 12,
   "target_articles": 45,
   "count": 23,
@@ -22,7 +22,7 @@
       "published_at": "2026-12-11T12:20:00Z",
       "first_published_at": "2026-12-11T12:20:00Z",
       "last_updated_at": "2026-12-12T09:25:00Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
       "source_name": "Greater Manchester Police",
       "source_url": "https://gmp-newsroom.prgloo.com/news/image-of-toy-lightsaber-released-after-concerns-raised-in-heywood",
       "source_names": [
@@ -165,15 +165,22 @@
         "attempts": 1
       },
       "ingested_at": "2026-12-12T18:19:43Z",
-      "frontpage_rank": 1,
-      "frontpage_priority": 999,
-      "slot": "secondary-1",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "york-city-to-face-rochdale-in-upcoming-match",
+        "exeter-city-prepares-for-league-two-clash-against-rochdale",
+        "rochdale-football-club-to-face-exeter-city-in-league-two-match"
+      ],
+      "image_alt": "Exeter City edge past Rochdale in thrilling 3-2 League Two encounter",
+      "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
+      "frontpage_rank": 1,
+      "frontpage_priority": 999,
+      "slot": "secondary-1"
     },
     {
       "id": "c1300302b335bddd5c",
@@ -932,6 +939,155 @@
       "slot": ""
     },
     {
+      "id": "1de719b12f0fe1daf4",
+      "story_key": "hard-news-v3-b7634859d3d30ac27e1d",
+      "title": "Rochdale grooming gang faces lengthy prison sentences after convictions",
+      "slug": "rochdale-grooming-gang-faces-lengthy-prison-sentences-after-convictions",
+      "excerpt": "A Rochdale grooming gang has been convicted and is facing long prison sentences, according to a judge's statement.",
+      "content_html": "<p>The convictions follow a series of trials that revealed the gang's involvement in the exploitation of vulnerable individuals in the area. The judge indicated that the sentences would reflect the severity of the crimes committed.</p><p>Details regarding the specific charges and the number of individuals involved have not been disclosed in the source material.</p>",
+      "social_headline": "Rochdale grooming gang convicted, facing long prison sentences",
+      "area": "rochdale",
+      "category": "crime",
+      "types": [
+        "crime"
+      ],
+      "published_at": "2026-12-11T17:06:09Z",
+      "scraped_at": "2026-12-12T18:39:06Z",
+      "image_url": "assets/img/cards/police.jpg",
+      "image_credit": "Rochdale Daily",
+      "image_credit_url": "https://rochdaledaily.co.uk/",
+      "source_image_candidate_url": "",
+      "source_image_reuse_status": "category-fallback",
+      "event_start_at": "",
+      "event_end_at": "",
+      "event_location": "",
+      "source_kind": "article",
+      "source_name": "Care Appointments",
+      "source_url": "https://careappointments.com/care-news/england/241844/rochdale-grooming-gang-facing-long-jail-terms-after-convictions-judge/",
+      "source_names": [
+        "Care Appointments"
+      ],
+      "source_urls": [
+        "https://careappointments.com/care-news/england/241844/rochdale-grooming-gang-facing-long-jail-terms-after-convictions-judge/"
+      ],
+      "source_count": 1,
+      "locality_evidence": [
+        "Rochdale"
+      ],
+      "context_research": [
+        {
+          "question": "Current comparable crime rate for the actual area",
+          "status": "requires-verified-measure-period-geography-and-denominator"
+        },
+        {
+          "question": "Rochdale grooming gang facing long jail terms after convictions judge rochdale",
+          "role": "same_incident",
+          "status": "no-additional-verified-source",
+          "sources_added": 0
+        }
+      ],
+      "social_context_used": false,
+      "social_reaction_count": 0,
+      "official_social_update_count": 0,
+      "social_platforms": [],
+      "social_context_note": "",
+      "sensitive_story": false,
+      "police_matter": true,
+      "requires_approval": false,
+      "legal_disclaimer": "This article was compiled from identified public sources and may be updated when further verified information becomes available.",
+      "right_to_reply": "Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.",
+      "byline": "Rochdale Daily Newsdesk",
+      "status": "published",
+      "publication_route": "ai-grounded-rewrite",
+      "rewrite_quality_checked": true,
+      "editorial_style_version": "rochdale-human-newsroom-v15",
+      "style_rewrite_status": "generated-in-house-style",
+      "discovery_query_label": "priority:crime-web",
+      "searched_location_slug": "",
+      "searched_location_name": "",
+      "live_story": false,
+      "live_label": "",
+      "breaking_news": false,
+      "breaking_label": "",
+      "is_ongoing": false,
+      "ongoing_label": "",
+      "commons_image_search": "no-specific-subject",
+      "img": "assets/img/cards/police.jpg",
+      "image_status": "standard-police-image",
+      "image_backfill_method": "police-photo-after-internal-and-commons",
+      "image_alt": "Police file photo. Not a photograph of this event.",
+      "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
+      "core_fact_check": {
+        "status": "unchecked",
+        "issues": [],
+        "reason": "https://careappointments.com/care-news/england/241844/rochdale-grooming-gang-facing-long-jail-terms-after-convictions-judge/: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://careappointments.com/care-news/engl)",
+        "source_sha": {},
+        "checked_at": "2026-12-12T18:44:49.778192Z",
+        "attempts": 1
+      },
+      "ingested_at": "2026-12-12T18:45:19Z",
+      "first_published_at": "2026-12-11T17:06:09Z",
+      "last_updated_at": "2026-12-11T17:06:09Z",
+      "frontpage_rank": 8,
+      "frontpage_priority": 992,
+      "slot": "",
+      "wards": [],
+      "ward_verification": {
+        "wards": [],
+        "status": "borough-or-location-unresolved",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "briefing-morning-briefing-12-december-2026",
+      "slug": "morning-briefing-12-december-2026",
+      "story_key": "manual-article:morning-briefing-12-december-2026",
+      "title": "Morning Briefing: Saturday 12 December 2026",
+      "excerpt": "19 new stories in the Rochdale borough since yesterday morning. Including: Rochdale grooming gang members convicted of 39 offences against girls.",
+      "content_html": "<p>19 new stories in the Rochdale borough since yesterday morning.</p><h2>The stories</h2><ul><li><a href=\"/articles/first-image-of-weapon-that-locked-down-heywood-schools\"><strong>First image of ‘weapon’ that locked down Heywood schools</strong></a> <span class=\"brief-area\">Heywood</span><br/>Police have released a picture of the toy lightsaber that led Heywood schools to lock down on Monday. Why was nobody arrested, and is an imitation weapon a crime?.</li><li><a href=\"/articles/rochdale-author-book-royalties-grassroots-childrens-football\"><strong>Rochdale author plans book royalty fundraiser for children’s football</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Rochdale author Paul Hopkinson plans to give the Amazon royalties he receives from three Pennine adventure books to grassroots children’s football.</li><li><a href=\"/articles/gtas-big-sleep-out-norden-bowling-club-veterans\"><strong>Rochdale veterans' group to sleep out in sub-zero cold tonight for homeless veterans</strong></a> <span class=\"brief-area\">Norden</span><br/>Around 20 people from Get Together After Serving will spend 12 hours outside at Norden Bowling Club as temperatures fall to around -3C. Anyone can join.</li><li><a href=\"/articles/touchstones-rochdale-restoration-final-phase-2027-reopening\"><strong>Touchstones Rochdale restoration enters final phase ahead of 2027 reopening</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Work to transform Touchstones Rochdale is moving into its final phase, with construction due to finish in summer 2027 before the venue is prepared to reopen.</li><li><a href=\"/articles/rochdale-post-office-plus-hub-to-launch-before-christmas\"><strong>Rochdale Post Office Plus hub to launch before Christmas</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Rochdale will welcome a new Post Office Plus hub, offering residents access to essential services including household bill advice and estate planning.</li><li><a href=\"/articles/investment-transforms-ashbrook-neuro-rehabilitation-in-rochdale\"><strong>Rochdale's Ashbrook Neuro Rehabilitation service undergoes major refurbishment</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Ashbrook Neuro Rehabilitation in Rochdale has been transformed with significant upgrades to its facilities, enhancing the environment for neuro rehabilitation patients.</li></ul><p><strong>Weather:</strong> Light rain 7°C in Rochdale today.</p><h2>On today</h2><ul><li><a href=\"/articles/christmas-ride-round-hopwood-woods\">Christmas ride round Hopwood Woods</a> — Hopwood Hall College driveway, near the football pitches, Middleton</li><li><a href=\"/articles/breakfast-with-santa-at-queen-s-park-caf-heywood\">Breakfast with Santa at Queen's Park Café, Heywood</a> — Queen's Park Café, Queen's Park Road, Heywood</li><li><a href=\"/articles/santa-at-healey-dell-heritage-centre-and-tearooms\">Santa at Healey Dell Heritage Centre and Tearooms</a> — Healey Dell Heritage Centre and Tearooms, Rochdale</li><li><a href=\"/articles/christmas-family-skate-disco-night-at-rollercity-rochdale\">Christmas Family Skate Disco Night at RollerCity Rochdale</a> — RollerCity, Platting Lane, Rochdale OL11 2LS</li><li><a href=\"/articles/littleborough-brass-bands-association-christmas-concert\">Littleborough Brass Bands Association Christmas Concert</a> — St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK</li></ul><p class=\"brief-foot\">The Morning Briefing is published every day at 9am. Got a story? <a href=\"/contact\">Tell the newsdesk</a>.</p>",
+      "area": "rochdale",
+      "category": "news",
+      "types": [
+        "news"
+      ],
+      "source_kind": "editorial",
+      "status": "published",
+      "published_at": "2026-12-12T09:15:30Z",
+      "first_published_at": "2026-12-12T09:15:30Z",
+      "last_updated_at": "2026-12-12T09:15:30Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
+      "source_name": "Rochdale Daily",
+      "source_url": "",
+      "source_names": [
+        "Rochdale Daily"
+      ],
+      "source_urls": [],
+      "image_url": "assets/img/cards/rochdale-town-hall.jpg",
+      "image_credit": "Rochdale Daily",
+      "image_credit_url": "",
+      "byline": "Rochdale Daily",
+      "manual_article": true,
+      "editorial_lock": true,
+      "allow_scrape_merge": false,
+      "publication_route": "editorial",
+      "rewrite_quality_checked": true,
+      "right_to_reply": "Anyone named in a linked story can reply by emailing news@rochdaledaily.co.uk and we will publish or append their response.",
+      "briefing_slot": "morning",
+      "img": "assets/img/cards/rochdale-town-hall.jpg",
+      "image_status": "editorial-photo",
+      "image_backfill_method": "manual-editorial-photo",
+      "source_image_reuse_status": "cards-only",
+      "frontpage_rank": 9,
+      "frontpage_priority": 991,
+      "slot": "",
+      "wards": [],
+      "ward_verification": {
+        "wards": [],
+        "status": "borough-or-location-unresolved",
+        "evidence": ""
+      }
+    },
+    {
       "id": "4be2864ea1473d4a4a",
       "story_key": "hard-news-v3-401fa76a18e854aa3b82",
       "title": "Rochdale Post Office Plus hub to launch before Christmas",
@@ -1060,58 +1216,9 @@
       ],
       "source_review_verified": false,
       "primary_source_verified": false,
-      "frontpage_rank": 8,
-      "frontpage_priority": 992,
+      "frontpage_rank": 10,
+      "frontpage_priority": 990,
       "slot": ""
-    },
-    {
-      "id": "briefing-morning-briefing-12-december-2026",
-      "slug": "morning-briefing-12-december-2026",
-      "story_key": "manual-article:morning-briefing-12-december-2026",
-      "title": "Morning Briefing: Saturday 12 December 2026",
-      "excerpt": "19 new stories in the Rochdale borough since yesterday morning. Including: Rochdale grooming gang members convicted of 39 offences against girls.",
-      "content_html": "<p>19 new stories in the Rochdale borough since yesterday morning.</p><h2>The stories</h2><ul><li><a href=\"/articles/first-image-of-weapon-that-locked-down-heywood-schools\"><strong>First image of ‘weapon’ that locked down Heywood schools</strong></a> <span class=\"brief-area\">Heywood</span><br/>Police have released a picture of the toy lightsaber that led Heywood schools to lock down on Monday. Why was nobody arrested, and is an imitation weapon a crime?.</li><li><a href=\"/articles/rochdale-author-book-royalties-grassroots-childrens-football\"><strong>Rochdale author plans book royalty fundraiser for children’s football</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Rochdale author Paul Hopkinson plans to give the Amazon royalties he receives from three Pennine adventure books to grassroots children’s football.</li><li><a href=\"/articles/gtas-big-sleep-out-norden-bowling-club-veterans\"><strong>Rochdale veterans' group to sleep out in sub-zero cold tonight for homeless veterans</strong></a> <span class=\"brief-area\">Norden</span><br/>Around 20 people from Get Together After Serving will spend 12 hours outside at Norden Bowling Club as temperatures fall to around -3C. Anyone can join.</li><li><a href=\"/articles/touchstones-rochdale-restoration-final-phase-2027-reopening\"><strong>Touchstones Rochdale restoration enters final phase ahead of 2027 reopening</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Work to transform Touchstones Rochdale is moving into its final phase, with construction due to finish in summer 2027 before the venue is prepared to reopen.</li><li><a href=\"/articles/rochdale-post-office-plus-hub-to-launch-before-christmas\"><strong>Rochdale Post Office Plus hub to launch before Christmas</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Rochdale will welcome a new Post Office Plus hub, offering residents access to essential services including household bill advice and estate planning.</li><li><a href=\"/articles/investment-transforms-ashbrook-neuro-rehabilitation-in-rochdale\"><strong>Rochdale's Ashbrook Neuro Rehabilitation service undergoes major refurbishment</strong></a> <span class=\"brief-area\">Rochdale</span><br/>Ashbrook Neuro Rehabilitation in Rochdale has been transformed with significant upgrades to its facilities, enhancing the environment for neuro rehabilitation patients.</li></ul><p><strong>Weather:</strong> Light rain 7°C in Rochdale today.</p><h2>On today</h2><ul><li><a href=\"/articles/christmas-ride-round-hopwood-woods\">Christmas ride round Hopwood Woods</a> — Hopwood Hall College driveway, near the football pitches, Middleton</li><li><a href=\"/articles/breakfast-with-santa-at-queen-s-park-caf-heywood\">Breakfast with Santa at Queen's Park Café, Heywood</a> — Queen's Park Café, Queen's Park Road, Heywood</li><li><a href=\"/articles/santa-at-healey-dell-heritage-centre-and-tearooms\">Santa at Healey Dell Heritage Centre and Tearooms</a> — Healey Dell Heritage Centre and Tearooms, Rochdale</li><li><a href=\"/articles/christmas-family-skate-disco-night-at-rollercity-rochdale\">Christmas Family Skate Disco Night at RollerCity Rochdale</a> — RollerCity, Platting Lane, Rochdale OL11 2LS</li><li><a href=\"/articles/littleborough-brass-bands-association-christmas-concert\">Littleborough Brass Bands Association Christmas Concert</a> — St Andrews Church, Arm Rd, Littleborough OL15 8NJ, UK</li></ul><p class=\"brief-foot\">The Morning Briefing is published every day at 9am. Got a story? <a href=\"/contact\">Tell the newsdesk</a>.</p>",
-      "area": "rochdale",
-      "category": "news",
-      "types": [
-        "news"
-      ],
-      "source_kind": "editorial",
-      "status": "published",
-      "published_at": "2026-12-12T09:15:30Z",
-      "first_published_at": "2026-12-12T09:15:30Z",
-      "last_updated_at": "2026-12-12T09:15:30Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
-      "source_name": "Rochdale Daily",
-      "source_url": "",
-      "source_names": [
-        "Rochdale Daily"
-      ],
-      "source_urls": [],
-      "image_url": "assets/img/cards/rochdale-town-hall.jpg",
-      "image_credit": "Rochdale Daily",
-      "image_credit_url": "",
-      "byline": "Rochdale Daily",
-      "manual_article": true,
-      "editorial_lock": true,
-      "allow_scrape_merge": false,
-      "publication_route": "editorial",
-      "rewrite_quality_checked": true,
-      "right_to_reply": "Anyone named in a linked story can reply by emailing news@rochdaledaily.co.uk and we will publish or append their response.",
-      "briefing_slot": "morning",
-      "img": "assets/img/cards/rochdale-town-hall.jpg",
-      "image_status": "editorial-photo",
-      "image_backfill_method": "manual-editorial-photo",
-      "source_image_reuse_status": "cards-only",
-      "frontpage_rank": 9,
-      "frontpage_priority": 991,
-      "slot": "",
-      "wards": [],
-      "ward_verification": {
-        "wards": [],
-        "status": "borough-or-location-unresolved",
-        "evidence": ""
-      }
     },
     {
       "id": "64956c9560feb003aa",
@@ -1220,8 +1327,8 @@
       "verification_reasons": [
         "Approved source could not be captured"
       ],
-      "frontpage_rank": 10,
-      "frontpage_priority": 990,
+      "frontpage_rank": 11,
+      "frontpage_priority": 989,
       "slot": ""
     },
     {
@@ -1332,8 +1439,8 @@
       "verification_reasons": [
         "Original URL is not an approved attributable source; editorial review required"
       ],
-      "frontpage_rank": 11,
-      "frontpage_priority": 989,
+      "frontpage_rank": 12,
+      "frontpage_priority": 988,
       "slot": ""
     },
     {
@@ -1353,7 +1460,7 @@
       "published_at": "2026-12-11T12:50:00Z",
       "first_published_at": "2026-12-11T12:50:00Z",
       "last_updated_at": "2026-12-11T12:50:00Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
       "source_name": "Supplied to Rochdale Daily",
       "source_url": "https://rochdaledaily.co.uk/",
       "source_names": [
@@ -1379,8 +1486,8 @@
       "image_status": "editorial-photo",
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
-      "frontpage_rank": 12,
-      "frontpage_priority": 988,
+      "frontpage_rank": 13,
+      "frontpage_priority": 987,
       "slot": "",
       "wards": [],
       "ward_verification": {
@@ -1498,8 +1605,8 @@
       "verification_reasons": [
         "Original URL is not an approved attributable source; editorial review required"
       ],
-      "frontpage_rank": 13,
-      "frontpage_priority": 987,
+      "frontpage_rank": 14,
+      "frontpage_priority": 986,
       "slot": ""
     },
     {
@@ -1519,7 +1626,7 @@
       "published_at": "2026-12-11T12:12:00Z",
       "first_published_at": "2026-12-11T12:12:00Z",
       "last_updated_at": "2026-12-11T12:12:00Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
       "source_name": "Paul Hopkinson",
       "source_url": "",
       "source_names": [
@@ -1545,8 +1652,8 @@
       "image_backfill_method": "wikimedia-commons",
       "source_image_reuse_status": "commons-free-license",
       "commons_validated_for": "hollingworth lake#c2",
-      "frontpage_rank": 14,
-      "frontpage_priority": 986,
+      "frontpage_rank": 15,
+      "frontpage_priority": 985,
       "slot": "",
       "wards": [],
       "ward_verification": {
@@ -1572,7 +1679,7 @@
       "published_at": "2026-12-11T10:46:58Z",
       "first_published_at": "2026-12-11T10:46:58Z",
       "last_updated_at": "2026-12-11T10:46:58Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
       "source_name": "Rochdale Borough Council press office",
       "source_url": "https://www.rochdale.gov.uk/news",
       "source_names": [
@@ -1623,8 +1730,8 @@
       "image_status": "editorial-photo",
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
-      "frontpage_rank": 15,
-      "frontpage_priority": 985,
+      "frontpage_rank": 16,
+      "frontpage_priority": 984,
       "slot": "",
       "wards": [],
       "ward_verification": {
@@ -1764,8 +1871,8 @@
       ],
       "source_review_verified": false,
       "primary_source_verified": false,
-      "frontpage_rank": 16,
-      "frontpage_priority": 984,
+      "frontpage_rank": 17,
+      "frontpage_priority": 983,
       "slot": ""
     },
     {
@@ -1876,8 +1983,8 @@
       "verification_reasons": [
         "Original URL is not an approved attributable source; editorial review required"
       ],
-      "frontpage_rank": 17,
-      "frontpage_priority": 983,
+      "frontpage_rank": 18,
+      "frontpage_priority": 982,
       "slot": ""
     },
     {
@@ -1897,7 +2004,7 @@
       "published_at": "2026-12-11T09:07:58Z",
       "first_published_at": "2026-12-11T09:07:58Z",
       "last_updated_at": "2026-12-11T09:07:58Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -1919,8 +2026,8 @@
       "image_status": "editorial-photo",
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
-      "frontpage_rank": 18,
-      "frontpage_priority": 982,
+      "frontpage_rank": 19,
+      "frontpage_priority": 981,
       "slot": "",
       "wards": [],
       "ward_verification": {
@@ -2034,8 +2141,8 @@
       "is_ongoing": false,
       "ongoing_label": "",
       "update_count": 1,
-      "frontpage_rank": 19,
-      "frontpage_priority": 981,
+      "frontpage_rank": 20,
+      "frontpage_priority": 980,
       "slot": ""
     },
     {
@@ -2188,60 +2295,9 @@
       "update_count": 1,
       "commons_image_search": "searched",
       "image_alt": "Rochdale AFC fans celebrate Ian Henderson stand honour",
-      "frontpage_rank": 20,
-      "frontpage_priority": 980,
-      "slot": ""
-    },
-    {
-      "id": "rd-editorial-20261211-rochdale-high-street-related-company-exits-study",
-      "slug": "rochdale-high-street-related-company-exits-study",
-      "story_key": "manual-article:rochdale-high-street-related-company-exits-study",
-      "title": "Nearly three in ten Rochdale high street-related companies were ‘gone or going’ within a year, study finds",
-      "excerpt": "Companies House research counted 45 of 157 eligible Rochdale companies as dissolved, facing strike-off or in a closure process, while a separate two-year cohort grew by 9%.",
-      "content_html": "<p>Nearly three in ten eligible Rochdale companies in a group of high street-related sectors had left the register or entered a closure process within a year, according to analysis of Companies House records.</p><p>The research, commissioned by insolvency firm Clarke Bell, found that 45 of 157 eligible companies active in September 2025 were classed as “gone or going” by September 2026. That is 28.7%, compared with 25.9% across the North West and 21.8% across England and Wales.</p><p>The label needs care. It includes companies that had been dissolved, had a proposal to strike them off, were in liquidation or administration, or were closing voluntarily while solvent. A proposed strike-off can also be discontinued.</p><p>The figures therefore do not mean 45 physical Rochdale shops closed or failed. The study counted limited companies by the post town on their registered office, rather than by the metropolitan borough boundary or the location of trading premises. Sole traders were excluded.</p><p>Clarke Bell examined 18 selected Companies House industry categories linked with high street activity. It also excluded companies sharing a postcode with more than 20 businesses, to reduce the effect of mass registration addresses.</p><p>A separate two-year comparison showed that the number of eligible companies in the Rochdale post town rose from 134 in September 2024 to 146 in September 2026, an increase of 9%. Because this uses a different cohort from the one-year exit figure, the two percentages should not be read as a direct balance of openings and closures.</p><p>Car washing and valeting recorded the strongest growth in the local breakdown, rising from nine eligible companies to 15 over the two years. That is a 66.7% increase from a small base. The sector represented 10.3% of the eligible Rochdale companies in 2026, compared with 6.7% in the study as a whole.</p><p>John Bell, senior partner and licensed insolvency practitioner at Clarke Bell, said: “Rochdale’s company population grew over the two-year period even though nearly three in ten companies in the separate one-year cohort were gone or going.”</p><p>He added: “The increase from nine to 15 car wash companies is a small group, but it shows why sector growth and individual company survival are different questions.”</p><p>Mr Bell said the figures should prompt company directors to watch margins and overheads, and to seek advice early if cash-flow pressure builds. He stressed that not every exit from the register represents financial failure.</p><p>For residents and traders, the research offers a broad view of churn among registered companies connected with everyday high street services. It cannot show how many premises opened or closed in Rochdale town centre, or how many people lost work.</p><p>Source: Clarke Bell analysis of Companies House register snapshots, supplied to Rochdale Daily and published by Clarke Bell on 30 November 2026.</p>",
-      "area": "rochdale",
-      "category": "business",
-      "types": [
-        "business"
-      ],
-      "source_kind": "editorial",
-      "status": "published",
-      "published_at": "2026-12-11T06:41:49Z",
-      "first_published_at": "2026-12-11T06:41:49Z",
-      "last_updated_at": "2026-12-11T06:41:49Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
-      "source_name": "Clarke Bell",
-      "source_url": "https://clarkebell.com/blog/one-in-five-high-street-companies-are-gone-or-going-in-just-12-months/",
-      "source_names": [
-        "Clarke Bell"
-      ],
-      "source_urls": [
-        "https://clarkebell.com/blog/one-in-five-high-street-companies-are-gone-or-going-in-just-12-months/"
-      ],
-      "image_url": "assets/img/cards/rochdale-exchange-shopping-centre.jpg",
-      "image_credit": "Rochdale Daily",
-      "image_credit_url": "https://rochdaledaily.co.uk/",
-      "byline": "Rochdale Daily Newsdesk",
-      "manual_article": true,
-      "editorial_lock": true,
-      "allow_scrape_merge": false,
-      "publication_route": "editorial",
-      "rewrite_quality_checked": true,
-      "right_to_reply": "Corrections or right of reply: news@rochdaledaily.co.uk.",
-      "image_alt": "File image: Rochdale Exchange shopping centre. Not a photograph of any company counted in the study.",
-      "img": "assets/img/cards/rochdale-exchange-shopping-centre.jpg",
-      "image_status": "editorial-photo",
-      "image_backfill_method": "manual-editorial-photo",
-      "source_image_reuse_status": "cards-only",
       "frontpage_rank": 21,
       "frontpage_priority": 979,
-      "slot": "",
-      "wards": [],
-      "ward_verification": {
-        "wards": [],
-        "status": "borough-or-location-unresolved",
-        "evidence": ""
-      }
+      "slot": ""
     },
     {
       "id": "rd-editorial-20261211-gtas-big-sleep-out-norden-bowling-club-veterans",
@@ -2260,7 +2316,7 @@
       "published_at": "2026-12-11T11:00:00Z",
       "first_published_at": "2026-12-11T11:00:00Z",
       "last_updated_at": "2026-12-11T13:12:15Z",
-      "scraped_at": "2026-12-12T18:20:20Z",
+      "scraped_at": "2026-12-12T18:45:43Z",
       "source_name": "Get Together After Serving",
       "source_url": "https://hansard.parliament.uk/",
       "source_names": [
@@ -2327,7 +2383,7 @@
       "event_location": "Rochdale Riverside, Rochdale town centre",
       "published_at": "2026-12-01T16:00:00Z",
       "first_published_at": "2026-12-01T16:00:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Rochdale Riverside",
       "source_url": "",
       "source_names": [
@@ -2370,7 +2426,7 @@
       "event_location": "Norden Bowling Club, Trinity Street, Norden, Rochdale OL12 7RD",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://forms.cloud.microsoft/r/R6JraT3RY5",
       "source_names": [
@@ -2419,7 +2475,7 @@
       "event_location": "Hopwood Hall College driveway, near the football pitches, Middleton",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Christmas Ride Round Hopwood Woods organisers",
       "source_url": "",
       "source_names": [
@@ -2462,7 +2518,7 @@
       "event_location": "Queen's Park Café, Queen's Park Road, Heywood",
       "published_at": "2026-11-17T20:12:10Z",
       "first_published_at": "2026-11-17T20:12:10Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Queen's Park Café",
       "source_url": "",
       "source_names": [
@@ -2505,7 +2561,7 @@
       "event_location": "Healey Dell Heritage Centre and Tearooms, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Healey Dell Heritage Centre and Tearooms",
       "source_url": "https://www.healeydelltearooms.co.uk/book-a-table/",
       "source_names": [
@@ -2554,7 +2610,7 @@
       "event_location": "RollerCity, Platting Lane, Rochdale OL11 2LS",
       "published_at": "2026-11-30T13:30:00Z",
       "first_published_at": "2026-11-30T13:30:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "RollerCity Rochdale",
       "source_url": "https://partyrochdale.com/product/family-christmas-skate/",
       "source_names": [
@@ -2608,8 +2664,8 @@
       ],
       "published_at": "2026-11-17T13:20:24Z",
       "first_published_at": "2026-11-17T13:20:24Z",
-      "last_updated_at": "2026-12-12T18:20:22.846530Z",
-      "scraped_at": "2026-12-12T18:20:22.846530Z",
+      "last_updated_at": "2026-12-12T18:45:46.994207Z",
+      "scraped_at": "2026-12-12T18:45:46.994207Z",
       "image_credit": "Kevin Waterhouse / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg/v1/fill/w_2048,h_2048,al_c,q_90/ad4e9b_6229a401fbed4c85940e8d8c908ba866~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2680,7 +2736,7 @@
       "event_location": "The Engine House, Lodge Mill, Middleton",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "The Engine House, Lodge Mill",
       "source_url": "",
       "source_names": [
@@ -2720,8 +2776,8 @@
       ],
       "published_at": "2026-11-12T23:30:44Z",
       "first_published_at": "2026-11-12T23:30:44Z",
-      "last_updated_at": "2026-12-12T18:20:23.051447Z",
-      "scraped_at": "2026-12-12T18:20:23.051447Z",
+      "last_updated_at": "2026-12-12T18:45:48.242798Z",
+      "scraped_at": "2026-12-12T18:45:48.242798Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_44044016be294a9c8bf35afb67a9539c~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2745,7 +2801,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-12T18:20:23.051447Z",
+      "content_updated_at": "2026-12-12T18:45:48.242798Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/c88cf4be775df99c-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Rochdale_Town_Hall,_in_the_snow.jpg",
@@ -2794,7 +2850,7 @@
       "event_location": "Rochdale Golf Club, Edenfield Road, Bagslate, Rochdale OL11 5YR",
       "published_at": "2026-11-30T16:50:00Z",
       "first_published_at": "2026-11-30T16:50:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Rochdale Golf Club",
       "source_url": "",
       "source_names": [
@@ -2849,7 +2905,7 @@
       "event_location": "Bamford Green, Bamford",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Friends of Bamford",
       "source_url": "",
       "source_names": [
@@ -2894,7 +2950,7 @@
       "published_at": "2026-10-01T19:33:20Z",
       "first_published_at": "2026-10-01T19:33:20Z",
       "last_updated_at": "2026-11-17T10:36:28Z",
-      "scraped_at": "2026-12-12T18:20:23.160476Z",
+      "scraped_at": "2026-12-12T18:45:48.331360Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg/v1/fill/w_1254,h_1254,al_c,q_85/ad4e9b_ecc0f71adcf54997a279d89fc0ad2311~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -2965,7 +3021,7 @@
       "event_location": "The Ashcroft, Market Street, Whitworth OL12 8DP",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Rossendale Leisure Trust",
       "source_url": "",
       "source_names": [
@@ -3008,7 +3064,7 @@
       "event_location": "Rochdale Sports Club",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "GTAS (Get Together After Serving)",
       "source_url": "https://www.gtascic.co.uk",
       "source_names": [
@@ -3053,7 +3109,7 @@
       "event_location": "Wardle Club, Wardle (upstairs function room)",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Wardle Club",
       "source_url": "",
       "source_names": [
@@ -3100,7 +3156,7 @@
       "event_location": "The Albion Inn, 600 Whitworth Road, Rochdale OL12 0SW",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "The Albion Inn, Rochdale",
       "source_url": "",
       "source_names": [
@@ -3155,7 +3211,7 @@
       "event_location": "The Baths, Whitworth Leisure and Wellbeing Centre, Whitworth",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Making Waves: Recovery by the Pool",
       "source_url": "",
       "source_names": [
@@ -3196,7 +3252,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-11-12T21:28:20Z",
-      "scraped_at": "2026-12-12T18:20:23.267444Z",
+      "scraped_at": "2026-12-12T18:45:48.418506Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png/v1/fill/w_1297,h_1212,al_c/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3267,7 +3323,7 @@
       "event_location": "Ian's Gate, rear of 193 Manchester Road, Heywood OL10 2PP",
       "published_at": "2026-11-18T12:48:55Z",
       "first_published_at": "2026-11-18T12:48:55Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Mustard Seed Church, Heywood",
       "source_url": "https://forms.gle/DTGQ3s8szyQj2Wbt6",
       "source_names": [
@@ -3324,7 +3380,7 @@
       "event_location": "Little Play Town, Heywood",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "Little Play Town",
       "source_url": "",
       "source_names": [
@@ -3367,7 +3423,7 @@
       "event_location": "BizzyBees, Littleborough",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-12T18:20:20.903552Z",
+      "scraped_at": "2026-12-12T18:45:43.474795Z",
       "source_name": "BizzyBees",
       "source_url": "",
       "source_names": [
@@ -3407,8 +3463,8 @@
       ],
       "published_at": "2026-10-09T15:13:55Z",
       "first_published_at": "2026-10-09T15:13:55Z",
-      "last_updated_at": "2026-12-12T18:20:23.364545Z",
-      "scraped_at": "2026-12-12T18:20:23.364545Z",
+      "last_updated_at": "2026-12-12T18:45:48.499660Z",
+      "scraped_at": "2026-12-12T18:45:48.499660Z",
       "image_credit": "BatAndBall / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg/v1/fill/w_890,h_624,al_c,q_85/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3432,7 +3488,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-12T18:20:23.364545Z",
+      "content_updated_at": "2026-12-12T18:45:48.499660Z",
       "commons_image_search": "matched",
       "image_url": "assets/img/cards/f4174a8ef48844b3-commons-photo.jpg",
       "image_credit_url": "https://commons.wikimedia.org/wiki/File:Littleborough_Cricket_Club_-_geograph.org.uk_-_2498063.jpg",
@@ -3478,8 +3534,8 @@
       ],
       "published_at": "2026-10-28T19:02:26Z",
       "first_published_at": "2026-10-28T19:02:26Z",
-      "last_updated_at": "2026-12-12T18:20:23.474819Z",
-      "scraped_at": "2026-12-12T18:20:23.474819Z",
+      "last_updated_at": "2026-12-12T18:45:48.589564Z",
+      "scraped_at": "2026-12-12T18:45:48.589564Z",
       "image_credit": "R lee / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png/v1/fill/w_1206,h_1280,al_c/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3503,7 +3559,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-12T18:20:23.474819Z",
+      "content_updated_at": "2026-12-12T18:45:48.589564Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/28b4048459df187b-town-photo.jpg",
       "img": "assets/img/cards/28b4048459df187b-town-photo.jpg",
@@ -3549,7 +3605,7 @@
       "published_at": "2026-10-21T20:14:20Z",
       "first_published_at": "2026-10-21T20:14:20Z",
       "last_updated_at": "2026-11-12T21:28:24Z",
-      "scraped_at": "2026-12-12T18:20:23.563992Z",
+      "scraped_at": "2026-12-12T18:45:48.675215Z",
       "image_credit": "David Dixon / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3617,8 +3673,8 @@
       ],
       "published_at": "2026-09-28T18:06:54Z",
       "first_published_at": "2026-09-28T18:06:54Z",
-      "last_updated_at": "2026-12-12T18:20:23.660360Z",
-      "scraped_at": "2026-12-12T18:20:23.660360Z",
+      "last_updated_at": "2026-12-12T18:45:48.754664Z",
+      "scraped_at": "2026-12-12T18:45:48.754664Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg",
       "source_image_reuse_status": "commons-free-license",
@@ -3642,7 +3698,7 @@
       "right_to_reply": "Organisers may request a correction by emailing news@rochdaledaily.co.uk.",
       "byline": "Rochdale Daily What's On",
       "status": "published",
-      "content_updated_at": "2026-12-12T18:20:23.660360Z",
+      "content_updated_at": "2026-12-12T18:45:48.754664Z",
       "commons_image_search": "searched",
       "image_url": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
       "img": "assets/img/cards/d5cf6b2b6b8c2205-town-photo.jpg",
@@ -3688,7 +3744,7 @@
       "published_at": "2026-07-17T04:35:37Z",
       "first_published_at": "2026-07-17T04:35:37Z",
       "last_updated_at": "2026-11-12T21:28:27Z",
-      "scraped_at": "2026-12-12T18:20:23.763904Z",
+      "scraped_at": "2026-12-12T18:45:48.841168Z",
       "image_credit": "Rochdale Daily",
       "source_image_reuse_status": "cards-only",
       "event_start_at": "2027-05-13T18:30:00Z",
@@ -3754,7 +3810,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-12-11T13:55:58Z",
-      "scraped_at": "2026-12-12T18:20:23.867635Z",
+      "scraped_at": "2026-12-12T18:45:48.924277Z",
       "image_credit": "Robert Wade / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg/v1/fill/w_1000,h_1000,al_c,q_85/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3824,7 +3880,7 @@
       "published_at": "2026-10-15T20:53:22Z",
       "first_published_at": "2026-10-15T20:53:22Z",
       "last_updated_at": "2026-12-11T13:55:58Z",
-      "scraped_at": "2026-12-12T18:20:23.969253Z",
+      "scraped_at": "2026-12-12T18:45:49.010647Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3894,7 +3950,7 @@
       "published_at": "2026-10-18T08:00:30Z",
       "first_published_at": "2026-10-18T08:00:30Z",
       "last_updated_at": "2026-11-17T11:20:30Z",
-      "scraped_at": "2026-12-12T18:20:24.069529Z",
+      "scraped_at": "2026-12-12T18:45:49.092643Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3964,7 +4020,7 @@
       "published_at": "2026-12-06T18:14:52Z",
       "first_published_at": "2026-12-06T18:14:52Z",
       "last_updated_at": "2026-12-06T18:14:52Z",
-      "scraped_at": "2026-12-12T18:20:24.178387Z",
+      "scraped_at": "2026-12-12T18:45:49.177142Z",
       "image_credit": "Rochdale Daily illustration",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2c47776b9d1b4462b939be0694bf1c65~mv2.jpeg/v1/fill/w_1318,h_1629,al_c,q_90/ad4e9b_2c47776b9d1b4462b939be0694bf1c65~mv2.jpeg",
       "source_image_reuse_status": "permission-required",
@@ -4062,9 +4118,9 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "crime": 2,
+      "crime": 3,
       "sport": 3,
-      "business": 4,
+      "business": 3,
       "community": 7,
       "environment": 1,
       "news": 5
@@ -4080,11 +4136,12 @@
       "deeplish": 1,
       "heywood": 2,
       "middleton": 2,
-      "rochdale": 18,
+      "rochdale": 19,
       "spotland": 1
     },
     "selected_by_source": {
       "greater manchester police": 2,
+      "care appointments": 1,
       "exeter today": 1,
       "bbc manchester": 1,
       "inyourarea": 3,
@@ -4092,22 +4149,21 @@
       "rochdale daily": 2,
       "source": 4,
       "nr times": 1,
-      "clarke bell": 1,
       "rochdale times": 2,
       "supplied to rochdale daily": 1,
       "rochdale afc": 1,
       "rochdale borough council press office": 1,
       "paul hopkinson": 1
     },
-    "pool_size": 25,
-    "primary_pool_size": 25,
+    "pool_size": 26,
+    "primary_pool_size": 26,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
     "frontpage_count": 22,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 8,
     "fresh_under_homepage_window": 22,
-    "short_briefs_selected": 15,
+    "short_briefs_selected": 16,
     "frontpage_minimum_met": true,
     "reservoir_fresh_candidates": 1,
     "reservoir_refilled": 1
@@ -4118,7 +4174,7 @@
     "fresh_hours": 36,
     "frontpage_minimum": 12,
     "frontpage_target": 45,
-    "reservoir_records": 951,
+    "reservoir_records": 952,
     "reservoir_fresh_candidates": 1,
     "reservoir_refilled": 1,
     "fresh_editor_pins": 1,
@@ -4131,7 +4187,7 @@
     "expired_same_day_deadlines_dropped": 0,
     "expired_sports_previews_dropped": 0,
     "stale_fallback_dropped": 0,
-    "enforced_at": "2026-12-12T18:23:34.791190Z"
+    "enforced_at": "2026-12-12T18:47:53.673312Z"
   },
   "source_quality_guard": {
     "marked_archive_records": 0,
@@ -4142,6 +4198,6 @@
     "fresh_hours": 36,
     "kept": 23,
     "removed": 0,
-    "enforced_at": "2026-12-12T18:23:35.221379Z"
+    "enforced_at": "2026-12-12T18:47:53.970382Z"
   }
 }
