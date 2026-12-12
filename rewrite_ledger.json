@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T11:33:17.088827Z",
+  "updated_at": "2026-12-12T11:55:20.400642Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 162,
+  "count": 163,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -699,8 +699,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-12T11:33:17.088377Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Rochdale grooming gang members convicted of 39 offences against girls - Howl.Link",
       "source_name": "Co",
       "category": "crime",
@@ -1158,6 +1158,24 @@
       "source_name": "Find a Tender",
       "category": "business",
       "text_fingerprint": "2e0f7dc64dff7358"
+    },
+    "https://www.find-tender.service.gov.uk/Notice/117018-2026": {
+      "first_attempt_at": "2026-12-12T11:55:20.400409Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.find-tender.service.gov.uk/Notice/117018-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-12T11:55:20.400409Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale Borough Council awards contract: JYSS Youth Justice Renewal",
+      "source_name": "Find a Tender",
+      "category": "business",
+      "text_fingerprint": "ae70788eddb607b2"
     },
     "https://www.fixmystreet.com/reports/Rochdale#week-2026-W49": {
       "first_attempt_at": "2026-12-07T02:51:22.466184Z",
@@ -1733,14 +1751,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T11:33:17.088430Z",
+      "last_attempt_at": "2026-12-12T11:55:20.400450Z",
       "outcome": "published",
       "reason": "",
       "title": "Six men convicted in Rochdale grooming trial face long sentences - Manchester Evening News",
       "source_name": "Manchester Evening News",
       "category": "crime",
       "text_fingerprint": "6aff55777ccc5eec",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/suspect-named-after-burglary-elderly-35030604": {
       "first_attempt_at": "2026-12-09T11:24:16.896625Z",
@@ -2847,9 +2865,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T11:27:45.811425Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Rebecca has been",
+      "last_attempt_at": "2026-12-12T11:55:20.400490Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Rochdale primary school welcomes new headteacher as Rebecca Williams steps down after 15 years",
       "source_name": "Roch Valley Radio Local News",
       "category": "education",
@@ -3015,14 +3033,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T11:02:55.662050Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "last_attempt_at": "2026-12-12T11:55:20.400302Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Rochdale arts venue on track to reopen in 2027 after major transformation - TheBusinessDesk.com",
       "source_name": "Thebusinessdesk",
       "category": "environment",
       "text_fingerprint": "f96c19a42d070811",
-      "recovery_attempts": 2
+      "recovery_attempts": 0,
+      "evidence_recovery_policy": 1
     },
     "https://www.thegazette.co.uk/notice/5266283": {
       "first_attempt_at": "2026-12-05T07:23:25.111586Z",
