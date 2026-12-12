@@ -36,6 +36,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 import urllib.parse
@@ -311,20 +312,40 @@ def collect(root: Path = ROOT) -> int:
             print(f"::warning title=Email intake shortfall::{key} could not be parsed ({error}); recorded in {path.relative_to(root)}")
             continue
         print(f"{result['status']}: {result['folder']} ({len(result['files'])} file(s))")
-        ack.append(key)
+        ack.append({"key": key, "folder": result["folder"]})
     (root / ACK_FILE).write_text(json.dumps(ack), encoding="utf-8")
     print(f"ready to acknowledge {len(ack)}; shortfalls {failures}")
     return 0
 
 
+def on_main(root: Path, folder: str) -> bool:
+    """True only when <folder>/message.json is committed on origin/main."""
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=root, check=False)
+    probe = subprocess.run(["git", "cat-file", "-e", f"origin/main:{folder}/message.json"], cwd=root, check=False)
+    return probe.returncode == 0
+
+
 def acknowledge(root: Path = ROOT) -> int:
+    # 30 Nov 2026: a test email was parsed, never committed (the workflow's
+    # `git add` aborted on an unmatched photo glob) and then deleted here, so it
+    # was lost. A raw copy is now deleted only once its message is on main;
+    # anything else stays in KV for the next run and turns this run red.
     path = root / ACK_FILE
-    keys = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    for key in keys:
-        api("DELETE", key)
-        print(f"acknowledged {key}")
+    entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    missing = 0
+    for entry in entries:
+        if not isinstance(entry, dict) or not entry.get("folder"):
+            missing += 1
+            print(f"::error title=Email intake::{entry} has no recorded folder; raw copy kept in KV")
+            continue
+        if not on_main(root, entry["folder"]):
+            missing += 1
+            print(f"::error title=Email intake::{entry['folder']} is not on main; raw copy {entry['key']} kept in KV for the next run")
+            continue
+        api("DELETE", entry["key"])
+        print(f"acknowledged {entry['key']}")
     path.unlink(missing_ok=True)
-    return 0
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
