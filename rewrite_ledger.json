@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T13:26:52.431804Z",
+  "updated_at": "2026-12-12T13:56:01.166745Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 163,
@@ -690,7 +690,7 @@
     },
     "https://t.co/cTQ6j4I9Kd": {
       "first_attempt_at": "2026-12-12T02:07:35.712938Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://t.co/cTQ6j4I9Kd"
       ],
@@ -698,9 +698,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T13:19:16.098592Z",
+      "last_attempt_at": "2026-12-12T13:51:00.075544Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: These convictions",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 11 December are neither stated nor implied by the source. Use",
       "title": "Rochdale grooming gang members convicted of 39 offences against girls - Howl.Link",
       "source_name": "Co",
       "category": "crime",
@@ -966,9 +966,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T13:19:32.932536Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the draft says a name is withheld or legally protected (has not been name",
+      "last_attempt_at": "2026-12-12T13:56:01.166334Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Exeter City full focus on Rochdale after buzz of Man City FA Cup draw",
       "source_name": "Devon Live",
       "category": "sport",
@@ -1745,7 +1745,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-men-convicted-rochdale-grooming-35043212": {
       "first_attempt_at": "2026-12-12T02:07:50.907498Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-men-convicted-rochdale-grooming-35043212"
       ],
@@ -1753,9 +1753,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T13:19:18.341689Z",
+      "last_attempt_at": "2026-12-12T13:50:59.936530Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This case highlig",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 11 December are neither stated nor implied by the source. Use",
       "title": "Six men convicted in Rochdale grooming trial face long sentences - Manchester Evening News",
       "source_name": "Manchester Evening News",
       "category": "crime",
@@ -3039,8 +3039,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-12T13:26:52.431699Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Rochdale arts venue on track to reopen in 2027 after major transformation - TheBusinessDesk.com",
       "source_name": "Thebusinessdesk",
       "category": "environment",
