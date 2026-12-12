@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T10:18:49.257843Z",
+  "updated_at": "2026-12-12T11:02:55.662452Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 160,
@@ -698,9 +698,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T10:15:01.777214Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 11 December are neither stated nor implied by the source. Use",
+      "last_attempt_at": "2026-12-12T11:02:55.662177Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Rochdale grooming gang members convicted of 39 offences against girls - Howl.Link",
       "source_name": "Co",
       "category": "crime",
@@ -830,9 +830,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T10:15:11.400151Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The safety of our",
+      "last_attempt_at": "2026-12-12T11:02:55.662257Z",
+      "outcome": "published",
+      "reason": "",
       "title": "'Sword' that prompted school lockdowns was lightsaber",
       "source_name": "BBC Manchester",
       "category": "news",
@@ -1225,14 +1225,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T10:18:49.257552Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-12T10:55:32.925430Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these sentence(s) attribute statements the source does not contain: The p",
       "title": "Five men who groomed girls for their own sexual gratification in Rochdale convicted of 39 offences - Greater Manchester Police",
       "source_name": "Greater Manchester Police",
       "category": "crime",
       "text_fingerprint": "eba899bd5381bcba",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://www.hornetsrugbyleague.co.uk/article/1940/match-sponsorship-on-sale-for-2027-season": {
       "first_attempt_at": "2026-12-05T03:53:21.126565Z",
@@ -1299,8 +1299,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-12T10:18:49.257611Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "From a podcast studio to restored galleries: See what's coming to Touchstones Rochdale next year - InYourArea",
       "source_name": "InYourArea",
       "category": "news",
@@ -1724,7 +1724,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-men-convicted-rochdale-grooming-35043212": {
       "first_attempt_at": "2026-12-12T02:07:50.907498Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-men-convicted-rochdale-grooming-35043212"
       ],
@@ -1732,9 +1732,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T10:15:01.217521Z",
+      "last_attempt_at": "2026-12-12T10:55:33.164627Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are committed",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This case highlig",
       "title": "Six men convicted in Rochdale grooming trial face long sentences - Manchester Evening News",
       "source_name": "Manchester Evening News",
       "category": "crime",
@@ -2537,7 +2537,7 @@
     },
     "https://www.rochdaletimes.co.uk/touchstones-restoration-continues-ahead-of-2027-reopening": {
       "first_attempt_at": "2026-12-12T10:15:01.501278Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.rochdaletimes.co.uk/touchstones-restoration-continues-ahead-of-2027-reopening"
       ],
@@ -2545,12 +2545,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T10:15:01.501278Z",
+      "last_attempt_at": "2026-12-12T10:55:34.378924Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2021; source publication timestamps are not event date",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are committed",
       "title": "Touchstones restoration continues ahead of 2027 reopening - Rochdale Times",
       "source_name": "Rochdale Times",
-      "category": "news",
+      "category": "environment",
       "text_fingerprint": "c1e42644323e1bff"
     },
     "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran": {
@@ -2977,14 +2977,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T10:18:49.257491Z",
+      "last_attempt_at": "2026-12-12T11:02:55.662050Z",
       "outcome": "published",
       "reason": "",
       "title": "Rochdale arts venue on track to reopen in 2027 after major transformation - TheBusinessDesk.com",
       "source_name": "Thebusinessdesk",
-      "category": "news",
+      "category": "environment",
       "text_fingerprint": "f96c19a42d070811",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://www.thegazette.co.uk/notice/5266283": {
       "first_attempt_at": "2026-12-05T07:23:25.111586Z",
