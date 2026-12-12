@@ -55,6 +55,7 @@ SLOTS = {
 # 2026): the shared test lives in feature_policy.is_traffic_notice, which also
 # holds them below the top nine on the homepage.
 from feature_policy import is_public_warning, is_reserve_feature, is_traffic_notice  # noqa: E402
+from excerpt_clip import repair  # noqa: E402
 
 # Significance, not the clock, decides the order. A topic covered by several
 # stories in the window (Remembrance Sunday: seven) is the day's big story and
@@ -87,6 +88,8 @@ MAX_SCORE = max(CATEGORY_WEIGHT.values()) + TOPIC_BONUS_CAP + FULL_LENGTH_BONUS
 # No single topic may fill the briefing. Same morning: thirteen of the twelve
 # places would have gone to Christmas stories.
 MAX_PER_TOPIC = 4
+# Headlines sharing this many distinctive words are the same event.
+SAME_EVENT_WORDS = 2
 # Words too common in local headlines to say two stories share a topic.
 GENERIC_WORDS = {
     "rochdale", "rochdales", "heywood", "middleton", "littleborough", "milnrow",
@@ -233,15 +236,53 @@ def topic_of(story, counts) -> str:
     return word if counts.get(word, 0) > 1 else ""
 
 
+def event_words(story) -> set:
+    """Headline words for the same-event test. What's On listings are exempt:
+    different events share words ("Christmas concert", "Christmas markets"),
+    measured 12 Dec 2026 at 19 false pairs among 42 listings, against none
+    among three weeks of briefing news stories."""
+    if str(story.get("category") or "").strip().lower() == "events":
+        return set()
+    return _topic_words(story)
+
+
+def same_event(a_words: set, b_words: set) -> bool:
+    """Two headlines sharing two or more distinctive words report one event.
+
+    12 Dec 2026: the X post, GMP release and MEN report of one verdict took
+    three of twelve places ("convicted", "grooming" in every headline)."""
+    return len(_stems(a_words) & _stems(b_words)) >= SAME_EVENT_WORDS
+
+
+def _stems(words: set) -> set:
+    """'carried', 'carrying' -> 'carry'; 'schools' -> 'school'. A retitled
+    page ("Man says he carried toy lightsaber...") and another outlet's copy
+    ("...carrying toy lightsaber home") must still count as one event."""
+    out = set()
+    for word in words:
+        for suffix, swap in (("ying", "y"), ("ied", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
+            if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+                word = word[: len(word) - len(suffix)] + swap
+                break
+        out.add(word)
+    return out
+
+
 def pick_for_briefing(ranked, limit=None):
-    """The top stories in ranked order, at most MAX_PER_TOPIC per shared topic."""
+    """The top stories in ranked order: one story per event, and at most
+    MAX_PER_TOPIC per shared topic."""
     limit = MAX_ITEMS if limit is None else limit
     counts = {}
     for story in ranked:
         for word in _topic_words(story):
             counts[word] = counts.get(word, 0) + 1
-    taken, held, per_topic = [], [], {}
+    taken, held, per_topic, taken_words = [], [], {}, []
     for story in ranked:
+        words = event_words(story)
+        # Another outlet's copy of a story already picked never takes a
+        # place, not even on a quiet day.
+        if any(same_event(words, other) for other in taken_words):
+            continue
         topic = topic_of(story, counts)
         if topic and per_topic.get(topic, 0) >= MAX_PER_TOPIC:
             held.append(story)
@@ -249,11 +290,19 @@ def pick_for_briefing(ranked, limit=None):
         if topic:
             per_topic[topic] = per_topic.get(topic, 0) + 1
         taken.append(story)
+        taken_words.append(words)
         if len(taken) >= limit:
             return taken
     # A quiet day with little else: the held stories fill the remaining places
     # rather than leave the briefing short.
-    taken += held[: limit - len(taken)]
+    for story in held:
+        if len(taken) >= limit:
+            break
+        words = event_words(story)
+        if any(same_event(words, other) for other in taken_words):
+            continue
+        taken.append(story)
+        taken_words.append(words)
     rank = {id(story): index for index, story in enumerate(ranked)}
     return sorted(taken, key=lambda story: rank[id(story)])
 
@@ -323,7 +372,10 @@ def whole_sentences(text: str, limit: int = 200) -> str:
     full stop. Cutting at a word left summaries hanging mid-sentence ("...after
     National Offer Day on 1..."). A first sentence longer than the limit is
     cut at a word and marked with an ellipsis."""
-    text = re.sub(r"\s+", " ", text or "").strip().rstrip("…").rstrip(".").strip()
+    # An excerpt cut at a fixed length by older code ends in a fragment
+    # ("...over helmets. Hors"); drop it before adding a full stop to it.
+    text = repair(text or "")
+    text = re.sub(r"\s+", " ", text).strip().rstrip("…").rstrip(".").strip()
     if not text:
         return ""
     text += "."
