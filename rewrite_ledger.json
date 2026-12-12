@@ -1,10 +1,28 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T02:45:54.013258Z",
+  "updated_at": "2026-12-12T03:21:45.822097Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 159,
   "entries": {
+    "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
+      "first_attempt_at": "2026-12-12T03:18:19.275132Z",
+      "attempts": 1,
+      "urls": [
+        "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-12T03:18:19.275132Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
+      "title": "Five guilty in Rochdale grooming gang trial - About Manchester",
+      "source_name": "About Manchester",
+      "category": "crime",
+      "text_fingerprint": "6e49b81e8bda6c29"
+    },
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
       "attempts": 1,
@@ -379,9 +397,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:41:00.220514Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Ground the report more clearly in the supplied facts.",
+      "last_attempt_at": "2026-12-12T03:21:45.821864Z",
+      "outcome": "published",
+      "reason": "",
       "title": "An Exciting Moment – Henderson - Rochdale AFC",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -389,7 +407,7 @@
     },
     "https://rochdaleafc.co.uk/christmas-opening-hours-2026": {
       "first_attempt_at": "2026-12-12T02:40:57.345014Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://rochdaleafc.co.uk/christmas-opening-hours-2026"
       ],
@@ -397,7 +415,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:40:57.345014Z",
+      "last_attempt_at": "2026-12-12T03:18:08.681149Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "Christmas Opening Hours - Rochdale AFC",
@@ -461,7 +479,7 @@
     },
     "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2": {
       "first_attempt_at": "2026-12-12T02:40:52.044901Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2"
       ],
@@ -469,7 +487,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:40:52.044901Z",
+      "last_attempt_at": "2026-12-12T03:18:08.563877Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "Half Season Tickets On Sale Now - Rochdale AFC",
@@ -614,7 +632,7 @@
     },
     "https://rochdaleafc.co.uk/women-at-salford-this-weekend": {
       "first_attempt_at": "2026-12-12T02:41:00.013536Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://rochdaleafc.co.uk/women-at-salford-this-weekend"
       ],
@@ -622,9 +640,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:41:00.013536Z",
+      "last_attempt_at": "2026-12-12T03:18:17.079579Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Salford, City do not appear in the source. Name only people,",
+      "reason": "quality check: Source fidelity: the name(s) Salford, City do not appear in the source. Name only people, places and orga",
       "title": "Another COA Tie For Dale Women - Rochdale AFC",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -1160,7 +1178,7 @@
     },
     "https://www.footboom1.com/en/football/predictions/exeter-rochdale-2026-12-12": {
       "first_attempt_at": "2026-12-12T02:07:36.456103Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.footboom1.com/en/football/predictions/exeter-rochdale-2026-12-12"
       ],
@@ -1168,9 +1186,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:40:48.301105Z",
+      "last_attempt_at": "2026-12-12T03:18:16.468477Z",
       "outcome": "rejected",
-      "reason": "quality check: Ground the report more clearly in the supplied facts.",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 12 December are neither stated nor implied by the source. Use",
       "title": "Exeter vs Rochdale Prediction & Tips - Footboom",
       "source_name": "Footboom",
       "category": "sport",
@@ -1260,13 +1278,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:45:54.012903Z",
+      "last_attempt_at": "2026-12-12T03:21:45.821913Z",
       "outcome": "published",
       "reason": "",
       "title": "From a podcast studio to restored galleries: See what's coming to Touchstones Rochdale next year - InYourArea",
       "source_name": "InYourArea",
       "category": "environment",
-      "text_fingerprint": "f0fe3b43f6a2fe9e"
+      "text_fingerprint": "f0fe3b43f6a2fe9e",
+      "recovery_attempts": 1
     },
     "https://www.inyourarea.co.uk/news/rochdale-faith-news-saturday-december-5": {
       "first_attempt_at": "2026-12-05T11:11:32.801839Z",
@@ -1495,7 +1514,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/loan-shark-arrested-bolton-police-35036477": {
       "first_attempt_at": "2026-12-12T02:07:33.690261Z",
-      "attempts": 2,
+      "attempts": 1,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/loan-shark-arrested-bolton-police-35036477"
       ],
@@ -1503,9 +1522,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T02:40:47.001848Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This operation is",
+      "last_attempt_at": "2026-12-12T03:21:45.821769Z",
+      "outcome": "published",
+      "reason": "",
       "title": "'Loan shark' arrested in Bolton as police swoop on two properties",
       "source_name": "Manchester Evening News",
       "category": "crime",
@@ -2030,24 +2049,6 @@
       "source_name": "Rochdale Borough Council",
       "category": "environment",
       "text_fingerprint": "c27d5bf03b6f9fb4"
-    },
-    "https://www.rochdale.gov.uk/directory-record/2688/roch-valley-way-roadworks-in-rochdale-from-18-december-2026": {
-      "first_attempt_at": "2026-12-04T03:01:18.316043Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochdale.gov.uk/directory-record/2688/roch-valley-way-roadworks-in-rochdale-from-18-december-2026"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-04T03:01:18.316043Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Roch Valley Way, roadworks in Rochdale from 18 December 2026",
-      "source_name": "Rochdale Borough Council",
-      "category": "traffic",
-      "text_fingerprint": "d5bd1eb28d10d093"
     },
     "https://www.rochdale.gov.uk/directory-record/2689/a58-halifax-road-roadworks-in-wardle-on-6-december-2026": {
       "first_attempt_at": "2026-12-04T19:06:32.408960Z",
