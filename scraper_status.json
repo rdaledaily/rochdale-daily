@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-12T19:31:49.981506Z",
+  "last_run_at": "2026-12-12T19:58:29.645293Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-12T19:27:07.472043Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,9 +79,9 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 166,
+  "raw_candidates_before_job_filter": 169,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 166,
+  "raw_candidates": 169,
   "candidate_clusters": 48,
   "google_news_resolution": {
     "wrappers": 86,
@@ -99,7 +90,7 @@
     "reattributed": 49,
     "images_found": 12
   },
-  "duplicates_merged": 118,
+  "duplicates_merged": 121,
   "attempted_rewrites": 2,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -245,10 +236,10 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 143,
+    "rss_and_google_news": 145,
     "website_discovery": 12,
     "aggregator_discovery": 0,
-    "live_service_pages": 4,
+    "live_service_pages": 5,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
@@ -260,7 +251,8 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — wards:1": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Rochdale": {
@@ -357,7 +349,7 @@
       "rochdaleafc.co.uk: HTTP 403": 14,
       "www.falingepark.com: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 403": 7,
-      "www.manchestereveningnews.co.uk: HTTP 403": 8,
+      "www.manchestereveningnews.co.uk: HTTP 403": 9,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
       "www.rochdaletimes.co.uk: HTTP 403": 18
     }
@@ -441,22 +433,22 @@
     "Rochdale AFC": 10,
     "Rochdale Borough Council": 5,
     "Roch Valley Radio Local News": 5,
+    "Bee Network live travel alerts": 5,
+    "Manchester Evening News": 4,
     "BBC": 4,
     "Periskopi": 4,
     "Greater Manchester Police": 4,
-    "Bee Network live travel alerts": 4,
     "Food Standards Agency": 4,
     "rochdaledaily.co.uk": 3,
-    "Manchester Evening News": 3,
     "InYourArea": 3,
     "BBC Manchester": 3,
+    "Express and Star": 2,
     "Sky Sports": 2,
     "Place North West": 2,
     "Thebusinessdesk": 2,
     "Exeter Today": 2,
     "Rochdale Valiant": 2,
     "Rochdale Borough Council RSS": 1,
-    "Express and Star": 1,
     "ITVX": 1,
     "Oldham Times": 1,
     "Care Appointments": 1,
@@ -936,8 +928,12 @@
     "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yMnc0VTVLbzF4VHQ2WVByN3Nqd2ZWMW5yYm5USEFGTTBORTlQSG83aVJQekZlRTR5Nl8wY3Z3Q1Y2aGtwbUQyeHZwbWFiMl9peldBQjJxODhFbUtzeWxWZnBXbDlvYXY2MjFyZkRHZTF4dzJhLW1YS1NwalpfUQ?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [],
-  "slow_domain_failure_counts": {},
+  "slow_domains_circuit_broken_this_run": [
+    "itv.com"
+  ],
+  "slow_domain_failure_counts": {
+    "itv.com": 1
+  },
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -973,7 +969,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-12T19:33:56.593827Z",
+  "frontpage_generated_at": "2026-12-12T20:00:30.456239Z",
   "frontpage_article_count": 21,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1088,7 +1084,7 @@
   ],
   "category_archive_count": 11,
   "area_archive_count": 30,
-  "whats_on_event_count": 30,
+  "whats_on_event_count": 29,
   "published_after_editorial_gate": 0,
   "published_new_slugs": [],
   "drafts_not_published": 0,
