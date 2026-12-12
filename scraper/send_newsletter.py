@@ -49,6 +49,8 @@ except Exception:  # pragma: no cover
     LONDON = timezone.utc
 
 ROOT = Path(__file__).resolve().parent.parent
+# Must match daily_briefing.UPDATES_HEADING (test_daily_briefing.py checks it).
+UPDATES_HEADING = "Updated since yesterday"
 ARTICLES = ROOT / "articles.json"
 # Editor's off switch. While this file exists with "paused": true, nothing is
 # sent and the missed-day alarm stays quiet, so a deliberate pause never shows
@@ -136,7 +138,12 @@ def briefing_parts(briefing: dict[str, Any], articles: list[dict[str, Any]]) -> 
     by_slug = {str(a.get("slug")): a for a in articles if isinstance(a, dict) and a.get("slug")}
     stories: list[dict[str, str]] = []
     seen: set[str] = set()
-    for href, inner in re.findall(r'<a href="(?:https://rochdaledaily\.co\.uk)?/articles/([a-z0-9-]+)(?:\.html)?"[^>]*>(.*?)</a>', body, re.S):
+    # Stories under the briefing's "Updated since yesterday" heading are older
+    # stories with a new development: the email labels them as updates and
+    # shows the development, not the original summary.
+    updates_at = body.find(f"<h2>{UPDATES_HEADING}</h2>")
+    for match in re.finditer(r'<a href="(?:https://rochdaledaily\.co\.uk)?/articles/([a-z0-9-]+)(?:\.html)?"[^>]*>(.*?)</a>(.*?)(?=</li>|$)', body, re.S):
+        href, inner, after = match.group(1), match.group(2), match.group(3)
         if href in seen:
             continue
         seen.add(href)
@@ -144,17 +151,21 @@ def briefing_parts(briefing: dict[str, Any], articles: list[dict[str, Any]]) -> 
         title = _plain(str(record.get("title") or inner))
         if not title:
             continue
+        is_update = updates_at >= 0 and match.start() > updates_at
+        latest = re.search(r"Latest:\s*(.*)", _plain(after)) if is_update else None
         stories.append({
             "slug": href,
             "title": title,
-            "summary": _plain(str(record.get("excerpt") or "")),
+            "update": is_update,
+            "summary": (f"Latest: {latest.group(1)}" if latest
+                        else _plain(str(record.get("excerpt") or ""))),
             # Real photographs only: a generated headline card is a grey box
             # with a place name on it, which reads as a broken image in email.
             "image": "" if ("generated-card" in str(record.get("image_url") or "")
                             or str(record.get("image_status") or "") == "place-generated-card")
                      else _image(record.get("image_url") or record.get("img")),
             "alt": _plain(str(record.get("image_alt") or title)),
-            "section": str(record.get("kicker") or record.get("category") or "News").replace("_", " ").title(),
+            "section": ("Updated: " if is_update else "") + str(record.get("kicker") or record.get("category") or "News").replace("_", " ").title(),
             "area": str(record.get("area") or "").replace("_", " ").title(),
         })
     intro = ""
