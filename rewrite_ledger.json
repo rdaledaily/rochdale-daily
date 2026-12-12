@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T03:21:45.822097Z",
+  "updated_at": "2026-12-12T03:43:13.063175Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 159,
+  "count": 160,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI"
       ],
@@ -15,9 +15,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T03:18:19.275132Z",
+      "last_attempt_at": "2026-12-12T03:39:53.785282Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 10 December are neither stated nor implied by the source. Use",
       "title": "Five guilty in Rochdale grooming gang trial - About Manchester",
       "source_name": "About Manchester",
       "category": "crime",
@@ -407,7 +407,7 @@
     },
     "https://rochdaleafc.co.uk/christmas-opening-hours-2026": {
       "first_attempt_at": "2026-12-12T02:40:57.345014Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://rochdaleafc.co.uk/christmas-opening-hours-2026"
       ],
@@ -415,7 +415,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T03:18:08.681149Z",
+      "last_attempt_at": "2026-12-12T03:39:44.613026Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "Christmas Opening Hours - Rochdale AFC",
@@ -479,7 +479,7 @@
     },
     "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2": {
       "first_attempt_at": "2026-12-12T02:40:52.044901Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2"
       ],
@@ -487,7 +487,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T03:18:08.563877Z",
+      "last_attempt_at": "2026-12-12T03:39:44.393455Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "Half Season Tickets On Sale Now - Rochdale AFC",
@@ -632,7 +632,7 @@
     },
     "https://rochdaleafc.co.uk/women-at-salford-this-weekend": {
       "first_attempt_at": "2026-12-12T02:41:00.013536Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://rochdaleafc.co.uk/women-at-salford-this-weekend"
       ],
@@ -640,9 +640,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-12T03:18:17.079579Z",
+      "last_attempt_at": "2026-12-12T03:39:51.683623Z",
       "outcome": "rejected",
-      "reason": "quality check: Source fidelity: the name(s) Salford, City do not appear in the source. Name only people, places and orga",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Salford, City, Salford's do not appear in the source. Name on",
       "title": "Another COA Tie For Dale Women - Rochdale AFC",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -1267,6 +1267,24 @@
       "source_name": "Rochdale Hornets",
       "category": "sport",
       "text_fingerprint": "3d10cc7755680dda"
+    },
+    "https://www.hornetsrugbyleague.co.uk/article/1943/pre-season-schedule-confirmed": {
+      "first_attempt_at": "2026-12-12T03:43:13.063037Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.hornetsrugbyleague.co.uk/article/1943/pre-season-schedule-confirmed"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-12T03:43:13.063037Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Pre-season schedule confirmed",
+      "source_name": "Rochdale Hornets",
+      "category": "sport",
+      "text_fingerprint": "48fc253b65c90981"
     },
     "https://www.inyourarea.co.uk/news/from-a-podcast-studio-to-restored-galleries-see-whats-coming-to-touchstones-rochdale-next-year": {
       "first_attempt_at": "2026-12-12T02:45:54.012903Z",
