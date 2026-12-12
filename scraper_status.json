@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-12T13:56:01.170616Z",
+  "last_run_at": "2026-12-12T14:20:24.190616Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-12T13:49:26.133490Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,38 +79,33 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 196,
+  "raw_candidates_before_job_filter": 169,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 196,
+  "raw_candidates": 169,
   "candidate_clusters": 49,
   "google_news_resolution": {
-    "wrappers": 113,
-    "resolved": 90,
-    "text_recovered": 10,
-    "reattributed": 43,
-    "images_found": 12
+    "wrappers": 87,
+    "resolved": 60,
+    "text_recovered": 5,
+    "reattributed": 40,
+    "images_found": 7
   },
-  "duplicates_merged": 147,
-  "attempted_rewrites": 3,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "exeter-city-prepares-for-league-two-clash-against-rochdale",
-      "source_url": "https://www.devonlive.com/sport/football/football-news/exeter-city-full-focus-rochdale-11275473"
-    }
-  ],
-  "new_articles": 1,
+  "duplicates_merged": 120,
+  "attempted_rewrites": 1,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 948,
-  "skipped": 2,
+  "skipped": 1,
   "rewrite_skip_reasons": {
-    "quality gate after 4 repairs: Source fidelity: the date(s) 11 December are neither stated nor implied by the source. Use": 2
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are committed": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
+    "missing_from_feed": 0,
     "queued_for_retry": 0,
-    "recovery_limit_reached": 1,
+    "recovery_limit_reached": 0,
     "deliberately_blocked": 1,
     "reopened_after_evidence_fix": 0,
     "reopened_verified_official_notices": 0,
@@ -135,13 +121,22 @@
       "published": 120,
       "rejected": 37
     },
-    "held_back_this_run": 40,
-    "held_already_published": 30,
-    "held_rejected": 10,
+    "held_back_this_run": 42,
+    "held_already_published": 31,
+    "held_rejected": 11,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
   "rewrite_ledger_held_rejected": [
+    {
+      "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-men-convicted-rochdale-grooming-35043212",
+      "title": "Six men convicted in Rochdale grooming trial face long sentences - Manchester Evening News",
+      "source_name": "Manchester Evening News",
+      "held_because": "already rejected: quality gate after 4 repairs: Source fidelity: the date(s) 11 December are neither stated nor implied by the source. Use",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-12T13:50:59.936530Z"
+    },
     {
       "url": "https://www.thebusinessdesk.com/northwest/news/2184371-rochdale-arts-venue-on-track-to-reopen-in-2027-after-major-transformation",
       "title": "Rochdale arts venue on track to reopen in 2027 after major transformation - TheBusinessDesk.com",
@@ -233,20 +228,16 @@
       "last_attempt_at": "2026-12-10T16:51:54.510523Z"
     }
   ],
-  "published_with_style_issues": {
-    "Write at least 200 body words using only facts already present in the sources; the draft currently has 96.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "not eligible: sport category": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 172,
-    "website_discovery": 11,
+    "rss_and_google_news": 144,
+    "website_discovery": 12,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -354,10 +345,10 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 403": 16,
+      "rochdaleafc.co.uk: HTTP 403": 10,
       "www.falingepark.com: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 403": 7,
-      "www.manchestereveningnews.co.uk: HTTP 403": 14,
+      "www.manchestereveningnews.co.uk: HTTP 403": 11,
       "www.rochdaleafccommunity.org: HTTP 403": 1,
       "www.rochdaletimes.co.uk: HTTP 403": 20
     }
@@ -435,37 +426,34 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Roch Valley Radio": 45,
-    "Rochdaledaily": 40,
-    "Rochdale Times": 20,
-    "rochdaledaily.co.uk": 17,
-    "Rochdale AFC": 10,
-    "Manchester Evening News": 8,
+    "Rochdaledaily": 39,
+    "Roch Valley Radio": 35,
+    "rochdaledaily.co.uk": 23,
+    "Rochdale Times": 15,
+    "Manchester Evening News": 6,
     "Greater Manchester Police": 6,
-    "Rochdale Borough Council": 5,
+    "Rochdale AFC": 5,
     "Roch Valley Radio Local News": 5,
-    "BBC": 4,
-    "Periskopi": 4,
+    "InYourArea": 4,
     "Bee Network live travel alerts": 4,
     "Food Standards Agency": 4,
     "Oldham Evening Chronicle": 3,
-    "InYourArea": 3,
-    "NR Times": 3,
+    "Rochdale Borough Council": 3,
     "BBC Manchester": 3,
-    "Thebusinessdesk": 2,
-    "Place North West": 2,
+    "BBC": 2,
+    "Periskopi": 2,
+    "Rochdale Valiant": 2,
     "Rochdale Borough Council RSS": 1,
     "ITVX": 1,
     "Care Appointments": 1,
     "The Bolton News": 1,
-    "Footballpredictions": 1,
+    "NR Times": 1,
+    "Thebusinessdesk": 1,
     "Rochdale Borough Council News": 1,
-    "Rochdale Hornets": 1,
-    "Rochdale Valiant": 1
+    "Rochdale Hornets": 1
   },
   "selected_by_category": {
-    "crime": 2,
-    "sport": 1
+    "crime": 1
   },
   "published_by_category": {
     "business": 96,
@@ -504,14 +492,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "hard-news-v3-b7634859d3d30ac27e1d",
-    "sport-v3-4b1cc5f3dff973cb3322",
-    "hard-news-v3-f75b8b26867bc4308bef"
+    "hard-news-v3-b7634859d3d30ac27e1d"
   ],
   "selected_candidate_urls": [
-    "https://t.co/cTQ6j4I9Kd",
-    "https://www.devonlive.com/sport/football/football-news/exeter-city-full-focus-rochdale-11275473",
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/six-men-convicted-rochdale-grooming-35043212"
+    "https://t.co/cTQ6j4I9Kd"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -523,12 +507,10 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "crime",
-      "sport"
+      "crime"
     ],
     "selected_categories": [
-      "crime",
-      "sport"
+      "crime"
     ],
     "available_wards": [],
     "selected_wards": [],
@@ -540,17 +522,14 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "crime": 2,
-      "sport": 1
+      "crime": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 3
+      "rochdale": 1
     },
     "selected_by_source": {
-      "co": 1,
-      "devon live": 1,
-      "manchester evening news": 1
+      "co": 1
     },
     "must_cover_selected": 0
   },
@@ -631,36 +610,36 @@
       "location_name": ""
     },
     {
-      "label": "category:politics",
-      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
-      "category": "politics",
+      "label": "category:transport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
+      "category": "transport",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:sport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
-      "category": "sport",
+      "label": "category:education",
+      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
+      "category": "education",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:business",
-      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
-      "category": "business",
+      "label": "category:events",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
+      "category": "events",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:health",
-      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
-      "category": "health",
+      "label": "category:community",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
+      "category": "community",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -668,7 +647,7 @@
     },
     {
       "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -676,54 +655,54 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-rochdale",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:water",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "wards:1",
-      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "wards:3",
-      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "parties:sites",
-      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "label": "priority:reform-rochdale-local",
+      "query": "Rochdale \"Reform UK\" councillor when:2d",
       "category": "politics",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:planning-council",
+      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:power",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "fallback:local-public-posts-today",
+      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:2",
+      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:4",
+      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "category": "news",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -913,7 +892,7 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 8,
+  "robots_denied_count": 7,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
@@ -921,8 +900,7 @@
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://t.co/cTQ6j4I9Kd",
-    "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUlZzbmgtaTE4Z3J1aEN2MFhsTWNVQjVGS1ZMWUFfNHFqVVE0ZlV0QmoybDZ1cEh1NW4wY0c5alFVTWNMR3dGcUo2MjNrZzJUMm1pbjluVFRfb2gwZDdJRW1fY1U5WW9QUnRwZWVuU0JaZ0VhZEtyNDFWZThUNXpQNHRjcE9MMXR2bGhfWWlhZ0F5T2hfQUp0ZTU3c9IBoAFBVV95cUxPWnpDcmpmbGd4cVpUT3I5dTVEZ1h2VU5XXzJiaktwN1doYVA0bXUzZVVLSHNWMHgyc3lkSUF0d21xZnEtR0c0dkFmZGtOVzY0eTNHR0ZLcWhBWnpsR3pUUmota3IweGtDUVlGLThHazI5ay1BLWNEc09xOFJrU21WVWN4TXJWVVhVb1BDa2hETklETC1ON0NlMGhHZU9VUk0t?oc=5"
+    "https://t.co/cTQ6j4I9Kd"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -962,7 +940,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-12T13:58:09.205267Z",
+  "frontpage_generated_at": "2026-12-12T14:22:23.479873Z",
   "frontpage_article_count": 20,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1078,10 +1056,8 @@
   "category_archive_count": 11,
   "area_archive_count": 30,
   "whats_on_event_count": 30,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "exeter-city-prepares-for-league-two-clash-against-rochdale"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
