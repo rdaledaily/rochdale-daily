@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T10:55:20.390437Z",
+  "updated_at": "2026-12-13T11:19:15.989070Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 159,
+  "count": 158,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -737,25 +737,6 @@
       "category": "transport",
       "text_fingerprint": "e319a3b5ed6d0e72",
       "recovery_attempts": 1
-    },
-    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-5f785f595957033080": {
-      "first_attempt_at": "2026-12-05T09:53:43.626635Z",
-      "attempts": 1,
-      "urls": [
-        "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-5f785f595957033080"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T10:45:41.761482Z",
-      "outcome": "failed",
-      "reason": "recorded published but missing from feed; retry with current checks",
-      "title": "Updated: 05/12/2026 at 9:31am Live Failsworth Tram Stop - Lifts out of service Duration Sat 05 Dec, 9:31am – until further notice Stops impa",
-      "source_name": "Bee Network live travel alerts",
-      "category": "transport",
-      "text_fingerprint": "e6a43c40ac9024cb",
-      "recovery_attempts": 2
     },
     "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-89bd5a859f7f15d1e3": {
       "first_attempt_at": "2026-12-06T10:17:41.193866Z",
@@ -1664,7 +1645,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221": {
       "first_attempt_at": "2026-12-13T10:48:56.327565Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221"
       ],
@@ -1672,9 +1653,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T10:48:56.327565Z",
+      "last_attempt_at": "2026-12-13T11:15:01.406695Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the draft says serious injury but the source does not. Never change a leg",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
       "title": "Man fighting for life and woman injured after Rochdale attack - Manchester Evening News",
       "source_name": "Manchester Evening News",
       "category": "news",
@@ -3083,7 +3064,7 @@
     },
     "https://www.theoldhamtimes.co.uk/news/26809766.new-headteacher-st-thomas-ce-primary-school-rochdale": {
       "first_attempt_at": "2026-12-13T08:49:24.516957Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.theoldhamtimes.co.uk/news/26809766.new-headteacher-st-thomas-ce-primary-school-rochdale"
       ],
@@ -3091,9 +3072,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T10:49:02.654500Z",
+      "last_attempt_at": "2026-12-13T11:15:07.161488Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: I am proud of wha",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It has been a pri",
       "title": "New headteacher to take over at Rochdale primary school in January - Oldham Times",
       "source_name": "Oldham Times",
       "category": "education",
