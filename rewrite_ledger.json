@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T10:24:27.687669Z",
+  "updated_at": "2026-12-13T10:55:20.390437Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 159,
@@ -1161,7 +1161,7 @@
     },
     "https://www.expressandstar.com/uk-sports/matt-taylor-hails-great-win-as-exeter-hold-off-rochdale-9502399": {
       "first_attempt_at": "2026-12-12T19:28:11.014493Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcU9PQmx0R3hfUjF3QVZzX0pVTWtKb0VlLWZfWWxudXR6enNSWkZ6c09KMlNGSEtrMmZBd3dpeE0xUmhVTmNoN0FYTGwwbE9uSzBWczNXSnlWOC13cTdiTDRqUWNGSTk1VzdTMFlocS14ZW9kelVTOEpuMExVT1pzQzhFQzNXd243aWtuZTQzNEhNZnVqeHk1MWlBX3RhR29JTXlfT3pOZw?oc=5",
         "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPb3FwTmVEdlJnY0RLMU5jU1V4V0NwZU1Ia3NKTmZXWlE3R2hkbl9MOUFGbU4yT1o0LUR6UUdnckpzV3doSVJfZ3lONEZMTDdmbFROMEpNTUpEZm9XeHY3QUdHdXZ3WnNOeVBzS2RRMkJHU3Bub19OZEtjWGJZcDIzRllVTjNzYU4zMEdHdEtuY2MzVFBjYldKNDJmb1N4bWhKcFo1OFFva0JtYzQ?oc=5",
@@ -1197,7 +1197,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T10:18:06.148102Z",
+      "last_attempt_at": "2026-12-13T10:48:53.245347Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Matt Taylor hails ‘great’ win as Exeter hold off Rochdale",
@@ -1661,6 +1661,24 @@
       "source_name": "Manchester Evening News",
       "category": "crime",
       "text_fingerprint": "f66675ac91f5f54e"
+    },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221": {
+      "first_attempt_at": "2026-12-13T10:48:56.327565Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-13T10:48:56.327565Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says serious injury but the source does not. Never change a leg",
+      "title": "Man fighting for life and woman injured after Rochdale attack - Manchester Evening News",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "d28fe9cbb071ac59"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/multiple-heywood-primary-schools-put-35021073": {
       "first_attempt_at": "2026-12-08T04:03:51.407953Z",
@@ -2572,25 +2590,6 @@
       "category": "transport",
       "text_fingerprint": "38fefd79037e44ef"
     },
-    "https://www.rochdaletimes.co.uk/special-unit-sets-sights-on-illicit-goods-and-organised-crime-on-the-high-street": {
-      "first_attempt_at": "2026-12-05T09:53:43.626828Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochdaletimes.co.uk/special-unit-sets-sights-on-illicit-goods-and-organised-crime-on-the-high-street"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T10:24:41.250854Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Special unit sets sights on illicit goods and organised crime on the high street - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "news",
-      "text_fingerprint": "86f9a0ff07e11985",
-      "recovery_attempts": 1
-    },
     "https://www.rochdaletimes.co.uk/terrified-victim-91-pretended-to-be-asleep-during-burglary": {
       "first_attempt_at": "2026-12-06T12:53:42.946260Z",
       "attempts": 1,
@@ -3084,7 +3083,7 @@
     },
     "https://www.theoldhamtimes.co.uk/news/26809766.new-headteacher-st-thomas-ce-primary-school-rochdale": {
       "first_attempt_at": "2026-12-13T08:49:24.516957Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.theoldhamtimes.co.uk/news/26809766.new-headteacher-st-thomas-ce-primary-school-rochdale"
       ],
@@ -3092,9 +3091,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T10:18:20.043212Z",
+      "last_attempt_at": "2026-12-13T10:49:02.654500Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It has been a pri",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: I am proud of wha",
       "title": "New headteacher to take over at Rochdale primary school in January - Oldham Times",
       "source_name": "Oldham Times",
       "category": "education",
