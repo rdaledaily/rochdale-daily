@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T04:58:34.913022Z",
+  "updated_at": "2026-12-13T05:24:52.752865Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 156,
+  "count": 155,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -913,7 +913,7 @@
     },
     "https://www.devonlive.com/sport/football/match-reports/exeter-city-hang-win-over-11277498": {
       "first_attempt_at": "2026-12-12T18:12:33.152375Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yMnc0VTVLbzF4VHQ2WVByN3Nqd2ZWMW5yYm5USEFGTTBORTlQSG83aVJQekZlRTR5Nl8wY3Z3Q1Y2aGtwbUQyeHZwbWFiMl9peldBQjJxODhFbUtzeWxWZnBXbDlvYXY2MjFyZkRHZTF4dzJhLW1YS1NwalpfUQ?oc=5",
         "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWko0QlkzYVpKeDA3YV9nZWc2RVRUWmRNS1hCTjRVSVdENWVNWk4xam9MY2xISzRCNHhmRk0tMEhzRS02U1ZfSjhoRUlyY0M0UnBtQWJPNUxmWUM0ajJ1ZUsxQnBDZGhzX1NTMVhWWHhLeUxiMDNJNTFPdFlOaDAzVm1yQlZvQkVWWC1ENW1zNkxCOWFmWGsxTm8zdUg?oc=5",
@@ -932,9 +932,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T04:53:29.907168Z",
+      "last_attempt_at": "2026-12-13T05:20:06.550360Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It was a great wi",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Exeter City hang on for win over Rochdale to extend unbeaten home run",
       "source_name": "Devon Live",
       "category": "sport",
@@ -1243,24 +1243,6 @@
       "category": "crime",
       "text_fingerprint": "eba899bd5381bcba",
       "recovery_attempts": 2
-    },
-    "https://www.hornetsrugbyleague.co.uk/article/1940/match-sponsorship-on-sale-for-2027-season": {
-      "first_attempt_at": "2026-12-05T03:53:21.126565Z",
-      "attempts": 3,
-      "urls": [
-        "https://www.hornetsrugbyleague.co.uk/article/1940/match-sponsorship-on-sale-for-2027-season"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T04:40:27.812560Z",
-      "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_NEWS",
-      "title": "Match sponsorship on sale for 2027 season",
-      "source_name": "Rochdale Hornets",
-      "category": "sport",
-      "text_fingerprint": "924cfed9cc045c06"
     },
     "https://www.hornetsrugbyleague.co.uk/article/1941/2027-rochdale-hornets-teamwear-on-sale-now": {
       "first_attempt_at": "2026-12-09T05:35:54.451817Z",
