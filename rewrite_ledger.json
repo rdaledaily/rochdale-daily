@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T16:10:41.581485Z",
+  "updated_at": "2026-12-13T16:42:35.765036Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 155,
+  "count": 156,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -763,7 +763,7 @@
     },
     "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted": {
       "first_attempt_at": "2026-12-13T08:49:19.568421Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUFTaEVfazR5bUdkY3VJakxoZ0g3STNEck1ZcTVHWWVvRlVEQldVN0R4MVdjVFM1RU9fNU9TaklGNHRMYkc5enRNUHRWaTB5aUJCX0lITE5jeEdjZzBiZ0xteXJTTlhubmZGdXZpUzU2TE1fZWtnQmc3RnluSjdQWGNFLWdCRW5HenNkWFJQWFhKTkJJZTlIQ3B3N1pyTHBUam5jNWVtSjE?oc=5",
         "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted"
@@ -772,9 +772,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T16:03:49.014622Z",
+      "last_attempt_at": "2026-12-13T16:36:14.033975Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
+      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
       "title": "GROOMING VERDICTS Five men convicted in Rochdale child sexual exploitation trial - UKNIP",
       "source_name": "UKNIP",
       "category": "crime",
@@ -876,7 +876,7 @@
     },
     "https://www.bbc.co.uk/news/articles/cw1mdyd8em4jo": {
       "first_attempt_at": "2026-12-13T16:04:01.781191Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.bbc.co.uk/news/articles/cw1mdyd8em4jo"
       ],
@@ -884,7 +884,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T16:04:01.781191Z",
+      "last_attempt_at": "2026-12-13T16:36:23.285252Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
       "title": "Six men found responsible for historic rape and abuse of girls in Rochdale",
@@ -1333,8 +1333,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-12T02:45:54.012626Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "editorial_twin",
+      "reason": "covered by the editor's story /articles/five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
       "title": "Rochdale grooming gang that treated victims like ‘sex slaves’ found guilty of abuse",
       "source_name": "GB News",
       "category": "sport",
@@ -2072,8 +2072,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-11T23:23:08.264425Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We encourage any",
+      "outcome": "editorial_twin",
+      "reason": "covered by the editor's story /articles/five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
       "title": "Five men found guilty of historic child sexual abuse offences in Rochdale grooming gang trial - Oldham Evening Chronicle",
       "source_name": "Oldham Evening Chronicle",
       "category": "crime",
@@ -2270,6 +2270,24 @@
       "source_name": "Rochdale Times",
       "category": "community",
       "text_fingerprint": "66c55185ab2203f3"
+    },
+    "https://www.rochdaletimes.co.uk/grooming-gang-found-guilty-of-historic-abuse-of-girls": {
+      "first_attempt_at": "2026-12-13T16:42:35.764909Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/grooming-gang-found-guilty-of-historic-abuse-of-girls"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-13T16:42:35.764909Z",
+      "outcome": "editorial_twin",
+      "reason": "covered by the editor's story /articles/five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
+      "title": "Grooming gang found guilty of historic abuse of girls - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "crime",
+      "text_fingerprint": "8f620d8cb02f5673"
     },
     "https://www.rochdaletimes.co.uk/homelessness-charity-wants-to-give-people-hope-this-christmas": {
       "first_attempt_at": "2026-12-11T10:17:41.194862Z",
