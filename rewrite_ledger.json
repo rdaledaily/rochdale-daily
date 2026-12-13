@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T14:13:30.189147Z",
+  "updated_at": "2026-12-13T14:45:06.909773Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 154,
@@ -2886,18 +2886,19 @@
       "first_attempt_at": "2026-12-11T23:26:26.373306Z",
       "attempts": 1,
       "urls": [
+        "https://www.bbc.co.uk/news/articles/cw1mdyd8em4jo",
         "https://www.rochvalleyradio.com/news-features/4/crime/1512/five-guilty-in-rochdale-grooming-investigation-as-jury-makes-findings-against-sixth-man"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T23:26:26.373306Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-13T14:37:42.270515Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
       "title": "Five guilty in Rochdale grooming investigation as jury makes findings against sixth man",
       "source_name": "Roch Valley Radio",
-      "category": "sport",
+      "category": "crime",
       "text_fingerprint": "b2b65b14fc812094"
     },
     "https://www.sofascore.com/captcha.html?redirectUrl=https%3A%2F%2Fwww.sofascore.com%2Ffootball%2Fmatch%2Fnorwich-city-rochdale%2Fdcsnf": {
