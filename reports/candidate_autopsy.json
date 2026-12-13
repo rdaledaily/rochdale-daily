@@ -1,43 +1,43 @@
 {
-  "examined_at": "2026-12-12T22:43:13.971590Z",
+  "examined_at": "2026-12-13T22:14:39.483667Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 141,
+  "candidates_examined": 135,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 95,
-    "would publish": 34,
-    "duplicate of published story": 10,
+    "age": 113,
+    "would publish": 15,
+    "duplicate of published story": 5,
     "not local": 2
   },
-  "would_publish": 34,
+  "would_publish": 15,
   "age_gate_sensitivity": {
-    "6h": 34,
-    "14h": 43,
-    "24h": 46,
-    "48h": 91,
-    "72h": 112,
-    "168h": 141
+    "6h": 6,
+    "14h": 15,
+    "24h": 22,
+    "48h": 73,
+    "72h": 114,
+    "168h": 135
   },
   "gates_unavailable": [],
   "examples": {
     "would publish": [
       "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
       "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
-      "Rochdale AFC: Allen On Exeter Defeat - Rochdale AFC"
+      "Manchester Evening News: Rochdale grooming gang ringleader 'Taz' and accomplices finally face j"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
       "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene"
     ],
     "duplicate of published story": [
-      "Sky Sports: Exeter City 3-2 Rochdale - Sky Sports",
-      "Sky Sports: Exeter City 3-2 Rochdale | League Two highlights - Sky Sports",
-      "Devon Live: Exeter City hang on for win over Rochdale to extend unbeaten home run"
+      "Rochdale Times: Man fighting for life as woman is seriously hurt in assault - Rochdale",
+      "Rochdale Times: Man fighting for life as woman is seriously hurt in assault - Rochdale",
+      "UKNIP: GROOMING VERDICTS Five men convicted in Rochdale child sexual exploita"
     ],
     "age": [
-      "Roch Valley Radio Local News: Santa arrives at Rochdale Riverside as Christmas events and toy appeal",
-      "Roch Valley Radio Local News: Plans for 600 new homes at Rochdale's College Bank revealed as residen",
-      "Rochdale Times: Grooming gang found guilty of historic abuse of girls - Rochdale Times"
+      "Rochdale AFC: Allen On Exeter Defeat - Rochdale AFC",
+      "BBC: Exeter City 3-2 Rochdale: League Two stats & head-to-head - BBC",
+      "Peeblesshire News: Matt Taylor hails ‘great’ win as Exeter hold off Rochdale - Peeblesshi"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
