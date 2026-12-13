@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T12:08:41.129106Z",
+  "updated_at": "2026-12-13T12:29:41.502666Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 153,
@@ -25,7 +25,7 @@
     },
     "https://aboutmanchester.co.uk/man-left-with-life-threatening-injuries-after-lunchtime-assault-in-rochdale": {
       "first_attempt_at": "2026-12-13T08:54:15.841057Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://aboutmanchester.co.uk/man-left-with-life-threatening-injuries-after-lunchtime-assault-in-rochdale",
         "https://www.rochdaletimes.co.uk/man-fighting-for-life-as-woman-is-seriously-hurt-in-assault"
@@ -34,7 +34,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T12:03:55.969870Z",
+      "last_attempt_at": "2026-12-13T12:26:27.064580Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the draft says arrested but the source does not. Never change a legal sta",
       "title": "Man left with life threatening injuries after lunchtime assault in Rochdale - About Manchester",
@@ -814,6 +814,24 @@
       "category": "news",
       "text_fingerprint": "d68c937c4f64b031"
     },
+    "https://www.bbc.co.uk/news/articles/cmwy0r7wwwn5o": {
+      "first_attempt_at": "2026-12-13T12:29:41.502555Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cmwy0r7wwwn5o"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-13T12:29:41.502555Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Road bosses sorry for six-month 'crazy' roadworks in Royton",
+      "source_name": "BBC Manchester",
+      "category": "news",
+      "text_fingerprint": "c34e7ddc865f310d"
+    },
     "https://www.bbc.co.uk/news/articles/cqrmgl07ggdlo": {
       "first_attempt_at": "2026-12-04T19:06:32.409301Z",
       "attempts": 1,
@@ -1499,24 +1517,6 @@
       "category": "crime",
       "text_fingerprint": "044ed9fb8c402416",
       "recovery_attempts": 1
-    },
-    "https://www.manchestereveningnews.co.uk/all-about/rochdale?pageNumber=75&service=responsive": {
-      "first_attempt_at": "2026-12-05T11:06:46.811360Z",
-      "attempts": 3,
-      "urls": [
-        "https://www.manchestereveningnews.co.uk/all-about/rochdale?pageNumber=75&service=responsive"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-05T12:02:52.040074Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: The model marked the story unpublishable.",
-      "title": "Rochdale - Latest news, what's on and events from Rochdale - Page 75 - Manchester Evening News",
-      "source_name": "Manchester Evening News",
-      "category": "events",
-      "text_fingerprint": "33a46b4977b80908"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/atlantis-village-hidden-beneath-greater-35009600": {
       "first_attempt_at": "2026-12-09T14:56:40.264626Z",
