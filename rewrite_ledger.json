@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T15:37:00.520062Z",
+  "updated_at": "2026-12-13T16:10:41.581485Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 154,
+  "count": 155,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -234,7 +234,7 @@
     },
     "https://ifamnews.com/en/rochdale-grooming-gang-convicted-of-raping-and-abusing-three-schoolgirls-one-aged-just-12": {
       "first_attempt_at": "2026-12-13T08:49:20.826185Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://ifamnews.com/en/rochdale-grooming-gang-convicted-of-raping-and-abusing-three-schoolgirls-one-aged-just-12",
         "https://news.google.com/rss/articles/CBMisAFBVV95cUxQX2pDVXdrQmFaZFRsSmY1eTgzYkQwWnNKUUNvSGJYVmdoZ0VZTVB2WnBIc1hIMUxYdmd5VWNmV0F2Q0xQTXFQZ2NmdzdfZEtRSi1jX2lsSDFQMTJxX19zeFI4ekU5bGNlRmlDQ3pVdlAxVllleHRrQ2VOZXFOWTVwbnhobG1HTXQ4N1gtb1hkY3ktck1waUgzZllpUXpoZ0w2T1pObm1rM3VER2xTM0dzZA?oc=5",
@@ -244,7 +244,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T15:30:44.095598Z",
+      "last_attempt_at": "2026-12-13T16:03:49.859564Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The evidence pres",
       "title": "Rochdale grooming gang convicted of raping and abusing three schoolgirls, one aged just 12",
@@ -765,15 +765,16 @@
       "first_attempt_at": "2026-12-13T08:49:19.568421Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUFTaEVfazR5bUdkY3VJakxoZ0g3STNEck1ZcTVHWWVvRlVEQldVN0R4MVdjVFM1RU9fNU9TaklGNHRMYkc5enRNUHRWaTB5aUJCX0lITE5jeEdjZzBiZ0xteXJTTlhubmZGdXZpUzU2TE1fZWtnQmc3RnluSjdQWGNFLWdCRW5HenNkWFJQWFhKTkJJZTlIQ3B3N1pyTHBUam5jNWVtSjE?oc=5",
         "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T09:48:18.351395Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-13T16:03:49.014622Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
       "title": "GROOMING VERDICTS Five men convicted in Rochdale child sexual exploitation trial - UKNIP",
       "source_name": "UKNIP",
       "category": "crime",
@@ -872,6 +873,24 @@
       "source_name": "BBC Manchester",
       "category": "health",
       "text_fingerprint": "b87a7c80b006075f"
+    },
+    "https://www.bbc.co.uk/news/articles/cw1mdyd8em4jo": {
+      "first_attempt_at": "2026-12-13T16:04:01.781191Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw1mdyd8em4jo"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-13T16:04:01.781191Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
+      "title": "Six men found responsible for historic rape and abuse of girls in Rochdale",
+      "source_name": "BBC Manchester",
+      "category": "crime",
+      "text_fingerprint": "bc5257039a9f9423"
     },
     "https://www.bbc.co.uk/news/articles/cw5y1z1e7vrxo": {
       "first_attempt_at": "2026-12-12T07:53:39.820144Z",
