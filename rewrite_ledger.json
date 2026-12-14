@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T00:37:00.816369Z",
+  "updated_at": "2026-12-14T00:56:18.549887Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 156,
@@ -1278,12 +1278,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-07T02:51:22.466184Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "14 street problems reported across Rochdale borough in a week",
       "source_name": "FixMyStreet (mySociety)",
       "category": "community",
-      "text_fingerprint": "2826e9dc9a4a37ed"
+      "text_fingerprint": "2826e9dc9a4a37ed",
+      "recovery_attempts": 1
     },
     "https://www.fixmystreet.com/reports/Rochdale#week-2026-W50": {
       "first_attempt_at": "2026-12-14T00:14:38.086239Z",
