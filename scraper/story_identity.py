@@ -1152,6 +1152,27 @@ def ongoing_story_match(left: Any, right: Any) -> bool:
     return False
 
 
+# A homepage or section index is where a story was found, not which story it
+# is. Measured 14 Dec 2026 in articles.json: eight stories recorded only
+# https://www.gmp.police.uk/, seven https://www.facebook.com/, two
+# https://www.rochdale.gov.uk/news - and an identical URL scored 1.0, so the
+# Touchstones restoration and the death of veteran Kenneth Wright matched.
+INDEX_SEGMENTS = frozenset({
+    "news", "latest", "latest-news", "media", "press", "press-releases", "newsroom",
+    "updates", "blog", "articles", "events", "whats-on", "home", "index", "posts",
+})
+
+
+def is_specific_url(url: str) -> bool:
+    """True when the URL names one item rather than a site or section index."""
+    path = re.sub(r"^[a-z]+://[^/]+", "", str(url or "").strip().lower()).split("?")[0].split("#")[0]
+    segments = [part for part in path.split("/") if part]
+    if not segments:
+        return False
+    last = segments[-1].rsplit(".", 1)[0]
+    return last not in INDEX_SEGMENTS
+
+
 def story_similarity(left: Any, right: Any) -> float:
     person_match = missing_person_match(left, right)
     if person_match is not None:
@@ -1162,7 +1183,7 @@ def story_similarity(left: Any, right: Any) -> float:
     right_url = canonicalise_url(
         get_value(right, "source_url", "") or get_value(right, "url", "")
     )
-    if left_url and right_url and left_url == right_url:
+    if left_url and right_url and left_url == right_url and is_specific_url(left_url):
         return 1.0
     if _distinct_official_records(left_url, right_url):
         return 0.0
