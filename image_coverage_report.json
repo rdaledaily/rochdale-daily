@@ -1,17 +1,24 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 217,
+    "kept_cards": 218,
     "cards_library": 0,
-    "cards_generated": 657,
-    "incident_card": 10,
+    "cards_generated": 658,
+    "incident_card": 9,
     "skipped": 0
   },
   "items": [
     {
-      "slug": "man-found-dead-at-rochdale-canal-identified-as-local-resident",
-      "result": "incident-card",
-      "image_url": "assets/img/cards/incident-card.jpg",
+      "slug": "rochdale-town-hall-honours-nuclear-testing-campaigner-john-morris",
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/rochdale-town-hall.jpg",
+      "matched_filename": "rochdale-town-hall.jpg",
+      "match_score": 15378
+    },
+    {
+      "slug": "on-the-house-rochdale-roofers-rebuild-scammed-couples-roof",
+      "result": "kept-existing",
+      "image_url": "assets/img/cards/on-the-house-rochdale-roofers-rebuild-scammed-couples-roof-supplied.jpg",
       "matched_filename": "",
       "match_score": null
     },
@@ -23,7 +30,7 @@
       "match_score": null
     },
     {
-      "slug": "man-in-his-50s-found-dead-in-rochdale-canal",
+      "slug": "man-found-dead-at-rochdale-canal-identified-as-local-resident",
       "result": "incident-card",
       "image_url": "assets/img/cards/incident-card.jpg",
       "matched_filename": "",
@@ -3553,7 +3560,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
