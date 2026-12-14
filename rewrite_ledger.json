@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T04:53:09.078570Z",
+  "updated_at": "2026-12-14T05:21:12.507669Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 158,
+  "count": 162,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -392,6 +392,24 @@
       "category": "health",
       "text_fingerprint": "f2c9c035344ac757"
     },
+    "https://rochdaleafc.co.uk/adebayo-rowling-suffers-hamstring-injury": {
+      "first_attempt_at": "2026-12-14T05:17:28.322646Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaleafc.co.uk/adebayo-rowling-suffers-hamstring-injury"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T05:17:28.322646Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
+      "title": "Adebayo-Rowling Suffers Hamstring Injury - Rochdale AFC",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "9fbaf75fe00e847d"
+    },
     "https://rochdaleafc.co.uk/allen-on-exeter-defeat": {
       "first_attempt_at": "2026-12-13T08:49:18.155141Z",
       "attempts": 3,
@@ -763,18 +781,19 @@
     },
     "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted": {
       "first_attempt_at": "2026-12-13T08:49:19.568421Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMUFTaEVfazR5bUdkY3VJakxoZ0g3STNEck1ZcTVHWWVvRlVEQldVN0R4MVdjVFM1RU9fNU9TaklGNHRMYkc5enRNUHRWaTB5aUJCX0lITE5jeEdjZzBiZ0xteXJTTlhubmZGdXZpUzU2TE1fZWtnQmc3RnluSjdQWGNFLWdCRW5HenNkWFJQWFhKTkJJZTlIQ3B3N1pyTHBUam5jNWVtSjE?oc=5",
-        "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted"
+        "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted",
+        "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T17:02:09.304624Z",
+      "last_attempt_at": "2026-12-14T05:17:28.442876Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: These convictions",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
       "title": "GROOMING VERDICTS Five men convicted in Rochdale child sexual exploitation trial - UKNIP",
       "source_name": "UKNIP",
       "category": "crime",
@@ -1146,7 +1165,7 @@
     },
     "https://www.expressandstar.com/uk-sports/matt-taylor-hails-great-win-as-exeter-hold-off-rochdale-9502399": {
       "first_attempt_at": "2026-12-12T19:28:11.014493Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcU9PQmx0R3hfUjF3QVZzX0pVTWtKb0VlLWZfWWxudXR6enNSWkZ6c09KMlNGSEtrMmZBd3dpeE0xUmhVTmNoN0FYTGwwbE9uSzBWczNXSnlWOC13cTdiTDRqUWNGSTk1VzdTMFlocS14ZW9kelVTOEpuMExVT1pzQzhFQzNXd243aWtuZTQzNEhNZnVqeHk1MWlBX3RhR29JTXlfT3pOZw?oc=5",
         "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPb3FwTmVEdlJnY0RLMU5jU1V4V0NwZU1Ia3NKTmZXWlE3R2hkbl9MOUFGbU4yT1o0LUR6UUdnckpzV3doSVJfZ3lONEZMTDdmbFROMEpNTUpEZm9XeHY3QUdHdXZ3WnNOeVBzS2RRMkJHU3Bub19OZEtjWGJZcDIzRllVTjNzYU4zMEdHdEtuY2MzVFBjYldKNDJmb1N4bWhKcFo1OFFva0JtYzQ?oc=5",
@@ -1168,6 +1187,7 @@
         "https://www.countytimes.co.uk/sport/national/26813434.matt-taylor-hails-great-win-exeter-hold-off-rochdale",
         "https://www.dissmercury.co.uk/sport/national/26813434.matt-taylor-hails-great-win-exeter-hold-off-rochdale",
         "https://www.exetertoday.co.uk/sport/exeters-academy-stars-shine-as-grecians-hold-off-rochdale-fightback-9502349",
+        "https://www.exmouthjournal.co.uk/sport/national/26813434.matt-taylor-hails-great-win-exeter-hold-off-rochdale",
         "https://www.expressandstar.com/uk-sports/exeter-hang-on-to-beat-rochdale-9502321",
         "https://www.expressandstar.com/uk-sports/matt-taylor-hails-great-win-as-exeter-hold-off-rochdale-9502399",
         "https://www.hertsad.co.uk/sport/national/26813390.exeter-hang-beat-rochdale",
@@ -1183,7 +1203,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T18:23:51.326120Z",
+      "last_attempt_at": "2026-12-14T05:17:24.755917Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Matt Taylor hails ‘great’ win as Exeter hold off Rochdale",
@@ -1634,7 +1654,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221": {
       "first_attempt_at": "2026-12-13T10:48:56.327565Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbHNmbnIyWGdOVHVYS0gxaUowdEV5ckFuSFdfX2NacGJkckF5SlhoSnVlLVZjWGpqTTlOX2RycElNUUVWQ0V6NkwtWnhDaXRoQVZRN2NqOFh6ZGs2MUM2YWVGMHlNUy1kRzI5OUZJdmRqNUZ0M2JnbXNFZ01tWjJ3cnc3d2h0NVg5a2pzV3puUURST0F1RDZ5emQxLWxsQTF6MF9WQXdVemhWTVNWYUHSAbMBQVVfeXFMTlg3YTVJRnZXZ0VsU1lQTDJvdVpWcVFTSTdRbXlka3YtbDdfOUd5WDRFUUs4UmJYQnhLZWNYdmJ3bERTS1NIYU9BVFNwWFlVeEJhV1VaU0dBUkNDRFlCN1FodzNtVTZBWEhleU1GbUVMaW1hbVdEZVp5bWMwRWdxT0RTRXp1Ri1aUnVVeVU5emdpRjRSc09GSl9uRm55RVNsaGxhbW5EeHVEMXFiUGlJQTVGQ1k?oc=5",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221"
@@ -1643,13 +1663,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T03:01:18.232561Z",
+      "last_attempt_at": "2026-12-14T05:17:27.412767Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: the draft says serious injury but the source does not. Never change a leg",
-      "title": "Man fighting for life and woman injured after Rochdale attack - Manchester Evening News",
+      "title": "Man fighting for life and woman injured after Rochdale attack",
       "source_name": "Manchester Evening News",
       "category": "news",
-      "text_fingerprint": "d28fe9cbb071ac59"
+      "text_fingerprint": "4b3ecf15c38d72db"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/metrolink-stopped-live-no-services-35049583": {
       "first_attempt_at": "2026-12-13T17:02:10.627491Z",
@@ -1787,6 +1807,24 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "1e9fad186eb82f0f"
+    },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171": {
+      "first_attempt_at": "2026-12-14T05:17:28.709996Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T05:17:28.709996Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says jailed / sentenced, sexual offence but the source does not",
+      "title": "Rochdale grooming gang ringleader 'Taz' and accomplices finally face justice - Manchester Evening News",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "9969867606680b65"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/scabies-outbreak-not-managed-dirty-35012411": {
       "first_attempt_at": "2026-12-07T11:42:21.065071Z",
@@ -2962,6 +3000,42 @@
       "category": "news",
       "text_fingerprint": "b2b65b14fc812094"
     },
+    "https://www.salfordcityfc.co.uk/news/2026/december/13/match-report-lionesses-vs-rochdale": {
+      "first_attempt_at": "2026-12-14T05:17:29.190232Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.salfordcityfc.co.uk/news/2026/december/13/match-report-lionesses-vs-rochdale"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T05:17:29.190232Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Stadium do not appear in the source. Name only people, places",
+      "title": "LIONESSES' UNBEATEN RUN ENDS AGAINST ROCHDALE - Salford City FC",
+      "source_name": "Salford City FC",
+      "category": "sport",
+      "text_fingerprint": "8dbad2279ace631b"
+    },
+    "https://www.scorebat.com/exeter-vs-rochdale-h2h-stats-lineups-and-live-stream": {
+      "first_attempt_at": "2026-12-14T05:17:41.167228Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.scorebat.com/exeter-vs-rochdale-h2h-stats-lineups-and-live-stream"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T05:17:41.167228Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Ground the report more clearly in the supplied facts.",
+      "title": "Exeter - Rochdale: Video Highlights & Live Score - ScoreBat",
+      "source_name": "ScoreBat",
+      "category": "sport",
+      "text_fingerprint": "6bbd585e79879499"
+    },
     "https://www.sofascore.com/captcha.html?redirectUrl=https%3A%2F%2Fwww.sofascore.com%2Ffootball%2Fmatch%2Fnorwich-city-rochdale%2Fdcsnf": {
       "first_attempt_at": "2026-12-09T14:56:47.583958Z",
       "attempts": 3,
@@ -3038,7 +3112,7 @@
     },
     "https://www.thegazette.co.uk/notice/5272649": {
       "first_attempt_at": "2026-12-14T04:27:51.210299Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.thegazette.co.uk/notice/5272649"
       ],
@@ -3046,7 +3120,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T04:53:09.078419Z",
+      "last_attempt_at": "2026-12-14T05:21:12.507380Z",
       "outcome": "rejected",
       "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
       "title": "DRIVE 2000 LIMITED: Appointment of Liquidators",
@@ -3092,7 +3166,7 @@
     },
     "https://www.theoldhamtimes.co.uk/news/26809766.new-headteacher-st-thomas-ce-primary-school-rochdale": {
       "first_attempt_at": "2026-12-13T08:49:24.516957Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://www.theoldhamtimes.co.uk/news/26809766.new-headteacher-st-thomas-ce-primary-school-rochdale"
       ],
@@ -3100,13 +3174,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-13T11:15:07.161488Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It has been a pri",
-      "title": "New headteacher to take over at Rochdale primary school in January - Oldham Times",
-      "source_name": "Oldham Times",
+      "last_attempt_at": "2026-12-14T05:21:12.507542Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "New headteacher to take over at Rochdale primary school in January",
+      "source_name": "Theoldhamtimes",
       "category": "education",
-      "text_fingerprint": "caaf3d3ad6e33e99",
+      "text_fingerprint": "ea4d000dc3c79c3e",
       "recovery_attempts": 2
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
