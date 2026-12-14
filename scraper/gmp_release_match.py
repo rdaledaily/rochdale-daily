@@ -276,13 +276,17 @@ def fetch_releases() -> list[dict[str, str]]:
 
 
 def run(articles: list[dict[str, Any]], mode: str = MODE,
-        releases: list[dict[str, str]] | None = None) -> dict[str, Any]:
-    """Match, and in apply mode attach the release to the story's sources."""
+        releases: list[dict[str, str]] | None = None, now: datetime | None = None) -> dict[str, Any]:
+    """Match, and in apply mode attach the release to the story's sources.
+
+    `now` defaults to the current time. Passing it keeps a check on fixed
+    November stories valid after they age out of the match window (the
+    test failed from 14 Dec 2026 when run() always used the clock)."""
     try:
         releases = fetch_releases() if releases is None else releases
     except Exception as error:  # a failed listing never stops the image run
         return {"mode": mode, "releases_read": 0, "error": str(error)[:160], "matches": []}
-    matches = best_matches(articles, releases)
+    matches = best_matches(articles, releases, now)
     applied = 0
     if mode == "apply":
         for match in matches:
