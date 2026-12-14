@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:19:22.654461Z",
+  "updated_at": "2026-12-14T14:56:30.941088Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 164,
+  "count": 166,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -659,14 +659,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T14:19:22.654256Z",
+      "last_attempt_at": "2026-12-14T14:56:30.940933Z",
       "outcome": "published",
       "reason": "",
       "title": "Dale Exit FA Youth Cup",
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "457aa0c0f1b14d5e",
-      "recovery_attempts": 1,
+      "recovery_attempts": 2,
       "evidence_recovery_policy": 1
     },
     "https://t.co/cTQ6j4I9Kd": {
@@ -1637,6 +1637,27 @@
       "category": "traffic",
       "text_fingerprint": "87d8cc0c9d45b852"
     },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-found-dead-rochdale-canal-35054033": {
+      "first_attempt_at": "2026-12-14T14:52:58.149396Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-found-dead-rochdale-canal-35054033",
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926",
+        "https://www.rochdaletimes.co.uk/appeal-for-witnesses-as-man-found-dead-in-canal",
+        "https://www.rochvalleyradio.com/news-features/4/crime/1524/man-in-his-50s-dies-after-being-found-in-rochdale-canal"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T14:52:58.149396Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Rewrite the long verbatim source passage.",
+      "title": "Man found dead in Rochdale Canal as emergency services cordon off scene",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "2bca44783e19577e"
+    },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/metrolink-stopped-live-no-services-35049583": {
       "first_attempt_at": "2026-12-13T17:02:10.627491Z",
       "attempts": 1,
@@ -2389,13 +2410,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T14:19:22.653990Z",
+      "last_attempt_at": "2026-12-14T14:56:30.940716Z",
       "outcome": "published",
       "reason": "",
       "title": "Hot drinks takeaway plan for car park - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "business",
-      "text_fingerprint": "0da5d86dab0aaab5"
+      "text_fingerprint": "0da5d86dab0aaab5",
+      "recovery_attempts": 1
     },
     "https://www.rochdaletimes.co.uk/killer-who-hid-wifes-body-under-bed-is-jailed-for-life": {
       "first_attempt_at": "2026-12-07T17:40:31.273227Z",
@@ -2949,6 +2971,24 @@
       "category": "education",
       "text_fingerprint": "d9153b76fefbdeeb",
       "recovery_attempts": 1
+    },
+    "https://www.rochvalleyradio.com/news-features/149/education/1525/heywood-student-wins-national-animation-award-for-second-year-running": {
+      "first_attempt_at": "2026-12-14T14:56:30.941012Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/149/education/1525/heywood-student-wins-national-animation-award-for-second-year-running"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T14:56:30.941012Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Heywood student wins national animation award for second year running",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "education",
+      "text_fingerprint": "fe7f4159b06907b6"
     },
     "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1508/healthwatch-rochdale-to-remain-open-after-government-reverses-closure-plans": {
       "first_attempt_at": "2026-12-11T14:23:03.769837Z",
