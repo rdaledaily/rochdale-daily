@@ -292,9 +292,9 @@ def run_gmp_release_match() -> None:
     assert not gm.candidate_story(dict(wanted, source_urls=[releases[0]["url"]]), now)
     # Apply mode attaches the release as a source; report mode changes nothing.
     rows = [dict(wanted)]
-    report = gm.run(rows, "report", releases)
+    report = gm.run(rows, "report", releases, now)
     assert report["matches"] and "gmp_release_url" not in rows[0]
-    report = gm.run(rows, "apply", releases)
+    report = gm.run(rows, "apply", releases, now)
     assert rows[0]["gmp_release_url"] == releases[0]["url"] and releases[0]["url"] in rows[0]["source_urls"]
     # Dates (7 Nov 2026 review): an undated release never matches, and a
     # long month name is read in full.
