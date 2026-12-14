@@ -1,9 +1,9 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 215,
+    "kept_cards": 216,
     "cards_library": 0,
-    "cards_generated": 658,
+    "cards_generated": 656,
     "incident_card": 8,
     "skipped": 0
   },
@@ -94,22 +94,15 @@
     },
     {
       "slug": "man-fighting-for-life-and-woman-injured-after-rochdale-attack",
-      "result": "police-photo",
-      "image_url": "assets/img/cards/police.jpg",
-      "matched_filename": "",
-      "match_score": null
+      "result": "kept-cards",
+      "image_url": "assets/img/cards/assault.jpg",
+      "matched_filename": "assault.jpg",
+      "match_score": 15127
     },
     {
       "slug": "morning-briefing-13-december-2026",
       "result": "kept-existing",
       "image_url": "assets/img/cards/rochdale-town-hall.jpg",
-      "matched_filename": "",
-      "match_score": null
-    },
-    {
-      "slug": "rochdale-afc-youth-team-defeated-3-0-at-blackpool-in-efl-youth-alliance-league",
-      "result": "kept-existing",
-      "image_url": "assets/img/cards/rochdale-afc-youth-team-defeated-3-0-at-blackpool-in-efl-youth-alliance-league.jpg",
       "matched_filename": "",
       "match_score": null
     },
@@ -3532,7 +3525,7 @@
     {
       "slug": "patrick-whelan-62-dies-in-roadside-work-incident-in-rochdale",
       "result": "cards-generated",
-      "image_url": "assets/img/cards/4217e0f83d9e-place-generated-card.jpg",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
