@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:04:08.805390Z",
+  "updated_at": "2026-12-14T13:26:49.782684Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 162,
@@ -659,14 +659,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T12:25:57.774336Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "last_attempt_at": "2026-12-14T13:26:49.782619Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Dale Exit FA Youth Cup",
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "457aa0c0f1b14d5e",
-      "recovery_attempts": 2
+      "recovery_attempts": 0,
+      "evidence_recovery_policy": 1
     },
     "https://t.co/cTQ6j4I9Kd": {
       "first_attempt_at": "2026-12-12T02:07:35.712938Z",
@@ -1155,6 +1156,24 @@
       "source_name": "Express and Star",
       "category": "politics",
       "text_fingerprint": "48ccc6a98aaf0ef5"
+    },
+    "https://www.falingepark.com/2026/12/14/shrek-jr-2": {
+      "first_attempt_at": "2026-12-14T13:26:49.782511Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.falingepark.com/2026/12/14/shrek-jr-2"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T13:26:49.782511Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Shrek Jr",
+      "source_name": "Falinge Park High School",
+      "category": "education",
+      "text_fingerprint": "2e76600ef1be0cd4"
     },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67423/refwatch--exeter-city-v-rochdale": {
       "first_attempt_at": "2026-12-11T07:28:15.804116Z",
@@ -2627,24 +2646,6 @@
       "source_name": "Rochdale Times",
       "category": "transport",
       "text_fingerprint": "38fefd79037e44ef"
-    },
-    "https://www.rochdaletimes.co.uk/terrified-victim-91-pretended-to-be-asleep-during-burglary": {
-      "first_attempt_at": "2026-12-06T12:53:42.946260Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochdaletimes.co.uk/terrified-victim-91-pretended-to-be-asleep-during-burglary"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-06T12:53:42.946260Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Terrified victim, 91, pretended to be asleep during burglary - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "crime",
-      "text_fingerprint": "b183ee213598f68f"
     },
     "https://www.rochdaletimes.co.uk/touchstones-restoration-continues-ahead-of-2027-reopening": {
       "first_attempt_at": "2026-12-12T10:15:01.501278Z",

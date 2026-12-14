@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-14T13:05:40.686201Z",
+  "generated_at": "2026-12-14T13:29:05.238131Z",
   "category": "sport",
-  "count": 94,
+  "count": 95,
   "articles": [
     {
       "id": "9beeb31fa50ddcb447",
@@ -81,14 +81,13 @@
       "image_status": "source-photo-cached",
       "image_backfill_method": "verified-original-source-photo",
       "core_fact_check": {
-        "status": "passed",
+        "status": "unchecked",
         "issues": [],
-        "reason": "",
-        "source_sha": {
-          "https://rochdaleafc.co.uk/dale-welcome-bristol-rovers-on-19th/": "4787ed901b7ed4c3"
-        },
-        "checked_at": "2026-12-14T12:37:20.602894Z",
-        "attempts": 3
+        "reason": "https://rochdaleafc.co.uk/dale-welcome-bristol-rovers-on-19th/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/dale-welcome-b)",
+        "source_sha": {},
+        "source_changed_at": "2026-12-14T13:27:52.109947Z",
+        "checked_at": "2026-12-14T13:27:52.109947Z",
+        "attempts": 4
       },
       "ingested_at": "2026-12-14T11:05:44Z",
       "first_published_at": "2026-12-14T07:31:59Z",
@@ -189,14 +188,13 @@
       "image_status": "source-photo-cached",
       "image_backfill_method": "verified-original-source-photo",
       "core_fact_check": {
-        "status": "passed",
+        "status": "unchecked",
         "issues": [],
-        "reason": "",
-        "source_sha": {
-          "https://rochdaleafc.co.uk/adebayo-rowling-suffers-hamstring-injury/": "256923757074e018"
-        },
-        "checked_at": "2026-12-14T12:37:20.602894Z",
-        "attempts": 11
+        "reason": "https://rochdaleafc.co.uk/adebayo-rowling-suffers-hamstring-injury/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/adebayo-rowlin)",
+        "source_sha": {},
+        "source_changed_at": "2026-12-14T13:27:52.109947Z",
+        "checked_at": "2026-12-14T13:27:52.109947Z",
+        "attempts": 12
       },
       "ingested_at": "2026-12-14T05:50:22Z",
       "first_published_at": "2026-12-13T10:57:23Z",
@@ -219,6 +217,104 @@
       "is_ongoing": false,
       "ongoing_label": "",
       "update_count": 1
+    },
+    {
+      "id": "9f25a5c9a07f2e80cd",
+      "story_key": "sport-v3-c98be0105538e28f3004",
+      "title": "Rochdale AFC youth team defeated 3-0 at Blackpool",
+      "slug": "rochdale-afc-youth-team-defeated-3-0-at-blackpool",
+      "excerpt": "Rochdale AFC's youth team suffered a 3-0 defeat against Blackpool in the EFL Youth Alliance League on Saturday.",
+      "content_html": "<p>Rochdale AFC's youth team faced a challenging match against Blackpool in the EFL Youth Alliance League, resulting in a 3-0 defeat on Saturday.</p><p>The game took place at Bamber Bridge, where the young Dale players struggled to find their rhythm against a strong Blackpool side.</p><p>Despite the loss, the team remains focused on their development and upcoming fixtures, looking to improve in future matches.</p><p>This defeat follows a previous exit from the FA Youth Cup, where Rochdale lost 2-1 to Cheadle Town, highlighting the challenges faced by the youth squad.</p>",
+      "social_headline": "Rochdale AFC youth team loses 3-0 to Blackpool in EFL Youth Alliance League",
+      "area": "rochdale",
+      "category": "sport",
+      "types": [
+        "sport"
+      ],
+      "published_at": "2026-12-13T09:21:10Z",
+      "scraped_at": "2026-12-14T13:21:59Z",
+      "image_url": "assets/img/cards/rochdale-afc-youth-team-defeated-3-0-at-blackpool.jpg",
+      "image_credit": "Rochdale AFC / Used with permission",
+      "image_credit_url": "",
+      "source_image_reuse_status": "cards-only",
+      "event_start_at": "",
+      "event_end_at": "",
+      "event_location": "",
+      "source_kind": "article",
+      "source_name": "Rochdale AFC",
+      "source_url": "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool/",
+      "source_names": [
+        "Rochdale AFC",
+        "Rochdale AFC"
+      ],
+      "source_urls": [
+        "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool/",
+        "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Qb2w0bVdDZlNyb001djlpRU80clF5LWJ0MEl0cnZpdlFfVUg4Y3hqbHZkWElvWkZUaFFjN0pRXzIydE12NXlNRDJBaVdQaHpKOXRZLUV2OGFTeVh5X0VqVm92c2hRZERneldN?oc=5"
+      ],
+      "source_count": 2,
+      "locality_evidence": [
+        "Rochdale"
+      ],
+      "context_research": [
+        {
+          "question": "Dale Exit FA Youth Cup rochdale",
+          "status": "discovery-unavailable",
+          "reason": "ReadTimeout"
+        },
+        {
+          "question": "\"Dale Exit\" rochdale public role background",
+          "status": "discovery-unavailable",
+          "reason": "ReadTimeout"
+        }
+      ],
+      "social_context_used": false,
+      "social_reaction_count": 0,
+      "official_social_update_count": 0,
+      "social_platforms": [],
+      "social_context_note": "",
+      "sensitive_story": false,
+      "police_matter": false,
+      "requires_approval": false,
+      "legal_disclaimer": "This article was compiled from identified public sources and may be updated when further verified information becomes available.",
+      "right_to_reply": "Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.",
+      "byline": "Rochdale Daily Newsdesk",
+      "status": "published",
+      "publication_route": "ai-grounded-rewrite",
+      "rewrite_quality_checked": true,
+      "editorial_style_version": "rochdale-human-newsroom-v15",
+      "style_rewrite_status": "generated-in-house-style",
+      "discovery_query_label": "",
+      "searched_location_slug": "",
+      "searched_location_name": "",
+      "img": "assets/img/cards/rochdale-afc-youth-team-defeated-3-0-at-blackpool.jpg",
+      "image_status": "cards-library-photo",
+      "image_backfill_method": "cards-filename-match",
+      "image_match_title": "rochdale-afc-youth-team-defeated-3-0-at-blackpool.jpg",
+      "image_match_score": 21399,
+      "core_fact_check": {
+        "status": "unchecked",
+        "issues": [],
+        "reason": "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/youth-team-def); https://news.google.com/rss/articles/CBMia0FVX3lxTE1Qb2w0bVdDZlNyb001djlpRU80clF5LWJ0MEl0cnZpdlFfVUg4Y3hqbHZkWElvWkZUaFFjN0pRXzIydE12NXlNRDJBaVdQaHpKOXRZLUV2OGFTeVh5X0VqVm92c2hRZERneldN?oc=5: capture failed (ValueError: Google News link did not resolve to a publisher page)",
+        "source_sha": {},
+        "checked_at": "2026-12-14T13:27:52.109947Z",
+        "attempts": 1
+      },
+      "ingested_at": "2026-12-14T13:28:40Z",
+      "first_published_at": "2026-12-13T09:21:10Z",
+      "last_updated_at": "2026-12-13T09:21:10Z",
+      "wards": [],
+      "ward_verification": {
+        "wards": [],
+        "status": "borough-or-location-unresolved",
+        "evidence": ""
+      },
+      "related_article_slugs": [
+        "adebayo-rowling-suffers-hamstring-injury-during-training",
+        "rochdale-afc-youth-team-to-face-york-city-in-efl-youth-alliance-league",
+        "rochdale-afc-youth-team-to-face-bolton-in-pdl-cup"
+      ],
+      "image_alt": "Rochdale AFC youth team defeated 3-0 at Blackpool",
+      "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card"
     },
     {
       "id": "e1151886e25058faaf",
@@ -317,7 +413,7 @@
         "evidence": ""
       },
       "related_article_slugs": [
-        "adebayo-rowling-suffers-hamstring-injury-during-training",
+        "rochdale-afc-youth-team-defeated-3-0-at-blackpool",
         "rochdale-afc-fans-celebrate-ian-henderson-stand-honour",
         "jim-henderson-appointed-interim-manager-of-rochdale-afc"
       ],
@@ -1231,7 +1327,7 @@
       "published_at": "2026-12-07T11:23:24Z",
       "first_published_at": "2026-12-07T11:23:24Z",
       "last_updated_at": "2026-12-07T11:23:24Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Tigerbond on behalf of Specsavers",
       "source_url": "https://www.specsavers.co.uk/stores/rochdale",
       "source_names": [
@@ -2177,7 +2273,7 @@
       "published_at": "2026-12-01T22:05:00Z",
       "first_published_at": "2026-12-01T22:05:00Z",
       "last_updated_at": "2026-12-08T10:40:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -2373,7 +2469,7 @@
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
       "last_updated_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "The Bridge Inn",
       "source_url": "",
       "source_names": [
@@ -2405,8 +2501,8 @@
       },
       "related_article_slugs": [
         "aden-flint-named-rochdale-afc-player-of-the-month-for-october",
-        "rochdale-afc-youth-team-to-face-york-city-in-efl-youth-alliance-league",
-        "rochdale-afc-youth-team-to-face-bolton-in-pdl-cup"
+        "rochdale-afc-youth-team-defeated-3-0-at-blackpool",
+        "rochdale-afc-youth-team-to-face-york-city-in-efl-youth-alliance-league"
       ],
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card"
     },
@@ -5548,7 +5644,7 @@
       "published_at": "2026-11-09T18:55:23Z",
       "first_published_at": "2026-11-09T18:55:23Z",
       "last_updated_at": "2026-11-09T18:55:23Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Owen Webster",
       "source_url": "https://www.fightmag.com/bkfc-96-glasgow-weir-vs-cohoon-live-results/",
       "source_names": [
@@ -6237,8 +6333,8 @@
       },
       "related_article_slugs": [
         "rochdale-afc-partners-with-hopwood-hall-college-for-youth-development",
-        "rochdale-afc-youth-team-to-face-york-city-in-efl-youth-alliance-league",
-        "rochdale-afc-youth-team-to-face-bolton-in-pdl-cup"
+        "rochdale-afc-youth-team-defeated-3-0-at-blackpool",
+        "rochdale-afc-youth-team-to-face-york-city-in-efl-youth-alliance-league"
       ],
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "is_ongoing": false,
@@ -8817,7 +8913,7 @@
       "published_at": "2026-10-15T19:20:34Z",
       "first_published_at": "2026-10-15T19:20:34Z",
       "last_updated_at": "2026-10-15T19:20:34Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "BKFC / Owen Webster",
       "source_url": "https://www.bkfc.com/events/bkfc-glasgow",
       "source_names": [
@@ -9603,7 +9699,7 @@
       "published_at": "2026-10-08T20:30:00Z",
       "first_published_at": "2026-10-08T20:30:00Z",
       "last_updated_at": "2026-10-08T20:30:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Rochdale Golf Club; Woodhall Spa Golf Club",
       "source_url": "https://www.woodhallspagolf.com/visitors/central-england-foursomes/",
       "source_names": [
@@ -9661,7 +9757,7 @@
       "published_at": "2026-10-06T11:47:00Z",
       "first_published_at": "2026-10-06T11:47:00Z",
       "last_updated_at": "2026-10-06T11:47:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Mandy, Rochdale Masters / Mayfield Movers",
       "source_url": "",
       "source_names": [
@@ -9714,7 +9810,7 @@
       "published_at": "2026-09-22T19:27:00Z",
       "first_published_at": "2026-09-22T19:27:00Z",
       "last_updated_at": "2026-11-30T14:45:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Sky Sports",
       "source_url": "https://www.skysports.com/football/rochdale-vs-liverpool-u21/577524",
       "source_names": [
@@ -9778,7 +9874,7 @@
       "published_at": "2026-08-31T09:30:00Z",
       "first_published_at": "2026-08-31T09:30:00Z",
       "last_updated_at": "2026-08-31T09:30:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Rochdale AFC, Prostate Cancer UK and phs Group",
       "source_url": "https://rochdaleafc.co.uk/dale-launch-back-in-the-game/",
       "source_names": [
@@ -9837,7 +9933,7 @@
       "published_at": "2026-08-13T20:02:00Z",
       "first_published_at": "2026-08-13T20:02:00Z",
       "last_updated_at": "2026-08-13T20:02:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Rochdale AFC Community Trust",
       "source_url": "https://www.rochdaleafccommunity.org/rochdale-afc-netball-launched-as-rochdale-netball-club-joins-the-rochdale-afc-family/",
       "source_names": [
@@ -9891,7 +9987,7 @@
       "published_at": "2026-08-10T15:00:00Z",
       "first_published_at": "2026-08-10T15:00:00Z",
       "last_updated_at": "2026-08-10T15:00:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Councillor Daniel Meredith",
       "source_url": "",
       "source_names": [
@@ -9948,7 +10044,7 @@
       "published_at": "2026-08-06T22:10:00Z",
       "first_published_at": "2026-08-06T22:10:00Z",
       "last_updated_at": "2026-08-06T22:10:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Rochdale AFC",
       "source_url": "https://rochdaleafc.co.uk/job-vacancies-040826/",
       "source_names": [
@@ -10004,7 +10100,7 @@
       "published_at": "2026-08-06T22:00:00Z",
       "first_published_at": "2026-08-06T22:00:00Z",
       "last_updated_at": "2026-08-06T22:00:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Heywood Hurricanes FC",
       "source_url": "",
       "source_names": [
@@ -10059,7 +10155,7 @@
       "published_at": "2026-08-02T22:45:00Z",
       "first_published_at": "2026-08-02T22:45:00Z",
       "last_updated_at": "2026-08-02T22:45:00Z",
-      "scraped_at": "2026-12-14T13:05:40Z",
+      "scraped_at": "2026-12-14T13:29:05Z",
       "source_name": "Littleborough RUFC",
       "source_url": "https://www.facebook.com/",
       "source_names": [
