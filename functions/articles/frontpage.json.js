@@ -168,6 +168,14 @@ async function loadBreaking(env, requestUrl, now) {
         const expires = Date.parse(entry.expires_at || '');
         return !Number.isFinite(expires) || expires > now.getTime();
       })
+      // An entry is breaking only from the moment it was published. Without
+      // this, the order computed for an earlier time (test_frontpage_order
+      // checks 30 Nov) put the 11 Dec Heywood lightsaber entry above the
+      // editor's lead, failing CI on every run from 13 Dec 2026.
+      .filter(entry => {
+        const published = Date.parse(entry.published_at || '');
+        return !Number.isFinite(published) || published <= now.getTime();
+      })
       .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0));
   } catch (_) {
     return [];
