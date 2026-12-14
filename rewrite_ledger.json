@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T06:24:51.809398Z",
+  "updated_at": "2026-12-14T06:48:02.955446Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 163,
@@ -2178,7 +2178,7 @@
     },
     "https://www.rediff.com/news/report/5-pakistani-origin-men-convicted-of-rape-offences-in-uk/20261213.htm": {
       "first_attempt_at": "2026-12-14T05:44:25.225580Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://ifamnews.com/en/rochdale-grooming-gang-convicted-of-raping-and-abusing-three-schoolgirls-one-aged-just-12/amp",
         "https://m.rediff.com/amp/news/report/5-pakistani-origin-men-convicted-of-rape-offences-in-uk/20261213.htm",
@@ -2189,9 +2189,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T06:19:56.374623Z",
+      "last_attempt_at": "2026-12-14T06:43:14.557577Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the source names Iftaq Hussain, Sucklane Shah in the legal process but th",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
       "title": "Five Men Convicted In Rochdale Child Abuse Case - Rediff.com",
       "source_name": "Rediff",
       "category": "crime",
@@ -3031,13 +3031,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T06:24:51.809291Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-14T06:42:55.843287Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 12 December are neither stated nor implied by the source. Use",
       "title": "LIONESSES' UNBEATEN RUN ENDS AGAINST ROCHDALE - Salford City FC",
       "source_name": "Salford City FC",
       "category": "sport",
-      "text_fingerprint": "8dbad2279ace631b"
+      "text_fingerprint": "8dbad2279ace631b",
+      "recovery_attempts": 1
     },
     "https://www.scorebat.com/exeter-vs-rochdale-h2h-stats-lineups-and-live-stream": {
       "first_attempt_at": "2026-12-14T05:17:41.167228Z",
