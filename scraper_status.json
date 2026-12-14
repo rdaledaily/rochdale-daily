@@ -1,10 +1,17 @@
 {
-  "last_run_at": "2026-12-14T12:25:57.781836Z",
+  "last_run_at": "2026-12-14T13:04:08.810106Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "not due",
-      "last_checked": "2026-12-14T06:18:33.411680Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 4,
+      "offered_today": 0,
+      "listed": 38,
+      "already_seen": 17,
+      "started_long_ago": 0,
+      "too_far_ahead": 19,
+      "undated": 2,
+      "in_window": 0
     },
     "gazette_insolvency": {
       "status": "not due",
@@ -12,9 +19,15 @@
       "interval_hours": 12
     },
     "written_answers": {
-      "status": "not due",
-      "last_checked": "2026-12-14T06:18:33.411680Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "listed": 1,
+      "unanswered_or_holding": 0,
+      "not_about_the_borough": 0,
+      "already_seen": 1,
+      "new": 0
     },
     "gmca_decisions": {
       "status": "not due",
@@ -27,14 +40,27 @@
       "interval_hours": 24
     },
     "contract_notices": {
-      "status": "not due",
-      "last_checked": "2026-12-14T06:18:33.411680Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "pages": 3,
+      "releases": 203,
+      "borough_buyer": 0,
+      "not_story_type": 0,
+      "already_seen": 0,
+      "new": 0,
+      "complete": 1
     },
     "weather_warnings": {
-      "status": "not due",
-      "last_checked": "2026-12-14T06:18:33.411680Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "listed": 0,
+      "not_rochdale": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "claimant_count": {
       "status": "not due",
@@ -42,14 +68,31 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-14T11:52:11.526727Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
-      "status": "not due",
-      "last_checked": "2026-12-14T06:18:33.411680Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 1,
+      "listed": 20,
+      "banked_new": 1,
+      "banked_total": 49,
+      "weeks_ready": 0,
+      "thin_weeks": 0,
+      "incomplete_weeks": 0,
+      "new": 0
     },
     "price_paid": {
       "status": "not due",
@@ -79,45 +122,56 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 121,
+  "raw_candidates_before_job_filter": 126,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 121,
-  "candidate_clusters": 36,
+  "raw_candidates": 126,
+  "candidate_clusters": 37,
   "google_news_resolution": {
-    "wrappers": 37,
-    "resolved": 34,
-    "text_recovered": 22,
+    "wrappers": 49,
+    "resolved": 43,
+    "text_recovered": 24,
     "reattributed": 6,
-    "images_found": 28
+    "images_found": 34
   },
-  "duplicates_merged": 85,
-  "attempted_rewrites": 8,
-  "draft_rewrites_created": 2,
+  "duplicates_merged": 89,
+  "attempted_rewrites": 5,
+  "draft_rewrites_created": 3,
   "drafted_articles": [
     {
-      "slug": "rochdale-afc-youth-team-defeated-3-0-at-blackpool",
-      "source_url": "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool/"
+      "slug": "emergency-services-respond-to-incident-at-rochdale-canal",
+      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926"
     },
     {
-      "slug": "rochdale-grooming-gang-ringleader-taz-hussain-convicted-after-trial-collapse",
+      "slug": "greater-manchester-police-retains-top-performance-ranking-as-level-1-force",
+      "source_url": "https://www.rochdaletimes.co.uk/police-pledge-after-retaining-top-performance-ranking/"
+    },
+    {
+      "slug": "five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
       "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171"
     }
   ],
-  "new_articles": 0,
+  "new_articles": 2,
   "live_articles": 962,
-  "skipped": 6,
+  "same_event_folds": [
+    {
+      "title": "Rochdale grooming gang ringleader Tahir Rashid and five accomplices convicted of historic abuse",
+      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171",
+      "into_slug": "five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
+      "into_title": "Five Rochdale men found guilty of raping and abusing girls in Operation Lytton trial",
+      "score": 0.473
+    }
+  ],
+  "skipped": 2,
   "rewrite_skip_reasons": {
-    "editorial gate: REJECTED_NON_NEWS": 3,
-    "quality gate after 4 repairs: Source fidelity: the name(s) James, Park do not appear in the source. Name only people, pl": 1,
-    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It came down to m": 1,
-    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: There are positiv": 1
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We need to be mor": 1,
+    "quality gate after 4 repairs: Source fidelity: the figure(s) 1 do not appear in the source. Use only figures the source": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
+    "missing_from_feed": 2,
     "queued_for_retry": 1,
-    "recovery_limit_reached": 0,
+    "recovery_limit_reached": 1,
     "deliberately_blocked": 1,
     "reopened_after_evidence_fix": 0,
     "reopened_verified_official_notices": 0,
@@ -126,20 +180,65 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 161,
+    "entries": 162,
     "by_outcome": {
       "editorial_twin": 4,
       "failed": 2,
       "published": 117,
-      "rejected": 38
+      "rejected": 39
     },
-    "held_back_this_run": 24,
-    "held_already_published": 16,
-    "held_rejected": 8,
+    "held_back_this_run": 28,
+    "held_already_published": 15,
+    "held_rejected": 13,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
   "rewrite_ledger_held_rejected": [
+    {
+      "url": "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool",
+      "title": "Dale Exit FA Youth Cup",
+      "source_name": "Rochdale AFC",
+      "held_because": "already rejected: missing from feed after repeated publication attempts; review required",
+      "outcome": "rejected",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-14T12:25:57.774336Z"
+    },
+    {
+      "url": "https://rochdaleafc.co.uk/allen-on-exeter-defeat",
+      "title": "Allen On Exeter Defeat",
+      "source_name": "Rochdale AFC",
+      "held_because": "already rejected: quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: It came down to m",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-14T12:19:08.917349Z"
+    },
+    {
+      "url": "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2",
+      "title": "Half Season Tickets On Sale Now",
+      "source_name": "Rochdale AFC",
+      "held_because": "already rejected: editorial gate: REJECTED_NON_NEWS",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-14T12:18:56.083409Z"
+    },
+    {
+      "url": "https://rochdaleafc.co.uk/seen-the-film-get-the-shirt",
+      "title": "Seen The Film? Get The Shirt!",
+      "source_name": "Rochdale AFC",
+      "held_because": "already rejected: editorial gate: REJECTED_NON_NEWS",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-14T12:18:55.962605Z"
+    },
+    {
+      "url": "https://rochdaleafc.co.uk/christmas-opening-hours-2026",
+      "title": "Christmas Opening Hours",
+      "source_name": "Rochdale AFC",
+      "held_because": "already rejected: editorial gate: REJECTED_NON_NEWS",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-14T12:18:55.497996Z"
+    },
     {
       "url": "https://www.guardian-series.co.uk/sport/national/26813390.exeter-hang-beat-rochdale",
       "title": "Exeter hang on to beat Rochdale - East London and West Essex Guardian",
@@ -214,20 +313,20 @@
     }
   ],
   "published_with_style_issues": {
-    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1,
-    "Write at least 200 body words using only facts already present in the sources; the draft currently has 143.": 1
+    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 2,
+    "Write at least 172 body words using only facts already present in the sources; the draft currently has 169.": 1
   },
   "local_impact": {
     "shown": 0,
     "outcomes": {
-      "not eligible: sport category": 1,
-      "not eligible: crime, court, police or death": 1
+      "not eligible: crime, court, police or death": 2,
+      "writer offered no points": 1
     },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 106,
+    "rss_and_google_news": 111,
     "website_discovery": 6,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
@@ -242,9 +341,7 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — priority:planning-council": "google news block page (not RSS)",
-    "Google News — MEN borough updates": "google news block page (not RSS)"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -263,12 +360,20 @@
       "bozo": false,
       "feed_title": "MEN - Littleborough"
     },
-    "Rochdale Times": {
-      "url": "https://www.rochdaletimes.co.uk/feed/",
-      "http_status": 304,
-      "content_type": "application/octet-stream",
-      "final_url": "https://www.rochdaletimes.co.uk/feed/",
-      "bozo": false,
+    "St Cuthbert's RC High School": {
+      "url": "https://stcuthberts.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://stcuthberts.com/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "Hopwood Hall College": {
+      "url": "https://www.hopwood.ac.uk/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://www.hopwood.ac.uk/feed/",
+      "bozo": true,
       "feed_title": ""
     },
     "Greater Manchester Police": {
@@ -298,15 +403,14 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 32,
+      "rochdaleafc.co.uk: HTTP 200": 27,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 1,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 4,
-      "www.manchestereveningnews.co.uk: HTTP 200": 10,
+      "www.manchestereveningnews.co.uk: HTTP 200": 12,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 22,
-      "www.rochdaletimes.co.uk: HTTP 304": 1
+      "www.rochdaletimes.co.uk: HTTP 200": 21
     }
   },
   "men_newsletter": {
@@ -418,13 +522,20 @@
       }
     ]
   },
-  "immediate_first": [],
+  "immediate_first": [
+    {
+      "title": "Rochdale Canal incident LIVE as major road and towpath shut off by police",
+      "source": "Manchester Evening News — Rochdale",
+      "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926",
+      "kind": "traffic-incident"
+    }
+  ],
   "source_counts": {
-    "rochdaledaily.co.uk": 41,
+    "rochdaledaily.co.uk": 42,
     "Rochdale AFC": 15,
-    "Rochdale Times": 11,
-    "Manchester Evening News": 5,
-    "Manchester Evening News — Rochdale": 4,
+    "Rochdale Times": 12,
+    "Manchester Evening News": 6,
+    "Manchester Evening News — Rochdale": 5,
     "Rochdaledaily": 4,
     "Bee Network live travel alerts": 4,
     "Food Standards Agency": 4,
@@ -445,26 +556,28 @@
     "Chester Standard": 1,
     "Oldham Times": 1,
     "Express and Star": 1,
+    "Rochdale Borough Council": 1,
+    "BBC Manchester": 1,
     "Rochdale Development Agency": 1,
     "Roch Valley Radio Local News": 1,
-    "BBC Manchester": 1,
     "Greater Manchester Police": 1
   },
   "selected_by_category": {
-    "crime": 1,
-    "sport": 7
+    "education": 1,
+    "news": 2,
+    "sport": 2
   },
   "published_by_category": {
     "business": 98,
-    "community": 160,
-    "crime": 79,
+    "community": 161,
+    "crime": 78,
     "education": 46,
     "environment": 70,
     "events": 58,
     "health": 32,
     "news": 132,
     "politics": 20,
-    "sport": 91,
+    "sport": 90,
     "traffic": 74,
     "transport": 21
   },
@@ -491,23 +604,17 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "hard-news-v3-eb465ddbea527a55deb9",
-    "sport-v3-a4b3964ecaa1c2a9b344",
-    "sport-v3-6fea84470ddf120896ea",
-    "sport-v3-c60a6a3c1396a872f760",
-    "sport-v3-3feca798e25e6dbaa5aa",
-    "sport-v3-f3d9584f46f08d4cd64a",
+    "hard-news-v3-1828cf7cd3af0d253a6b",
+    "education-v3-438c0906055c15893982",
     "sport-v3-ab5b952df12f3cb796c0",
+    "hard-news-v3-eb465ddbea527a55deb9",
     "sport-v3-a6fbfc759c2964d1620d"
   ],
   "selected_candidate_urls": [
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171",
-    "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool/",
-    "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2/",
-    "https://rochdaleafc.co.uk/christmas-opening-hours-2026/",
-    "https://rochdaleafc.co.uk/seen-the-film-get-the-shirt/",
-    "https://rochdaleafc.co.uk/allen-on-exeter-defeat/",
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926",
+    "https://www.rochdaletimes.co.uk/police-pledge-after-retaining-top-performance-ranking/",
     "https://rochdaleafc.co.uk/positives-to-take-henderson/",
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171",
     "https://rochdaleafc.co.uk/dale-fall-to-narrow-defeat/"
   ],
   "x_social_records": 0,
@@ -520,11 +627,13 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "crime",
+      "education",
+      "news",
       "sport"
     ],
     "selected_categories": [
-      "crime",
+      "education",
+      "news",
       "sport"
     ],
     "available_wards": [],
@@ -537,18 +646,20 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "crime": 1,
-      "sport": 7
+      "education": 1,
+      "news": 1,
+      "sport": 2
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 8
+      "rochdale": 4
     },
     "selected_by_source": {
       "manchester evening news": 1,
-      "rochdale afc": 7
+      "rochdale afc": 2,
+      "rochdale times": 1
     },
-    "must_cover_selected": 0
+    "must_cover_selected": 1
   },
   "official_ward_count": 20,
   "career_and_vacancy_content_banned": true,
@@ -917,7 +1028,7 @@
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Qb2w0bVdDZlNyb001djlpRU80clF5LWJ0MEl0cnZpdlFfVUg4Y3hqbHZkWElvWkZUaFFjN0pRXzIydE12NXlNRDJBaVdQaHpKOXRZLUV2OGFTeVh5X0VqVm92c2hRZERneldN?oc=5"
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZXdQaDJWVGhldkszOV9vR1V2YVQyMEZPVVdIR0w2TElWRFU0ODRrelFCbUstTHJTVnd0eVlRZW1pZ2FJVUQ0MVJ4WEdGMmlDTlR5cjRfS2RCWVNKSERlM2U0em5pbG9ibE0tbDBKMGxybEJBenp6NVh5bV9QeXg4eHRJY19Fd05vNy1YTWpPNA?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -957,8 +1068,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-14T12:39:16.509822Z",
-  "frontpage_article_count": 14,
+  "frontpage_generated_at": "2026-12-14T13:05:40.686201Z",
+  "frontpage_article_count": 15,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -1012,16 +1123,16 @@
       "business": 2,
       "community": 1,
       "health": 1,
-      "news": 1
+      "news": 2
     },
     "selected_by_ward": {
-      "borough-wide": 12,
+      "borough-wide": 13,
       "Kingsway": 1,
       "West Middleton": 1
     },
     "selected_by_area": {
       "middleton": 1,
-      "rochdale": 15
+      "rochdale": 16
     },
     "selected_by_source": {
       "rochdale, middleton, heywood, crime (facebook)": 1,
@@ -1032,25 +1143,26 @@
       "rochdale afc": 2,
       "the gazette": 1,
       "nhs england": 1,
-      "manchester evening news": 2,
+      "rochdale daily": 1,
       "bbc manchester": 1,
+      "manchester evening news": 2,
       "manchester evening news — rochdale": 1
     },
-    "pool_size": 16,
-    "primary_pool_size": 16,
+    "pool_size": 17,
+    "primary_pool_size": 17,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 14,
+    "frontpage_count": 15,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 10,
-    "fresh_under_homepage_window": 14,
+    "fresh_under_homepage_window": 15,
     "short_briefs_selected": 9,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 74,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 10,
+  "events_kept_other_source": 55,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 10,
@@ -1066,9 +1178,12 @@
   "category_archive_count": 11,
   "area_archive_count": 30,
   "whats_on_event_count": 21,
-  "published_after_editorial_gate": 0,
-  "published_new_slugs": [],
-  "drafts_not_published": 2,
-  "publication_health": "blocked",
+  "published_after_editorial_gate": 2,
+  "published_new_slugs": [
+    "greater-manchester-police-retains-top-performance-ranking-as-level-1-force",
+    "five-rochdale-men-found-guilty-operation-lytton-grooming-trial"
+  ],
+  "drafts_not_published": 1,
+  "publication_health": "partial",
   "publication_audit": "counted only in final feed AND generated article pages"
 }

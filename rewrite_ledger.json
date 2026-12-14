@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T12:25:57.774933Z",
+  "updated_at": "2026-12-14T13:04:08.805390Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 161,
+  "count": 162,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -448,7 +448,7 @@
     },
     "https://rochdaleafc.co.uk/dale-fall-to-narrow-defeat": {
       "first_attempt_at": "2026-12-12T17:15:49.535401Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://rochdaleafc.co.uk/dale-fall-to-narrow-defeat"
       ],
@@ -456,9 +456,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T12:19:07.234302Z",
+      "last_attempt_at": "2026-12-14T12:58:55.498211Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) James, Park do not appear in the source. Name only people, pl",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We need to be mor",
       "title": "Dale Fall To Narrow Defeat",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -577,7 +577,7 @@
     },
     "https://rochdaleafc.co.uk/positives-to-take-henderson": {
       "first_attempt_at": "2026-12-13T08:49:25.620166Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://rochdaleafc.co.uk/positives-to-take-henderson"
       ],
@@ -585,9 +585,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T12:19:08.933479Z",
+      "last_attempt_at": "2026-12-14T12:58:57.741459Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: There are positiv",
+      "reason": "quality gate after 4 repairs: Source fidelity: the figure(s) 1 do not appear in the source. Use only figures the source",
       "title": "Positives To Take - Henderson",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -660,8 +660,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-14T12:25:57.774336Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Dale Exit FA Youth Cup",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -1755,6 +1755,24 @@
       "category": "news",
       "text_fingerprint": "1e9fad186eb82f0f"
     },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926": {
+      "first_attempt_at": "2026-12-14T13:04:08.804827Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-14T13:04:08.804827Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale Canal incident LIVE as major road and towpath shut off by police",
+      "source_name": "Manchester Evening News — Rochdale",
+      "category": "news",
+      "text_fingerprint": "29b0d584a52d0aa0"
+    },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-grooming-gang-ringleader-taz-35043171": {
       "first_attempt_at": "2026-12-14T05:17:28.709996Z",
       "attempts": 1,
@@ -1769,13 +1787,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T12:25:57.774513Z",
+      "last_attempt_at": "2026-12-14T13:04:08.805085Z",
       "outcome": "published",
       "reason": "",
       "title": "Rochdale grooming gang ringleader 'Taz' and accomplices finally face justice - Manchester Evening News",
       "source_name": "Manchester Evening News",
-      "category": "crime",
-      "text_fingerprint": "1d26e819a2f2b230"
+      "category": "news",
+      "text_fingerprint": "1d26e819a2f2b230",
+      "recovery_attempts": 1
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/scabies-outbreak-not-managed-dirty-35012411": {
       "first_attempt_at": "2026-12-07T11:42:21.065071Z",
@@ -2498,13 +2517,14 @@
       "first_attempt_at": "2026-12-14T10:23:50.336128Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZXdQaDJWVGhldkszOV9vR1V2YVQyMEZPVVdIR0w2TElWRFU0ODRrelFCbUstTHJTVnd0eVlRZW1pZ2FJVUQ0MVJ4WEdGMmlDTlR5cjRfS2RCWVNKSERlM2U0em5pbG9ibE0tbDBKMGxybEJBenp6NVh5bV9QeXg4eHRJY19Fd05vNy1YTWpPNA?oc=5",
         "https://www.rochdaletimes.co.uk/police-pledge-after-retaining-top-performance-ranking"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T11:56:31.118518Z",
+      "last_attempt_at": "2026-12-14T13:04:08.804949Z",
       "outcome": "published",
       "reason": "",
       "title": "Police pledge after retaining top performance ranking - Rochdale Times",
