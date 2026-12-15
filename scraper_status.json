@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-15T11:10:10.705341Z",
+  "last_run_at": "2026-12-15T11:36:22.186978Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-15T11:01:37.625259Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,39 +79,34 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 144,
+  "raw_candidates_before_job_filter": 156,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 144,
-  "candidate_clusters": 41,
+  "raw_candidates": 156,
+  "candidate_clusters": 43,
   "google_news_resolution": {
-    "wrappers": 38,
-    "resolved": 6,
-    "text_recovered": 2,
-    "reattributed": 4,
-    "images_found": 6
+    "wrappers": 57,
+    "resolved": 11,
+    "text_recovered": 7,
+    "reattributed": 5,
+    "images_found": 11
   },
-  "duplicates_merged": 103,
-  "attempted_rewrites": 4,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early",
-      "source_url": "https://www.rochvalleyradio.com/news-features/5/traffic-and-travel/1533/major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early"
-    }
-  ],
-  "new_articles": 1,
+  "duplicates_merged": 113,
+  "attempted_rewrites": 2,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 963,
   "same_event_folds": [],
-  "skipped": 3,
+  "skipped": 2,
   "rewrite_skip_reasons": {
-    "editorial gate: REJECTED_NON_LOCAL": 2,
-    "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use": 1
+    "editorial gate: REJECTED_NON_LOCAL": 1,
+    "quality gate after 4 repairs: Source fidelity: the draft reports an appeal for information or witnesses (encouraged to c": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 2,
-    "queued_for_retry": 2,
+    "missing_from_feed": 0,
+    "queued_for_retry": 0,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 1,
     "reopened_after_evidence_fix": 0,
@@ -130,20 +116,29 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 165,
+    "entries": 164,
     "by_outcome": {
       "editorial_twin": 4,
       "failed": 5,
-      "published": 114,
+      "published": 113,
       "rejected": 42
     },
-    "held_back_this_run": 20,
-    "held_already_published": 16,
-    "held_rejected": 4,
+    "held_back_this_run": 22,
+    "held_already_published": 17,
+    "held_rejected": 5,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
   "rewrite_ledger_held_rejected": [
+    {
+      "url": "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr",
+      "title": "Six men convicted in Rochdale child sexual exploitation case - NewsBytes",
+      "source_name": "NewsBytes",
+      "held_because": "already rejected: quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-15T11:05:08.089562Z"
+    },
     {
       "url": "https://www.salfordcityfc.co.uk/news/2026/december/13/match-report-lionesses-vs-rochdale",
       "title": "LIONESSES' UNBEATEN RUN ENDS AGAINST ROCHDALE - Salford City Football Club",
@@ -181,22 +176,16 @@
       "last_attempt_at": "2026-12-14T05:21:12.507380Z"
     }
   ],
-  "published_with_style_issues": {
-    "Write at least 200 body words using only facts already present in the sources; the draft currently has 118.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
-    "shown": 1,
-    "outcomes": {
-      "shown": 1
-    },
-    "points": {
-      "dropped: no story sentence to correct it to": 1
-    }
+    "shown": 0,
+    "outcomes": {},
+    "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 128,
-    "website_discovery": 8,
+    "rss_and_google_news": 138,
+    "website_discovery": 10,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -206,11 +195,12 @@
     "food_hygiene": 4,
     "inspection_registers": 0,
     "primary_data": 0,
-    "men_newsletter": 10
+    "men_newsletter": 7
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — fallback:local-public-posts-today": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -228,6 +218,22 @@
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
       "bozo": false,
       "feed_title": "MEN - Littleborough"
+    },
+    "St Cuthbert's RC High School": {
+      "url": "https://stcuthberts.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://stcuthberts.com/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "Hopwood Hall College": {
+      "url": "https://www.hopwood.ac.uk/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://www.hopwood.ac.uk/feed/",
+      "bozo": true,
+      "feed_title": ""
     },
     "Greater Manchester Police": {
       "url": "https://www.gmp.police.uk/news/greater-manchester/news/GetNewsRss/",
@@ -256,14 +262,14 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 16,
+      "rochdaleafc.co.uk: HTTP 200": 15,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 6,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 5,
-      "www.manchestereveningnews.co.uk: HTTP 200": 9,
+      "www.manchestereveningnews.co.uk: HTTP 200": 10,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 37
+      "www.rochdaletimes.co.uk: HTTP 200": 23
     }
   },
   "men_newsletter": {
@@ -361,7 +367,7 @@
         "headline": "Another damning report for a hospital trust among latest inspections",
         "received_at": "2026-12-15T08:08:09+00:00",
         "status": "waiting_for_text",
-        "reason": "Google News link not yet resolved to the MEN article; 265 characters of source text (needs 500) - retried next run",
+        "reason": "Google News link not yet resolved to the MEN article; 0 characters of source text (needs 500) - retried next run",
         "resolved_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQX1ZMUFcySy1obHloQTloc1BjNHo2NFNDcFlhblNHOG9pT1dLcmtJV05NVFdJUkh5eGM5c2hMV012SU9PYlIxbXZSUkVRc2txeDZycTJSTGxWZC00amUwdU4xQ1JhbWRKU21iYjhPM2xwenlIUmpraG4yc0VDODhrenQ1Q210Q1ppLVNvdFg4Unk3dlF6bkxGbWp5V2VzOEU5TF9ySzIySGZuQdIBrwFBVV95cUxONHBkY3NncmxreDRxOWFYUVVkbGJIRk11T3NkWTRMTG8ySWs0U2pyNUFaMXVOYy1sQ211emEzUlVqTmNjQUdsWkhaeU43OEtCTF90Zk42MXYyZm5OSVhQWHZKZ2NfMjYyUUI3ZHJVdXR3SXNuTDZVOGQtZzNtUVBBZklJdGxEQVhoa0M5Rzd1T2tzY1BhVmZveHp2cG1Qem1vY1Y1TEJGb19jakRBUXVN?oc=5",
         "resolved_title": "Another damning report for a Greater Manchester hospital trust in the latest healthcare inspections round-up"
       },
@@ -378,46 +384,44 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 47,
-    "Rochdale Times": 22,
-    "Roch Valley Radio": 18,
-    "Facebook": 7,
+    "rochdaledaily.co.uk": 48,
+    "Rochdale Times": 28,
+    "Roch Valley Radio": 19,
     "Manchester Evening News — Rochdale": 6,
+    "Facebook": 6,
     "Rochdale AFC": 5,
-    "Manchester Evening News": 4,
+    "Manchester Evening News": 5,
     "Bee Network live travel alerts": 4,
     "Food Standards Agency": 4,
     "Falinge Park High School": 3,
     "Yahoo News UK": 3,
     "Rochdaledaily": 3,
+    "About Manchester": 3,
     "InYourArea": 3,
+    "Rochdale Borough Council": 3,
     "EasternEye": 2,
-    "OpIndia": 2,
     "Oldham Times": 2,
+    "Rediff": 2,
     "Roch Valley Radio Local News": 2,
-    "Rediff": 1,
-    "About Manchester": 1,
+    "OpIndia": 1,
     "Greater Manchester Police": 1,
     "Blackpool FC": 1,
-    "Rochdale Borough Council": 1,
     "Rochdale Development Agency": 1,
     "BBC Manchester": 1
   },
   "selected_by_category": {
-    "crime": 1,
     "education": 1,
-    "sport": 1,
-    "traffic": 1
+    "sport": 1
   },
   "published_by_category": {
     "business": 97,
-    "community": 162,
+    "community": 161,
     "crime": 75,
     "education": 48,
     "environment": 71,
     "events": 58,
     "health": 34,
-    "news": 131,
+    "news": 132,
     "politics": 20,
     "sport": 85,
     "traffic": 76,
@@ -446,14 +450,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "hard-news-v3-b4edd6ac287592af129f",
-    "transport-v3-58896ae36ec080822d92",
     "education-v3-54512653f21d778a3fc0",
     "sport-v3-cf2acfd24bc4a0f6db2a"
   ],
   "selected_candidate_urls": [
-    "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr",
-    "https://www.rochvalleyradio.com/news-features/5/traffic-and-travel/1533/major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early",
     "https://www.falingepark.com/2026/12/15/international-bebras-computing-challenge/",
     "https://rochdaleafc.co.uk/details-for-bristol-rovers-away/"
   ],
@@ -467,25 +467,19 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "crime",
       "education",
-      "sport",
-      "traffic"
+      "sport"
     ],
     "selected_categories": [
-      "crime",
       "education",
-      "sport",
-      "traffic"
+      "sport"
     ],
     "available_wards": [],
     "selected_wards": [],
     "available_areas": [
-      "castleton",
       "falinge"
     ],
     "selected_areas": [
-      "castleton",
       "falinge",
       "rochdale"
     ],
@@ -493,21 +487,16 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "crime": 1,
       "education": 1,
-      "sport": 1,
-      "traffic": 1
+      "sport": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "castleton": 1,
       "falinge": 1,
-      "rochdale": 2
+      "rochdale": 1
     },
     "selected_by_source": {
       "falinge park high school": 1,
-      "newsbytes": 1,
-      "roch valley radio local news": 1,
       "rochdale afc": 1
     },
     "must_cover_selected": 0
@@ -871,22 +860,19 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 7,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE56dEM5a3c3RC1uZFdLWDhJVjFpWGY2aTdwVVR2SmxveWhPV0JaMEVzN0h6UUt3bUNMTndNTTJhZXplMHNBc1dud0pTdUhpLXVsS2lMeHh4eUNaN3pwZ1V0SWRfMF81aFVMeHc?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "healthwatchrochdale.org.uk"
-  ],
-  "slow_domain_failure_counts": {
-    "healthwatchrochdale.org.uk": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -922,7 +908,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-15T11:12:45.811644Z",
+  "frontpage_generated_at": "2026-12-15T11:38:00.540363Z",
   "frontpage_article_count": 18,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1042,10 +1028,8 @@
   "category_archive_count": 11,
   "area_archive_count": 31,
   "whats_on_event_count": 20,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
