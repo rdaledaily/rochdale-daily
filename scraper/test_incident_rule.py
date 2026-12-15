@@ -302,3 +302,25 @@ def test_stale_health_guide_backfill(tmp_path):
     assert fixed["image_url"] == "assets/img/cards/health-card.jpg"
     assert fixed["category"] == "health"
     assert backfill.fix_store(path, root=tmp_path) == 0
+
+
+def test_planned_and_political_road_closures_and_old_deaths_get_no_card():
+    """Editor, 15 Dec 2026: measured against the archive, these got the card."""
+    for title in (
+        "Road Closure on Baillie Street East Scheduled for 1 October 2026",
+        "Temporary road closure on West Crescent in Middleton on 5 January 2027",
+        "Meeting Requested to Discuss Hopwood Triangle Road Closure",
+        "Heywood councillors vote to end Hopwood Triangle road closure trial",
+        "Edenfield Road reopens early after resurfacing work completed ahead of schedule",
+        "Sudden junction lanes reopen on Friday, but permanent traffic lights not live until February",
+        "Investigation into Neglect of Baby Who Nearly Died in Hospital",
+        "Rochdale veteran seeks answers on son’s death after 60 years",
+    ):
+        assert not ir.wants_incident_card({"title": title}), title
+    for title in (
+        "Rochdale Road East Reopens After Crash Outside Heywood Cemetery",
+        "M62 closed near Milnrow after lorry hits central reservation",
+        "Bridge Street in Heywood closed over building safety concerns",
+        "St Cuthbert’s RC High School closes following bomb threat",
+    ):
+        assert ir.wants_incident_card({"title": title}), title

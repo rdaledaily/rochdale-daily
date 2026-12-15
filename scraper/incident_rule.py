@@ -36,7 +36,7 @@ QUALIFYING_EVENT_RE = re.compile(
     r"(?:death|died|dies|killed) (?:at|in|after|following|on|near)|"
     r"evacuat(?:ed|es|ion|ions)|bomb threats?|"
     r"(?:road|street|lane|motorway|carriageway|junction|M\d+|A\d+)\s+(?:\w+\s+){0,3}"
-    r"(?:closed|shut(?: down)?|blocked|closure|reopens?)|"
+    r"(?:closed|shut(?: down)?|blocked|closure)|"
     r"(?:closed|shut|blocked|closes|closure of)\s+(?:the\s+)?(?:\w+\s+){0,3}"
     r"(?:road|street|lane|motorway|carriageway|junction|M\d+|A\d+))\b",
     re.I,
@@ -53,7 +53,13 @@ NON_EVENT_RE = re.compile(
     r"emergency dentists?|emergency dental|emergency contraception|emergency briefing|"
     r"death rates?|death toll statistics|death penalty|risk of death|"
     r"bomb threat hoax training|evacuation plan|no (?:bomb threat|crash|collision|deaths?|evacuation)|"
-    r"avoids? (?:crash|collision|death)|near[- ]miss)\b",
+    r"avoids? (?:crash|collision|death)|near[- ]miss|"
+    # Planned or political road closures are traffic notices, not incidents
+    # (editor, 15 Dec 2026: only a road actually shut down by something happening).
+    r"scheduled|temporary (?:road )?closure|closure trial|trial closure|resurfacing|"
+    r"meeting|councillors?|vote[sd]?|consultation|traffic lights|"
+    # Not a death now: near-deaths and decades-old deaths.
+    r"nearly died|almost died|seeks answers|\d+ years (?:ago|on|later)|after \d+ years)\b",
     re.I,
 )
 COURT_RE = re.compile(r"\b(?:charged|convicted|sentenced|jailed|pleads? guilty|court|inquest)\b", re.I)
