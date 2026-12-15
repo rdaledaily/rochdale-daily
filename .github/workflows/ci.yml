@@ -425,7 +425,7 @@ jobs:
       - name: Reader loyalty UI/API contract smoke tests
         run: python scraper/test_reader_loyalty_contract.py
       - name: Story update link tests
-        run: PYTHONPATH=scraper python scraper/test_story_updates.py
+        run: PYTHONPATH=scraper python -m pytest -q scraper/test_story_updates.py scraper/test_follow_up_twins.py
       - name: Verify scraper imports cleanly
         run: |
           cd scraper
