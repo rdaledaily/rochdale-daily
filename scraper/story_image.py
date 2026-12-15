@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from image_provenance import is_blocked
 
 WIDTH = 1200
 HEIGHT = 675
@@ -165,7 +166,7 @@ def _library_cached(directory: str, _directory_stamp: int, _alias_stamp: int) ->
         return []
     pools: dict[str, list[Path]] = {}
     for path in sorted(cards_dir.iterdir()):
-        if path.suffix.lower() not in _IMAGE_SUFFIXES:
+        if path.suffix.lower() not in _IMAGE_SUFFIXES or is_blocked(path):
             continue
         # Hyphens and underscores are treated alike, so manchester-road.jpg and
         # manchester_road.jpg both work. Getting that wrong used to match

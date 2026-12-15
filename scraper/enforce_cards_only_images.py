@@ -23,6 +23,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 import ensure_article_images as images
+from image_provenance import is_blocked
 
 CARDS_PREFIX = "assets/img/cards/"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -53,6 +54,8 @@ def valid_image_file(root: Path, rel: str) -> bool:
     if not rel:
         return False
     path = root / rel
+    if is_blocked(path):
+        return False
     try:
         return (
             path.is_file()
