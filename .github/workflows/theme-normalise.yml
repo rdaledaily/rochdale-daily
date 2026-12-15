@@ -61,7 +61,10 @@ jobs:
 
           stage() {
             git add -u
-            git add assets/img/cards archive_quality_report.json archive_quality_reviews.json ward_postcode_evidence.json ward_street_evidence.json
+            # The social-card crops the rewritten pages name (assets/img/og) were
+            # left unstaged until 15 Dec 2026, so shared links asked for missing
+            # previews; check_data_files now fails on that.
+            git add assets/img/cards assets/img/og archive_quality_report.json archive_quality_reviews.json ward_postcode_evidence.json ward_street_evidence.json
           }
 
           # Several changes can land on main within the same minute (four did
