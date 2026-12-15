@@ -42,11 +42,16 @@ def run() -> None:
         assert any("another name" in f for f in found)
         assert any("articles.json: a uses listed image" in f for f in found)
 
+        (cards / "aliases.json").write_text(json.dumps({
+            "team": {"keywords": ["x"], "images": ["stock", "fine"]},
+            "gone": {"keywords": ["y"], "images": ["stock"]}}))
         removed = ip.purge(root)
+        aliases = json.loads((cards / "aliases.json").read_text())
+        assert aliases == {"team": {"keywords": ["x"], "images": ["fine"]}}, aliases
         assert not (cards / "stock.jpg").exists() and not (cards / "renamed.jpg").exists()
         assert not (og / "stock-0123456789-1200x675.jpg").exists()
         assert (cards / "fine.jpg").exists()
-        assert len(removed) == 3, removed
+        assert len(removed) == 5, removed
     print("image provenance tests passed")
 
 

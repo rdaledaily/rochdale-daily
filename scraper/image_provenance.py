@@ -112,7 +112,38 @@ def purge(root: Path = REPO_ROOT) -> list[str]:
                 removed.append(str(crop.relative_to(root)))
             path.unlink()
             removed.append(str(path.relative_to(root)))
+    removed.extend(prune_aliases(root))
     return removed
+
+
+def prune_aliases(root: Path = REPO_ROOT) -> list[str]:
+    """Drop alias image names that match no library file.
+
+    The push-race rebuild overlays aliases.json from its older snapshot as well,
+    which put back names of removed images at 13:46 on 15 Dec 2026 and failed
+    every Top-story follow-ups run until fixed."""
+    path = root / "assets/img/cards/aliases.json"
+    cards = root / "assets/img/cards"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    if not isinstance(data, dict):
+        return []
+    stems = {p.stem for p in cards.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES}
+    dropped: list[str] = []
+    for key, group in list(data.items()):
+        if not isinstance(group, dict) or not isinstance(group.get("images"), list):
+            continue
+        keep = [name for name in group["images"] if str(name) in stems]
+        dropped += [f"aliases.json {key}: {name}" for name in group["images"] if str(name) not in stems]
+        if keep:
+            group["images"] = keep
+        else:
+            del data[key]
+    if dropped:
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return dropped
 
 
 def main() -> int:
