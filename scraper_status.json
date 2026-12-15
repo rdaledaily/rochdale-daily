@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-15T08:08:59.371823Z",
+  "last_run_at": "2026-12-15T08:49:45.342148Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -88,39 +88,28 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 149,
+  "raw_candidates_before_job_filter": 142,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 149,
-  "candidate_clusters": 39,
+  "raw_candidates": 142,
+  "candidate_clusters": 40,
   "google_news_resolution": {
-    "wrappers": 32,
-    "resolved": 10,
-    "text_recovered": 3,
-    "reattributed": 7,
-    "images_found": 8
+    "wrappers": 28,
+    "resolved": 5,
+    "text_recovered": 2,
+    "reattributed": 4,
+    "images_found": 5
   },
-  "duplicates_merged": 110,
-  "attempted_rewrites": 3,
-  "draft_rewrites_created": 3,
-  "drafted_articles": [
-    {
-      "slug": "roadworks-at-sudden-junction-in-rochdale-to-finish-five-months-early",
-      "source_url": "https://www.rochvalleyradio.com/news-features/5/traffic-and-travel/1533/major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early"
-    },
-    {
-      "slug": "sudden-junction-roadworks-to-finish-ahead-of-schedule-this-week",
-      "source_url": "https://www.rochdaletimes.co.uk/sudden-junction-roadworks-to-end-this-week/"
-    },
-    {
-      "slug": "man-in-his-70s-dies-after-being-hit-by-car-on-yorkshire-street-rochdale",
-      "source_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-dies-after-being-hit-35056220"
-    }
-  ],
-  "new_articles": 2,
+  "duplicates_merged": 102,
+  "attempted_rewrites": 1,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 970,
   "same_event_folds": [],
-  "skipped": 0,
-  "rewrite_skip_reasons": {},
+  "skipped": 1,
+  "rewrite_skip_reasons": {
+    "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use": 1
+  },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
@@ -135,16 +124,16 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 162,
+    "entries": 163,
     "by_outcome": {
       "editorial_twin": 4,
       "failed": 1,
       "published": 118,
-      "rejected": 39
+      "rejected": 40
     },
-    "held_back_this_run": 23,
-    "held_already_published": 19,
-    "held_rejected": 4,
+    "held_back_this_run": 25,
+    "held_already_published": 22,
+    "held_rejected": 3,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
@@ -168,15 +157,6 @@
       "last_attempt_at": "2026-12-14T19:24:19.392914Z"
     },
     {
-      "url": "https://uknip.co.uk/news/uk/uk-news/rochdale-child-sexual-exploitation-trial-five-men-convicted",
-      "title": "GROOMING VERDICTS Five men convicted in Rochdale child sexual exploitation trial - UKNIP",
-      "source_name": "UKNIP",
-      "held_because": "already rejected: quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: These convictions",
-      "outcome": "rejected",
-      "attempts": 3,
-      "last_attempt_at": "2026-12-14T06:19:37.685108Z"
-    },
-    {
       "url": "https://www.thegazette.co.uk/notice/5272649",
       "title": "DRIVE 2000 LIMITED: Appointment of Liquidators",
       "source_name": "The Gazette",
@@ -186,26 +166,16 @@
       "last_attempt_at": "2026-12-14T05:21:12.507380Z"
     }
   ],
-  "published_with_style_issues": {
-    "Write at least 167 body words using only facts already present in the sources; the draft currently has 152.": 1,
-    "Write at least 168 body words using only facts already present in the sources; the draft currently has 113.": 1,
-    "Write at least 200 body words using only facts already present in the sources; the draft currently has 149.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "writer offered no points": 1,
-      "no box: fewer than two points survived": 1,
-      "not eligible: crime, court, police or death": 1
-    },
-    "points": {
-      "dropped: no story sentence to correct it to": 3
-    }
+    "outcomes": {},
+    "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 130,
-    "website_discovery": 11,
+    "rss_and_google_news": 124,
+    "website_discovery": 10,
     "aggregator_discovery": 0,
     "live_service_pages": 4,
     "facebook_official": 0,
@@ -215,11 +185,12 @@
     "food_hygiene": 4,
     "inspection_registers": 0,
     "primary_data": 0,
-    "men_newsletter": 7
+    "men_newsletter": 10
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — category:sport": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -270,7 +241,7 @@
       "www.falingepark.com: HTTP 200": 4,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 5,
-      "www.manchestereveningnews.co.uk: HTTP 200": 14,
+      "www.manchestereveningnews.co.uk: HTTP 200": 15,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
       "www.rochdaletimes.co.uk: HTTP 200": 34
     }
@@ -285,31 +256,13 @@
     "removed_by_editor": 0,
     "by_status": {
       "already_covered": 11,
-      "held": 3,
+      "held": 2,
       "held_for_editor": 1,
       "not_found": 3,
       "published": 1,
-      "waiting_for_text": 3
+      "waiting_for_text": 4
     },
     "outstanding_stories": [
-      {
-        "id": "a788f0e042fcf4c5",
-        "headline": "M62 RECAP as all traffic held eastbound due to emergency repairs",
-        "received_at": "2026-12-08T08:06:28+00:00",
-        "status": "not_found",
-        "reason": "no MEN article matched the exact or keyword search",
-        "resolved_url": "",
-        "resolved_title": ""
-      },
-      {
-        "id": "5ad6e518262359f2",
-        "headline": "Multiple primary schools put in lockdown as police hunt suspect seen nearby",
-        "received_at": "2026-12-08T08:06:28+00:00",
-        "status": "held",
-        "reason": "already published from this source material",
-        "resolved_url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/multiple-heywood-primary-schools-put-35021073",
-        "resolved_title": "Multiple Heywood primary schools put in lockdown as police hunt for suspect seen nearby"
-      },
       {
         "id": "e56e2468733c6d78",
         "headline": "Ex-Corrie star's son died after 'impulsive act' as pregnant partner went outside",
@@ -381,55 +334,64 @@
         "reason": "Google News link not yet resolved to the MEN article; 0 characters of source text (needs 500) - retried next run",
         "resolved_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNzVfeTZvajBrVkNld2NQVGV2ODNqZmI2Y3JsTmlNa3ByOVppOG5jeWk2clk3VHd2Mm1tYzJlT0s2eVRXbDNXMzBUTll5dGVtN3l1Yks5TWxWakZYa1oxcmpvS3U3VVhHbVVUSFdVQVVZWkFkMFZET3dsM1FFMDNMVG9POHdBUl9xbVBlSzZCZmxfelNSVXF6ODI1bVJ2Sk5zUkNNTzdFTjZadw?oc=5",
         "resolved_title": "What actually is Atom Valley?"
+      },
+      {
+        "id": "c92f9114d0ce28f7",
+        "headline": "Another damning report for a hospital trust among latest inspections",
+        "received_at": "2026-12-15T08:08:09+00:00",
+        "status": "waiting_for_text",
+        "reason": "Google News link not yet resolved to the MEN article; 265 characters of source text (needs 500) - retried next run",
+        "resolved_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQX1ZMUFcySy1obHloQTloc1BjNHo2NFNDcFlhblNHOG9pT1dLcmtJV05NVFdJUkh5eGM5c2hMV012SU9PYlIxbXZSUkVRc2txeDZycTJSTGxWZC00amUwdU4xQ1JhbWRKU21iYjhPM2xwenlIUmpraG4yc0VDODhrenQ1Q210Q1ppLVNvdFg4Unk3dlF6bkxGbWp5V2VzOEU5TF9ySzIySGZuQdIBrwFBVV95cUxONHBkY3NncmxreDRxOWFYUVVkbGJIRk11T3NkWTRMTG8ySWs0U2pyNUFaMXVOYy1sQ211emEzUlVqTmNjQUdsWkhaeU43OEtCTF90Zk42MXYyZm5OSVhQWHZKZ2NfMjYyUUI3ZHJVdXR3SXNuTDZVOGQtZzNtUVBBZklJdGxEQVhoa0M5Rzd1T2tzY1BhVmZveHp2cG1Qem1vY1Y1TEJGb19jakRBUXVN?oc=5",
+        "resolved_title": "Another damning report for a Greater Manchester hospital trust in the latest healthcare inspections round-up"
+      },
+      {
+        "id": "aeafbfefb7ba0a9f",
+        "headline": "Rochdale Canal incident RECAP as man found dead in water with cordon in place",
+        "received_at": "2026-12-15T08:08:09+00:00",
+        "status": "not_found",
+        "reason": "no MEN article matched the exact or keyword search",
+        "resolved_url": "",
+        "resolved_title": ""
       }
     ]
   },
-  "immediate_first": [
-    {
-      "title": "Man dies after being hit by car on busy street as driver arrested",
-      "source": "Manchester Evening News",
-      "url": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-dies-after-being-hit-35056220",
-      "kind": "live-incident"
-    }
-  ],
+  "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 41,
+    "rochdaledaily.co.uk": 39,
     "Rochdale Times": 25,
-    "Roch Valley Radio": 23,
-    "Manchester Evening News": 9,
-    "Manchester Evening News — Rochdale": 6,
+    "Roch Valley Radio": 19,
+    "Manchester Evening News": 10,
+    "Manchester Evening News — Rochdale": 7,
     "Rochdale AFC": 6,
     "Facebook": 5,
-    "Rochdaledaily": 5,
     "EasternEye": 4,
     "Bee Network live travel alerts": 4,
     "Food Standards Agency": 4,
-    "Yahoo News UK": 3,
-    "Roch Valley Radio Local News": 3,
+    "Rochdaledaily": 3,
     "Falinge Park High School": 2,
-    "Rediff": 2,
-    "OpIndia": 1,
-    "UKNIP": 1,
+    "Yahoo News UK": 2,
+    "OpIndia": 2,
+    "Oldham Times": 2,
+    "Roch Valley Radio Local News": 2,
+    "Rediff": 1,
     "About Manchester": 1,
     "Greater Manchester Police": 1,
-    "Salford City Football Club": 1,
+    "Blackpool FC": 1,
     "Rochdale Development Agency": 1,
     "BBC Manchester": 1
   },
   "selected_by_category": {
-    "crime": 1,
-    "news": 1,
-    "traffic": 1
+    "crime": 1
   },
   "published_by_category": {
     "business": 98,
-    "community": 161,
-    "crime": 77,
+    "community": 162,
+    "crime": 76,
     "education": 48,
     "environment": 71,
     "events": 58,
     "health": 32,
-    "news": 133,
+    "news": 132,
     "politics": 21,
     "sport": 91,
     "traffic": 76,
@@ -458,14 +420,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "hard-news-v3-01c11847bf1b16151ec4",
-    "transport-v3-58896ae36ec080822d92",
-    "hard-news-v3-1d22de600b6f2d4127d1"
+    "hard-news-v3-b4edd6ac287592af129f"
   ],
   "selected_candidate_urls": [
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-dies-after-being-hit-35056220",
-    "https://www.rochvalleyradio.com/news-features/5/traffic-and-travel/1533/major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early",
-    "https://www.rochdaletimes.co.uk/sudden-junction-roadworks-to-end-this-week/"
+    "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -477,40 +435,31 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "news",
-      "traffic"
+      "crime"
     ],
     "selected_categories": [
-      "news",
-      "traffic"
+      "crime"
     ],
     "available_wards": [],
     "selected_wards": [],
-    "available_areas": [
-      "castleton",
-      "sudden"
-    ],
+    "available_areas": [],
     "selected_areas": [
-      "castleton",
-      "sudden"
+      "rochdale"
     ],
     "uncovered_categories": [],
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "news": 1,
-      "traffic": 1
+      "crime": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "castleton": 1,
-      "sudden": 1
+      "rochdale": 1
     },
     "selected_by_source": {
-      "roch valley radio local news": 1,
-      "rochdale times": 1
+      "newsbytes": 1
     },
-    "must_cover_selected": 1
+    "must_cover_selected": 0
   },
   "official_ward_count": 20,
   "career_and_vacancy_content_banned": true,
@@ -871,19 +820,22 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 7,
+  "robots_denied_count": 6,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://news.google.com/rss/articles/CBMipAJBVV95cUxOMUl6dnRMVWVhdlRDejAxLVhULUpJMTNpTzg0MHV3aURzMWhMMl9kMFRadFFLbDNObEc0MjItTHlWNkU2akJXSDRhSHBFSmVkRjlJTzlkc3VsY1JtRms3M0JFNVN3MDNlYTJaUXRESVowTU1WRVlxRmUtTTcwbU9wcUYtcXJWb08xWlZNMGo5bVVxdjBISkZyTnpVMnBlaFR5YlU5dzlCTGRTLW9yVFBreFNsNkJ2bzZRZHNTMU9mY1c3Ty1ydG1BY2hwOS1qaHNkYmw2T1hGWU9GLV9kT1hJNjV0RG5xT1RJWE9rQTlSdVNpQW1mTmZIMFpxQzQwTnV6UHdsRUFMYmd0SEo3bVpjaE5YMEpINk5jZ1k5T2piZGt4WjNM?oc=5"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [],
-  "slow_domain_failure_counts": {},
+  "slow_domains_circuit_broken_this_run": [
+    "healthwatchrochdale.org.uk"
+  ],
+  "slow_domain_failure_counts": {
+    "healthwatchrochdale.org.uk": 1
+  },
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -919,7 +871,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-15T08:23:14.317218Z",
+  "frontpage_generated_at": "2026-12-15T09:08:42.395001Z",
   "frontpage_article_count": 15,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1005,8 +957,8 @@
       "nhs england": 1,
       "greater manchester police": 1,
       "source": 2,
-      "northern": 1,
       "rochdale borough council": 2,
+      "northern": 1,
       "falinge park high school": 1
     },
     "pool_size": 22,
@@ -1015,7 +967,7 @@
     "selection_window_days": 2,
     "frontpage_count": 15,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 13,
+    "fresh_under_24h": 10,
     "fresh_under_homepage_window": 15,
     "short_briefs_selected": 9,
     "frontpage_minimum_met": true
@@ -1039,12 +991,9 @@
   "category_archive_count": 11,
   "area_archive_count": 32,
   "whats_on_event_count": 21,
-  "published_after_editorial_gate": 2,
-  "published_new_slugs": [
-    "roadworks-at-sudden-junction-in-rochdale-to-finish-five-months-early",
-    "sudden-junction-roadworks-to-finish-ahead-of-schedule-this-week"
-  ],
-  "drafts_not_published": 1,
-  "publication_health": "partial",
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
+  "drafts_not_published": 0,
+  "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
