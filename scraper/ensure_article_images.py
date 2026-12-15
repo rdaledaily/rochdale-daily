@@ -74,7 +74,7 @@ def cards_relative(value: Any) -> str:
 
 def valid_cards_image(root: Path, value: Any) -> bool:
     rel = cards_relative(value)
-    if not rel or is_blocked(root / rel):
+    if not rel or Path(rel).name.casefold() == "incident-card.jpg" or is_blocked(root / rel):
         return False
     path = root / rel
     try:
@@ -152,7 +152,7 @@ def existing_meaningful_image(article: dict[str, Any], root: Path) -> bool:
     # and kept for ever. enforce_article puts it back first if still wanted.
     import incident_rule
     if (clean(article.get("image_status")) == incident_rule.INCIDENT_STATUS
-            or cards_relative(value) == incident_rule.INCIDENT_CARD):
+            or incident_rule.has_incident_card(article)):
         return False
     # A generic town view matched only for "<area> skyline" is not a relevant
     # image for any one story. The pipeline (not the editor) attached it, so it
@@ -325,7 +325,7 @@ def choose_filename_match(article: dict[str, Any], root: Path) -> Path | None:
 
     scored: list[tuple[int, int, str, Path]] = []
     for path in directory.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in IMAGE_SUFFIXES or is_blocked(path):
+        if not path.is_file() or path.suffix.lower() not in IMAGE_SUFFIXES or is_blocked(path) or path.name.casefold() == "incident-card.jpg":
             continue
         try:
             if path.stat().st_size <= 4096:
