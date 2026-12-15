@@ -58,7 +58,7 @@ jobs:
               exit 0
             fi
 
-            git add articles assets/img/cards archive-index.json archive.html search.html image-sitemap.xml reports/legacy_story_integrity_audit.json
+            git add articles assets/img/cards assets/img/og archive-index.json archive.html search.html image-sitemap.xml reports/legacy_story_integrity_audit.json
             git commit -m "Repair legacy story classifications and image pairings"
             if git push origin HEAD:main; then
               echo "Legacy archive integrity repairs published."
