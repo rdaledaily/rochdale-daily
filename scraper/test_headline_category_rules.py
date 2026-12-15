@@ -95,6 +95,9 @@ class HeadlineCategoryRules(unittest.TestCase):
         self.assertNotEqual(eu.deterministic_category(f"{title} {body}", "events"), "crime")
         self.assertEqual(eu.deterministic_category(
             "Police appeal for witnesses after a man was assaulted on Yorkshire Street", "news"), "crime")
+        # Only the ambiguous "police" is discounted, not unambiguous single terms.
+        self.assertEqual(eu.deterministic_category("Residents lose thousands to fraud", "community"), "crime")
+        self.assertEqual(eu.deterministic_category("Shooting reported near Rochdale town centre", "community"), "crime")
         edu = dict(eu.CATEGORY_ORDER)["education"]
         for text in ("A-level results day", "many A Level courses ask for", "A levels and BTECs"):
             self.assertTrue(edu.search(text), text)
