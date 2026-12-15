@@ -301,9 +301,10 @@ def test_roch_valley_radio_named_only_discreetly_under_sources():
         assert "Source" in entry["source_names"] and "Roch Valley Radio" not in json.dumps(entry["source_names"])
         assert rvr in entry["source_urls"]
     # Listing the station as a later source keeps the story's own picture...
-    # (The title is not an incident: since 15 Dec 2026 "M62 reopens" earns the
-    # red Incident card, which is incident_rule.py's job, not this test's.)
-    story = {"title": "M62 resurfacing plans published", "source_name": "Lancashire Telegraph", "source_url": "https://www.lancashiretelegraph.co.uk/x",
+    # (A non-incident headline: since 15 Dec 2026 "M62 reopens" takes the red
+    # Incident card under the editor's road-shut-down rule, which is not what
+    # this checks.)
+    story = {"title": "Milnrow bypass resurfacing finished early", "source_name": "Lancashire Telegraph", "source_url": "https://www.lancashiretelegraph.co.uk/x",
              "source_names": ["Lancashire Telegraph", "Source"], "source_urls": ["https://www.lancashiretelegraph.co.uk/x", rvr],
              "image_url": "assets/img/cards/m62-place-generated-card.jpg", "image_status": "place-generated-card"}
     assert sp.sanitise_article(dict(story))["image_url"] == story["image_url"]
