@@ -1,14 +1,6 @@
-"""Apply the blanket incident rule to everything already published.
+"""Reapply the strict red-card allowlist to archived records and built pages.
 
-Editor, 9 Nov 2026: every incident story with "emergency" in its headline is
-filed under Community and shows the red Incident card; non-crime crashes,
-collisions and health emergencies show the card in their own section, "change every article with the same
-details". New and live stories get the rule from the pipeline itself
-(incident_rule.py); this pass brings the stored archive and every already
-generated page into line, so no old page keeps a wrong section or photo.
-
-Runs inside generate_pages.main (every lane), so no workflow edit is needed.
-Idempotent: a page or record already in line is left byte-for-byte alone.
+Remove stale red cards as well as adding eligible ones. Runs in every publish lane.
 """
 from __future__ import annotations
 
@@ -31,9 +23,9 @@ BREADCRUMB_RE = re.compile(r'(<nav class="article-breadcrumb"[^>]*>.*?<span aria
                            r'<a\b[^>]*>[^<]*</a>', re.S)
 
 
-def _hero() -> str:
-    return ('<figure class="article-hero-image"><img src="/' + ir.INCIDENT_CARD + '" alt="'
-            + ir.INCIDENT_ALT + '" loading="eager"><figcaption>Rochdale Daily</figcaption></figure>')
+def _hero(image=ir.INCIDENT_CARD, alt=ir.INCIDENT_ALT) -> str:
+    return ('<figure class="article-hero-image"><img src="/' + html.escape(image) + '" alt="'
+            + html.escape(alt) + '" loading="eager"><figcaption>Rochdale Daily</figcaption></figure>')
 
 
 def fix_page(page: str, recategorise: bool = True) -> str:
@@ -66,7 +58,7 @@ def _rows(data: Any) -> list:
     return []
 
 
-def fix_store(path: Path, image: bool = True) -> int:
+def fix_store(path: Path, image: bool = True, root: Path = ROOT, probes=None) -> int:
     if not path.is_file():
         return 0
     try:
@@ -75,16 +67,20 @@ def fix_store(path: Path, image: bool = True) -> int:
         return 0
     changed = 0
     for row in _rows(data):
-        if not isinstance(row, dict) or not ir.wants_incident_card(row):
+        if not isinstance(row, dict):
             continue
+        if probes is not None and row.get("slug"):
+            probes.setdefault(str(row["slug"]), dict(row))
         before = json.dumps(row, sort_keys=True)
         if ir.is_incident(row):
             had_types = "types" in row
             ir.apply_incident_category(row)
             if not had_types:
                 row.pop("types", None)
-        if image:
+        if image and ir.wants_incident_card(row):
             ir.apply_incident_card(row)
+        elif image:
+            ir.replace_stale_card(row, root)
         changed += json.dumps(row, sort_keys=True) != before
     if changed:
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -93,19 +89,35 @@ def fix_store(path: Path, image: bool = True) -> int:
 
 def main(root: Path = ROOT) -> dict[str, int]:
     stats = {"records": 0, "index_records": 0, "pages": 0}
-    stats["records"] += fix_store(root / "articles" / "archive.json")
-    stats["index_records"] += fix_store(root / "archive-index.json", image=False)
+    probes = {}
+    stats["records"] += fix_store(root / "articles" / "archive.json", root=root, probes=probes)
+    for feed in (root / "articles.json", root / "articles" / "frontpage.json"):
+        stats["records"] += fix_store(feed, root=root, probes=probes)
+    stats["index_records"] += fix_store(root / "archive-index.json", image=False, root=root)
     for page_path in sorted((root / "articles").glob("*.html")):
         page = page_path.read_text(encoding="utf-8")
         h1 = H1_RE.search(page)
         if not h1:
             continue
         section = SECTION_RE.search(page)
-        probe = {"title": html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))),
-                 "category": section.group(1).casefold() if section else ""}
-        if not ir.wants_incident_card(probe):
+        hero = HERO_RE.search(page)
+        src = re.search(r'<img\b[^>]*\bsrc=["\']([^"\']+)', hero.group(0), re.I) if hero else None
+        description = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', page, re.I)
+        probe = dict(probes.get(page_path.stem, {}))
+        probe.setdefault("title", html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))))
+        probe.setdefault("category", section.group(1).casefold() if section else "")
+        probe.setdefault("excerpt", html.unescape(description.group(1)) if description else "")
+        probe["image_url"] = src.group(1) if src else probe.get("image_url", "")
+        if ir.wants_incident_card(probe):
+            fixed = fix_page(page, recategorise=ir.is_incident(probe))
+        elif hero and ir.has_incident_card(probe):
+            if not ir.replace_stale_card(probe, root):
+                continue
+            from og_images import rewrite_page_image
+            fixed = rewrite_page_image(page, probe["image_url"], probe["image_alt"], root)
+            fixed = HERO_RE.sub(lambda _: _hero(probe["image_url"], probe["image_alt"]), fixed, count=1)
+        else:
             continue
-        fixed = fix_page(page, recategorise=ir.is_incident(probe))
         if fixed != page:
             page_path.write_text(fixed, encoding="utf-8")
             stats["pages"] += 1

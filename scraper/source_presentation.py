@@ -240,6 +240,7 @@ def enforce_police_image(article: dict[str, Any]) -> dict[str, Any]:
     import incident_rule
     if incident_rule.wants_incident_card(article):
         return incident_rule.apply_incident_card(article)
+    incident_rule.replace_stale_card(article)
     title = str(article.get("title") or "")
     article_text = " ".join(
         str(article.get(field) or "")
