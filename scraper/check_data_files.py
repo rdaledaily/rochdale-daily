@@ -594,7 +594,10 @@ def check_redirects_not_lost() -> None:
 # about 150 related-story boxes still named the old file until the next publish
 # rebuild, so every one of them showed a broken image. An image may only leave the
 # repository once nothing that is served still points at it.
-CARD_IMAGE_REF = re.compile(r"assets/img/cards/[^\"'\s?#)<>\\]+")
+# Social-card crops (assets/img/og/) count too: on 15 Dec 2026 a story page's
+# Open Graph and Twitter tags kept naming three crops deleted with their source
+# image, so every share of it asked for a missing preview.
+CARD_IMAGE_REF = re.compile(r"assets/img/(?:cards|og)/[^\"'\s?#)<>\\]+")
 
 
 def served_files(root: Path = REPO_ROOT) -> list[Path]:
