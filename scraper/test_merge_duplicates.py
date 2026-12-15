@@ -109,6 +109,18 @@ _shared = len(_good['tokens'])
 check(not md.same_story(_good, _bad, _shared), 'a page whose headline disagrees with its own text is never merged')
 check(md.same_story(_good, dict(_good, slug='copy'), _shared), 'two healthy identical headlines still merge')
 
+# 15 Dec 2026: merged copies left in articles.json made the next
+# normalise_public_theme --check fail CI; apply now drops them from the feed.
+with tempfile.TemporaryDirectory() as _root:
+    _r = Path(_root)
+    (_r / 'story_merges.json').write_text(json.dumps({'merges': {'copy-a': 'keep-a'}}), encoding='utf-8')
+    (_r / 'story_blocklist.json').write_text(json.dumps({'slugs': []}), encoding='utf-8')
+    (_r / '_redirects').write_text('', encoding='utf-8')
+    (_r / 'articles.json').write_text(json.dumps([{'slug': 'keep-a'}, {'slug': 'copy-a'}, {'slug': 'other'}]), encoding='utf-8')
+    md.apply(_r)
+    _left = [row['slug'] for row in json.loads((_r / 'articles.json').read_text(encoding='utf-8'))]
+    check(_left == ['keep-a', 'other'], 'a merged copy leaves the story feed in the merge commit itself')
+
 print()
 if FAILURES:
     print(f'{len(FAILURES)} FAILED')
