@@ -550,7 +550,11 @@ def load_manual_article_records(now: datetime | None = None) -> list[dict[str, A
 
     records: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
+    import email_hold  # editor's rule, 15 Dec 2026: news@ emails wait for approval
+    email_slugs = email_hold.email_sourced_slugs()
     for entry in entries:
+        if email_hold.is_held(entry, email_slugs):
+            continue
         if not (_parse_dt(entry.get("first_published_at")) or _parse_dt(entry.get("published_at"))):
             entry_id = _clean(entry.get("id"))
             entry_slug = _slugify(entry.get("slug") or entry.get("title") or "")

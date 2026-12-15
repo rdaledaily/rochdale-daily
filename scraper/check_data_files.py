@@ -236,6 +236,22 @@ def check_press_offices() -> None:
             note(where, f'press_office "{office}" does not say "press office"; check it names the office')
 
 
+def check_email_story_approval() -> None:
+    """Editor's rule, 15 Dec 2026 (scraper/email_hold.py): stories from emails
+    to news@ or press releases, other than GMP, Rochdale Council, NHS and the
+    emergency services, are held until she approves them. Held stories are not
+    published; this lists them (as notes, so no run fails) for the session to
+    report to the editor."""
+    import email_hold
+    email_slugs = email_hold.email_sourced_slugs(REPO_ROOT)
+    for where, entry in manual_entries():
+        if entry.get("draft") or entry.get("enabled") is False:
+            continue
+        if email_hold.is_held(entry, email_slugs):
+            note(where, "HELD for the editor: written from an email to news@ or a press release "
+                        "(not GMP, council, NHS or emergency services). It will not publish until "
+                        'she approves it and "editor_approved": "YYYY-MM-DD" is added. Tell her.')
+
 def advert_is_live(ad: dict, today: str | None = None) -> bool:
     """True when today falls inside the placement's booked date range."""
     stamp = today or datetime.now(timezone.utc).date().isoformat()
@@ -649,6 +665,7 @@ def main() -> int:
 
     check_manual_articles()
     check_press_offices()
+    check_email_story_approval()
     check_adverts()
     check_card_aliases()
     check_ward_map()
