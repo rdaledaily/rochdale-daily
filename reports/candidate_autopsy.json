@@ -1,43 +1,44 @@
 {
-  "examined_at": "2026-12-13T22:14:39.483667Z",
+  "examined_at": "2026-12-15T02:40:49.050635Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 135,
+  "candidates_examined": 148,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 113,
-    "would publish": 15,
-    "duplicate of published story": 5,
-    "not local": 2
+    "age": 117,
+    "would publish": 18,
+    "duplicate of published story": 10,
+    "not local": 3
   },
-  "would_publish": 15,
+  "would_publish": 18,
   "age_gate_sensitivity": {
-    "6h": 6,
-    "14h": 15,
-    "24h": 22,
-    "48h": 73,
-    "72h": 114,
-    "168h": 135
+    "6h": 4,
+    "14h": 22,
+    "24h": 31,
+    "48h": 52,
+    "72h": 110,
+    "168h": 148
   },
   "gates_unavailable": [],
   "examples": {
     "would publish": [
       "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
       "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
-      "Manchester Evening News: Rochdale grooming gang ringleader 'Taz' and accomplices finally face j"
+      "EasternEye: Rochdale Grooming Case: Five Men Convicted in Case Involving Three Gir"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
-      "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene"
+      "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene",
+      "Falinge Park High School: Human Rights Day 2026"
     ],
     "duplicate of published story": [
-      "Rochdale Times: Man fighting for life as woman is seriously hurt in assault - Rochdale",
-      "Rochdale Times: Man fighting for life as woman is seriously hurt in assault - Rochdale",
-      "UKNIP: GROOMING VERDICTS Five men convicted in Rochdale child sexual exploita"
+      "Rochdale Times: Town honours nuclear testing campaigner - Rochdale Times",
+      "Rochdale Times: Town honours nuclear testing campaigner - Rochdale Times",
+      "Facebook: Manchester Evening News. . There was a large police presence in Rochda"
     ],
     "age": [
-      "Rochdale AFC: Allen On Exeter Defeat - Rochdale AFC",
-      "BBC: Exeter City 3-2 Rochdale: League Two stats & head-to-head - BBC",
-      "Peeblesshire News: Matt Taylor hails ‘great’ win as Exeter hold off Rochdale - Peeblesshi"
+      "The Gazette: DRIVE 2000 LIMITED: Appointment of Liquidators",
+      "The Gazette: I-REEF LTD: Appointment of Liquidators",
+      "Rochdale Development Agency: Touchstones Rochdale on track for 2027 re-opening as gallery restorati"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
