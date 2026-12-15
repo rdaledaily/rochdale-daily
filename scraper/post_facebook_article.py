@@ -241,7 +241,7 @@ def image_usage(articles: list[Any]) -> dict[str, int]:
     return usage
 
 
-POLICE_STOCK_PHOTO = "assets/img/cards/police.jpg"
+POLICE_STOCK_PHOTO = "assets/img/cards/police-card.jpg"
 INCIDENT_CARD = "assets/img/cards/incident-card.jpg"
 
 

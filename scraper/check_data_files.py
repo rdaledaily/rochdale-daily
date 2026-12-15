@@ -627,6 +627,17 @@ def check_card_images_present() -> None:
                   "-- keep an image until a rebuild has stopped every page pointing at it")
 
 
+def check_image_provenance() -> None:
+    """No image listed in image_provenance_blocklist.json (no recorded source;
+    Alamy claim 15 Dec 2026) may be back in the library or on a story."""
+    try:
+        import image_provenance
+    except Exception:  # noqa: BLE001 - run from another directory
+        return
+    for line in image_provenance.problems(REPO_ROOT):
+        problems.append(f"image provenance: {line}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate hand-edited data files.")
     parser.add_argument("--warn-only", action="store_true",
@@ -646,6 +657,7 @@ def main() -> int:
     check_file_count()
     check_redirects_not_lost()
     check_card_images_present()
+    check_image_provenance()
 
     for line in notes:
         print(f"  note   {line}")

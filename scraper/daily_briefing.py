@@ -118,7 +118,7 @@ MAX_ITEMS = 12
 LATEST_LOCAL_HOUR = 12
 
 CARD_CANDIDATES = [
-    "assets/img/cards/rochdale-town-hall.jpg",
+    "assets/img/cards/briefing-card.jpg",
     "assets/img/cards/rochdale.jpg",
     "assets/img/cards/news.jpg",
 ]

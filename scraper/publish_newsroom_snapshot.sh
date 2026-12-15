@@ -30,6 +30,8 @@ stage_newsroom() {
     archive.html search.html archive-index.json rss.xml index.html checks.json
     news/ corrections-log.html heywood.html milnrow.html middleton.html littleborough.html whats-on.html roadworks.html roadworks.json
     weather/ weather_towns.json guides/ groups/ notices/)
+  # Images with no recorded source never go back in (image_provenance.py).
+  python scraper/image_provenance.py --purge
   local present=()
   for path in "${paths[@]}"; do [ -e "${path}" ] && present+=("${path}"); done
   git add -- "${present[@]}"
