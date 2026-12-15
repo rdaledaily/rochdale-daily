@@ -35,9 +35,11 @@ from typing import Any
 from story_identity import (
     canonicalise_url,
     editorial_twin_of,
+    follow_up_twin_of,
     headline_entities,
     is_editor_record,
     story_facts,
+    story_word_counts,
     syndicated_twin,
 )
 
@@ -64,7 +66,19 @@ def split_editorial_twins(
         else:
             twins.append((record, editor))
     kept, syndicated = _split_syndicated_twins(kept)
-    return kept, twins + syndicated
+    # Last, and only for what the two measured rules left: a rewrite of
+    # another release on an incident the editor already runs
+    # (story_identity.follow_up_twin, 15 Dec 2026).
+    word_counts = story_word_counts(records)
+    follow_ups: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    still_kept: list[dict[str, Any]] = []
+    for record in kept:
+        editor = None if is_editor_record(record) else follow_up_twin_of(record, editors, word_counts)
+        if editor is None or not editor.get("slug") or editor.get("slug") == record.get("slug"):
+            still_kept.append(record)
+        else:
+            follow_ups.append((record, editor))
+    return still_kept, twins + syndicated + follow_ups
 
 
 def _first_published(record: dict[str, Any]) -> str:
