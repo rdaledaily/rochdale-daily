@@ -5,7 +5,8 @@ Archived article pages are no longer rebuilt, so their hero, social-card and
 related-story pictures keep naming a removed file. This rewrites those
 references in built output only (HTML, JSON feeds, XML), never in reports:
 police pictures become the police card, health pictures the health card, and
-anything else Rochdale Daily's own place card. Social-card crops
+anything else Rochdale Daily's own place card. Pipeline copies of Commons
+photos (replaced_by_identical_commons_photo) become the identical Commons file. Social-card crops
 (assets/img/og/<name>-<hash>-<size>.jpg) are swapped for the same size of the
 replacement. Safe to run again; it changes nothing once nothing points at a
 listed image.
@@ -25,11 +26,16 @@ HEALTH = {"taken_to_hospital.jpg", "medical_treatment.jpg", "rochdale_urgent_tre
           "hospitalisation.jpg", "pennine_acute_trust.jpg", "poisoned.jpg"}
 PLACE = "86868628f2b0-place-generated-card.jpg"
 SKIP_DIRS = {".git", "scraper", "tests", "tools", "reports", "docs", "node_modules", "workers", "functions"}
-SKIP_FILES = {"image_provenance_blocklist.json"}
+SKIP_FILES = {"image_provenance_blocklist.json", "archive_quality_reviews.json"}
+
+
+COMMONS: dict[str, str] = {}
 
 
 def replacement(name: str) -> str:
     low = name.lower()
+    if low in COMMONS:
+        return COMMONS[low]
     if low in POLICE:
         return "police-card.jpg"
     if low in HEALTH:
@@ -40,12 +46,21 @@ def replacement(name: str) -> str:
 def og_name(card: str, size: str) -> str | None:
     stem = card.rsplit(".", 1)[0]
     found = sorted((ROOT / "assets/img/og").glob(f"{stem}-??????????-{size}.jpg"))
+    if not found:
+        # Make the replacement's crops the way page rendering does.
+        sys.path.insert(0, str(ROOT / "scraper"))
+        import og_images
+        og_images.variants("assets/img/cards/" + card, ROOT, create=True)
+        found = sorted((ROOT / "assets/img/og").glob(f"{stem}-??????????-{size}.jpg"))
     return found[0].name if found else None
 
 
 def main() -> int:
     data = json.loads((ROOT / "image_provenance_blocklist.json").read_text(encoding="utf-8"))
-    names = sorted({row["file"] for row in data["images"]}, key=len, reverse=True)
+    commons = {k.lower(): v for k, v in (data.get("replaced_by_identical_commons_photo") or {}).items()}
+    names = sorted({row["file"] for row in data["images"]} | set(data.get("replaced_by_identical_commons_photo") or {}),
+                   key=len, reverse=True)
+    COMMONS.update(commons)
     alt = "|".join(re.escape(n) for n in names)
     card_re = re.compile(r"assets/img/cards/(" + alt + r")(?=[\"'\s?#)<>\\&]|$)", re.I)
     stems = "|".join(re.escape(n.rsplit(".", 1)[0]) for n in names)
