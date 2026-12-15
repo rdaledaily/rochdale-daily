@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T09:43:45.499567Z",
+  "updated_at": "2026-12-15T11:10:10.699753Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 164,
+  "count": 165,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -491,12 +491,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-15T09:43:45.499290Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Dale Exit Womens FA Cup",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "d527b12c90bb097f"
+      "text_fingerprint": "d527b12c90bb097f",
+      "recovery_attempts": 1
     },
     "https://rochdaleafc.co.uk/danny-crow-joins-as-assistant": {
       "first_attempt_at": "2026-12-11T07:35:40.065633Z",
@@ -516,23 +517,23 @@
       "category": "sport",
       "text_fingerprint": "345ea8ebc9873f6d"
     },
-    "https://rochdaleafc.co.uk/exeter-city-admission-details": {
-      "first_attempt_at": "2026-12-07T10:07:18.258255Z",
+    "https://rochdaleafc.co.uk/details-for-bristol-rovers-away": {
+      "first_attempt_at": "2026-12-15T11:04:54.601679Z",
       "attempts": 1,
       "urls": [
-        "https://rochdaleafc.co.uk/exeter-city-admission-details"
+        "https://rochdaleafc.co.uk/details-for-bristol-rovers-away"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-07T10:07:18.258255Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Exeter City Away Tickets On Sale",
+      "last_attempt_at": "2026-12-15T11:04:54.601679Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "Bristol Rovers Ticket Details",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "0b048a382b8fc3d4"
+      "text_fingerprint": "5d31cc246c4b98dd"
     },
     "https://rochdaleafc.co.uk/half-season-tickets-on-sale-now-2": {
       "first_attempt_at": "2026-12-12T02:40:52.044901Z",
@@ -1170,6 +1171,24 @@
       "source_name": "Falinge Park High School",
       "category": "education",
       "text_fingerprint": "2e76600ef1be0cd4"
+    },
+    "https://www.falingepark.com/2026/12/15/international-bebras-computing-challenge": {
+      "first_attempt_at": "2026-12-15T11:04:54.693509Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.falingepark.com/2026/12/15/international-bebras-computing-challenge"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-15T11:04:54.693509Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "International Bebras Computing Challenge",
+      "source_name": "Falinge Park High School",
+      "category": "education",
+      "text_fingerprint": "e98f44430779717e"
     },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67423/refwatch--exeter-city-v-rochdale": {
       "first_attempt_at": "2026-12-11T07:28:15.804116Z",
@@ -2011,7 +2030,7 @@
     },
     "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr": {
       "first_attempt_at": "2026-12-15T08:44:17.525716Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr"
       ],
@@ -2019,9 +2038,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-15T09:39:55.865539Z",
+      "last_attempt_at": "2026-12-15T11:05:08.089562Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This case demonst",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
       "title": "Six men convicted in Rochdale child sexual exploitation case - NewsBytes",
       "source_name": "NewsBytes",
       "category": "crime",
@@ -3006,19 +3025,21 @@
       "first_attempt_at": "2026-12-15T08:08:59.365916Z",
       "attempts": 1,
       "urls": [
+        "https://www.rochdaletimes.co.uk/sudden-junction-roadworks-to-end-this-week",
         "https://www.rochvalleyradio.com/news-features/5/traffic-and-travel/1533/major-roadworks-at-sudden-junction-in-rochdale-set-to-finish-five-months-early"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-15T08:08:59.365916Z",
+      "last_attempt_at": "2026-12-15T11:10:10.699568Z",
       "outcome": "published",
       "reason": "",
       "title": "Major roadworks at Sudden junction in Rochdale set to finish five months early",
       "source_name": "Roch Valley Radio Local News",
       "category": "traffic",
-      "text_fingerprint": "fc1d5a90a1d0192c"
+      "text_fingerprint": "fc1d5a90a1d0192c",
+      "recovery_attempts": 1
     },
     "https://www.salfordcityfc.co.uk/news/2026/december/13/match-report-lionesses-vs-rochdale": {
       "first_attempt_at": "2026-12-14T05:17:29.190232Z",
