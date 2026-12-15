@@ -12,3 +12,10 @@ Several Claude sessions can work on this repo on the same day. On 30 Nov 2026 on
 
 ## Pushing to main
 - Every push to main restarts the roughly 10-minute publish run, so batch your changes into one push.
+
+## Deploys (Cloudflare build watch paths, set 15 Dec 2026)
+Every Cloudflare deploy briefly answers some requests with HTTP 500 while the new version goes live (Ahrefs logged four such 500s on 11 Dec, each 1-3 seconds after a deploy, on a day with 113 deploys). So pushes that change nothing readers see no longer deploy:
+- Excluded: `scraper/*`, `.github/*`, `CLAUDE.md`, `AGENTS.md`, and the internal `reports/` files listed in the Pages project settings. Changes there go live with the next ordinary deploy.
+- `reports/men_newsletter_coverage.json` and `reports/top_story_followups.json` are NOT excluded: `checked.html` reads them live.
+- If you add a new internal file under `reports/` that no page reads, ask for it to be added to the excludes. If a page starts reading an excluded file, it must come off the list.
+- Group an article and its follow-up edits into one push. Seven separate pushes for one story means seven deploys.
