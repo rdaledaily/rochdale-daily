@@ -1,9 +1,9 @@
 {
   "eligible_placeholders": 8,
-  "repaired_with_source_photo": 1,
+  "repaired_with_source_photo": 0,
   "skipped_sensitive_stories": 0,
   "no_allowed_source": 0,
-  "no_usable_source_image": 7,
+  "no_usable_source_image": 8,
   "permission_entries": 0,
   "source_grants_active": [
     "Rochdale Borough Council",
@@ -13,7 +13,7 @@
     "Rochdale Boroughwide Housing"
   ],
   "source_grants_incomplete": [],
-  "replaced_commons_or_library_with_source_photo": 1,
+  "replaced_commons_or_library_with_source_photo": 0,
   "allowed_domains": [],
   "gmp_release_matches": {
     "mode": "report",
@@ -105,10 +105,14 @@
       }
     },
     {
-      "slug": "rochdale-white-ribbon-vigil-walk-25-november-2026",
-      "result": "licensed-source-photo",
-      "source": "https://www.rochdale.gov.uk/events/event/1514/white-ribbon-vigil",
-      "after": "assets/img/cards/rochdale-white-ribbon-vigil-walk-25-november-2026.jpg"
+      "slug": "rochdale-borough-council-establishes-integrated-commissioning-board",
+      "result": "no-cleared-source-image",
+      "source": "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=68174",
+      "after": "assets/img/cards/b289bcf4e23d-place-generated-card.jpg",
+      "why": {
+        "page": "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=68174",
+        "verdict": "page-fetch-failed: HTTP Error 403: Forbidden"
+      }
     }
   ]
 }
