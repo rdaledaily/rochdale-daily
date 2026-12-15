@@ -58,13 +58,13 @@ class ManualGallery(unittest.TestCase):
         body = "First paragraph.\n\nSource: supplied."
         gallery = [
             {"src": "assets/img/logo.png", "caption": "Not in cards, ignored."},
-            {"src": "assets/img/cards/rochdale_cenotaph.jpg", "alt": "The Cenotaph", "caption": "The <Cenotaph>."},
+            {"src": "assets/img/cards/springhill-hospice-three-garden-awards-north-west-2026-presentation.jpg", "alt": "The Cenotaph", "caption": "The <Cenotaph>."},
             {"src": "assets/img/cards/does-not-exist.jpg", "caption": "Missing, ignored."},
             {"src": "javascript:alert(1)", "caption": "Ignored."},
         ]
         out = manual_articles._content_html({"body": body, "gallery": gallery})
         self.assertEqual(out.count("<figure"), 1)
-        self.assertIn('src="/assets/img/cards/rochdale_cenotaph.jpg"', out)
+        self.assertIn('src="/assets/img/cards/springhill-hospice-three-garden-awards-north-west-2026-presentation.jpg"', out)
         self.assertIn("The &lt;Cenotaph&gt;.", out)
         self.assertLess(out.index("<figure"), out.index("<p>Source:"))
         self.assertEqual(manual_articles._content_html({"body": body}), "<p>First paragraph.</p><p>Source: supplied.</p>")
@@ -73,8 +73,8 @@ class ManualGallery(unittest.TestCase):
         import manual_articles
         body = "First paragraph.\n\nHe lived in a tent.\n\nLast paragraph.\n\nSource: supplied."
         gallery = [
-            {"src": "assets/img/cards/rochdale_cenotaph.jpg", "caption": "The tent.", "after": "He lived in a tent"},
-            {"src": "assets/img/cards/rochdale_cenotaph.jpg", "caption": "No anchor match.", "after": "Nothing starts like this"},
+            {"src": "assets/img/cards/springhill-hospice-three-garden-awards-north-west-2026-presentation.jpg", "caption": "The tent.", "after": "He lived in a tent"},
+            {"src": "assets/img/cards/springhill-hospice-three-garden-awards-north-west-2026-presentation.jpg", "caption": "No anchor match.", "after": "Nothing starts like this"},
         ]
         out = manual_articles._content_html({"body": body, "gallery": gallery})
         self.assertIn("<p>He lived in a tent.</p><div class=\"article-gallery\"><figure", out)
