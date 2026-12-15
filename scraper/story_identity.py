@@ -1389,6 +1389,88 @@ def editorial_twin_of(automated: Any, records: Iterable[Any]) -> Any:
     return None
 
 
+# Follow-up release twins (editor, 15 Dec 2026: "Duplicates again").
+#
+# The Heywood school lockdown (7 Dec) ran three times: the editor's live story,
+# her 11 Dec follow-up, and the pipeline's rewrite of GMP's 9 Dec update
+# ("Heywood police investigate reports of suspicious male carrying sword").
+# The pipeline copy scores 0.16 against the editor's story and is 54 hours
+# later, so editorial_twin() (0.55 within 48 hours) never sees it: police
+# releases on one incident use different words each time ("sword", "toy",
+# "lightsaber") and the editor's live story names streets the release does not.
+#
+# What the copies share is the source and the thing itself: the same official
+# newsroom, the same town or street, and a word almost no other story uses
+# ("lightsaber"). Measured 15 Dec 2026 over all 898 live non-roundup records
+# (464 editor x 434 automated pairs within seven days): requiring the same
+# source host, a shared place other than "Rochdale", and a shared word of six
+# or more letters that appears in at most five live stories and in one of the
+# two headlines matches exactly two pairs, both the lightsaber copy. Dropping
+# the same-host condition lets in eight to seventeen unrelated pairs
+# (pantomimes, "revive", "tandoori"); widening to 14 days or ten stories lets
+# in two council pairs (Hurstead roadworks, two "announces" items).
+FOLLOW_UP_TWIN_DAYS = 7.0
+FOLLOW_UP_TWIN_MAX_STORIES = 5
+_FOLLOW_UP_WORD_RE = re.compile(r"[a-z]{6,}")
+
+
+def _follow_up_words(record: Any) -> set[str]:
+    raw = " ".join(
+        str(get_value(record, name, "") or "")
+        for name in ("title", "excerpt", "summary", "content_html", "body")
+    )
+    return set(_FOLLOW_UP_WORD_RE.findall(html.unescape(TAG_RE.sub(" ", raw)).lower()))
+
+
+def _source_host(record: Any) -> str:
+    url = str(get_value(record, "source_url", "") or "").strip()
+    if not url:
+        return ""
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+
+def story_word_counts(records: Iterable[Any]) -> dict[str, int]:
+    """How many records use each word (the rarity measure for follow_up_twin)."""
+    counts: dict[str, int] = {}
+    for record in records:
+        if _is_roundup_like(record):
+            continue
+        for word in _follow_up_words(record):
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+def follow_up_twin(editor: Any, automated: Any, word_counts: dict[str, int]) -> bool:
+    """True when ``automated`` rewrites a later (or earlier) release on the editor's incident."""
+    if not is_editor_record(editor) or is_editor_record(automated):
+        return False
+    if _is_roundup_like(editor) or _is_roundup_like(automated):
+        return False
+    if _parsed_datetime(editor) is None or _parsed_datetime(automated) is None:
+        return False
+    if hours_apart(editor, automated) > FOLLOW_UP_TWIN_DAYS * 24:
+        return False
+    host = _source_host(editor)
+    if not host or host != _source_host(automated):
+        return False
+    places = (incident_locations(editor) & incident_locations(automated)) - {"rochdale"}
+    if not places:
+        return False
+    headline_words = (
+        set(_FOLLOW_UP_WORD_RE.findall(str(get_value(editor, "title", "") or "").lower()))
+        | set(_FOLLOW_UP_WORD_RE.findall(str(get_value(automated, "title", "") or "").lower()))
+    )
+    shared = _follow_up_words(editor) & _follow_up_words(automated) & headline_words
+    return any(0 < word_counts.get(word, 0) <= FOLLOW_UP_TWIN_MAX_STORIES for word in shared)
+
+
+def follow_up_twin_of(automated: Any, records: Iterable[Any], word_counts: dict[str, int]) -> Any:
+    for record in records:
+        if follow_up_twin(record, automated, word_counts):
+            return record
+    return None
+
+
 # Syndicated twins (editor, 10 Nov 2026: "a story must never appear twice").
 #
 # One press release, rewritten from three outlets on three days, ran as three
