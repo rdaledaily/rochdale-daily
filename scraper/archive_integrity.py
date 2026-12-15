@@ -85,9 +85,12 @@ def headline_matches_body(parts: dict) -> bool:
     return not head or not opening or bool(head & opening)
 
 
-def plan(pages: dict[str, str], live: set[str]) -> dict[str, dict]:
-    """slug -> {"canonical": slug} and/or {"noindex": True}, for archived pages only."""
-    parts = {slug: page_parts(html) for slug, html in pages.items()}
+def plan(pages: dict[str, str], live: set[str],
+         retired: set[str] | frozenset[str] = frozenset()) -> dict[str, dict]:
+    """slug -> {"canonical": slug} and/or {"noindex": True}, for archived pages only.
+
+    Retired slugs (merged away or blocklisted) never take part: see same_day_duplicates."""
+    parts = {slug: page_parts(html) for slug, html in pages.items() if slug not in retired}
     buckets: dict[str, list[str]] = defaultdict(list)
     for slug, p in parts.items():
         if len(p["body"]) >= 120:
@@ -177,12 +180,19 @@ def title_plan(pages: dict[str, str]) -> dict[str, str]:
     return plan_
 
 
-def same_day_duplicates(pages: dict[str, str], live: set[str]) -> dict[str, dict]:
+def same_day_duplicates(pages: dict[str, str], live: set[str],
+                         retired: set[str] | frozenset[str] = frozenset()) -> dict[str, dict]:
     """Archived pages with the same headline on the same day as another indexable page are
-    the same story published twice: point them at one primary (the live page, else the fullest)."""
+    the same story published twice: point them at one primary (the live page, else the fullest).
+
+    retired: slugs merged away or blocklisted (story_merges.json / story_blocklist.json).
+    Their pages are on their way out and redirect elsewhere, so they never take part:
+    on 15 Dec 2026 a merged-away copy still on disk won the "fullest" tie-break and the
+    genuine page's canonical was pointed at it, while seo_link_hygiene pointed it back,
+    so normalise_public_theme --check failed every publish run."""
     groups: dict[tuple[str, str], list[str]] = defaultdict(list)
     for slug, html in pages.items():
-        if not _indexable(html, slug):
+        if slug in retired or not _indexable(html, slug):
             continue
         parts = page_parts(html)
         if parts["h1"] and parts["date"]:
@@ -214,6 +224,22 @@ def live_slugs(root: Path) -> set[str]:
     return {str(row.get("slug")) for row in rows if isinstance(row, dict) and row.get("slug")}
 
 
+def retired_slugs(root: Path) -> set[str]:
+    """Slugs merged into another page or blocklisted: their addresses redirect away."""
+    out: set[str] = set()
+    try:
+        merges = json.loads((root / "story_merges.json").read_text(encoding="utf-8"))
+        out |= {str(k) for k in (merges.get("merges") or {})}
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        block = json.loads((root / "story_blocklist.json").read_text(encoding="utf-8"))
+        out |= {str(s) for s in (block.get("slugs") or []) if s}
+    except (OSError, ValueError, AttributeError):
+        pass
+    return out
+
+
 def run(root: Path, *, check: bool = False) -> list[str]:
     folder = root / "articles"
     if not folder.is_dir():
@@ -224,9 +250,10 @@ def run(root: Path, *, check: bool = False) -> list[str]:
         return []           # without the live list, never touch anything
     pages = {slug: path.read_text(encoding="utf-8", errors="ignore") for slug, path in files.items()}
     updated = dict(pages)
-    for slug, action in plan(pages, live).items():
+    retired = retired_slugs(root)
+    for slug, action in plan(pages, live, retired).items():
         updated[slug] = apply(updated[slug], action)
-    for slug, action in same_day_duplicates(updated, live).items():
+    for slug, action in same_day_duplicates(updated, live, retired).items():
         updated[slug] = apply(updated[slug], action)
     for slug, title in title_plan(updated).items():
         updated[slug] = apply_title(updated[slug], title)
