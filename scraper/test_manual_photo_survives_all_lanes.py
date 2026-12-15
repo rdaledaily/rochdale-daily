@@ -400,9 +400,9 @@ class TownPhotoTests(unittest.TestCase):
             self.assertEqual(ih.choose_image(dict(crime), root), "place-card")
             # Editor, 8 Nov 2026: with the police photo present, a crime story
             # with no photo of its own carries it, never a town photo or card.
-            Image.new("RGB", (640, 480), "navy").save(root / "assets/img/cards/police.jpg")
+            Image.new("RGB", (640, 480), "navy").save(root / "assets/img/cards/police-card.jpg")
             self.assertEqual(ih.choose_image(crime, root), "police-photo")
-        self.assertEqual(crime["image_url"], "assets/img/cards/police.jpg")
+        self.assertEqual(crime["image_url"], "assets/img/cards/police-card.jpg")
         self.assertEqual(crime["image_status"], "standard-police-image")
         self.assertEqual(story["image_status"], "town-file-photo")
         self.assertEqual(story["image_alt"], "File photo: Heywood. Not a photograph of this event.")

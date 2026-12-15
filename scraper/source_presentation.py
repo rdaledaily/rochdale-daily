@@ -227,7 +227,7 @@ COURT_POLICE_IMAGE_RE = re.compile(
 
 
 def _set_standard_police_image(article: dict[str, Any], reason: str) -> dict[str, Any]:
-    article["image_url"] = "assets/img/cards/police.jpg"
+    article["image_url"] = "assets/img/cards/police-card.jpg"
     article["image_credit"] = "Rochdale Daily"
     article["image_credit_url"] = "https://rochdaledaily.co.uk/"
     article["image_status"] = "standard-police-image"
