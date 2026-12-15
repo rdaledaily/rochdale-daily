@@ -98,7 +98,13 @@ HUBS: list[dict] = [
     # Umbrella topics with no page of their own: built at /news/topics/<slug>.
     {"slug": "rochdale-borough-council", "name": "Rochdale Borough Council", "kind": "topic", "page": None,
      "pattern": r"Rochdale Borough Council|Rochdale Council"},
-    {"slug": "rochdale-afc", "name": "Rochdale AFC", "kind": "topic", "page": None, "pattern": r"Rochdale AFC|Crown Oil Arena"},
+    # Ahrefs/Search Console, 15 Dec 2026: "rochdale afc" (20,000 UK searches a
+    # month) had 27,201 impressions spread over 61 story URLs at position 4.8,
+    # while the matchday hub /rochdale-afc sat at position 21 and stories linked
+    # to a separate /news/topics/rochdale-afc page instead. One hub now: stories
+    # link to /rochdale-afc, which also lists every Dale story.
+    {"slug": "rochdale-afc", "name": "Rochdale AFC", "kind": "topic", "page": "rochdale-afc.html", "full_list": True,
+     "pattern": r"Rochdale AFC|Crown Oil Arena"},
     {"slug": "rochdale-hornets", "name": "Rochdale Hornets", "kind": "topic", "page": None, "pattern": r"Rochdale Hornets|Hornets"},
     {"slug": "housing", "name": "Housing", "kind": "topic", "page": None, "pattern": r"housing"},
     {"slug": "planning", "name": "Planning applications", "kind": "topic", "page": None,

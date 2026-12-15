@@ -131,8 +131,8 @@ def render(articles: list[dict], fixtures: list[dict], now: datetime) -> str:
     stories = afc_stories(articles)
     nxt = next_fixture(fixtures, now)
     canonical = f"{SITE}/rochdale-afc"
-    title = "Rochdale AFC: fixtures, team news and match reports"
-    description = "Rochdale AFC matchday hub: the next fixture, previews, team news, live coverage and reports from Rochdale Daily."
+    title = "Rochdale AFC news: fixtures, team news and match reports"
+    description = "Rochdale AFC news and matchday hub: the next fixture, previews, team news, live coverage and reports from Rochdale Daily."
 
     parts = ['<span class="rd-kicker">Sport</span><h1>Rochdale AFC</h1>',
              '<p class="rd-lede">Every Dale matchday in one place: preview, team news about an hour before kick-off, '
