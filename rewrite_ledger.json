@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T08:49:45.336559Z",
+  "updated_at": "2026-12-15T09:43:45.499567Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 163,
+  "count": 164,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -149,12 +149,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-07T12:12:42.000415Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Rochdale Face Newport County in FA Cup Second-Round Tie at Crown Oil Arena - gadget.qoo10.co.id",
       "source_name": "Id",
       "category": "environment",
-      "text_fingerprint": "d3c1698f39bc0537"
+      "text_fingerprint": "d3c1698f39bc0537",
+      "recovery_attempts": 1
     },
     "https://gmp-newsroom.prgloo.com/news/update-on-heywood-enquiries-as-officers-rule-out-presence-of-sword-or-weapon": {
       "first_attempt_at": "2026-12-11T13:00:56.819670Z",
@@ -477,6 +478,25 @@
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "19a4879aeb10e9ab"
+    },
+    "https://rochdaleafc.co.uk/dale-women-gain-valuable-salford-victory": {
+      "first_attempt_at": "2026-12-15T09:43:45.499290Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Qb2w0bVdDZlNyb001djlpRU80clF5LWJ0MEl0cnZpdlFfVUg4Y3hqbHZkWElvWkZUaFFjN0pRXzIydE12NXlNRDJBaVdQaHpKOXRZLUV2OGFTeVh5X0VqVm92c2hRZERneldN?oc=5",
+        "https://rochdaleafc.co.uk/dale-women-gain-valuable-salford-victory"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-15T09:43:45.499290Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Dale Exit Womens FA Cup",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "d527b12c90bb097f"
     },
     "https://rochdaleafc.co.uk/danny-crow-joins-as-assistant": {
       "first_attempt_at": "2026-12-11T07:35:40.065633Z",
@@ -1536,19 +1556,20 @@
       "urls": [
         "https://news.google.com/rss/articles/CBMipAJBVV95cUxOMUl6dnRMVWVhdlRDejAxLVhULUpJMTNpTzg0MHV3aURzMWhMMl9kMFRadFFLbDNObEc0MjItTHlWNkU2akJXSDRhSHBFSmVkRjlJTzlkc3VsY1JtRms3M0JFNVN3MDNlYTJaUXRESVowTU1WRVlxRmUtTTcwbU9wcUYtcXJWb08xWlZNMGo5bVVxdjBISkZyTnpVMnBlaFR5YlU5dzlCTGRTLW9yVFBreFNsNkJ2bzZRZHNTMU9mY1c3Ty1ydG1BY2hwOS1qaHNkYmw2T1hGWU9GLV9kT1hJNjV0RG5xT1RJWE9rQTlSdVNpQW1mTmZIMFpxQzQwTnV6UHdsRUFMYmd0SEo3bVpjaE5YMEpINk5jZ1k5T2piZGt4WjNM?oc=5",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-dies-after-being-hit-35056220",
+        "https://www.rochdaletimes.co.uk/appeal-for-witnesses-after-man-dies-in-collision",
         "https://www.rochvalleyradio.com/news-features/4/crime/1532/man-in-his-70s-dies-after-collision-with-car-on-yorkshire-street-in-rochdale"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-15T08:08:59.366236Z",
+      "last_attempt_at": "2026-12-15T09:43:45.499434Z",
       "outcome": "published",
       "reason": "",
       "title": "Man dies after being hit by car on busy street as driver arrested",
       "source_name": "Manchester Evening News",
       "category": "crime",
-      "text_fingerprint": "763724c1632faf41"
+      "text_fingerprint": "7d75ceb226d9bc4e"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-fighting-life-woman-injured-35049221": {
       "first_attempt_at": "2026-12-13T10:48:56.327565Z",
@@ -1990,7 +2011,7 @@
     },
     "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr": {
       "first_attempt_at": "2026-12-15T08:44:17.525716Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr"
       ],
@@ -1998,9 +2019,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-15T08:44:17.525716Z",
+      "last_attempt_at": "2026-12-15T09:39:55.865539Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 13 December are neither stated nor implied by the source. Use",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This case demonst",
       "title": "Six men convicted in Rochdale child sexual exploitation case - NewsBytes",
       "source_name": "NewsBytes",
       "category": "crime",
@@ -2232,13 +2253,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-12T10:18:49.257368Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Children’s toy sparked schools lockdown - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "traffic",
       "text_fingerprint": "45189802ec2880ff",
-      "recovery_attempts": 1
+      "recovery_attempts": 2
     },
     "https://www.rochdaletimes.co.uk/early-vision-of-how-college-bank-of-future-could-look": {
       "first_attempt_at": "2026-12-10T19:36:43.606455Z",
@@ -3216,12 +3237,13 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-07T17:05:55.379497Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "failed",
+      "reason": "recorded published but missing from feed; retry with current checks",
       "title": "Sam Littler seeking game time at Rochdale Hornets",
       "source_name": "Total Rugby League",
       "category": "sport",
-      "text_fingerprint": "ac625da73467c1fd"
+      "text_fingerprint": "ac625da73467c1fd",
+      "recovery_attempts": 1
     }
   }
 }
