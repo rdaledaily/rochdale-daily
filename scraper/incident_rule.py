@@ -1,56 +1,14 @@
-"""Blanket incident rule (editor, 9 Nov 2026).
+"""Red Incident card: strict editorial allowlist (15 Dec 2026).
 
-Any story whose headline contains the word "emergency" (or "emergencies") in
-the sense of something happening is filed under Community and illustrated with the red Incident card, never a
-place photo, stock photo or source picture. The editor asked for this as a
-blanket rule with no exceptions, so it runs before every other category and
-image rule, including editor locks, manual photos and the police stock photo.
-
-Trigger: "Emergency services respond to incident in Middleton town centre"
-(22 Jul 2026) had been filed as Business and shown a Geograph photo of a
-church interior captioned "File photo: Middleton".
-
-This module is the single source of the rule. Every lane imports it:
-  - frontpage_pipeline.headline_category_rule / _normalise (live feed)
-  - story_integrity_audit.headline_category (archive via category_for)
-  - image_hierarchy.choose_image and ensure_article_images.enforce_article
-  - source_presentation.enforce_police_image (so the police photo cannot win)
-  - generate_pages.render_article_page (page breadcrumb and section)
+Only actual crashes, road shutdowns, deaths, crime scenes, evacuations,
+bomb threats, or school/nursery lockdowns qualify. General emergency wording
+is never sufficient. Preserve the normal image hierarchy for other stories.
 """
 from __future__ import annotations
 
 import html
 import re
 from typing import Any
-
-INCIDENT_HEADLINE_RE = re.compile(r"\bemergenc(?:y|ies)\b", re.IGNORECASE)
-# "Emergency" that is not an incident (editor, 9 Nov 2026: the National
-# Emergency Briefing screenings, "climate emergency" and "emergency law" must
-# NOT get the Incident card). Policy, campaigns, money, trades and council
-# planning pages use the word without anything having happened.
-NOT_INCIDENT_RE = re.compile(
-    r"\bemergency (?:briefings?|laws?|legislation|powers?|bills?|acts?|motions?|debates?|"
-    r"budgets?|fund(?:s|ing)?|grants?|payments?|loans?|appeal fund|"
-    r"plumb\w*|electrician\w*|locksmith\w*|repairs?|call[- ]?outs?|"
-    r"planning|plans?|preparedness|resilience|update information)\b|"
-    r"\b(?:climate|ecological|nature|biodiversity|housing|cost[- ]of[- ]living|planetary) emergenc(?:y|ies)\b|"
-    r"^\s*emergencies\s*[\u2013\u2014-]|"
-    # Preparing for an emergency is advice about one that has not happened
-    # (editor, 6 Dec 2026: "Rochdale residents urged to prepare for
-    # emergencies ahead of winter", the Be Ready campaign, got the red card
-    # and went to Facebook as an incident). Same for "ready for", "in case of"
-    # and "plan for" an emergency, and the kit itself ("emergency bleed control
-    # kit" donated to a Heywood pub).
-    r"\b(?:prepar\w*|ready|readiness|plan\w*)\s+(?:for|ahead of)\s+(?:\w+\s+){0,2}emergenc(?:y|ies)\b|"
-    r"\bin (?:the )?(?:case|event) of (?:an? )?(?:\w+\s+)?emergenc(?:y|ies)\b|"
-    r"\bbe ready\b|"
-    r"\bemergency (?:[\w-]+ ){0,2}(?:kits?|supplies|packs?|grab[- ]bags?|equipment)\b",
-    re.IGNORECASE,
-)
-# Defined before CRIME_WORDS_RE below because is_incident_title uses it.
-_CRIME_HEADLINE_RE = re.compile(
-    r"\b(?:arrest\w*|charged|charges?|convicted|sentenced|jailed|murder\w*|manslaughter|"
-    r"court|guilty|assault\w*|attack\w* (?:on|an?) emergency worker)\b", re.IGNORECASE)
 
 INCIDENT_CATEGORY = "community"
 INCIDENT_CARD = "assets/img/cards/incident-card.jpg"
@@ -63,92 +21,120 @@ def _plain(value: Any) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def is_incident_title(title: Any) -> bool:
-    text = _plain(title)
-    # A charge, arrest, conviction or court headline is crime reporting, even
-    # when it says "emergency" ("Middleton man charged with assaulting
-    # emergency worker", 12 Nov 2026, was filed as Community, lost the crime
-    # lead and showed in ordinary related boxes). Crashes already had this
-    # exclusion; the "emergency" rule did not.
-    if _CRIME_HEADLINE_RE.search(text):
-        return False
-    # Tributes, memorials, anniversaries, funerals and inquests are aftermath,
-    # not incidents (editor, 7 Dec 2026, aftermath.py).
-    from aftermath import is_memorial_title
-    if is_memorial_title(text):
-        return False
-    return bool(INCIDENT_HEADLINE_RE.search(text)) and not NOT_INCIDENT_RE.search(text)
 
-
-# Incidents without the word "emergency" (editor, 9 Nov 2026): health
-# emergencies like the woman who died at Tesco, car crashes, collisions. These
-# get the Incident card but KEEP their own section (crashes stay in Traffic so
-# road-closure warnings still rank), and crime/court crashes keep Crime and
-# the police photo. Measured 9 Nov 2026: 22 non-crime and 15 crime matches.
-CRASH_HEALTH_RE = re.compile(
+# An actual event, not a service, warning, policy, advice or historical feature.
+# Match the event in the headline; only inspect the lead for headlines explicitly
+# reporting a response/scene, never a guide that happens to mention a danger.
+QUALIFYING_EVENT_RE = re.compile(
     r"\b(?:crash(?:es|ed)?|collisions?|collided|overturned|"
-    r"hit by (?:a )?(?:car|van|lorry|bus|vehicle|train|tram)|"
-    r"medical (?:emergency|episode|incident)|collaps(?:ed|es)|cardiac arrest|air ambulance|"
-    r"paramedics?|ambulances?|rushed to hospital|taken to hospital|"
-    r"died after|dies after|found dead|sudden death)\b",
-    re.IGNORECASE,
+    r"hit by (?:a |an? )?(?:car|van|lorry|bus|vehicle|train|tram)|"
+    r"run over|fatal(?:ity|ities)|found dead|pronounced dead|"
+    r"(?:man|woman|boy|girl|child|person|teenager|driver|pedestrian|cyclist|resident|patient|people|passengers?)\s+"
+    r"(?:(?:has|have|was|were)\s+)?(?:died|dies|killed)|"
+    r"died|dies|death of|sudden death|tragic death|unexplained death|"
+    r"crime scene|police cordon|cordoned off|"
+    r"(?:death|died|dies|killed) (?:at|in|after|following|on|near)|"
+    r"evacuat(?:ed|es|ion|ions)|bomb threats?|"
+    r"(?:road|street|lane|motorway|carriageway|junction|M\d+|A\d+)\s+(?:\w+\s+){0,3}"
+    r"(?:closed|shut(?: down)?|blocked|closure|reopens?)|"
+    r"(?:closed|shut|blocked|closes|closure of)\s+(?:the\s+)?(?:\w+\s+){0,3}"
+    r"(?:road|street|lane|motorway|carriageway|junction|M\d+|A\d+))\b",
+    re.I,
 )
-# A business named "Caliber Collision" is not a collision.
-CRASH_NOT_RE = re.compile(r"\bcaliber collision\b", re.IGNORECASE)
-CRIME_WORDS_RE = re.compile(
-    r"\b(?:arrest\w*|charged|convicted|sentenced|jailed|murder\w*|manslaughter|court)\b", re.IGNORECASE)
-CRIME_CATEGORIES = {"crime", "courts"}
+SCHOOL_RE = re.compile(r"\b(?:schools?|nurser(?:y|ies)|pupils|primary|secondary)\b", re.I)
+LOCKDOWN_RE = re.compile(r"\b(?:lockdown|lock-down|locked down|lock down)\b", re.I)
+RESPONSE_RE = re.compile(r"\b(?:emergency services|police|firefighters|fire service|incident|explosion|fire|ambulance)\b", re.I)
+EMERGENCY_RE = re.compile(r"\bemergency services\b", re.I)
+NON_EVENT_RE = re.compile(
+    r"\b(?:guide|tips|advice|how to|what to do|where to get|where to find|"
+    r"prepare for|preparedness|prevention|training|exercise|drill|"
+    r"anniversary|roadworks|planned closure|scheduled closure|will (?:close|be closed)|"
+    r"crash course|crash diet|market crash|caliber collision|"
+    r"emergency dentists?|emergency dental|emergency contraception|emergency briefing|"
+    r"death rates?|death toll statistics|death penalty|risk of death|"
+    r"bomb threat hoax training|evacuation plan|no (?:bomb threat|crash|collision|deaths?|evacuation)|"
+    r"avoids? (?:crash|collision|death)|near[- ]miss)\b",
+    re.I,
+)
+COURT_RE = re.compile(r"\b(?:charged|convicted|sentenced|jailed|pleads? guilty|court|inquest)\b", re.I)
+# These are image policy checks, not classification of the entire crime beat.
+def _qualifying_event(text: str) -> bool:
+    return bool(QUALIFYING_EVENT_RE.search(text) or
+                (SCHOOL_RE.search(text) and LOCKDOWN_RE.search(text)))
 
+def _eligible_title(text: str) -> bool:
+    from aftermath import is_memorial_title
+    return bool(text and not is_memorial_title(text) and not NON_EVENT_RE.search(text)
+                and not COURT_RE.search(text))
+
+def is_incident_title(title: Any) -> bool:
+    """Retain Community routing only for genuine, qualifying emergency reports."""
+    text = _plain(title)
+    return bool(_eligible_title(text) and EMERGENCY_RE.search(text) and _qualifying_event(text))
+
+def _event_qualifies(article: Any) -> bool:
+    if not isinstance(article, dict):
+        return False
+    from aftermath import is_aftermath, _first_paragraph
+    title = _plain(article.get("title"))
+    if not _eligible_title(title) or is_aftermath(article):
+        return False
+    if _qualifying_event(title):
+        return True
+    if not RESPONSE_RE.search(title):
+        return False
+    lead = _plain(article.get("excerpt") or article.get("summary") or "") + " " + _first_paragraph(article)
+    # The lead must state the qualifying event, not just imply one.
+    return _qualifying_event(lead) and not NON_EVENT_RE.search(lead)
 
 def is_crash_or_health_incident(article: Any) -> bool:
-    if not isinstance(article, dict):
-        return False
-    title = _plain(article.get("title"))
-    if not CRASH_HEALTH_RE.search(title) or CRASH_NOT_RE.search(title):
-        return False
-    # The editor's own photo beats the card (editor, 18 Nov 2026: breaking
-    # stories use the image she sent; 11 Dec 2026: Queens Park Road police car
-    # crash lost her photo to the card).
-    if article.get("editor_photo") is True or article.get("image_policy") == "editor-supplied-photo":
-        return False
-    # A tribute to someone killed in a crash, or a crash the opening paragraph
-    # dates over a month back, is not an incident (editor, 7 Dec 2026: "Tributes
-    # paid to Will Place, 23, killed in Heywood pub crash", a July 2024 crash).
-    from aftermath import is_aftermath
-    if is_aftermath(article):
-        return False
-    category = str(article.get("category") or "").casefold()
-    # The section decides. police_matter is only consulted when there is no
-    # section: archived records carry stale flags from before a recategorise.
-    if category in CRIME_CATEGORIES or (not category and article.get("police_matter")):
-        return False
-    return not CRIME_WORDS_RE.search(title)
-
+    """Compatibility entry point; medical emergencies alone no longer qualify."""
+    return wants_incident_card(article)
 
 def wants_incident_card(article: Any) -> bool:
-    """The red card: every "emergency" incident headline, plus non-crime
-    crashes, collisions and health emergencies."""
-    # An editor can ask for the card on any story with "incident_card": true
-    # (editor, 7 Dec 2026: armed police at Heywood Civic Centre, "use
-    # incident image"). It brings the card only and keeps the story's section,
-    # like the crash/health path: a crime story stays in Crime.
-    if isinstance(article, dict) and article.get("incident_card") is True:
-        return True
-    # And "incident_card": false keeps the story's own photo.
-    if isinstance(article, dict) and article.get("incident_card") is False:
+    """Strict editorial allowlist. Manual flags cannot bypass eligibility."""
+    if not _event_qualifies(article):
         return False
-    return is_incident(article) or is_crash_or_health_incident(article)
-
+    if article.get("incident_card") is False:
+        return False
+    if article.get("editor_photo") is True or article.get("image_policy") == "editor-supplied-photo":
+        return False
+    if "-supplied." in str(article.get("image_url") or article.get("img") or ""):
+        return False
+    # A mere arrest or court follow-up should still use ordinary police imagery.
+    if re.search(r"\barrest(?:ed|s)?\b", _plain(article.get("title")), re.I):
+        return False
+    return True
 
 def is_incident(article: Any) -> bool:
-    if not isinstance(article, dict):
-        return False
-    from aftermath import event_is_past
-    return is_incident_title(article.get("title")) and not event_is_past(article)
+    return bool(isinstance(article, dict) and is_incident_title(article.get("title"))
+                and wants_incident_card(article))
 
+def has_incident_card(article: dict[str, Any]) -> bool:
+    return any(re.search(r"(?:^|/)incident-card(?:[-.]|$)", str(article.get(k) or ""), re.I)
+               for k in ("image_url", "img", "og_image", "twitter_image")) or article.get("image_status") == INCIDENT_STATUS
+
+def replace_stale_card(article: dict[str, Any], root=None) -> bool:
+    """Remove old red cards from stories that fail the allowlist, without network calls."""
+    if not has_incident_card(article) or wants_incident_card(article):
+        return False
+    from pathlib import Path
+    import nhs_image_rule
+    if nhs_image_rule.wants_infirmary_photo(article):
+        nhs_image_rule.apply_infirmary_photo(article)
+    else:
+        from image_hierarchy import set_place_card
+        set_place_card(article, root or Path(__file__).resolve().parents[1])
+    for key in ("og_image", "twitter_image", "image_placeholder_reason", "image_width", "image_height",
+                "image_license_url", "image_match_score", "image_match_title", "commons_validated_for"):
+        article.pop(key, None)
+    return True
 
 def apply_incident_card(article: dict[str, Any]) -> dict[str, Any]:
-    """Point the story at the red Incident card. Idempotent."""
+    """Point the story at the red Incident card, only when eligible."""
+    if not wants_incident_card(article):
+        replace_stale_card(article)
+        return article
     article["image_url"] = INCIDENT_CARD
     article["img"] = INCIDENT_CARD
     article["image_alt"] = INCIDENT_ALT
@@ -183,4 +169,6 @@ def apply_card_if_wanted(article: dict[str, Any]) -> dict[str, Any]:
     """Card only, section untouched. Call after the category is final."""
     if wants_incident_card(article):
         apply_incident_card(article)
+    else:
+        replace_stale_card(article)
     return article
