@@ -79,7 +79,11 @@ def build(now: datetime | None = None) -> dict:
     built = built_index()
     items = []
     template = ""
+    import email_hold  # editor's rule, 15 Dec 2026: news@ emails wait for approval
+    email_slugs = email_hold.email_sourced_slugs(ROOT)
     for row in records():
+        if row.get("draft") or email_hold.is_held(row, email_slugs):
+            continue
         slug = str(row.get("slug") or "").strip()
         if not slug or not row.get("title") or not str(row.get("body") or "").strip():
             continue
