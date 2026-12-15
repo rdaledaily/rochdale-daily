@@ -255,6 +255,23 @@ def apply(root: Path) -> int:
                 ln = ' '.join(parts)
         flat.append(ln)
     path.write_text('\n'.join(flat) + '\n', encoding='utf-8')
+    # A merged copy also leaves the story feed. The scraper drops blocklisted
+    # records on its next run, but until then the commit carrying the merge
+    # is inconsistent: on 15 Dec 2026 eleven merged records left in
+    # articles.json made the internal-link pass flip links on and off, so
+    # normalise_public_theme --check failed CI on the merge commits.
+    feed = root / 'articles.json'
+    if feed.is_file() and merges:
+        records = json.loads(feed.read_text(encoding='utf-8'))
+        rows = records if isinstance(records, list) else records.get('articles', [])
+        kept = [row for row in rows if not (isinstance(row, dict) and row.get('slug') in merges)]
+        if len(kept) != len(rows):
+            if isinstance(records, list):
+                records = kept
+            else:
+                records['articles'] = kept
+            feed.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            print(f'merge_duplicates: {len(rows) - len(kept)} merged copies removed from articles.json')
 
     # Take the copies out of the sitemaps in the same commit as their 301s, so
     # no deploy ever lists a redirecting URL (until 30 Nov 2026 the sitemap
