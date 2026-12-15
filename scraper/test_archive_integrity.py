@@ -84,6 +84,16 @@ class ArchiveIntegrityTests(unittest.TestCase):
         pages["copy"]=page("copy", "Fire festival returns", "Organisers confirm three nights " * 20, "2026-09-18T09:00:00Z")
         self.assertEqual(ai.same_day_duplicates(pages, {"live"}), {"copy": {"canonical": "live"}})
 
+    def test_merged_away_copy_never_becomes_the_primary(self):
+        # 15 Dec 2026: neither page live, identical text; the merged-away slug sorted
+        # last and won the tie-break, so the genuine page was canonicalised to it.
+        body = "Police will run a festive drink and drug driving clampdown " * 20
+        pages = {"drink-clampdown": page("drink-clampdown", "Drink driving clampdown", body, "2026-12-01T09:00:00Z"),
+                 "understanding-drink": page("understanding-drink", "Drink driving clampdown", body, "2026-12-01T10:00:00Z")}
+        self.assertEqual(ai.same_day_duplicates(pages, set()), {"drink-clampdown": {"canonical": "understanding-drink"}})
+        self.assertEqual(ai.same_day_duplicates(pages, set(), {"understanding-drink"}), {})
+        self.assertNotIn("drink-clampdown", ai.plan(pages, set(), {"understanding-drink"}))
+
 
 if __name__ == "__main__":
     unittest.main()
