@@ -147,7 +147,7 @@ def run() -> None:
             assert fb.main() == 0
             result = json.loads(result_file.read_text())
             assert result["article_keys"] == ["m", "w"], result
-            assert photo.call_args_list[1].args[2] == "https://rochdaledaily.co.uk/assets/img/cards/police.jpg"
+            assert photo.call_args_list[1].args[2] == "https://rochdaledaily.co.uk/assets/img/cards/police-card.jpg"
 
             # Nothing left that affects today: the ordinary story still obeys the slots.
             assert fb.main() == 0

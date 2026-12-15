@@ -585,7 +585,7 @@ def choose_image(article, root, relevance=None, allow_network=True, rejected=())
     return 'place-card'
 
 
-POLICE_PHOTO = 'assets/img/cards/police.jpg'
+POLICE_PHOTO = 'assets/img/cards/police-card.jpg'
 
 
 def police_story(article):
@@ -599,6 +599,6 @@ def set_police_photo(article, root):
     article.update(image_url=POLICE_PHOTO, img=POLICE_PHOTO, image_credit='Rochdale Daily',
                    image_credit_url='https://rochdaledaily.co.uk/', image_status='standard-police-image',
                    image_backfill_method='police-photo-after-internal-and-commons',
-                   image_alt='Police file photo. Not a photograph of this event.',
+                   image_alt='Rochdale Daily police card',
                    image_policy=POLICY)
     return True

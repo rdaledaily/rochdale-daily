@@ -124,7 +124,7 @@ def candidate_story(article: dict[str, Any], now: datetime) -> bool:
     status = str(article.get("image_status") or "")
     url = str(article.get("image_url") or "")
     on_card = ("generated" in status or "placeholder" in status or not url
-               or status == "standard-police-image" or url.endswith("/police.jpg"))
+               or status == "standard-police-image" or url.endswith(("/police.jpg", "/police-card.jpg")))
     if not on_card or any("gmp.police.uk/news/" in str(u) for u in _sources(article)):
         return False
     published = _when(article.get("first_published_at") or article.get("published_at"))

@@ -19,6 +19,8 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
+from image_provenance import is_blocked
+
 from story_image import _folder_credit
 
 CARDS_DIR = Path("assets/img/cards")
@@ -72,7 +74,7 @@ def cards_relative(value: Any) -> str:
 
 def valid_cards_image(root: Path, value: Any) -> bool:
     rel = cards_relative(value)
-    if not rel:
+    if not rel or is_blocked(root / rel):
         return False
     path = root / rel
     try:
@@ -198,7 +200,8 @@ def existing_meaningful_image(article: dict[str, Any], root: Path) -> bool:
     rel = low.lstrip("/")
     candidate = root / rel
     try:
-        valid = candidate.is_file() and candidate.suffix.lower() in IMAGE_SUFFIXES and candidate.stat().st_size > 4096 and not is_generated_card(candidate)
+        valid = (candidate.is_file() and candidate.suffix.lower() in IMAGE_SUFFIXES and candidate.stat().st_size > 4096
+                 and not is_generated_card(candidate) and not is_blocked(candidate))
     except OSError:
         return False
     if not valid:
@@ -322,7 +325,7 @@ def choose_filename_match(article: dict[str, Any], root: Path) -> Path | None:
 
     scored: list[tuple[int, int, str, Path]] = []
     for path in directory.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in IMAGE_SUFFIXES:
+        if not path.is_file() or path.suffix.lower() not in IMAGE_SUFFIXES or is_blocked(path):
             continue
         try:
             if path.stat().st_size <= 4096:

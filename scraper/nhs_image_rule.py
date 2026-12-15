@@ -31,8 +31,8 @@ import html
 import re
 from typing import Any
 
-INFIRMARY_PHOTO = "assets/img/cards/taken_to_hospital.jpg"
-INFIRMARY_ALT = "File photo: the main entrance of Rochdale Infirmary"
+INFIRMARY_PHOTO = "assets/img/cards/health-card.jpg"
+INFIRMARY_ALT = "Rochdale Daily health card"
 INFIRMARY_STATUS = "nhs-infirmary-photo"
 
 NHS_HEADLINE_RE = re.compile(
