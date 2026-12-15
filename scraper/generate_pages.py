@@ -1346,6 +1346,8 @@ def render_article_page(article: dict[str, Any], all_articles: list[dict[str, An
     elif incident_rule.wants_incident_card(article):
         article = incident_rule.apply_incident_card(dict(article))
     else:
+        article = dict(article)
+        incident_rule.replace_stale_card(article)
         # Editor, 29 Nov 2026: NHS stories show Rochdale Infirmary.
         import nhs_image_rule
         if nhs_image_rule.wants_infirmary_photo(article):
