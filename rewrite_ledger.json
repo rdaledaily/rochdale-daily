@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T12:01:10.073020Z",
+  "updated_at": "2026-12-15T12:31:37.838638Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 162,
@@ -136,26 +136,6 @@
       "source_name": "Rochdale Borough Council",
       "category": "environment",
       "text_fingerprint": "4e59f950417f8710"
-    },
-    "https://gadget.qoo10.co.id/en/news/rochdale-vs-newport-county-fa-cup-second-round": {
-      "first_attempt_at": "2026-12-07T11:42:21.064621Z",
-      "attempts": 1,
-      "urls": [
-        "https://gadget.qoo10.co.id/en/news/rochdale-vs-newport-county-fa-cup-second-round",
-        "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1YZm1fNVA3SGtFc0Y1blJYVWh1WkZobXN0SGo3SnNJYzJnc056Nzh4OXZOMGJrTUlSUVdzQzNJRWo5MEtYd1o5c0t2d2U3TjBtdlJPZW9raS1CV3N4?oc=5"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-07T12:12:42.000415Z",
-      "outcome": "failed",
-      "reason": "recorded published but missing from feed; retry with current checks",
-      "title": "Rochdale Face Newport County in FA Cup Second-Round Tie at Crown Oil Arena - gadget.qoo10.co.id",
-      "source_name": "Id",
-      "category": "environment",
-      "text_fingerprint": "d3c1698f39bc0537",
-      "recovery_attempts": 1
     },
     "https://gmp-newsroom.prgloo.com/news/update-on-heywood-enquiries-as-officers-rule-out-presence-of-sword-or-weapon": {
       "first_attempt_at": "2026-12-11T13:00:56.819670Z",
@@ -519,7 +499,7 @@
     },
     "https://rochdaleafc.co.uk/details-for-bristol-rovers-away": {
       "first_attempt_at": "2026-12-15T11:04:54.601679Z",
-      "attempts": 2,
+      "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMiakFVX3lxTE56dEM5a3c3RC1uZFdLWDhJVjFpWGY2aTdwVVR2SmxveWhPV0JaMEVzN0h6UUt3bUNMTndNTTJhZXplMHNBc1dud0pTdUhpLXVsS2lMeHh4eUNaN3pwZ1V0SWRfMF81aFVMeHc?oc=5",
         "https://rochdaleafc.co.uk/details-for-bristol-rovers-away"
@@ -528,9 +508,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-15T11:55:49.888431Z",
-      "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "last_attempt_at": "2026-12-15T12:31:37.838507Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Bristol Rovers Ticket Details",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -3191,6 +3171,24 @@
       "category": "education",
       "text_fingerprint": "ea4d000dc3c79c3e",
       "recovery_attempts": 2
+    },
+    "https://www.theoldhamtimes.co.uk/news/26816938.husband-denies-rochdale-mans-roleplay-claim-wife-abuse-trial": {
+      "first_attempt_at": "2026-12-15T12:28:10.655061Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.theoldhamtimes.co.uk/news/26816938.husband-denies-rochdale-mans-roleplay-claim-wife-abuse-trial"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-15T12:28:10.655061Z",
+      "outcome": "rejected",
+      "reason": "quality gate: fact-note rebuild unavailable after source overlap",
+      "title": "Husband rejects Rochdale man's 'roleplay' claim in 20-year abuse trial",
+      "source_name": "Theoldhamtimes",
+      "category": "crime",
+      "text_fingerprint": "58f648215fac378c"
     },
     "https://www.totalrl.com/sam-littler-seeking-game-time-at-rochdale-hornets": {
       "first_attempt_at": "2026-12-06T07:33:55.849274Z",
