@@ -57,7 +57,7 @@ jobs:
             python scraper/archive_quality.py --apply
             python scraper/test_archive_quality.py
             git add articles.json articles archive_quality_reviews.json archive_quality_report.json
-            git add assets/img/cards
+            git add assets/img/cards assets/img/og
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Apply complete archive editorial review and related-story repairs"
             if git push origin HEAD:main; then exit 0; fi
