@@ -1592,7 +1592,7 @@ def write_corrections_log(articles: list[dict[str, Any]]) -> int:
   </main>
   <footer style="background:var(--brand-navy);color:#dfe6ee;padding:26px 20px;font-size:13px">
     <div style="max-width:760px;margin:0 auto">
-      <p style="margin:0 0 8px"><strong style="color:#fff">Rochdale Daily</strong> — Rochdale local news from the borough&#x27;s independent newspaper.</p>
+      <p style="margin:0 0 8px"><strong style="color:#fff">Rochdale Daily</strong> — Rochdale news from the borough&#x27;s independent newspaper.</p>
       <p style="margin:0">
         <a href="/about.html">About</a> &nbsp;·&nbsp;
         <a href="/editorial-standards.html">Editorial standards</a> &nbsp;·&nbsp;

@@ -49,8 +49,15 @@ DESC_MAX = 155
 # themselves in one short line. Where that line is under 110 characters it is
 # completed with this sentence -- true of every hub, and the paper's target
 # search phrase (editor, 14 Nov 2026: "Rochdale local news").
-HUB_SUFFIX = "The latest Rochdale local news from Rochdale Daily, updated through the day."
-HUB_SUFFIX_SHORT = "Rochdale local news from Rochdale Daily."
+HUB_SUFFIX = "The latest Rochdale news from Rochdale Daily, updated through the day."
+HUB_SUFFIX_SHORT = "Rochdale news from Rochdale Daily."
+# Editor, 15 Dec 2026: "Rochdale local news" and "Rochdale news paper" dropped as
+# targets (Ahrefs: 0 UK searches a month each; "Rochdale news" 5,000). Pages
+# that already carry the old wording are moved to the new one.
+OLD_HUB_SUFFIXES = (
+    ("The latest Rochdale local news from Rochdale Daily, updated through the day.", HUB_SUFFIX),
+    ("Rochdale local news from Rochdale Daily.", HUB_SUFFIX_SHORT),
+)
 HUB_DIRS = {"news", "wards", "guides", "notices", "groups", "weather"}
 HUB_PAGES = {"heywood.html", "middleton.html", "milnrow.html", "littleborough.html", "archive.html", "whats-on.html", "roadworks.html"}
 
@@ -322,6 +329,11 @@ def complete_hub_description(page: str) -> str | None:
     if not match:
         return None
     current = " ".join(html.unescape(match.group(1)).split())
+    if any(old in current for old, _ in OLD_HUB_SUFFIXES):
+        for old, replacement in OLD_HUB_SUFFIXES:
+            current = current.replace(old, replacement)
+        escaped = _attr(current)
+        return _DESC_TAGS.sub(lambda m: m.group(1) + escaped + m.group(3), page)
     if len(current) >= DESC_MIN or HUB_SUFFIX_SHORT in current or HUB_SUFFIX in current:
         return None
     if current and current[-1] not in ".!?":
