@@ -81,7 +81,11 @@ CATEGORY_ORDER = (
     )),
     ("education", re.compile(
         r"\b(?:school|academy|college|university|Ofsted|teacher|pupil|student|"
-        r"GCSE|A[- ]level|education|headteacher)\b",
+        r"GCSE|education|headteacher|"
+        # The exam, not "a level of quality" or "a Level 1 force" (GMP's
+        # performance tier scored education, 15 Dec 2026): capital A, and
+        # never followed by a number.
+        r"(?-i:A)[- ](?:L|l)evels?(?!\s*\d))\b",
         re.I,
     )),
     ("health", re.compile(
@@ -191,7 +195,13 @@ CATEGORY_ORDER = (
         re.I,
     )),
     ("events", re.compile(
-        r"\b(?:festival|concert|gig|exhibition|performance|parade|fair|"
+        r"\b(?:festival|concert|gig|exhibition|parade|fair|"
+        # "performance" alone is also a league-table, inspection and match
+        # word: "GMP retains top performance ranking" and "criticises Bees'
+        # performance" were both filed as What's On (15 Dec 2026). Only the
+        # plural or an arts-qualified singular is an event.
+        r"performances|(?:live|stage|dance|musical|theatre|choir|choral|band|"
+        r"orchestral|festive|christmas|comedy|drama|debut) performance|"
         r"ticketed event|what'?s on|open day|coffee morning|reform club event|"
         # 6 Nov 2026: events stories are no longer deleted for coming from
         # outside the box office, so What's On news can be filed here. These
@@ -551,6 +561,18 @@ def deterministic_category(value: Any, fallback: str = "news") -> str:
             cat for cat, _ in CATEGORY_ORDER
             if cat != "crime" and scores[cat] == best_score
         )
+    # One single-word crime term ("police") with no incident marker is a
+    # police-as-institution story, not a crime report. "GMP retains top
+    # performance ranking" scored crime 1 on "police" alone and would have
+    # led the front page, where crime is always #1 (editor, 15 Dec 2026).
+    if (
+        best_category == "crime"
+        and best_score < 2
+        and str(fallback or "").lower() != "crime"
+        and not CRIME_INCIDENT_RE.search(text)
+    ):
+        best_category = ""
+        best_score = 0
     # A story already filed as crime that describes a genuine incident or
     # police process must stay crime, whatever else its text mentions. A
     # child-attacks investigation was reclassified as community because
