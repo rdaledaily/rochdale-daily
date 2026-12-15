@@ -522,6 +522,9 @@ CATEGORY_ORDER = tuple(
 )
 
 
+AMBIGUOUS_CRIME_TERMS = frozenset({"police"})
+
+
 def deterministic_category(value: Any, fallback: str = "news") -> str:
     # Editorial furniture (the Crimestoppers service sentence, the sympathy
     # line) is Rochdale Daily's own added text, not story evidence. It must
@@ -542,12 +545,14 @@ def deterministic_category(value: Any, fallback: str = "news") -> str:
     best_category = ""
     best_score = 0
     scores: dict[str, int] = {}
+    matched: dict[str, set[str]] = {}
     for category, pattern in CATEGORY_ORDER:
         # Multiword phrases ("safe haven", "food bank", "factory site") are
         # far less ambiguous than single words, so they count double.
         terms = {match.group(0).lower() for match in pattern.finditer(text)}
         score = sum(2 if " " in term else 1 for term in terms)
         scores[category] = score
+        matched[category] = terms
         if score > best_score:
             best_category = category
             best_score = score
@@ -561,13 +566,14 @@ def deterministic_category(value: Any, fallback: str = "news") -> str:
             cat for cat, _ in CATEGORY_ORDER
             if cat != "crime" and scores[cat] == best_score
         )
-    # One single-word crime term ("police") with no incident marker is a
-    # police-as-institution story, not a crime report. "GMP retains top
-    # performance ranking" scored crime 1 on "police" alone and would have
-    # led the front page, where crime is always #1 (editor, 15 Dec 2026).
+    # "police" alone, with no incident marker, is a police-as-institution
+    # story, not a crime report: "GMP retains top performance ranking"
+    # scored crime 1 on "police" and would have led the front page, where
+    # crime is always #1 (editor, 15 Dec 2026). Only that ambiguous word is
+    # discounted; an unambiguous single term (fraud, shooting) still counts.
     if (
         best_category == "crime"
-        and best_score < 2
+        and matched.get("crime", set()) <= AMBIGUOUS_CRIME_TERMS
         and str(fallback or "").lower() != "crime"
         and not CRIME_INCIDENT_RE.search(text)
     ):
