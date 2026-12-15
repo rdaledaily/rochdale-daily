@@ -588,6 +588,45 @@ def check_redirects_not_lost() -> None:
                         "(rebuild from the latest main; never rewrite _redirects from an older copy)")
 
 
+# Measured 15 Dec 2026: PR #283 deleted assets/img/cards/paul-hopkinson-author-supplied.png
+# in the same commit that pointed its story at a new photo. Cloudflare deployed the
+# commit at once, but the built article page, articles.json, RSS, image sitemap and
+# about 150 related-story boxes still named the old file until the next publish
+# rebuild, so every one of them showed a broken image. An image may only leave the
+# repository once nothing that is served still points at it.
+CARD_IMAGE_REF = re.compile(r"assets/img/cards/[^\"'\s?#)<>\\]+")
+
+
+def served_files(root: Path = REPO_ROOT) -> list[Path]:
+    """Built output readers are served: feeds, sitemaps and generated pages."""
+    files = [root / "articles.json", root / "rss.xml", root / "image-sitemap.xml"]
+    files += sorted((root / "articles").rglob("*.json"))
+    files += sorted((root / "articles").glob("*.html"))
+    files += sorted((root / "news").glob("*.html"))
+    return [path for path in files if path.is_file()]
+
+
+def missing_card_images(root: Path = REPO_ROOT) -> dict[str, list[str]]:
+    """Card images named by served files that are not in the repository."""
+    from urllib.parse import unquote
+
+    missing: dict[str, list[str]] = {}
+    for path in served_files(root):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for ref in set(CARD_IMAGE_REF.findall(text)):
+            rel = unquote(ref)
+            if not (root / rel).is_file():
+                missing.setdefault(rel, []).append(str(path.relative_to(root)))
+    return missing
+
+
+def check_card_images_present() -> None:
+    for rel, users in sorted(missing_card_images().items()):
+        shown = ", ".join(users[:3]) + (f" and {len(users) - 3} more" if len(users) > 3 else "")
+        fail(rel, f"is named by {len(users)} served file(s) ({shown}) but is not in the repository "
+                  "-- keep an image until a rebuild has stopped every page pointing at it")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate hand-edited data files.")
     parser.add_argument("--warn-only", action="store_true",
@@ -606,6 +645,7 @@ def main() -> int:
     check_banned_links()
     check_file_count()
     check_redirects_not_lost()
+    check_card_images_present()
 
     for line in notes:
         print(f"  note   {line}")
