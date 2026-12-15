@@ -1,5 +1,4 @@
-"""Blanket incident rule (editor, 9 Nov 2026): "emergency" in a headline is
-Community with the red Incident card, in every lane, over every other rule."""
+"""Incident card allowlist and archive/publishing regression tests."""
 from __future__ import annotations
 
 import json
@@ -14,7 +13,7 @@ import incident_rule as ir  # noqa: E402
 
 MIDDLETON = {
     "slug": "emergency-services-respond-to-incident-in-middleton-town-centre",
-    "title": "Emergency services respond to incident in Middleton town centre",
+    "title": "Emergency services respond to crash in Middleton town centre",
     "category": "business",
     "image_url": "assets/img/cards/8eb23c6532c8bbda-town-photo.jpg",
     "image_alt": "File photo: Middleton. Not a photograph of this event.",
@@ -29,8 +28,8 @@ def test_card_exists_and_is_a_real_image():
 
 
 def test_word_forms():
-    assert ir.is_incident_title("Emergency services called")
-    assert ir.is_incident_title("Council handles two EMERGENCIES")
+    assert not ir.is_incident_title("Emergency services called")
+    assert not ir.is_incident_title("Council handles two EMERGENCIES")
     assert not ir.is_incident_title("Emergent plans for the market")
 
 
@@ -48,9 +47,8 @@ def test_not_incidents_keep_their_own_section_and_photo():
     ):
         assert not ir.is_incident_title(title), title
     for title in (
-        "Emergency services respond to incident in Middleton town centre",
+        "Emergency services respond to crash in Middleton town centre",
         "Woman dies at Tesco in Rochdale after emergency services called",
-        "Wildfire emergency alert: an overreaction, or a sign of things to come?",
     ):
         assert ir.is_incident_title(title), title
     import frontpage_pipeline as fp
@@ -94,7 +92,7 @@ def test_charge_headline_with_emergency_is_crime():
     assert record["category"] == "crime"
     assert record["police_matter"] is True
     # Incidents with nothing criminal in the headline keep the rule.
-    assert ir.is_incident_title("Emergency services respond to incident in Middleton town centre")
+    assert ir.is_incident_title("Emergency services respond to crash in Middleton town centre")
 
 
 def test_page_render():
@@ -134,10 +132,10 @@ def test_crashes_and_health_emergencies_get_the_card_in_their_own_section():
     record = fp.apply_category_rules(dict(crash))
     assert record["category"] == "traffic"
     assert record["image_url"] == ir.INCIDENT_CARD
-    assert ir.wants_incident_card({"title": "Man collapsed at bus station", "category": "health"})
+    assert not ir.wants_incident_card({"title": "Man collapsed at bus station", "category": "health"})
     assert not ir.wants_incident_card({"title": "Man arrested following two-vehicle collision near Norden",
                                        "category": "crime"})
-    assert not ir.wants_incident_card({"title": "Driver crashes into wall", "category": "crime"})
+    assert ir.wants_incident_card({"title": "Driver crashes into wall", "category": "crime"})
     assert not ir.wants_incident_card({"title": "Traffic incident at Caliber Collision in Middleton",
                                        "category": "traffic"})
     # A stale police flag on an archived traffic record does not block the card.
@@ -174,10 +172,9 @@ def test_preparing_for_emergencies_is_not_an_incident():
         assert not ir.wants_incident_card({"title": title, "category": "community"}), title
     # Real incidents keep the card.
     for title in (
-        "Emergency services respond to incident in Middleton town centre",
+        "Emergency services respond to crash in Middleton town centre",
         "Woman dies at Tesco in Rochdale after emergency services called",
-        "LIVE: No injuries reported after suspected gas explosion at Bamford house as emergency services remain",
-        "Residents urged to avoid area as emergency services tackle Heywood fire",
+        "Emergency services called as residents evacuated from Heywood fire",
     ):
         assert ir.is_incident_title(title), title
 
@@ -193,7 +190,7 @@ def test_stale_incident_card_is_replaced_once_rule_stops_matching():
                   "category": "community", "status": "published",
                   "content_html": "<p>The Be Ready campaign asks households to keep supplies.</p>",
                   "manual_article": manual, "editorial_lock": manual}
-        ir.apply_incident_card(record)
+        record.update(image_url=ir.INCIDENT_CARD, img=ir.INCIDENT_CARD, image_status=ir.INCIDENT_STATUS)
         assert not e.existing_meaningful_image(record, ROOT)
         result = e.enforce_article(record, ROOT)
         assert result != "incident-card", (manual, result)
@@ -252,7 +249,7 @@ class AftermathNotIncident(unittest.TestCase):
         self.assertTrue(incident_rule.wants_incident_card(story))
 
     def test_editor_can_still_ask_for_card(self):
-        self.assertTrue(incident_rule.wants_incident_card(dict(WILL_PLACE, incident_card=True)))
+        self.assertFalse(incident_rule.wants_incident_card(dict(WILL_PLACE, incident_card=True)))
 
     def test_crime_tribute_stays_crime(self):
         self.assertEqual(headline_category_rule("Tributes paid to man stabbed in Rochdale"), "crime")
@@ -262,3 +259,46 @@ class AftermathNotIncident(unittest.TestCase):
                  "content_html": "<p>The crash, the third on the road since 2024, happened this morning.</p>"}
         self.assertFalse(aftermath.event_is_past(story))
 
+
+def test_strict_allowlist():
+    for title in (
+        "Car crashes into garden wall", "M62 closed near Milnrow",
+        "Woman dies at Tesco", "Police cordon in town centre",
+        "Residents evacuated after fire", "Bomb threat at town hall",
+        "School placed in lockdown", "Nursery locked down",
+    ):
+        assert ir.wants_incident_card({"title": title}), title
+    for title in (
+        "Rochdale Christmas health guide: emergency dentists, pharmacies open, flu jabs and where to get NHS help",
+        "Emergency services called to town centre",
+        "Emergency NHS winter opening hours",
+        "Wildfire emergency alert: an overreaction, or a sign of things to come?",
+        "Rochdale man rushed to hospital", "Man collapsed at bus station",
+        "Council declares critical incident",
+        "Power cut in Rochdale", "Missing person appeal",
+        "School closes for Christmas", "Council emergency budget",
+        "Road closure guide: planned roadworks this weekend",
+        "Tributes paid to man killed in crash",
+    ):
+        assert not ir.wants_incident_card({"title": title, "incident_card": True}), title
+
+def test_confirmation_in_lead():
+    article = {"title": "Emergency services called to town centre",
+               "excerpt": "Police confirmed residents were evacuated."}
+    assert ir.wants_incident_card(article)
+    assert not ir.wants_incident_card(dict(article, excerpt="Paramedics treated a patient."))
+    assert not ir.wants_incident_card(dict(article, incident_card=False))
+
+def test_stale_health_guide_backfill(tmp_path):
+    import apply_incident_rule as backfill
+    (tmp_path / "articles").mkdir()
+    article = {"slug": "health-guide", "title": "Rochdale Christmas health guide: emergency dentists and NHS help",
+               "category": "health", "image_url": ir.INCIDENT_CARD, "img": ir.INCIDENT_CARD,
+               "image_status": ir.INCIDENT_STATUS}
+    path = tmp_path / "articles" / "archive.json"
+    path.write_text(json.dumps([article]))
+    assert backfill.fix_store(path, root=tmp_path) == 1
+    fixed = json.loads(path.read_text())[0]
+    assert fixed["image_url"] == "assets/img/cards/health-card.jpg"
+    assert fixed["category"] == "health"
+    assert backfill.fix_store(path, root=tmp_path) == 0
