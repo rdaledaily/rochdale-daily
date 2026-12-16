@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T04:12:23.913973Z",
+  "updated_at": "2026-12-16T04:50:47.152534Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 175,
+  "count": 173,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -60,6 +60,24 @@
       "source_name": "About Manchester",
       "category": "crime",
       "text_fingerprint": "6a0e9f9e6f39a3f3"
+    },
+    "https://aboutmanchester.co.uk/mans-body-found-in-rochdale-canal": {
+      "first_attempt_at": "2026-12-16T04:42:55.150329Z",
+      "attempts": 1,
+      "urls": [
+        "https://aboutmanchester.co.uk/mans-body-found-in-rochdale-canal"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:42:55.150329Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the draft says death but the source does not. Never change a legal status",
+      "title": "Man’s body found in Rochdale canal - About Manchester",
+      "source_name": "About Manchester",
+      "category": "crime",
+      "text_fingerprint": "bbed0226afec4f94"
     },
     "https://aboutmanchester.co.uk/rochdales-last-surviving-ve-day-veteran-dies-at-104": {
       "first_attempt_at": "2026-12-09T14:59:53.382750Z",
@@ -136,6 +154,27 @@
       "category": "crime",
       "text_fingerprint": "73f9495fdbc25e2f",
       "recovery_attempts": 1
+    },
+    "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=126430": {
+      "first_attempt_at": "2026-12-16T04:50:47.152049Z",
+      "attempts": 1,
+      "urls": [
+        "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=126430",
+        "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=126452",
+        "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=126459",
+        "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=126487"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:50:47.152049Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Committee Report - Rochdale Borough Council",
+      "source_name": "Rochdale Borough Council",
+      "category": "environment",
+      "text_fingerprint": "9f471b98ec305923"
     },
     "https://democracy.rochdale.gov.uk/mgConvert2PDF.aspx?ID=66847": {
       "first_attempt_at": "2026-12-10T09:21:05.600619Z",
@@ -917,19 +956,21 @@
       "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMidEFVX3lxTE5KUG9KUnBmZURxSlgzR0MyNDFLQ2E3alJIbWt3TUJTdzNsV2NCVjFrQjBzZ1NUVktPZVQ0ZGZ5Y2NBeFBOR1JRUEZEZ0Zic2ZqVE1UQWRSdThHLVdET1RfNlJleWI0d2VUTW9lTTNpNG5ZcVZ4?oc=5",
-        "https://www.easterneye.biz/rochdale-grooming-case-five-men-guilty"
+        "https://www.easterneye.biz/rochdale-child-sexual-exploitation-crown-prosecution-service-greater-manchester-police",
+        "https://www.easterneye.biz/rochdale-grooming-case-five-men-guilty",
+        "https://www.theoldhamtimes.co.uk/news/26816938.husband-denies-rochdale-mans-roleplay-claim-wife-abuse-trial"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T22:08:45.095248Z",
+      "last_attempt_at": "2026-12-16T04:50:47.152198Z",
       "outcome": "published",
       "reason": "",
-      "title": "Rochdale Grooming Case: Five Men Convicted in Case Involving Three Girls",
+      "title": "Rochdale Grooming Case: Five Men Convicted in Case Involving Three Girls - EasternEye",
       "source_name": "EasternEye",
-      "category": "environment",
-      "text_fingerprint": "78e47507b02b7c4a"
+      "category": "crime",
+      "text_fingerprint": "ce34b48b385b313a"
     },
     "https://www.espn.co.uk/football/match/_/gameId/401881223": {
       "first_attempt_at": "2026-12-12T17:19:08.509608Z",
@@ -952,7 +993,7 @@
     },
     "https://www.espn.co.uk/football/team/results?id=303&league=ENG.FA&season=2026": {
       "first_attempt_at": "2026-12-16T04:07:15.794950Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.espn.co.uk/football/team/results?id=303&league=ENG.FA&season=2026"
       ],
@@ -960,31 +1001,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T04:07:15.794950Z",
+      "last_attempt_at": "2026-12-16T04:42:55.959478Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Ground the report more clearly in the supplied facts.",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC, Sheffield, United do not appear in the source. Name only",
       "title": "Rochdale 2026 English FA Cup Results - ESPN",
       "source_name": "ESPN",
       "category": "sport",
       "text_fingerprint": "dfcc3c742b18a872"
-    },
-    "https://www.espn.com.au/football/team-stats/_/gameId/401881374/league/eng.4": {
-      "first_attempt_at": "2026-12-08T04:00:43.554778Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.espn.com.au/football/team-stats/_/gameId/401881374/league/eng.4"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:23:26.386448Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Walsall 0-0 Rochdale (13 Sep, 2026) Team Stats - ESPN (AU)",
-      "source_name": "ESPN",
-      "category": "sport",
-      "text_fingerprint": "b668a2c5965429ff"
     },
     "https://www.exetertoday.co.uk/sport/exeters-academy-stars-shine-as-grecians-hold-off-rochdale-fightback-9502349": {
       "first_attempt_at": "2026-12-12T18:17:40.934376Z",
@@ -1436,9 +1459,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T04:07:15.322541Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: I felt a sense of",
+      "last_attempt_at": "2026-12-16T04:50:47.152400Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Vikki launches new Rochdale weight loss group after shedding more than 12 stone - InYourArea",
       "source_name": "InYourArea",
       "category": "community",
@@ -1526,13 +1549,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T04:07:01.448480Z",
+      "last_attempt_at": "2026-12-16T04:43:04.311801Z",
       "outcome": "rejected",
       "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This started out",
       "title": "The Greater Manchester hidden gem closed off to the public for three years",
       "source_name": "Manchester Evening News",
       "category": "news",
-      "text_fingerprint": "6aa09cd0a3f20099"
+      "text_fingerprint": "d54d481234abc6f9"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/hospital-boss-admits-nhs-trust-35034125": {
       "first_attempt_at": "2026-12-11T07:28:16.882800Z",
@@ -1652,24 +1675,6 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "273ccbe2dedf53cb"
-    },
-    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/multiple-heywood-primary-schools-put-35021073": {
-      "first_attempt_at": "2026-12-08T04:03:51.407953Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/multiple-heywood-primary-schools-put-35021073"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:03:51.407953Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Multiple Heywood primary schools put in lockdown as police hunt for suspect seen nearby",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "b8e3f973167293c3"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/police-issue-new-update-after-35028082": {
       "first_attempt_at": "2026-12-08T19:46:41.762358Z",
@@ -1962,27 +1967,6 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "a206fc7cf2e1bc06"
-    },
-    "https://www.manchestereveningnews.co.uk/news/tv/how-watch-miracle-rochdale-free-35011918": {
-      "first_attempt_at": "2026-12-07T11:42:21.064910Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTkFadFV5UzNtaGNuNGtRSEFsNmtoZVFlV0YzQ29ZcDdhY1JLMWk5aC1MTUNpbjRwanllb2RhVGdoa01WYk83YzVVdldrNnY4bG9ZM3dPSlNpblZtdEJSMEFjZy13cDdQMUt5OXp5SDEzVWJWYjJUaTlWLU9vWWV2UEdFNXd6SVUzalEtTERmSnpCUQ?oc=5",
-        "https://uk.sports.yahoo.com/news/watch-miracle-rochdale-football-greatest-080000962.html",
-        "https://www.manchestereveningnews.co.uk/news/tv/how-watch-miracle-rochdale-free-35011918",
-        "https://www.rochdaletimes.co.uk/documentary-relives-rochdale-afcs-dramatic-promotion"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:03:51.407750Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "How to watch Miracle in Rochdale for free as documentary explores dramatic EFL promotion - Manchester Evening News",
-      "source_name": "Manchester Evening News",
-      "category": "news",
-      "text_fingerprint": "ee111e9bccb52d0b"
     },
     "https://www.mirror.co.uk/news/uk-news/heywood-primary-schools-lockdown-police-37952472": {
       "first_attempt_at": "2026-12-07T13:39:16.173919Z",
@@ -2278,7 +2262,7 @@
     },
     "https://www.rochdale.gov.uk/events/event/1528/heart-and-soil---alkrington-library": {
       "first_attempt_at": "2026-12-16T04:06:58.877909Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.rochdale.gov.uk/events/event/1528/heart-and-soil---alkrington-library"
       ],
@@ -2286,7 +2270,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T04:06:58.877909Z",
+      "last_attempt_at": "2026-12-16T04:42:46.885991Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "Heart and Soil - Alkrington Library - Rochdale Borough Council",
@@ -2505,24 +2489,6 @@
       "source_name": "Rochdale Times",
       "category": "crime",
       "text_fingerprint": "1755c5f229b0c6b2"
-    },
-    "https://www.rochdaletimes.co.uk/lighting-up-the-town-for-christmas": {
-      "first_attempt_at": "2026-12-08T04:23:26.386304Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochdaletimes.co.uk/lighting-up-the-town-for-christmas"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:23:26.386304Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Lighting up the town for Christmas - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "events",
-      "text_fingerprint": "76b9050508cc189b"
     },
     "https://www.rochdaletimes.co.uk/man-arrested-over-burglary-of-91-year-old-woman-in-rochdale": {
       "first_attempt_at": "2026-12-08T21:35:25.599001Z",
@@ -2752,6 +2718,24 @@
       "source_name": "Roch Valley Radio",
       "category": "sport",
       "text_fingerprint": "6e97fd7e5db30aa4"
+    },
+    "https://www.rochvalleyradio.com/local/photos/salford-city-fc-lionesses-women-1-2-rochdale-afc-women-13-december-2026": {
+      "first_attempt_at": "2026-12-16T04:50:47.151936Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/local/photos/salford-city-fc-lionesses-women-1-2-rochdale-afc-women-13-december-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:50:47.151936Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Salford City FC Lionesses Women 1 - 2 Rochdale AFC Women - 13 December 2026",
+      "source_name": "Roch Valley Radio",
+      "category": "sport",
+      "text_fingerprint": "17c1211b1930a197"
     },
     "https://www.rochvalleyradio.com/local/photos/touchstones-rochdale-development-progress": {
       "first_attempt_at": "2026-12-16T04:12:23.913639Z",
@@ -3228,24 +3212,6 @@
       "source_name": "Sofascore",
       "category": "sport",
       "text_fingerprint": "a64ceafcf0d608f2"
-    },
-    "https://www.sofascore.com/captcha.html?redirectUrl=https%3A%2F%2Fwww.sofascore.com%2Frugby%2Fmatch%2Fwigan-st-judes-rochdale-mayfield%2FfPAbsDPAb": {
-      "first_attempt_at": "2026-12-08T04:03:51.407642Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.sofascore.com/captcha.html?redirectUrl=https%3A%2F%2Fwww.sofascore.com%2Frugby%2Fmatch%2Fwigan-st-judes-rochdale-mayfield%2FfPAbsDPAb"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-08T04:03:51.407642Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Wigan St Judes Rochdale Mayfield live score and H2H results - Sofascore",
-      "source_name": "Sofascore",
-      "category": "sport",
-      "text_fingerprint": "1e8414989b2ca7da"
     },
     "https://www.sofascore.com/rugby/match/salford-rlfc-rochdale-hornets/RJbsGeuj": {
       "first_attempt_at": "2026-12-16T04:12:23.912567Z",
