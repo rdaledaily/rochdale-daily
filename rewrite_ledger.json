@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T03:30:13.213192Z",
+  "updated_at": "2026-12-16T04:12:23.913973Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 163,
+  "count": 175,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -22,6 +22,24 @@
       "source_name": "About Manchester",
       "category": "crime",
       "text_fingerprint": "6e49b81e8bda6c29"
+    },
+    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm": {
+      "first_attempt_at": "2026-12-16T04:12:23.912674Z",
+      "attempts": 1,
+      "urls": [
+        "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.912674Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Man in his 70’s killed after being hit by car in centre of Rochdale - About Manchester",
+      "source_name": "About Manchester",
+      "category": "traffic",
+      "text_fingerprint": "9f4ad4c847864af4"
     },
     "https://aboutmanchester.co.uk/man-left-with-life-threatening-injuries-after-lunchtime-assault-in-rochdale": {
       "first_attempt_at": "2026-12-13T08:54:15.841057Z",
@@ -932,6 +950,24 @@
       "category": "sport",
       "text_fingerprint": "7d9c061eb7bbbf4c"
     },
+    "https://www.espn.co.uk/football/team/results?id=303&league=ENG.FA&season=2026": {
+      "first_attempt_at": "2026-12-16T04:07:15.794950Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.espn.co.uk/football/team/results?id=303&league=ENG.FA&season=2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:07:15.794950Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Ground the report more clearly in the supplied facts.",
+      "title": "Rochdale 2026 English FA Cup Results - ESPN",
+      "source_name": "ESPN",
+      "category": "sport",
+      "text_fingerprint": "dfcc3c742b18a872"
+    },
     "https://www.espn.com.au/football/team-stats/_/gameId/401881374/league/eng.4": {
       "first_attempt_at": "2026-12-08T04:00:43.554778Z",
       "attempts": 1,
@@ -1390,6 +1426,42 @@
       "category": "community",
       "text_fingerprint": "9bad695dc07506fb"
     },
+    "https://www.inyourarea.co.uk/news/vikki-launches-new-rochdale-weight-loss-group-after-shedding-more-than-12-stone": {
+      "first_attempt_at": "2026-12-16T04:07:15.322541Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.inyourarea.co.uk/news/vikki-launches-new-rochdale-weight-loss-group-after-shedding-more-than-12-stone"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:07:15.322541Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: I felt a sense of",
+      "title": "Vikki launches new Rochdale weight loss group after shedding more than 12 stone - InYourArea",
+      "source_name": "InYourArea",
+      "category": "community",
+      "text_fingerprint": "c947c42c4bb73bb4"
+    },
+    "https://www.inyourarea.co.uk/news/whats-on-rochdale-classical-concerts-family-dance-and-comedy-stars-lead-packed-festive-line-up": {
+      "first_attempt_at": "2026-12-16T04:12:23.912873Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.inyourarea.co.uk/news/whats-on-rochdale-classical-concerts-family-dance-and-comedy-stars-lead-packed-festive-line-up"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.912873Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "What's On Rochdale: Classical concerts, family dance and comedy stars lead packed festive line-up - InYourArea",
+      "source_name": "InYourArea",
+      "category": "events",
+      "text_fingerprint": "301202449e1c1087"
+    },
     "https://www.inyourarea.co.uk/news/whats-on-rochdale-packed-arts-line-up-brings-fairytale-magic-opera-and-family-fun": {
       "first_attempt_at": "2026-12-12T02:07:27.133288Z",
       "attempts": 1,
@@ -1443,6 +1515,24 @@
       "source_name": "Manchester Evening News",
       "category": "news",
       "text_fingerprint": "cd9319418a4de18e"
+    },
+    "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/greater-manchester-hidden-gem-closed-35040372": {
+      "first_attempt_at": "2026-12-16T04:07:01.448480Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/greater-manchester-hidden-gem-closed-35040372"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:07:01.448480Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This started out",
+      "title": "The Greater Manchester hidden gem closed off to the public for three years",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "6aa09cd0a3f20099"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/hospital-boss-admits-nhs-trust-35034125": {
       "first_attempt_at": "2026-12-11T07:28:16.882800Z",
@@ -1526,6 +1616,7 @@
       "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMiekFVX3lxTFBqdEJRV2FFcTlYSGZ5Y2JvY2VITmwwMnlNRnNfcUZiS2Q1cFNJN0o3OEdJNURWOFRZc1pSbkZ4RFFFZFVUNC1pNk4xYnFkZ1pMTThDQl9leURYWGtzRkJMeTNGRDE0VWw5WnhPUmZ1c3hJZ3Zxck1HRGxB?oc=5",
+        "https://uk.news.yahoo.com/man-found-dead-rochdale-canal-143748284.html",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/man-found-dead-rochdale-canal-35054033",
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/rochdale-canal-incident-live-major-35052926",
         "https://www.rochdaletimes.co.uk/appeal-for-witnesses-as-man-found-dead-in-canal",
@@ -1535,12 +1626,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T15:27:15.510538Z",
+      "last_attempt_at": "2026-12-16T04:12:23.913818Z",
       "outcome": "published",
       "reason": "",
       "title": "Man found dead in Rochdale Canal as emergency services cordon off scene",
       "source_name": "Manchester Evening News",
-      "category": "news",
+      "category": "traffic",
       "text_fingerprint": "2bca44783e19577e"
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/metrolink-stopped-live-no-services-35049583": {
@@ -1836,6 +1927,42 @@
       "category": "environment",
       "text_fingerprint": "ef8c947a50101863"
     },
+    "https://www.manchestereveningnews.co.uk/news/local-news/another-damning-report-greater-manchester-35052795": {
+      "first_attempt_at": "2026-12-16T04:12:23.913165Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/local-news/another-damning-report-greater-manchester-35052795"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.913165Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Another damning report for a Greater Manchester hospital trust in the latest healthcare inspections round-up",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "375eb7194bba626e"
+    },
+    "https://www.manchestereveningnews.co.uk/news/massive-2500-home-scheme-amongst-35045458.amp": {
+      "first_attempt_at": "2026-12-16T04:12:23.912760Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.manchestereveningnews.co.uk/news/massive-2500-home-scheme-amongst-35045458.amp"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.912760Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Massive 2,500-home scheme among latest planning developments across Greater Manchester",
+      "source_name": "Manchester Evening News",
+      "category": "news",
+      "text_fingerprint": "a206fc7cf2e1bc06"
+    },
     "https://www.manchestereveningnews.co.uk/news/tv/how-watch-miracle-rochdale-free-35011918": {
       "first_attempt_at": "2026-12-07T11:42:21.064910Z",
       "attempts": 1,
@@ -1905,7 +2032,7 @@
     },
     "https://www.nomisweb.co.uk/reports/lmp/la/1946157091/report.aspx#claimants-november-2026": {
       "first_attempt_at": "2026-12-16T01:42:17.156396Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.nomisweb.co.uk/reports/lmp/la/1946157091/report.aspx#claimants-november-2026"
       ],
@@ -1913,7 +2040,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T03:30:13.213059Z",
+      "last_attempt_at": "2026-12-16T04:12:23.913048Z",
       "outcome": "rejected",
       "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
       "title": "Rochdale claimant count fell in November 2026",
@@ -1982,6 +2109,24 @@
       "source_name": "Oldham Evening Chronicle",
       "category": "crime",
       "text_fingerprint": "95caadebd988ac73"
+    },
+    "https://www.opindia.com/news-updates/rochdale-uk-6-british-pakistanis-convicted-of-rape-sexual-abuse-of-school-age-girls": {
+      "first_attempt_at": "2026-12-16T04:12:23.913483Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.opindia.com/news-updates/rochdale-uk-6-british-pakistanis-convicted-of-rape-sexual-abuse-of-school-age-girls"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.913483Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale, UK: 6 British Pakistani men convicted of 39 offences of violent rape, sexual abuse of school-age girls - OpIndia",
+      "source_name": "OpIndia",
+      "category": "crime",
+      "text_fingerprint": "802b39b12b75b757"
     },
     "https://www.peeblesshirenews.com/sport/national/26813434.matt-taylor-hails-great-win-exeter-hold-off-rochdale": {
       "first_attempt_at": "2026-12-14T18:26:45.453353Z",
@@ -2055,6 +2200,24 @@
       "category": "environment",
       "text_fingerprint": "06ea52b6395079c0"
     },
+    "https://www.placenorthwest.co.uk/rochdale-takes-its-growth-story-to-mipim": {
+      "first_attempt_at": "2026-12-16T04:12:23.913685Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.placenorthwest.co.uk/rochdale-takes-its-growth-story-to-mipim"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.913685Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale takes its growth story to MIPIM - Place North West",
+      "source_name": "Place North West",
+      "category": "environment",
+      "text_fingerprint": "edfcaa31fc2e6671"
+    },
     "https://www.rediff.com/news/report/5-pakistani-origin-men-convicted-of-rape-offences-in-uk/20261213.htm": {
       "first_attempt_at": "2026-12-14T05:44:25.225580Z",
       "attempts": 3,
@@ -2105,13 +2268,31 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T03:01:03.691356Z",
+      "last_attempt_at": "2026-12-16T04:12:23.913388Z",
       "outcome": "published",
       "reason": "",
-      "title": "Albion Street, roadworks in Rochdale from 15 December 2026",
+      "title": "Albion Street, roadworks in Rochdale from 15 December 2026 - Rochdale Borough Council",
       "source_name": "Rochdale Borough Council",
-      "category": "traffic",
-      "text_fingerprint": "fb1fe3ba1ce024b9"
+      "category": "environment",
+      "text_fingerprint": "0e8fb6c1db7f4881"
+    },
+    "https://www.rochdale.gov.uk/events/event/1528/heart-and-soil---alkrington-library": {
+      "first_attempt_at": "2026-12-16T04:06:58.877909Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdale.gov.uk/events/event/1528/heart-and-soil---alkrington-library"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:06:58.877909Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_NEWS",
+      "title": "Heart and Soil - Alkrington Library - Rochdale Borough Council",
+      "source_name": "Rochdale Borough Council",
+      "category": "environment",
+      "text_fingerprint": "41849afb68c5abc8"
     },
     "https://www.rochdale.gov.uk/news/article/705/touchstones-rochdale-on-track-for-2027-re-opening-as-gallery-restoration-advances": {
       "first_attempt_at": "2026-12-11T12:04:11.532533Z",
@@ -2571,6 +2752,24 @@
       "source_name": "Roch Valley Radio",
       "category": "sport",
       "text_fingerprint": "6e97fd7e5db30aa4"
+    },
+    "https://www.rochvalleyradio.com/local/photos/touchstones-rochdale-development-progress": {
+      "first_attempt_at": "2026-12-16T04:12:23.913639Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/local/photos/touchstones-rochdale-development-progress"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.913639Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Touchstones Rochdale Development Progress",
+      "source_name": "Roch Valley Radio",
+      "category": "environment",
+      "text_fingerprint": "3ba072224a52f57a"
     },
     "https://www.rochvalleyradio.com/news-features/139/news/1504/rochdale-second-world-war-veteran-kenneth-wright-dies-aged-104": {
       "first_attempt_at": "2026-12-09T14:35:39.794373Z",
@@ -3047,6 +3246,24 @@
       "source_name": "Sofascore",
       "category": "sport",
       "text_fingerprint": "1e8414989b2ca7da"
+    },
+    "https://www.sofascore.com/rugby/match/salford-rlfc-rochdale-hornets/RJbsGeuj": {
+      "first_attempt_at": "2026-12-16T04:12:23.912567Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.sofascore.com/rugby/match/salford-rlfc-rochdale-hornets/RJbsGeuj"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T04:12:23.912567Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Salford Rlfc Rochdale Hornets live score and H2H results - Sofascore",
+      "source_name": "Sofascore",
+      "category": "sport",
+      "text_fingerprint": "2920d62f944ff788"
     },
     "https://www.thebusinessdesk.com/northwest/news/2184371-rochdale-arts-venue-on-track-to-reopen-in-2027-after-major-transformation": {
       "first_attempt_at": "2026-12-12T02:12:51.432950Z",
