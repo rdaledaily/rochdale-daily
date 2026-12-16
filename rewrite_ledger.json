@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:13:26.885725Z",
+  "updated_at": "2026-12-16T21:08:36.706995Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 186,
@@ -2757,9 +2757,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T20:07:45.776998Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We believe that r",
+      "last_attempt_at": "2026-12-16T21:08:36.706744Z",
+      "outcome": "editorial_twin",
+      "reason": "covered by the editor's story /articles/plans-unveiled-for-the-future-of-college-bank-in-rochdale",
       "title": "Protest as plans for College Bank regeneration go on display - Rochdale Times",
       "source_name": "Rochdale Times",
       "category": "community",
@@ -3069,7 +3069,7 @@
     },
     "https://www.rochvalleyradio.com/news-features/140/business/1572/contractor-appointed-to-demolish-middleton-s-london-house": {
       "first_attempt_at": "2026-12-16T17:37:26.445096Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.rochvalleyradio.com/news-features/140/business/1572/contractor-appointed-to-demolish-middleton-s-london-house"
       ],
@@ -3077,9 +3077,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T20:07:29.380156Z",
+      "last_attempt_at": "2026-12-16T21:02:43.409007Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This demolition i",
+      "reason": "quality gate after 4 repairs: Remove unsupported calendar year(s) 2027; source publication timestamps are not event date",
       "title": "Contractor appointed to demolish Middleton's London House",
       "source_name": "Roch Valley Radio Local News",
       "category": "environment",
