@@ -1,44 +1,44 @@
 {
-  "examined_at": "2026-12-16T02:39:01.456323Z",
+  "examined_at": "2026-12-16T17:34:28.330242Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 147,
+  "candidates_examined": 144,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 117,
-    "would publish": 20,
-    "duplicate of published story": 7,
-    "not local": 3
+    "age": 115,
+    "would publish": 14,
+    "duplicate of published story": 10,
+    "not local": 5
   },
-  "would_publish": 20,
+  "would_publish": 14,
   "age_gate_sensitivity": {
-    "6h": 7,
-    "14h": 13,
-    "24h": 30,
-    "48h": 68,
-    "72h": 90,
-    "168h": 147
+    "6h": 10,
+    "14h": 20,
+    "24h": 29,
+    "48h": 59,
+    "72h": 89,
+    "168h": 144
   },
   "gates_unavailable": [],
   "examples": {
+    "duplicate of published story": [
+      "Rochdale Borough Council: Bentmeadows, roadworks in Rochdale from 15 December 2026",
+      "Roch Valley Radio Local News: The Strand Community Café in Kirkholt celebrates first birthday",
+      "Rochdale AFC: Boxing Day Screening In The Ratcliffe - Rochdale AFC"
+    ],
     "would publish": [
-      "Office for National Statistics (Nomis): Rochdale claimant count fell in November 2026",
       "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
-      "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene"
+      "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
+      "Bee Network live travel alerts: Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replaceme"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
-      "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene",
-      "Falinge Park High School: International Bebras Computing Challenge"
-    ],
-    "duplicate of published story": [
-      "Roch Valley Radio Local News: Rochdale Mayfield and Rochdale Masters donate £605 to WHAG Christmas a",
-      "Rochdale Borough Council: Albion Street, roadworks in Rochdale from 15 December 2026",
-      "Rochdale Times: Changes to council services for Christmas and New Year - Rochdale Time"
+      "Falinge Park High School: Lunchtime Library",
+      "Falinge Park High School: Year 7 Design and Discover ‘Our Planet’"
     ],
     "age": [
-      "Rochdale Borough Council: Committee Report - Rochdale Borough Council",
-      "Rochdale Borough Council: Committee Report - Rochdale Borough Council",
-      "Roch Valley Radio: Reform's new Rochdale boss - who might be gone in 12 months - on immig"
+      "Roch Valley Radio: Rochdale football project to support girls receiving or waiting for me",
+      "Roch Valley Radio: Rochdale couple choose new home over costly renovation of 35-year-old ",
+      "Roch Valley Radio: Rochdale Council confirms Christmas and New Year opening hours and cha"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
