@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - manual_articles.json
+      - _redirects
+      - story_merges.json
       - 'assets/img/cards/**'
       - scraper/preselect_library_images.py
       - scraper/licensed_source_images.py
