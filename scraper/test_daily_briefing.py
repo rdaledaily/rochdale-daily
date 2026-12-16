@@ -20,6 +20,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import daily_briefing as briefing  # noqa: E402
+# The since-last-briefing rule (16 Dec 2026); CI runs this file.
+from test_briefing_since_last import SameEvent, SinceLastBriefing  # noqa: E402,F401
 
 REPO = Path(__file__).resolve().parents[1]
 

@@ -257,14 +257,22 @@ def same_event(a_words: set, b_words: set) -> bool:
 def _stems(words: set) -> set:
     """'carried', 'carrying' -> 'carry'; 'schools' -> 'school'. A retitled
     page ("Man says he carried toy lightsaber...") and another outlet's copy
-    ("...carrying toy lightsaber home") must still count as one event."""
+    ("...carrying toy lightsaber home") must still count as one event.
+
+    16 Dec 2026: 'convictions' now meets 'convicted' ('convict'), and words
+    that only become generic once stemmed ('schools' -> 'school') are dropped.
+    Replaying 2-16 Dec, "Five men convicted of grooming offences" and "Rochdale
+    grooming gang faces lengthy prison sentences after convictions" shared only
+    'groom' and both took a place on 13 Dec."""
     out = set()
     for word in words:
-        for suffix, swap in (("ying", "y"), ("ied", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
+        for suffix, swap in (("ions", ""), ("ion", ""), ("ying", "y"), ("ied", "y"),
+                             ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
             if word.endswith(suffix) and len(word) - len(suffix) >= 4:
                 word = word[: len(word) - len(suffix)] + swap
                 break
-        out.add(word)
+        if word not in GENERIC_WORDS:
+            out.add(word)
     return out
 
 
@@ -305,6 +313,118 @@ def pick_for_briefing(ranked, limit=None):
         taken_words.append(words)
     rank = {id(story): index for index, story in enumerate(ranked)}
     return sorted(taken, key=lambda story: rank[id(story)])
+
+
+# --- What is new since the previous briefing (16 Dec 2026) -------------------
+#
+# The window used to be "first_published_at since 9am yesterday". But
+# first_published_at is the SOURCE's time, and a story often reaches the site
+# hours or days later. Measured 16 Dec 2026, replaying 2-16 Dec: 59 stories went
+# live on the site and were in no briefing at all, 10 of them crime (Kyle Howard
+# jailed for life, the dog-death inquest, "Six Rochdale men convicted", stamped
+# 07:04 on 15 Dec but live at 04:23 on 16 Dec). So a story is new if it was not
+# on the site when the previous briefing was built: the previous feed is read
+# from the repo history, which is the record of what was live and when.
+#
+# A crime or court story already on the site comes back when it has a real
+# development (a new day in court, a charge, a verdict). A correction is not a
+# development: it rewrites a sentence or two, so it does not add UPDATE_MIN_WORDS
+# words of text.
+UPDATE_MIN_WORDS = 40
+PREVIOUS_LOOKBACK_DAYS = 4
+
+
+def is_morning_briefing(story) -> bool:
+    return (story.get("briefing_slot") == "morning"
+            or str(story.get("slug") or "").startswith("morning-briefing-"))
+
+
+def previous_briefing_time(rows, now_local: datetime):
+    """When the most recent earlier Morning Briefing was built, or None."""
+    times = []
+    for story in rows:
+        if not is_morning_briefing(story):
+            continue
+        moment = parse_iso(story.get("first_published_at") or story.get("published_at"))
+        if moment and moment < now_local and moment.astimezone(LONDON).date() < now_local.date():
+            times.append(moment)
+    return max(times) if times else None
+
+
+def _git(*args):
+    import subprocess
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=300)
+
+
+def feed_at(moment: datetime):
+    """articles.json as committed just before `moment`. Deepens a shallow
+    checkout if the commit is not in it. Raises if the feed cannot be read:
+    guessing what was new would put old stories back in the newsletter or
+    leave new ones out, which is the fault this replaces."""
+    iso = moment.astimezone(timezone.utc).isoformat()
+
+    def find():
+        result = _git("rev-list", "-1", f"--before={iso}", "HEAD", "--", "articles.json")
+        return result.stdout.strip() if result.returncode == 0 else ""
+
+    sha = find()
+    if not sha and _git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+        since = (moment - timedelta(days=2)).astimezone(timezone.utc).strftime("%Y-%m-%d")
+        _git("fetch", "--quiet", f"--shallow-since={since}", "origin", "main")
+        sha = find()
+    if not sha:
+        raise RuntimeError(f"No articles.json commit found before the previous briefing ({iso}).")
+    shown = _git("show", f"{sha}:articles.json")
+    if shown.returncode != 0:
+        raise RuntimeError(f"Could not read articles.json at {sha}: {shown.stderr.strip()[:200]}")
+    return as_list(json.loads(shown.stdout))
+
+
+# Not source_url: unrelated stories share one (a council listing page, a GMP
+# news index). Measured 2-16 Dec: seven different stories would have been
+# treated as old because an earlier story had the same source address.
+IDENTITY_FIELDS = ("id", "slug", "story_key")
+
+
+def _keys(story) -> list:
+    """Identity keys, most specific first."""
+    return [f"{field}:{story.get(field)}" for field in IDENTITY_FIELDS if story.get(field)]
+
+
+def _word_count(story) -> int:
+    """Words of article text. Feed records keep it in content_html; body and
+    content are checked too for records from other routes."""
+    text = str(story.get("body") or story.get("content") or "")
+    if not text:
+        text = re.sub(r"<[^>]+>", " ", str(story.get("content_html") or ""))
+    return len(text.split())
+
+
+def is_crime_or_court(story) -> bool:
+    return (str(story.get("category") or "").strip().lower() == "crime"
+            or story.get("police_matter") is True)
+
+
+def since_last_briefing(published, previous_feed, previous_time):
+    """(new, updated): stories that went live after the previous briefing was
+    built, and crime/court stories that were live then and have since gained
+    at least UPDATE_MIN_WORDS words."""
+    before = {}
+    for story in previous_feed:
+        for key in _keys(story):
+            before.setdefault(key, story)
+    new, updated = [], []
+    for story in published:
+        old = next((before[k] for k in _keys(story) if k in before), None)
+        if old is None:
+            new.append(story)
+            continue
+        if not is_crime_or_court(story):
+            continue
+        changed = parse_iso(story.get("last_updated_at"))
+        if changed and changed > previous_time and _word_count(story) - _word_count(old) >= UPDATE_MIN_WORDS:
+            updated.append(story)
+    return new, updated
 
 
 def window_start(slot: str, now_local: datetime) -> datetime:
@@ -392,15 +512,18 @@ def whole_sentences(text: str, limit: int = 200) -> str:
     return text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
-def story_items(stories):
+def story_items(stories, updated_ids=frozenset()):
     rows = []
     for story in stories:
         area = area_label(story.get("area"))
         summary = whole_sentences(str(story.get("excerpt") or story.get("summary") or ""))
+        is_update = id(story) in updated_ids
         rows.append(
-            '<li><a href="/articles/{slug}.html"><strong>{title}</strong></a>'
+            '<li><a href="/articles/{slug}.html"{mark}><strong>{label}{title}</strong></a>'
             '{area}{summary}</li>'.format(
                 slug=esc(story.get("slug")),
+                mark=' data-brief="update"' if is_update else "",
+                label="Updated: " if is_update else "",
                 title=esc(story.get("title")),
                 area=f' <span class="brief-area">{esc(area)}</span>' if area else "",
                 summary=f"<br>{esc(summary)}" if summary else "",
@@ -455,12 +578,18 @@ def plain_text(body_html: str) -> str:
     return "\n\n".join(blocks)
 
 
-def build(slot: str, now_local: datetime):
+_UNSET = object()
+
+
+def build(slot: str, now_local: datetime, previous=_UNSET):
+    """`previous` is (previous_briefing_time, feed_at_that_time) or None for
+    "no earlier briefing"; left unset it is read from the feed and repo."""
     _, title_word, _ = SLOTS[slot]
     start = window_start(slot, now_local)
+    rows = as_list(load(ARTICLES, []))
 
     published = [
-        story for story in as_list(load(ARTICLES, []))
+        story for story in rows
         if str(story.get("status") or "published") == "published"
         and not str(story.get("id") or "").startswith("briefing-")
         # A paid-for advertisement feature is not one of the day's stories.
@@ -468,24 +597,47 @@ def build(slot: str, now_local: datetime):
         # Traffic and roadworks notices never take a place in the briefing.
         and not is_traffic_notice(story)
     ]
-    fresh = []
-    for story in published:
-        moment = parse_iso(story.get("first_published_at") or story.get("published_at"))
-        if moment and start <= moment.astimezone(LONDON) <= now_local:
-            fresh.append(story)
-    fresh = rank_stories(fresh)
+    if previous is _UNSET:
+        previous_time = previous_briefing_time(rows, now_local)
+        if previous_time and now_local - previous_time <= timedelta(days=PREVIOUS_LOOKBACK_DAYS):
+            previous = (previous_time, feed_at(previous_time))
+        else:
+            previous = None
+
+    updated = []
+    if previous:
+        previous_time, previous_feed = previous
+        fresh, updated = since_last_briefing(published, previous_feed, previous_time)
+        gap_days = (now_local.date() - previous_time.astimezone(LONDON).date()).days
+        since = ("since yesterday's briefing" if gap_days <= 1
+                 else f"since the briefing on {previous_time.astimezone(LONDON):%A %-d %B}")
+    else:
+        # The first briefing, or none for PREVIOUS_LOOKBACK_DAYS: nothing says
+        # what earlier briefings covered, so the clock window applies.
+        print("No recent earlier briefing: covering stories first published since 9am yesterday.")
+        fresh = []
+        for story in published:
+            moment = parse_iso(story.get("first_published_at") or story.get("published_at"))
+            if moment and start <= moment.astimezone(LONDON) <= now_local:
+                fresh.append(story)
+        since = "since yesterday morning"
+    fresh = rank_stories(fresh + updated)
+    updated_ids = frozenset(id(story) for story in updated)
 
     date_text = now_local.strftime("%A %-d %B %Y") if hasattr(now_local, "strftime") else ""
     title = f"{title_word}: {date_text}"
-    since = "since yesterday morning"
 
     if fresh:
-        count = len(fresh)
-        lead = (
-            f"{count} new {'story' if count == 1 else 'stories'} in the Rochdale borough {since}."
-        )
+        count = len(fresh) - len(updated)
+        parts = []
+        if count:
+            parts.append(f"{count} new {'story' if count == 1 else 'stories'}")
+        if updated:
+            parts.append(f"{len(updated)} updated crime and court {'story' if len(updated) == 1 else 'stories'}")
+        lead = " and ".join(parts)
+        lead += f" in the Rochdale borough {since}."
         picked = pick_for_briefing(fresh)
-        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(picked)}</ul>"
+        body = f"<p>{esc(lead)}</p><h2>The stories</h2><ul>{story_items(picked, updated_ids)}</ul>"
         headlines = [str(story.get("title") or "").strip() for story in picked]
     else:
         lead = f"A quiet night in the borough &mdash; nothing new published {since}."
