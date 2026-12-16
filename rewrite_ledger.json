@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T02:16:00.257977Z",
+  "updated_at": "2026-12-16T03:01:03.691413Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 163,
@@ -1913,13 +1913,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T02:16:00.257813Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-16T03:01:03.691203Z",
+      "outcome": "rejected",
+      "reason": "not in the feed after rewrite: merged into another story, or failed the post-rewrite locality or length check",
       "title": "Rochdale claimant count fell in November 2026",
       "source_name": "Office for National Statistics (Nomis)",
       "category": "business",
-      "text_fingerprint": "5939a7734c0aa32f"
+      "text_fingerprint": "5939a7734c0aa32f",
+      "recovery_attempts": 1
     },
     "https://www.northerncarealliance.nhs.uk/nca-news/award-winning-rochdale-consultant-recognised-tackling-health-inequalities?q=%2Fnews%2Frochdale-news&back=246": {
       "first_attempt_at": "2026-12-09T14:35:39.794488Z",
@@ -2097,13 +2098,14 @@
       "first_attempt_at": "2026-12-15T21:12:25.903819Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaE9SNjlHbzMyZkFxcFJHakpTX0N4TW8yVW5DT0I0eDgwY3VHYTlINUtmWWtNdnl1Y0g0UWE5R05rZVhHU1dKQW1LcHo5ejRvenh3NWFXWW1LTXAyM0VTMVQyVUItRXFENXU0NFljbWw2eGRJQnBPQ1p4dWNyemNjb2hUR3IxRjd2Tm4yTTRWeVZGUGNBMHdXbkxiYVJBUExKOF9IZ1RMTjQ2S2c?oc=5",
         "https://www.rochdale.gov.uk/directory-record/2695/albion-street-roadworks-in-rochdale-from-15-december-2026"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-15T21:12:25.903819Z",
+      "last_attempt_at": "2026-12-16T03:01:03.691356Z",
       "outcome": "published",
       "reason": "",
       "title": "Albion Street, roadworks in Rochdale from 15 December 2026",
