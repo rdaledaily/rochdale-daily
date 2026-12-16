@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:39:53.395744Z",
+  "generated_at": "2026-12-16T17:49:03.431281Z",
   "minimum_articles": 12,
   "target_articles": 45,
   "count": 25,
@@ -94,15 +94,20 @@
       "ingested_at": "2026-12-16T17:39:31Z",
       "first_published_at": "2026-12-16T17:18:06Z",
       "last_updated_at": "2026-12-16T17:18:06Z",
-      "frontpage_rank": 0,
-      "frontpage_priority": 1000,
-      "slot": "lead",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "planning-application-submitted-to-convert-subway-into-nail-bar-in-middleton",
+        "middleton-council-completes-purchase-of-warwick-mill-to-boost-regeneration",
+        "house-rental-available-at-1308-shirley-street-middleton"
+      ],
+      "frontpage_rank": 0,
+      "frontpage_priority": 1000,
+      "slot": "lead"
     },
     {
       "id": "b404a97f7fcd274d5b",
@@ -182,12 +187,15 @@
       "image_alt": "Illustration: Rochdale, community. Not a photograph of the event.",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://www.rochdaletimes.co.uk/funding-formula-helps-hands-on-chemistry-drive-continue/: not captured; https://news.google.com/rss/articles/CBMikgFBVV95cUxOMHdSMWtMbmFDVm41VHRDZURkYTY1SkRPcDFkX09UWUZVSnMxOGhxX2JUdVZyYkVGVW51Y1dGUWVBc0pab2xYc2RZaFM5WHp3a0E0OVdxZjJ0SjlhTE4zME1xOXgwVG9rR0U2eF9oZDd0V3g5NVdLa3J6alhVb3I2d0JRd1VUVEJPN2Qtdm1TWEkwZw?oc=5: not captured",
-        "source_sha": {},
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 1
+        "reason": "",
+        "source_sha": {
+          "https://www.rochdaletimes.co.uk/funding-formula-helps-hands-on-chemistry-drive-continue/": "304c53c5f04355a8",
+          "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMHdSMWtMbmFDVm41VHRDZURkYTY1SkRPcDFkX09UWUZVSnMxOGhxX2JUdVZyYkVGVW51Y1dGUWVBc0pab2xYc2RZaFM5WHp3a0E0OVdxZjJ0SjlhTE4zME1xOXgwVG9rR0U2eF9oZDd0V3g5NVdLa3J6alhVb3I2d0JRd1VUVEJPN2Qtdm1TWEkwZw?oc=5": "304c53c5f04355a8"
+        },
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 2
       },
       "ingested_at": "2026-12-16T17:14:38Z",
       "first_published_at": "2026-12-16T13:06:34Z",
@@ -295,9 +303,8 @@
         "source_sha": {
           "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/modern-slavery-probe-vulnerable-teen-35059294": "7e10f76c0a95ed99"
         },
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 6
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 7
       },
       "ingested_at": "2026-12-16T13:22:34Z",
       "first_published_at": "2026-12-16T12:27:15Z",
@@ -427,11 +434,11 @@
         "issues": [],
         "reason": "",
         "source_sha": {
-          "https://www.rochvalleyradio.com/news-features/142/community/1567/the-strand-community-cafe-in-kirkholt-celebrates-first-birthday": "9e9b0ce757810b93"
+          "https://www.rochvalleyradio.com/news-features/142/community/1567/the-strand-community-cafe-in-kirkholt-celebrates-first-birthday": "99619fd4d55f68cf"
         },
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 8
+        "source_changed_at": "2026-12-16T17:48:01.724215Z",
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 9
       },
       "ingested_at": "2026-12-16T11:41:20Z",
       "first_published_at": "2026-12-16T10:56:02Z",
@@ -559,13 +566,15 @@
       "commons_validated_for": "rochdale afc#g5",
       "image_backfill_method": "cards-filename-match",
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://rochdaleafc.co.uk/boxing-day-screening-in-the-ratcliffe/: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/boxing-day-scr); https://news.google.com/rss/articles/CBMickFVX3lxTE51bm04SEoxeXZhWWF1SHdiUnR3X3g3d0c0WFVzVU5XNGZGWlBwX0FaQUpQa0EtTERnelJLSDBWcUFjd3FhcXkzNTZYZUFLOGlpbURXcXpzdklJRW55UDdjSzdxTV9ZQ2c2WXl0dXlxTFFYQQ?oc=5: capture failed (HTTPError: 401 Client Error: Unauthorized for url: https://rochdaleafc.co.uk/boxing-day-scr)",
-        "source_sha": {},
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 10
+        "reason": "",
+        "source_sha": {
+          "https://rochdaleafc.co.uk/boxing-day-screening-in-the-ratcliffe/": "daeddcfd29878922",
+          "https://news.google.com/rss/articles/CBMickFVX3lxTE51bm04SEoxeXZhWWF1SHdiUnR3X3g3d0c0WFVzVU5XNGZGWlBwX0FaQUpQa0EtTERnelJLSDBWcUFjd3FhcXkzNTZYZUFLOGlpbURXcXpzdklJRW55UDdjSzdxTV9ZQ2c2WXl0dXlxTFFYQQ?oc=5": "daeddcfd29878922"
+        },
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 11
       },
       "ingested_at": "2026-12-16T10:45:15Z",
       "first_published_at": "2026-12-16T10:21:14Z",
@@ -671,13 +680,15 @@
       "image_match_title": "rochdale-cricket-club-submits-revised-plans-for-new-padel-courts.jpg",
       "image_match_score": 21564,
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans/: not captured; https://news.google.com/rss/articles/CBMigwFBVV95cUxOY09oNVhKUm9ZbE53U01UMDJIOUtSRFI5bGhMRno4OWdGal9LTy05RmhVY2pfMmhKVXJtWHJ5ZUc0SjFEeGNWZW0wOE05S2ljdnNWUFJ4cW5QOGhEa28tTE1PVW03eHluQlJDS25GTU1nUkFmMDhzMDUwZDdxSWgzZjQ3WQ?oc=5: not captured",
-        "source_sha": {},
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 10
+        "reason": "",
+        "source_sha": {
+          "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans/": "997d76957a689ad0",
+          "https://news.google.com/rss/articles/CBMigwFBVV95cUxOY09oNVhKUm9ZbE53U01UMDJIOUtSRFI5bGhMRno4OWdGal9LTy05RmhVY2pfMmhKVXJtWHJ5ZUc0SjFEeGNWZW0wOE05S2ljdnNWUFJ4cW5QOGhEa28tTE1PVW03eHluQlJDS25GTU1nUkFmMDhzMDUwZDdxSWgzZjQ3WQ?oc=5": "997d76957a689ad0"
+        },
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 11
       },
       "ingested_at": "2026-12-16T09:41:25Z",
       "first_published_at": "2026-12-16T09:08:56Z",
@@ -919,15 +930,20 @@
       "ingested_at": "2026-12-16T17:39:31Z",
       "first_published_at": "2026-12-16T00:00:00Z",
       "last_updated_at": "2026-12-16T00:00:00Z",
-      "frontpage_rank": 7,
-      "frontpage_priority": 993,
-      "slot": "",
       "wards": [],
       "ward_verification": {
         "wards": [],
         "status": "borough-or-location-unresolved",
         "evidence": ""
-      }
+      },
+      "related_article_slugs": [
+        "rochdale-valiant-launches-new-media-portal-to-enhance-community-engagement",
+        "rochdale-s-atom-valley-project-aims-to-create-thousands-of-jobs-and-homes",
+        "atom-valley-regeneration-project-promises-20-000-jobs-and-7-000-homes-in-rochdal"
+      ],
+      "frontpage_rank": 7,
+      "frontpage_priority": 993,
+      "slot": ""
     },
     {
       "id": "1843686f7a38b550eb",
@@ -1009,11 +1025,11 @@
         "issues": [],
         "reason": "",
         "source_sha": {
-          "https://www.rochvalleyradio.com/news-features/141/local-sport/1546/rochdale-mayfield-and-rochdale-masters-donate-605-to-whag-christmas-appeal": "776bbd50460842a3"
+          "https://www.rochvalleyradio.com/news-features/141/local-sport/1546/rochdale-mayfield-and-rochdale-masters-donate-605-to-whag-christmas-appeal": "20d9bc8b8d87526b"
         },
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 23
+        "source_changed_at": "2026-12-16T17:48:01.724215Z",
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 24
       },
       "ingested_at": "2026-12-16T00:23:49Z",
       "first_published_at": "2026-12-15T23:26:14Z",
@@ -1079,7 +1095,7 @@
       "published_at": "2026-12-13T23:12:00Z",
       "first_published_at": "2026-12-13T23:12:00Z",
       "last_updated_at": "2026-12-15T07:37:29Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "GMP Press Office",
       "source_url": "https://gmp-newsroom.prgloo.com/news/our-serious-collision-investigation-unit-are-appealing-for-information-after-a-fatal-collision-on-yorkshire-street-rochdale",
       "source_names": [
@@ -1212,8 +1228,8 @@
         "source_sha": {
           "https://www.rochdale.gov.uk/directory-record/2697/bentmeadows-roadworks-in-rochdale-from-15-december-2026": "5d5847c0a909b231"
         },
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 1
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 2
       },
       "ingested_at": "2026-12-16T17:14:38Z",
       "first_published_at": "2026-12-16T17:05:14Z",
@@ -1252,7 +1268,7 @@
       "published_at": "2026-12-16T09:22:59Z",
       "first_published_at": "2026-12-16T09:22:59Z",
       "last_updated_at": "2026-12-16T09:22:59Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -1367,8 +1383,8 @@
           "https://www.rochdale.gov.uk/directory-record/2695/albion-street-roadworks-in-rochdale-from-15-december-2026": "4f2d6f26fef042c6",
           "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaE9SNjlHbzMyZkFxcFJHakpTX0N4TW8yVW5DT0I0eDgwY3VHYTlINUtmWWtNdnl1Y0g0UWE5R05rZVhHU1dKQW1LcHo5ejRvenh3NWFXWW1LTXAyM0VTMVQyVUItRXFENXU0NFljbWw2eGRJQnBPQ1p4dWNyemNjb2hUR3IxRjd2Tm4yTTRWeVZGUGNBMHdXbkxiYVJBUExKOF9IZ1RMTjQ2S2c?oc=5": "4f2d6f26fef042c6"
         },
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 28
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 29
       },
       "ingested_at": "2026-12-15T21:15:34Z",
       "first_published_at": "2026-12-15T20:16:43Z",
@@ -1548,18 +1564,18 @@
       "img": "assets/img/cards/2b97ba50dd75-place-generated-card.jpg",
       "image_status": "place-generated-card",
       "image_backfill_method": "place-card-after-internal-and-commons",
-      "image_alt": "Illustration: Heywood, health. Not a photograph of the event.",
+      "image_alt": "Illustration: Heywood, sport. Not a photograph of the event.",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "core_fact_check": {
         "status": "passed",
         "issues": [],
         "reason": "",
         "source_sha": {
-          "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1541/rochdale-football-project-to-support-girls-receiving-or-waiting-for-mental-health-care": "75064be7208a5d30"
+          "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1541/rochdale-football-project-to-support-girls-receiving-or-waiting-for-mental-health-care": "be733e5398a6790d"
         },
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 34
+        "source_changed_at": "2026-12-16T17:48:01.724215Z",
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 35
       },
       "ingested_at": "2026-12-15T17:18:00Z",
       "first_published_at": "2026-12-15T16:49:17Z",
@@ -1625,7 +1641,7 @@
       "published_at": "2026-12-15T15:54:34Z",
       "first_published_at": "2026-12-15T15:54:34Z",
       "last_updated_at": "2026-12-15T15:54:34Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "Great Places Housing Group Communications",
       "source_url": "https://www.greatplaces.org.uk/",
       "source_names": [
@@ -1691,7 +1707,7 @@
       "published_at": "2026-12-15T13:18:00Z",
       "first_published_at": "2026-12-15T13:18:00Z",
       "last_updated_at": "2026-12-15T13:18:00Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "United Utilities press office",
       "source_url": "https://www.unitedutilities.com/globalassets/documents/corporate-documents/2026-cost-change-fd-rns-.pdf",
       "source_names": [
@@ -1825,11 +1841,11 @@
         "issues": [],
         "reason": "",
         "source_sha": {
-          "https://www.rochvalleyradio.com/news-features/140/business/1537/rochdale-couple-choose-new-home-over-costly-renovation-of-35-year-old-property": "e8edbf8e5ba3ac8f"
+          "https://www.rochvalleyradio.com/news-features/140/business/1537/rochdale-couple-choose-new-home-over-costly-renovation-of-35-year-old-property": "795bab53908c28b6"
         },
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 38
+        "source_changed_at": "2026-12-16T17:48:01.724215Z",
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 39
       },
       "ingested_at": "2026-12-15T13:13:14Z",
       "first_published_at": "2026-12-15T13:00:16Z",
@@ -1962,11 +1978,11 @@
         "reason": "",
         "source_sha": {
           "https://www.inyourarea.co.uk/news/vikki-launches-new-rochdale-weight-loss-group-after-shedding-more-than-12-stone": "285e352bda155bdc",
-          "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1565/rochdale-woman-to-launch-slimming-world-group-after-losing-more-than-12-stone": "6d6ed65546939da3"
+          "https://www.rochvalleyradio.com/news-features/153/lifestyle-health/1565/rochdale-woman-to-launch-slimming-world-group-after-losing-more-than-12-stone": "d43a76540bb7cfa6"
         },
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 11
+        "source_changed_at": "2026-12-16T17:48:01.724215Z",
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 12
       },
       "ingested_at": "2026-12-16T09:12:24Z",
       "wards": [],
@@ -2007,7 +2023,7 @@
       "published_at": "2026-12-15T12:10:40Z",
       "first_published_at": "2026-12-15T12:10:40Z",
       "last_updated_at": "2026-12-15T12:10:40Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "Cygnet Social Care press office",
       "source_url": "https://www.cygnetgroup.com/media/press-releases/",
       "source_names": [
@@ -2146,8 +2162,8 @@
         "source_sha": {
           "https://www.placenorthwest.co.uk/rochdale-takes-its-growth-story-to-mipim/": "c650d965120f0b3c"
         },
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 17
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 18
       },
       "ingested_at": "2026-12-16T04:15:29Z",
       "first_published_at": "2026-12-15T10:24:00Z",
@@ -2194,7 +2210,7 @@
       "published_at": "2026-12-15T09:45:00Z",
       "first_published_at": "2026-12-15T09:45:00Z",
       "last_updated_at": "2026-12-15T10:05:00Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "NHS Greater Manchester press office",
       "source_url": "https://www.greater-manchester-bereavement-service.org.uk",
       "source_names": [
@@ -2247,8 +2263,8 @@
         ]
       },
       "img": "assets/img/cards/health-card.jpg",
-      "image_status": "nhs-infirmary-photo",
-      "image_backfill_method": "nhs-infirmary-photo",
+      "image_status": "editorial-photo",
+      "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
       "frontpage_rank": 20,
       "frontpage_priority": 980,
@@ -2277,7 +2293,7 @@
       "published_at": "2026-12-15T09:28:29Z",
       "first_published_at": "2026-12-15T09:28:29Z",
       "last_updated_at": "2026-12-15T15:31:10Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "NHS Greater Manchester press office",
       "source_url": "https://gmintegratedcare.org.uk/gtkwtg/",
       "source_names": [
@@ -2327,8 +2343,8 @@
         ]
       },
       "img": "assets/img/cards/health-card.jpg",
-      "image_status": "nhs-infirmary-photo",
-      "image_backfill_method": "nhs-infirmary-photo",
+      "image_status": "editorial-photo",
+      "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
       "frontpage_rank": 21,
       "frontpage_priority": 979,
@@ -2357,7 +2373,7 @@
       "published_at": "2026-12-15T09:18:45Z",
       "first_published_at": "2026-12-15T09:18:45Z",
       "last_updated_at": "2026-12-15T09:18:45Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -2407,7 +2423,7 @@
       "published_at": "2026-12-15T07:40:35Z",
       "first_published_at": "2026-12-15T07:40:35Z",
       "last_updated_at": "2026-12-15T09:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53Z",
+      "scraped_at": "2026-12-16T17:49:03Z",
       "source_name": "Rochdale Borough Council",
       "source_url": "https://www.rochdaletimes.co.uk/sudden-junction-roadworks-to-end-this-week/",
       "source_names": [
@@ -2543,13 +2559,14 @@
       "image_alt": "Rochdale Daily police card",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://www.opindia.com/news-updates/rochdale-uk-6-british-pakistanis-convicted-of-rape-sexual-abuse-of-school-age-girls/: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://www.opindia.com/news-updates/rochda)",
-        "source_sha": {},
-        "source_changed_at": "2026-12-16T17:14:25.812724Z",
-        "checked_at": "2026-12-16T17:14:25.812724Z",
-        "attempts": 17
+        "reason": "",
+        "source_sha": {
+          "https://www.opindia.com/news-updates/rochdale-uk-6-british-pakistanis-convicted-of-rape-sexual-abuse-of-school-age-girls/": "4c1a800eeb61bcd8"
+        },
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 18
       },
       "ingested_at": "2026-12-16T04:15:29Z",
       "first_published_at": "2026-12-15T07:04:35Z",
@@ -2594,7 +2611,7 @@
       "event_location": "Rochdale Riverside, Rochdale town centre",
       "published_at": "2026-12-01T16:00:00Z",
       "first_published_at": "2026-12-01T16:00:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Rochdale Riverside",
       "source_url": "",
       "source_names": [
@@ -2637,7 +2654,7 @@
       "event_location": "Queen's Park Café, Queen's Park Road, Heywood",
       "published_at": "2026-11-17T20:12:10Z",
       "first_published_at": "2026-11-17T20:12:10Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Queen's Park Café",
       "source_url": "",
       "source_names": [
@@ -2680,7 +2697,7 @@
       "event_location": "Healey Dell Heritage Centre and Tearooms, Rochdale",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Healey Dell Heritage Centre and Tearooms",
       "source_url": "https://www.healeydelltearooms.co.uk/book-a-table/",
       "source_names": [
@@ -2729,7 +2746,7 @@
       "event_location": "The Ashcroft, Market Street, Whitworth OL12 8DP",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Rossendale Leisure Trust",
       "source_url": "",
       "source_names": [
@@ -2772,7 +2789,7 @@
       "event_location": "Wardle Club, Wardle (upstairs function room)",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Wardle Club",
       "source_url": "",
       "source_names": [
@@ -2819,7 +2836,7 @@
       "event_location": "The Albion Inn, 600 Whitworth Road, Rochdale OL12 0SW",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "The Albion Inn, Rochdale",
       "source_url": "",
       "source_names": [
@@ -2874,7 +2891,7 @@
       "event_location": "The Baths, Whitworth Leisure and Wellbeing Centre, Whitworth",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Making Waves: Recovery by the Pool",
       "source_url": "",
       "source_names": [
@@ -2915,7 +2932,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-11-12T21:28:20Z",
-      "scraped_at": "2026-12-16T17:39:54.647207Z",
+      "scraped_at": "2026-12-16T17:39:54Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png/v1/fill/w_1297,h_1212,al_c/ad4e9b_2a3d04de4da3465e93daab444e5054e3~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -2965,7 +2982,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "community-event-celebrates-remembrance-of-allah-in-rochdale",
+        "costa-coffee-rochdale-festive-events-christmas-market-sip-and-paint-and-bingo",
+        "rochdale-round-table-santa-sleigh-2026"
+      ],
+      "ingested_at": "2026-12-16T17:48:41Z"
     },
     {
       "id": "379a422fbd98a7216d",
@@ -2986,7 +3009,7 @@
       "event_location": "Ian's Gate, rear of 193 Manchester Road, Heywood OL10 2PP",
       "published_at": "2026-11-18T12:48:55Z",
       "first_published_at": "2026-11-18T12:48:55Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Mustard Seed Church, Heywood",
       "source_url": "https://forms.gle/DTGQ3s8szyQj2Wbt6",
       "source_names": [
@@ -3043,7 +3066,7 @@
       "event_location": "Little Play Town, Heywood",
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "Little Play Town",
       "source_url": "",
       "source_names": [
@@ -3086,7 +3109,7 @@
       "event_location": "BizzyBees, Littleborough",
       "published_at": "2026-11-29T23:40:00Z",
       "first_published_at": "2026-11-29T23:40:00Z",
-      "scraped_at": "2026-12-16T17:39:53.395744Z",
+      "scraped_at": "2026-12-16T17:49:03.431281Z",
       "source_name": "BizzyBees",
       "source_url": "",
       "source_names": [
@@ -3117,7 +3140,7 @@
       "slug": "new-years-eve-with-the-j-ger-maestro",
       "excerpt": "The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK",
       "summary": "The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK",
-      "content_html": "<p>The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm. Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><strong>Date and time:</strong> Thursday 31 December 2026 at 20:00</p><p><strong>Venue:</strong> Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/new-years-eve-with-the-jager-maestro\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
+      "content_html": "<p>The irrepressible Jager Maestros return to Littleborough CC to get you swaying, singing, dancing and drinking the New Year in. Doors open at 8pm and the show starts at 9pm.</p><p>Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><strong>Date and time:</strong> Thursday 31 December 2026 at 20:00</p><p><strong>Venue:</strong> Littleborough Cricket Club, Littleborough OL15 9LD, UK</p><p><a href=\"https://www.whatsoccurrinevents.co.uk/event-details/new-years-eve-with-the-jager-maestro\" rel=\"noopener noreferrer\" target=\"_blank\">View details and buy tickets</a>.</p>",
       "area": "littleborough",
       "ward": "",
       "category": "events",
@@ -3126,8 +3149,8 @@
       ],
       "published_at": "2026-10-09T15:13:55Z",
       "first_published_at": "2026-10-09T15:13:55Z",
-      "last_updated_at": "2026-12-16T17:39:54.764363Z",
-      "scraped_at": "2026-12-16T17:39:54.764363Z",
+      "last_updated_at": "2026-12-16T17:39:54Z",
+      "scraped_at": "2026-12-16T17:39:54Z",
       "image_credit": "BatAndBall / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg/v1/fill/w_890,h_624,al_c,q_85/ad4e9b_7b38958f61e04878a8f46dc68c94aac8~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3179,7 +3202,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "sponsored-hi-pilates-club-women-only-reformer-pilates-littleborough",
+        "bizzybees-christmas-party-littleborough",
+        "hare-hill-house-children-s-christmas-fair-littleborough"
+      ],
+      "ingested_at": "2026-12-16T17:48:39Z"
     },
     {
       "id": "e1a795e06c7230612548",
@@ -3197,8 +3226,8 @@
       ],
       "published_at": "2026-10-28T19:02:26Z",
       "first_published_at": "2026-10-28T19:02:26Z",
-      "last_updated_at": "2026-12-16T17:39:54.882629Z",
-      "scraped_at": "2026-12-16T17:39:54.882629Z",
+      "last_updated_at": "2026-12-16T17:39:54Z",
+      "scraped_at": "2026-12-16T17:39:54Z",
       "image_credit": "R lee / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png/v1/fill/w_1206,h_1280,al_c/ad4e9b_d39a429fbddd42df92c05ada49ec9fd8~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3249,7 +3278,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "rochdale-magicians-north-west-magic-dealers-day-november-2026",
+        "denehurst-house-first-christmas-market-gtas-20-december-2026",
+        "rochdale-hosts-festive-classical-concert-featuring-telemann-baroque-ensemble"
+      ],
+      "ingested_at": "2026-12-16T17:48:36Z"
     },
     {
       "id": "33f0ab5d8c9d70577dfc",
@@ -3268,7 +3303,7 @@
       "published_at": "2026-10-21T20:14:20Z",
       "first_published_at": "2026-10-21T20:14:20Z",
       "last_updated_at": "2026-11-12T21:28:24Z",
-      "scraped_at": "2026-12-16T17:39:54.998923Z",
+      "scraped_at": "2026-12-16T17:39:54Z",
       "image_credit": "David Dixon / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_acaf558666574c36a3562b52002ee064~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3318,7 +3353,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "rochdale-wins-gold-at-britain-in-bloom-awards-crowned-champion",
+        "ignite-fire-festival-rochdale-town-hall-square-november-20-22",
+        "early-doors-club-st-chads-church-rochdale-live-music"
+      ],
+      "ingested_at": "2026-12-16T17:48:37Z"
     },
     {
       "id": "b97b37d71a7172bf89fa",
@@ -3336,8 +3377,8 @@
       ],
       "published_at": "2026-09-28T18:06:54Z",
       "first_published_at": "2026-09-28T18:06:54Z",
-      "last_updated_at": "2026-12-16T17:39:55.116857Z",
-      "scraped_at": "2026-12-16T17:39:55.116857Z",
+      "last_updated_at": "2026-12-16T17:39:55Z",
+      "scraped_at": "2026-12-16T17:39:55Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_20c288024cdd4ab5922ede3b4a041f25~mv2.jpeg",
       "source_image_reuse_status": "commons-free-license",
@@ -3388,7 +3429,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "brass-and-bubl-a-christmas-special",
+        "creativity-for-all-free-family-festival-rochdale-13-august",
+        "rochdale-community-fair-scheduled-for-next-month"
+      ],
+      "ingested_at": "2026-12-16T17:48:39Z"
     },
     {
       "id": "f0dd5ebdec74eead121f",
@@ -3407,7 +3454,7 @@
       "published_at": "2026-07-17T04:35:37Z",
       "first_published_at": "2026-07-17T04:35:37Z",
       "last_updated_at": "2026-11-12T21:28:27Z",
-      "scraped_at": "2026-12-16T17:39:55.198830Z",
+      "scraped_at": "2026-12-16T17:39:55Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_383df36f2c254df79c17438db1993e01~mv2.jpg/v1/fill/w_1600,h_1267,al_c,q_90/ad4e9b_383df36f2c254df79c17438db1993e01~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3458,7 +3505,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "premier-kia-renews-support-for-rochdale-feel-good-festival",
+        "not-quite-big-band-to-perform-at-rochdale-town-hall-on-7-november",
+        "festive-family-events-at-rochdale-town-hall-on-13-december"
+      ],
+      "ingested_at": "2026-12-16T17:48:40Z"
     },
     {
       "id": "d4989bbbd57e2f9ab29e",
@@ -3477,7 +3530,7 @@
       "published_at": "2026-07-16T04:48:12Z",
       "first_published_at": "2026-07-16T04:48:12Z",
       "last_updated_at": "2026-12-15T16:39:25Z",
-      "scraped_at": "2026-12-16T17:39:55.309253Z",
+      "scraped_at": "2026-12-16T17:39:55Z",
       "image_credit": "Robert Wade / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg/v1/fill/w_1000,h_1000,al_c,q_85/ad4e9b_0a200599185043b28943cf91fd33aa28~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3528,7 +3581,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "pure-80-s-festival-2026",
+        "pure-80-s-festival-2027",
+        "bizzybees-christmas-party-littleborough"
+      ],
+      "ingested_at": "2026-12-16T17:48:40Z"
     },
     {
       "id": "be5071c49d14337ae0a9",
@@ -3547,7 +3606,7 @@
       "published_at": "2026-10-15T20:53:22Z",
       "first_published_at": "2026-10-15T20:53:22Z",
       "last_updated_at": "2026-12-15T16:39:25Z",
-      "scraped_at": "2026-12-16T17:39:55.391152Z",
+      "scraped_at": "2026-12-16T17:39:55Z",
       "image_credit": "Dr Neil Clifton / Geograph (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png/v1/fill/w_1254,h_1254,al_c/ad4e9b_0cb34057003c425f856f07aec5451696~mv2.png",
       "source_image_reuse_status": "commons-free-license",
@@ -3598,7 +3657,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "gtas-volunteers-rochdale-sea-cadets-hollingworth-lake-october-2026",
+        "pure-80-s-festival-2026",
+        "little-glastonboro-2027"
+      ],
+      "ingested_at": "2026-12-16T17:48:38Z"
     },
     {
       "id": "99c7342770d5b53c41d6",
@@ -3617,7 +3682,7 @@
       "published_at": "2026-10-18T08:00:30Z",
       "first_published_at": "2026-10-18T08:00:30Z",
       "last_updated_at": "2026-11-17T11:20:30Z",
-      "scraped_at": "2026-12-16T17:39:55.482714Z",
+      "scraped_at": "2026-12-16T17:39:55Z",
       "image_credit": "Adam Kerfoot-Roberts / Wikimedia Commons (CC BY-SA 2.0)",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/ad4e9b_49ba1c1302674b6ba2153b848a9b7559~mv2.jpg",
       "source_image_reuse_status": "commons-free-license",
@@ -3668,7 +3733,13 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "what-a-feeling-live",
+        "touchstones-rochdale-to-unveil-restored-galleries-and-new-facilities-in-2027",
+        "ellie-sax-2027"
+      ],
+      "ingested_at": "2026-12-16T17:48:37Z"
     },
     {
       "id": "97bebedf68cb1772309f",
@@ -3687,7 +3758,7 @@
       "published_at": "2026-12-06T18:14:52Z",
       "first_published_at": "2026-12-06T18:14:52Z",
       "last_updated_at": "2026-12-06T18:14:52Z",
-      "scraped_at": "2026-12-16T17:39:55.572676Z",
+      "scraped_at": "2026-12-16T17:39:55Z",
       "image_credit": "Rochdale Daily illustration",
       "source_image_candidate_url": "https://static.wixstatic.com/media/ad4e9b_2c47776b9d1b4462b939be0694bf1c65~mv2.jpeg/v1/fill/w_1318,h_1629,al_c,q_90/ad4e9b_2c47776b9d1b4462b939be0694bf1c65~mv2.jpeg",
       "source_image_reuse_status": "permission-required",
@@ -3736,7 +3807,21 @@
             "checked": "2026-11-13"
           }
         ]
-      }
+      },
+      "related_article_slugs": [
+        "touchstones-rochdale-to-unveil-restored-galleries-and-new-facilities-in-2027",
+        "ellie-sax",
+        "jason-manford-and-ben-nickless-to-return-for-2027-panto-at-trafford-centre"
+      ],
+      "core_fact_check": {
+        "status": "unchecked",
+        "issues": [],
+        "reason": "https://www.whatsoccurrinevents.co.uk/event-details/ellie-sax-2027: capture failed (ValueError: page too large)",
+        "source_sha": {},
+        "checked_at": "2026-12-16T17:48:01.724215Z",
+        "attempts": 1
+      },
+      "ingested_at": "2026-12-16T17:48:30Z"
     }
   ],
   "coverage": {
@@ -3823,9 +3908,9 @@
       "united utilities press office": 1,
       "great places housing group communications": 1,
       "cygnet social care press office": 1,
+      "inyourarea": 1,
       "nhs greater manchester press office": 2,
-      "place north west": 1,
-      "inyourarea": 1
+      "place north west": 1
     },
     "pool_size": 30,
     "primary_pool_size": 30,
@@ -3859,7 +3944,7 @@
     "expired_same_day_deadlines_dropped": 0,
     "expired_sports_previews_dropped": 0,
     "stale_fallback_dropped": 0,
-    "enforced_at": "2026-12-16T17:42:34.581228Z"
+    "enforced_at": "2026-12-16T17:52:08.363260Z"
   },
   "source_quality_guard": {
     "marked_archive_records": 0,
@@ -3870,6 +3955,13 @@
     "fresh_hours": 36,
     "kept": 25,
     "removed": 0,
-    "enforced_at": "2026-12-16T17:42:35.090305Z"
+    "enforced_at": "2026-12-16T17:52:08.758272Z"
+  },
+  "manual_frontpage_guard": {
+    "fresh_hours": 36,
+    "eligible_manual": 9,
+    "restored_manual": 0,
+    "protected_manual": 10,
+    "enforced_at": "2026-12-16T17:52:08.854569Z"
   }
 }
