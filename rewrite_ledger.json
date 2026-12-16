@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T15:00:02.111173Z",
+  "updated_at": "2026-12-16T16:01:12.906678Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 178,
+  "count": 180,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -2121,6 +2121,24 @@
       "category": "health",
       "text_fingerprint": "13cf45b418c8c587"
     },
+    "https://www.northerncarealliance.nhs.uk/nca-news/nca-urges-residents-choose-right-nhs-service-christmas?q=%2Fnews%2Fnca-news": {
+      "first_attempt_at": "2026-12-16T15:56:11.269967Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.northerncarealliance.nhs.uk/nca-news/nca-urges-residents-choose-right-nhs-service-christmas?q=%2Fnews%2Fnca-news"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T15:56:11.269967Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) Smith do not appear in the source. Name only people, places a",
+      "title": "NCA urges residents to choose the right NHS service this Christmas",
+      "source_name": "Northern Care Alliance News",
+      "category": "health",
+      "text_fingerprint": "7389dc0b74a63d54"
+    },
     "https://www.oldham-chronicle.co.uk/news-features/4/crime/634/five-men-found-guilty-of-historic-child-sexual-abuse-offences-in-rochdale-grooming-gang-trial": {
       "first_attempt_at": "2026-12-11T08:20:41.635584Z",
       "attempts": 3,
@@ -2480,6 +2498,25 @@
       "source_name": "Rochdale Times",
       "category": "community",
       "text_fingerprint": "66c55185ab2203f3"
+    },
+    "https://www.rochdaletimes.co.uk/funding-formula-helps-hands-on-chemistry-drive-continue": {
+      "first_attempt_at": "2026-12-16T15:56:17.468313Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMHdSMWtMbmFDVm41VHRDZURkYTY1SkRPcDFkX09UWUZVSnMxOGhxX2JUdVZyYkVGVW51Y1dGUWVBc0pab2xYc2RZaFM5WHp3a0E0OVdxZjJ0SjlhTE4zME1xOXgwVG9rR0U2eF9oZDd0V3g5NVdLa3J6alhVb3I2d0JRd1VUVEJPN2Qtdm1TWEkwZw?oc=5",
+        "https://www.rochdaletimes.co.uk/funding-formula-helps-hands-on-chemistry-drive-continue"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T15:56:17.468313Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This funding will",
+      "title": "Funding formula helps hands-on chemistry drive continue - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "sport",
+      "text_fingerprint": "101cf0a7bb2e044e"
     },
     "https://www.rochdaletimes.co.uk/grooming-gang-found-guilty-of-historic-abuse-of-girls": {
       "first_attempt_at": "2026-12-13T16:42:35.764909Z",
