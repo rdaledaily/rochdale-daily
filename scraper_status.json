@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-16T09:09:48.657583Z",
+  "last_run_at": "2026-12-16T09:39:07.759259Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-16T08:09:54.711397Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -58,61 +67,38 @@
     }
   },
   "food_hygiene": {
-    "single_ratings": {
-      "status": "ok",
-      "current_low": 65,
-      "new": 0,
-      "offered": 2,
-      "newly_published": 0,
-      "newly_expired": [],
-      "pending": 2
-    },
-    "five_star": {
-      "status": "baseline taken",
-      "new": 0,
-      "offered": 0,
-      "newly_published": 0,
-      "newly_expired": [],
-      "baseline_size": 1142,
-      "current_five_star": 1142,
-      "offered_this_run": 0
-    },
-    "status": "ok"
+    "status": "FSA API unavailable: 429 Client Error:  for url: https://api.ratings.food.gov.uk/Establishments?localAuthorityId=182&pageNumber=1&pageSize=500"
   },
-  "raw_candidates_before_job_filter": 196,
+  "raw_candidates_before_job_filter": 42,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 196,
+  "raw_candidates": 42,
   "candidate_clusters": 40,
   "google_news_resolution": {
-    "wrappers": 35,
-    "resolved": 20,
-    "text_recovered": 11,
+    "wrappers": 0,
+    "resolved": 0,
+    "text_recovered": 0,
     "reattributed": 0,
-    "images_found": 12
+    "images_found": 0
   },
-  "duplicates_merged": 156,
-  "attempted_rewrites": 2,
-  "draft_rewrites_created": 2,
+  "duplicates_merged": 2,
+  "attempted_rewrites": 1,
+  "draft_rewrites_created": 1,
   "drafted_articles": [
     {
-      "slug": "lift-replacement-at-freehold-tram-stop-affects-rochdale-bound-platform",
-      "source_url": "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2fed27cc047e445148"
-    },
-    {
-      "slug": "vikki-launches-new-weight-loss-group-in-rochdale-after-shedding-over-12-stone",
-      "source_url": "https://www.inyourarea.co.uk/news/vikki-launches-new-rochdale-weight-loss-group-after-shedding-more-than-12-stone"
+      "slug": "rochdale-cricket-club-submits-revised-plans-for-new-padel-courts",
+      "source_url": "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans/"
     }
   ],
-  "new_articles": 2,
-  "live_articles": 977,
+  "new_articles": 1,
+  "live_articles": 979,
   "same_event_folds": [],
   "skipped": 0,
   "rewrite_skip_reasons": {},
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 0,
-    "queued_for_retry": 0,
+    "missing_from_feed": 1,
+    "queued_for_retry": 1,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 1,
     "reopened_after_evidence_fix": 0,
@@ -122,10 +108,10 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 171,
+    "entries": 172,
     "by_outcome": {
       "editorial_twin": 5,
-      "failed": 2,
+      "failed": 3,
       "published": 120,
       "rejected": 44
     },
@@ -192,30 +178,26 @@
     }
   ],
   "published_with_style_issues": {
-    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1,
-    "Write at least 200 body words using only facts already present in the sources; the draft currently has 161.": 1
+    "Write at least 156 body words using only facts already present in the sources; the draft currently has 152.": 1
   },
   "local_impact": {
-    "shown": 1,
+    "shown": 0,
     "outcomes": {
-      "shown": 1,
-      "writer offered no points": 1
+      "not eligible: sport category": 1
     },
-    "points": {
-      "dropped: no story sentence to correct it to": 1
-    }
+    "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 175,
-    "website_discovery": 14,
+    "rss_and_google_news": 25,
+    "website_discovery": 13,
     "aggregator_discovery": 0,
     "live_service_pages": 3,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
     "gmp_email_releases": 1,
-    "food_hygiene": 3,
+    "food_hygiene": 0,
     "inspection_registers": 0,
     "primary_data": 0,
     "men_newsletter": 6
@@ -223,7 +205,10 @@
   "collector_errors": {},
   "rss_feed_failures": {
     "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — priority:power": "google news block page (not RSS)"
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:traffic": "google news block page (not RSS)",
+    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
+    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -269,14 +254,14 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 14,
+      "rochdaleafc.co.uk: HTTP 200": 12,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 5,
       "www.gmp.police.uk: HTTP 403": 1,
-      "www.gmp.police.uk: HTTP 451": 6,
-      "www.manchestereveningnews.co.uk: HTTP 200": 8,
+      "www.gmp.police.uk: HTTP 451": 4,
+      "www.manchestereveningnews.co.uk: HTTP 200": 4,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 33
+      "www.rochdaletimes.co.uk: HTTP 200": 20
     }
   },
   "men_newsletter": {
@@ -382,33 +367,21 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 73,
-    "Roch Valley Radio": 41,
-    "Rochdale Times": 25,
-    "Rochdale Borough Council": 9,
-    "Roch Valley Radio Local News": 6,
-    "Facebook": 5,
-    "InYourArea": 4,
+    "Rochdale Times": 12,
+    "Roch Valley Radio": 9,
+    "Roch Valley Radio Local News": 5,
     "Manchester Evening News — Rochdale": 3,
     "Falinge Park High School": 3,
-    "Rochdale AFC": 3,
-    "Manchester Evening News": 3,
-    "About Manchester": 3,
     "Bee Network live travel alerts": 3,
-    "Food Standards Agency": 3,
-    "OpIndia": 2,
-    "Oldham Times": 2,
-    "Greater Manchester Police": 2,
+    "Rochdale AFC": 2,
     "Rochdale Borough Council RSS": 1,
     "Rochdale Town Hall": 1,
-    "EasternEye": 1,
-    "Yahoo News UK": 1,
     "Rochdale Borough Council News": 1,
-    "Pennine Care NHS": 1
+    "Pennine Care NHS": 1,
+    "Greater Manchester Police": 1
   },
   "selected_by_category": {
-    "community": 1,
-    "transport": 1
+    "sport": 1
   },
   "published_by_category": {
     "business": 99,
@@ -420,7 +393,7 @@
     "health": 36,
     "news": 133,
     "politics": 20,
-    "sport": 86,
+    "sport": 87,
     "traffic": 76,
     "transport": 22
   },
@@ -447,12 +420,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "transport-v3-57e022ae7c2f114c77f9",
-    "community-v3-46c5347a274c5548e6a4"
+    "sport-v3-c7c45405873296b4223c"
   ],
   "selected_candidate_urls": [
-    "https://tfgm.com/travel-updates/travel-alerts?ContensisTextOnly=true#live-2fed27cc047e445148",
-    "https://www.inyourarea.co.uk/news/vikki-launches-new-rochdale-weight-loss-group-after-shedding-more-than-12-stone"
+    "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans/"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -464,12 +435,10 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "community",
-      "transport"
+      "sport"
     ],
     "selected_categories": [
-      "community",
-      "transport"
+      "sport"
     ],
     "available_wards": [],
     "selected_wards": [],
@@ -481,16 +450,14 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "community": 1,
-      "transport": 1
+      "sport": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 2
+      "rochdale": 1
     },
     "selected_by_source": {
-      "bee network live travel alerts": 1,
-      "inyourarea": 1
+      "rochdale times": 1
     },
     "must_cover_selected": 0
   },
@@ -853,15 +820,14 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 7,
+  "robots_denied_count": 6,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -901,8 +867,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-16T09:30:43.782553Z",
-  "frontpage_article_count": 19,
+  "frontpage_generated_at": "2026-12-16T09:51:23.005568Z",
+  "frontpage_article_count": 20,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -956,7 +922,7 @@
     "selected_by_category": {
       "traffic": 4,
       "crime": 1,
-      "sport": 1,
+      "sport": 2,
       "business": 2,
       "community": 1,
       "health": 4,
@@ -964,7 +930,7 @@
       "news": 4
     },
     "selected_by_ward": {
-      "borough-wide": 16,
+      "borough-wide": 17,
       "Castleton": 3
     },
     "selected_by_area": {
@@ -978,9 +944,10 @@
       "gmp press office": 1,
       "opindia": 1,
       "rochdale borough council": 3,
-      "source": 4,
+      "rochdale times": 1,
       "cygnet social care press office": 1,
       "inyourarea": 1,
+      "source": 4,
       "united utilities press office": 1,
       "rochdale daily": 2,
       "place north west": 1,
@@ -992,11 +959,11 @@
     "primary_pool_size": 31,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 19,
+    "frontpage_count": 20,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 11,
-    "fresh_under_homepage_window": 18,
-    "short_briefs_selected": 10,
+    "fresh_under_homepage_window": 19,
+    "short_briefs_selected": 11,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -1007,7 +974,7 @@
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 10,
   "event_dates_corrected_from_ledger": 0,
-  "duplicate_articles_after_postprocessing": 978,
+  "duplicate_articles_after_postprocessing": 979,
   "blocked_articles_removed": 0,
   "low_quality_articles_removed": 0,
   "stale_article_pages_removed": 0,
@@ -1018,10 +985,9 @@
   "category_archive_count": 11,
   "area_archive_count": 31,
   "whats_on_event_count": 20,
-  "published_after_editorial_gate": 2,
+  "published_after_editorial_gate": 1,
   "published_new_slugs": [
-    "lift-replacement-at-freehold-tram-stop-affects-rochdale-bound-platform-access",
-    "vikki-launches-new-weight-loss-group-in-rochdale-after-shedding-over-12-stone"
+    "rochdale-cricket-club-submits-revised-plans-for-new-padel-courts"
   ],
   "drafts_not_published": 0,
   "publication_health": "ready",
