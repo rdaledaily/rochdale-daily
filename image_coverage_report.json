@@ -1,10 +1,10 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 65,
+    "kept_cards": 66,
     "cards_library": 0,
-    "cards_generated": 807,
-    "incident_card": 18,
+    "cards_generated": 809,
+    "incident_card": 17,
     "skipped": 0
   },
   "items": [
@@ -47,6 +47,13 @@
       "slug": "castleton-couple-move-to-new-home-at-silver-hill-manor-instead-of-renovating",
       "result": "kept-existing",
       "image_url": "assets/img/cards/af530d7e9983d115-commons-photo.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
+    {
+      "slug": "vikki-launches-new-weight-loss-group-in-rochdale-after-shedding-over-12-stone",
+      "result": "cards-generated",
+      "image_url": "assets/img/cards/86868628f2b0-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
@@ -107,13 +114,6 @@
       "match_score": null
     },
     {
-      "slug": "man-in-his-70s-killed-after-being-hit-by-car-in-rochdale-town-centre",
-      "result": "incident-card",
-      "image_url": "assets/img/cards/incident-card.jpg",
-      "matched_filename": "",
-      "match_score": null
-    },
-    {
       "slug": "sudden-junction-roadworks-to-finish-ahead-of-schedule-this-week",
       "result": "kept-existing",
       "image_url": "assets/img/cards/roadworks.jpg",
@@ -124,6 +124,13 @@
       "slug": "six-rochdale-men-convicted-of-sexual-abuse-of-school-age-girls",
       "result": "police-photo",
       "image_url": "assets/img/cards/police-card.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
+    {
+      "slug": "rochdale-council-publishes-multiple-committee-reports-on-environmental-planning",
+      "result": "cards-generated",
+      "image_url": "assets/img/cards/b289bcf4e23d-place-generated-card.jpg",
       "matched_filename": "",
       "match_score": null
     },
@@ -199,8 +206,15 @@
     },
     {
       "slug": "progress-on-touchstones-rochdale-development-reported",
-      "result": "kept-existing",
+      "result": "kept-cards",
       "image_url": "assets/img/cards/progress-on-touchstones-rochdale-development-reported.jpg",
+      "matched_filename": "progress-on-touchstones-rochdale-development-reported.jpg",
+      "match_score": 20953
+    },
+    {
+      "slug": "rochdale-afc-women-secure-2-1-victory-against-salford-city-fc-lionesses",
+      "result": "kept-existing",
+      "image_url": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
       "matched_filename": "",
       "match_score": null
     },
