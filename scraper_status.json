@@ -1,10 +1,17 @@
 {
-  "last_run_at": "2026-12-16T09:39:07.759259Z",
+  "last_run_at": "2026-12-16T10:16:23.544689Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "not due",
-      "last_checked": "2026-12-16T04:04:14.063213Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 4,
+      "offered_today": 0,
+      "listed": 36,
+      "already_seen": 14,
+      "started_long_ago": 0,
+      "too_far_ahead": 20,
+      "undated": 2,
+      "in_window": 0
     },
     "gazette_insolvency": {
       "status": "not due",
@@ -12,9 +19,15 @@
       "interval_hours": 12
     },
     "written_answers": {
-      "status": "not due",
-      "last_checked": "2026-12-16T04:04:14.063213Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "listed": 1,
+      "unanswered_or_holding": 0,
+      "not_about_the_borough": 0,
+      "already_seen": 1,
+      "new": 0
     },
     "gmca_decisions": {
       "status": "not due",
@@ -27,14 +40,27 @@
       "interval_hours": 24
     },
     "contract_notices": {
-      "status": "not due",
-      "last_checked": "2026-12-16T04:04:14.063213Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 3,
+      "offered_today": 0,
+      "pages": 1,
+      "releases": 92,
+      "borough_buyer": 0,
+      "not_story_type": 0,
+      "already_seen": 0,
+      "new": 0,
+      "complete": 1
     },
     "weather_warnings": {
-      "status": "not due",
-      "last_checked": "2026-12-16T04:04:14.063213Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "listed": 0,
+      "not_rochdale": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "claimant_count": {
       "status": "not due",
@@ -56,9 +82,17 @@
       "new": 0
     },
     "fixmystreet_weekly": {
-      "status": "not due",
-      "last_checked": "2026-12-16T04:04:14.063213Z",
-      "interval_hours": 6
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 1,
+      "offered_today": 0,
+      "listed": 20,
+      "banked_new": 0,
+      "banked_total": 51,
+      "weeks_ready": 0,
+      "thin_weeks": 0,
+      "incomplete_weeks": 0,
+      "new": 0
     },
     "price_paid": {
       "status": "not due",
@@ -67,38 +101,59 @@
     }
   },
   "food_hygiene": {
-    "status": "FSA API unavailable: 429 Client Error:  for url: https://api.ratings.food.gov.uk/Establishments?localAuthorityId=182&pageNumber=1&pageSize=500"
+    "single_ratings": {
+      "status": "ok",
+      "current_low": 65,
+      "new": 0,
+      "offered": 2,
+      "newly_published": 0,
+      "newly_expired": [],
+      "pending": 2
+    },
+    "five_star": {
+      "status": "baseline taken",
+      "new": 0,
+      "offered": 0,
+      "newly_published": 0,
+      "newly_expired": [],
+      "baseline_size": 1142,
+      "current_five_star": 1142,
+      "offered_this_run": 0
+    },
+    "status": "ok"
   },
-  "raw_candidates_before_job_filter": 42,
+  "raw_candidates_before_job_filter": 200,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 42,
+  "raw_candidates": 200,
   "candidate_clusters": 40,
   "google_news_resolution": {
-    "wrappers": 0,
-    "resolved": 0,
-    "text_recovered": 0,
+    "wrappers": 42,
+    "resolved": 22,
+    "text_recovered": 10,
     "reattributed": 0,
-    "images_found": 0
+    "images_found": 12
   },
-  "duplicates_merged": 2,
-  "attempted_rewrites": 1,
+  "duplicates_merged": 160,
+  "attempted_rewrites": 2,
   "draft_rewrites_created": 1,
   "drafted_articles": [
     {
-      "slug": "rochdale-cricket-club-submits-revised-plans-for-new-padel-courts",
-      "source_url": "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans/"
+      "slug": "five-men-convicted-of-grooming-and-sexual-abuse-of-three-girls-in-rochdale",
+      "source_url": "https://www.easterneye.biz/rochdale-grooming-case-five-men-guilty/"
     }
   ],
-  "new_articles": 1,
+  "new_articles": 0,
   "live_articles": 979,
   "same_event_folds": [],
-  "skipped": 0,
-  "rewrite_skip_reasons": {},
+  "skipped": 1,
+  "rewrite_skip_reasons": {
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are proud of o": 1
+  },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
-    "queued_for_retry": 1,
+    "missing_from_feed": 0,
+    "queued_for_retry": 0,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 1,
     "reopened_after_evidence_fix": 0,
@@ -108,15 +163,15 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 172,
+    "entries": 173,
     "by_outcome": {
       "editorial_twin": 5,
       "failed": 3,
       "published": 120,
-      "rejected": 44
+      "rejected": 45
     },
-    "held_back_this_run": 33,
-    "held_already_published": 27,
+    "held_back_this_run": 34,
+    "held_already_published": 28,
     "held_rejected": 6,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -178,37 +233,33 @@
     }
   ],
   "published_with_style_issues": {
-    "Write at least 156 body words using only facts already present in the sources; the draft currently has 152.": 1
+    "The sources quote a named person: use the most telling words as an exact, attributed quotation by the third to fifth par": 1
   },
   "local_impact": {
     "shown": 0,
     "outcomes": {
-      "not eligible: sport category": 1
+      "not eligible: crime, court, police or death": 1
     },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 25,
-    "website_discovery": 13,
+    "rss_and_google_news": 179,
+    "website_discovery": 14,
     "aggregator_discovery": 0,
     "live_service_pages": 3,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
     "gmp_email_releases": 1,
-    "food_hygiene": 0,
+    "food_hygiene": 3,
     "inspection_registers": 0,
     "primary_data": 0,
     "men_newsletter": 6
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — category:crime": "google news block page (not RSS)",
-    "Google News — category:traffic": "google news block page (not RSS)",
-    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
-    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -226,6 +277,22 @@
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
       "bozo": false,
       "feed_title": "MEN - Littleborough"
+    },
+    "St Cuthbert's RC High School": {
+      "url": "https://stcuthberts.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://stcuthberts.com/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "Hopwood Hall College": {
+      "url": "https://www.hopwood.ac.uk/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://www.hopwood.ac.uk/feed/",
+      "bozo": true,
+      "feed_title": ""
     },
     "Greater Manchester Police": {
       "url": "https://www.gmp.police.uk/news/greater-manchester/news/GetNewsRss/",
@@ -254,14 +321,14 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 12,
+      "rochdaleafc.co.uk: HTTP 200": 17,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 5,
       "www.gmp.police.uk: HTTP 403": 1,
-      "www.gmp.police.uk: HTTP 451": 4,
-      "www.manchestereveningnews.co.uk: HTTP 200": 4,
+      "www.gmp.police.uk: HTTP 451": 6,
+      "www.manchestereveningnews.co.uk: HTTP 200": 8,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 20
+      "www.rochdaletimes.co.uk: HTTP 200": 31
     }
   },
   "men_newsletter": {
@@ -367,25 +434,37 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "Rochdale Times": 12,
-    "Roch Valley Radio": 9,
+    "rochdaledaily.co.uk": 73,
+    "Roch Valley Radio": 43,
+    "Rochdale Times": 23,
+    "Rochdale Borough Council": 10,
+    "Rochdale AFC": 7,
+    "Facebook": 5,
     "Roch Valley Radio Local News": 5,
+    "InYourArea": 4,
     "Manchester Evening News — Rochdale": 3,
     "Falinge Park High School": 3,
+    "Manchester Evening News": 3,
+    "About Manchester": 3,
     "Bee Network live travel alerts": 3,
-    "Rochdale AFC": 2,
+    "Food Standards Agency": 3,
+    "OpIndia": 2,
+    "Oldham Times": 2,
+    "Greater Manchester Police": 2,
     "Rochdale Borough Council RSS": 1,
     "Rochdale Town Hall": 1,
+    "EasternEye": 1,
+    "Yahoo News UK": 1,
     "Rochdale Borough Council News": 1,
-    "Pennine Care NHS": 1,
-    "Greater Manchester Police": 1
+    "Pennine Care NHS": 1
   },
   "selected_by_category": {
-    "sport": 1
+    "community": 1,
+    "crime": 1
   },
   "published_by_category": {
     "business": 99,
-    "community": 162,
+    "community": 163,
     "crime": 77,
     "education": 48,
     "environment": 75,
@@ -420,10 +499,12 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "sport-v3-c7c45405873296b4223c"
+    "hard-news-v3-22d8672deaa39a17ac5e",
+    "community-v3-2adf48c332e5634e06a2"
   ],
   "selected_candidate_urls": [
-    "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans/"
+    "https://www.easterneye.biz/rochdale-grooming-case-five-men-guilty/",
+    "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank/"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -435,10 +516,12 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "sport"
+      "community",
+      "crime"
     ],
     "selected_categories": [
-      "sport"
+      "community",
+      "crime"
     ],
     "available_wards": [],
     "selected_wards": [],
@@ -450,14 +533,16 @@
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "sport": 1
+      "community": 1,
+      "crime": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 1
+      "rochdale": 2
     },
     "selected_by_source": {
-      "rochdale times": 1
+      "easterneye": 1,
+      "rochdale afc": 1
     },
     "must_cover_selected": 0
   },
@@ -820,14 +905,17 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 6,
+  "robots_denied_count": 9,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
+    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm",
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MV3FnenZiWVN4YWV5RE5fVHhnWVBhMExhYkVNLUdpanptU3VoUDVMdFRsQ01RbWwwcUNWajE4TU9YSFRlTHJJWEJIZThaQ3A3RmVfRm1DQnFKbndnMWRfMWI0WnZnWjUxZGdPWQ?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVld0dTc2dDNIUlI3c1djZ2ZkSmY0Tk9XOFZmSmx6NjBFU0hIcFVmU2xuLVdPLW43b1IwcFpha1UxOGVqVUVVbEZIRTNXdVdwVXkzZUlrbjUyOXI4Sm9Ya2ZiejVEX3EzdXZHQ0JwZ0k2V2NRX0UwenBHS2hCcjVKWmxRRjQxeUJ4bTFrMFdRYTZVQmVvSVdoZm5XV29TU0E4a3JPdTN4Z3pzVXgzT1BDWGlhTkc?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -841,9 +929,9 @@
   },
   "developing_story_refresh_rule": "A developing story only renews freshness after a material change on its authoritative source; routine re-checks do not change publication freshness.",
   "evergreen_fallback_policy": "After each newsroom run: publish at most one researched evergreen when fewer than 6 qualifying new local stories exist in the trailing 12 hours, only 09:00-20:00 Europe/London, with a 24-hour publication cooldown and a 1-hour failed-attempt backoff.",
-  "evergreen_fallback_attempt_at": "2026-12-16T09:09:48.967598Z",
+  "evergreen_fallback_attempt_at": "2026-12-16T10:16:23.791468Z",
   "evergreen_fallback_attempt_reason": "thin_news_supply",
-  "evergreen_fallback_attempt_count": 1,
+  "evergreen_fallback_attempt_count": 3,
   "evergreen_fallback": {
     "enabled": true,
     "thin_threshold": 6,
@@ -867,7 +955,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-16T09:51:23.005568Z",
+  "frontpage_generated_at": "2026-12-16T10:18:47.391962Z",
   "frontpage_article_count": 20,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -937,7 +1025,7 @@
       "castleton": 3,
       "falinge": 1,
       "heywood": 2,
-      "rochdale": 24,
+      "rochdale": 23,
       "sudden": 1
     },
     "selected_by_source": {
@@ -955,8 +1043,8 @@
       "great places housing group communications": 1,
       "pennine care nhs": 1
     },
-    "pool_size": 31,
-    "primary_pool_size": 31,
+    "pool_size": 30,
+    "primary_pool_size": 30,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
     "frontpage_count": 20,
@@ -967,9 +1055,9 @@
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 75,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 10,
+  "events_kept_other_source": 56,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 10,
@@ -985,11 +1073,9 @@
   "category_archive_count": 11,
   "area_archive_count": 31,
   "whats_on_event_count": 20,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "rochdale-cricket-club-submits-revised-plans-for-new-padel-courts"
-  ],
-  "drafts_not_published": 0,
-  "publication_health": "ready",
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
+  "drafts_not_published": 1,
+  "publication_health": "blocked",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
