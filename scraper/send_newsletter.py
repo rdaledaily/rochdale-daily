@@ -142,12 +142,16 @@ def briefing_parts(briefing: dict[str, Any], articles: list[dict[str, Any]]) -> 
     by_slug = {str(a.get("slug")): a for a in articles if isinstance(a, dict) and a.get("slug")}
     stories: list[dict[str, str]] = []
     seen: set[str] = set()
-    for href, inner in re.findall(r'<a href="(?:https://rochdaledaily\.co\.uk)?/articles/([a-z0-9-]+)(?:\.html)?"[^>]*>(.*?)</a>', body, re.S):
+    for href, attrs, inner in re.findall(r'<a href="(?:https://rochdaledaily\.co\.uk)?/articles/([a-z0-9-]+)(?:\.html)?"([^>]*)>(.*?)</a>', body, re.S):
         if href in seen:
             continue
         seen.add(href)
         record = by_slug.get(href, {})
         title = _plain(str(record.get("title") or inner))
+        # A crime or court story back in the briefing because of a new
+        # development is marked as an update (daily_briefing, 16 Dec 2026).
+        if 'data-brief="update"' in attrs and title:
+            title = f"Updated: {title}"
         if not title:
             continue
         stories.append({
