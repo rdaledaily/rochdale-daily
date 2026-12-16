@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T10:16:23.540231Z",
+  "updated_at": "2026-12-16T10:43:07.368333Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 173,
+  "count": 175,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -337,7 +337,7 @@
     },
     "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank": {
       "first_attempt_at": "2026-12-16T10:11:17.420015Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MV3FnenZiWVN4YWV5RE5fVHhnWVBhMExhYkVNLUdpanptU3VoUDVMdFRsQ01RbWwwcUNWajE4TU9YSFRlTHJJWEJIZThaQ3A3RmVfRm1DQnFKbndnMWRfMWI0WnZnWjUxZGdPWQ?oc=5",
         "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank"
@@ -346,9 +346,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T10:11:17.420015Z",
+      "last_attempt_at": "2026-12-16T10:39:17.184638Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are proud of o",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Their generosity",
       "title": "Academy Donate To Local Food Bank",
       "source_name": "Rochdale AFC",
       "category": "community",
@@ -407,6 +407,25 @@
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "d555fd0489d4a539"
+    },
+    "https://rochdaleafc.co.uk/boxing-day-screening-in-the-ratcliffe": {
+      "first_attempt_at": "2026-12-16T10:43:07.368068Z",
+      "attempts": 1,
+      "urls": [
+        "https://news.google.com/rss/articles/CBMickFVX3lxTE51bm04SEoxeXZhWWF1SHdiUnR3X3g3d0c0WFVzVU5XNGZGWlBwX0FaQUpQa0EtTERnelJLSDBWcUFjd3FhcXkzNTZYZUFLOGlpbURXcXpzdklJRW55UDdjSzdxTV9ZQ2c2WXl0dXlxTFFYQQ?oc=5",
+        "https://rochdaleafc.co.uk/boxing-day-screening-in-the-ratcliffe"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T10:43:07.368068Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Boxing Day Screening In The Ratcliffe",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "aace98e8ebcac7c6"
     },
     "https://rochdaleafc.co.uk/christmas-opening-hours-2026": {
       "first_attempt_at": "2026-12-12T02:40:57.345014Z",
@@ -1161,6 +1180,24 @@
       "source_name": "Falinge Park High School",
       "category": "education",
       "text_fingerprint": "e98f44430779717e"
+    },
+    "https://www.falingepark.com/2026/12/16/charity-christmas-single": {
+      "first_attempt_at": "2026-12-16T10:39:02.854302Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.falingepark.com/2026/12/16/charity-christmas-single"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T10:39:02.854302Z",
+      "outcome": "rejected",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "title": "Charity Christmas Single",
+      "source_name": "Falinge Park High School",
+      "category": "education",
+      "text_fingerprint": "731ba55627ff9453"
     },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67423/refwatch--exeter-city-v-rochdale": {
       "first_attempt_at": "2026-12-11T07:28:15.804116Z",
@@ -2356,13 +2393,14 @@
       "first_attempt_at": "2026-12-16T09:39:07.754932Z",
       "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMigwFBVV95cUxOY09oNVhKUm9ZbE53U01UMDJIOUtSRFI5bGhMRno4OWdGal9LTy05RmhVY2pfMmhKVXJtWHJ5ZUc0SjFEeGNWZW0wOE05S2ljdnNWUFJ4cW5QOGhEa28tTE1PVW03eHluQlJDS25GTU1nUkFmMDhzMDUwZDdxSWgzZjQ3WQ?oc=5",
         "https://www.rochdaletimes.co.uk/cricket-club-serves-up-new-padel-court-plans"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T09:39:07.754932Z",
+      "last_attempt_at": "2026-12-16T10:43:07.368213Z",
       "outcome": "published",
       "reason": "",
       "title": "Cricket club serves up new padel court plans - Rochdale Times",
