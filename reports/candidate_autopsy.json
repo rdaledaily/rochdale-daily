@@ -1,44 +1,44 @@
 {
-  "examined_at": "2026-12-15T02:40:49.050635Z",
+  "examined_at": "2026-12-16T02:39:01.456323Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 148,
+  "candidates_examined": 147,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
     "age": 117,
-    "would publish": 18,
-    "duplicate of published story": 10,
+    "would publish": 20,
+    "duplicate of published story": 7,
     "not local": 3
   },
-  "would_publish": 18,
+  "would_publish": 20,
   "age_gate_sensitivity": {
-    "6h": 4,
-    "14h": 22,
-    "24h": 31,
-    "48h": 52,
-    "72h": 110,
-    "168h": 148
+    "6h": 7,
+    "14h": 13,
+    "24h": 30,
+    "48h": 68,
+    "72h": 90,
+    "168h": 147
   },
   "gates_unavailable": [],
   "examples": {
     "would publish": [
+      "Office for National Statistics (Nomis): Rochdale claimant count fell in November 2026",
       "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
-      "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
-      "EasternEye: Rochdale Grooming Case: Five Men Convicted in Case Involving Three Gir"
+      "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
       "Food Standards Agency: HAF food rated 1 out of 5 for food hygiene",
-      "Falinge Park High School: Human Rights Day 2026"
+      "Falinge Park High School: International Bebras Computing Challenge"
     ],
     "duplicate of published story": [
-      "Rochdale Times: Town honours nuclear testing campaigner - Rochdale Times",
-      "Rochdale Times: Town honours nuclear testing campaigner - Rochdale Times",
-      "Facebook: Manchester Evening News. . There was a large police presence in Rochda"
+      "Roch Valley Radio Local News: Rochdale Mayfield and Rochdale Masters donate £605 to WHAG Christmas a",
+      "Rochdale Borough Council: Albion Street, roadworks in Rochdale from 15 December 2026",
+      "Rochdale Times: Changes to council services for Christmas and New Year - Rochdale Time"
     ],
     "age": [
-      "The Gazette: DRIVE 2000 LIMITED: Appointment of Liquidators",
-      "The Gazette: I-REEF LTD: Appointment of Liquidators",
-      "Rochdale Development Agency: Touchstones Rochdale on track for 2027 re-opening as gallery restorati"
+      "Rochdale Borough Council: Committee Report - Rochdale Borough Council",
+      "Rochdale Borough Council: Committee Report - Rochdale Borough Council",
+      "Roch Valley Radio: Reform's new Rochdale boss - who might be gone in 12 months - on immig"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
