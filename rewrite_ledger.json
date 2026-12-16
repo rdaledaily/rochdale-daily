@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T10:43:07.368333Z",
+  "updated_at": "2026-12-16T11:10:31.527709Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 175,
+  "count": 176,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -337,7 +337,7 @@
     },
     "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank": {
       "first_attempt_at": "2026-12-16T10:11:17.420015Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MV3FnenZiWVN4YWV5RE5fVHhnWVBhMExhYkVNLUdpanptU3VoUDVMdFRsQ01RbWwwcUNWajE4TU9YSFRlTHJJWEJIZThaQ3A3RmVfRm1DQnFKbndnMWRfMWI0WnZnWjUxZGdPWQ?oc=5",
         "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank"
@@ -346,9 +346,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T10:39:17.184638Z",
+      "last_attempt_at": "2026-12-16T11:05:31.586663Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: Their generosity",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are proud of o",
       "title": "Academy Donate To Local Food Bank",
       "source_name": "Rochdale AFC",
       "category": "community",
@@ -1183,7 +1183,7 @@
     },
     "https://www.falingepark.com/2026/12/16/charity-christmas-single": {
       "first_attempt_at": "2026-12-16T10:39:02.854302Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.falingepark.com/2026/12/16/charity-christmas-single"
       ],
@@ -1191,7 +1191,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T10:39:02.854302Z",
+      "last_attempt_at": "2026-12-16T11:05:13.876981Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "Charity Christmas Single",
@@ -2976,6 +2976,24 @@
       "source_name": "Roch Valley Radio Local News",
       "category": "community",
       "text_fingerprint": "9d65c000e5aefeab"
+    },
+    "https://www.rochvalleyradio.com/news-features/142/community/1567/the-strand-community-cafe-in-kirkholt-celebrates-first-birthday": {
+      "first_attempt_at": "2026-12-16T11:05:32.040142Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochvalleyradio.com/news-features/142/community/1567/the-strand-community-cafe-in-kirkholt-celebrates-first-birthday"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-16T11:05:32.040142Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 16 December are neither stated nor implied by the source. Use",
+      "title": "The Strand Community Café in Kirkholt celebrates first birthday",
+      "source_name": "Roch Valley Radio Local News",
+      "category": "news",
+      "text_fingerprint": "fed01064cfaa5298"
     },
     "https://www.rochvalleyradio.com/news-features/149/education/1520/rochdale-primary-school-welcomes-new-headteacher-as-rebecca-williams-steps-down-after-15-years": {
       "first_attempt_at": "2026-12-12T11:27:45.811425Z",
