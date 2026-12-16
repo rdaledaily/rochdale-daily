@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-16T15:00:02.116011Z",
+  "last_run_at": "2026-12-16T16:01:12.912393Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,18 +42,9 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "gauges": 6,
-      "read": 6,
-      "no_threshold": 1,
-      "unreadable": 0,
-      "within_typical_range": 5,
-      "above_typical_range": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-16T14:55:26.029271Z",
+      "interval_hours": 1
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -88,27 +79,28 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 177,
+  "raw_candidates_before_job_filter": 181,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 177,
-  "candidate_clusters": 40,
+  "raw_candidates": 181,
+  "candidate_clusters": 42,
   "google_news_resolution": {
-    "wrappers": 47,
-    "resolved": 28,
-    "text_recovered": 18,
+    "wrappers": 25,
+    "resolved": 15,
+    "text_recovered": 10,
     "reattributed": 0,
-    "images_found": 20
+    "images_found": 10
   },
-  "duplicates_merged": 137,
-  "attempted_rewrites": 1,
+  "duplicates_merged": 139,
+  "attempted_rewrites": 2,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
   "new_articles": 0,
   "live_articles": 982,
   "same_event_folds": [],
-  "skipped": 1,
+  "skipped": 2,
   "rewrite_skip_reasons": {
-    "editorial gate: REJECTED_NON_LOCAL": 1
+    "quality gate after 4 repairs: Source fidelity: the name(s) Smith do not appear in the source. Name only people, places a": 1,
+    "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: This funding will": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
@@ -124,20 +116,29 @@
     "reopened_after_locality_fix": 0
   },
   "rewrite_ledger": {
-    "entries": 178,
+    "entries": 180,
     "by_outcome": {
       "editorial_twin": 5,
       "failed": 3,
       "published": 123,
-      "rejected": 47
+      "rejected": 49
     },
-    "held_back_this_run": 35,
+    "held_back_this_run": 36,
     "held_already_published": 27,
-    "held_rejected": 8,
+    "held_rejected": 9,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
   "rewrite_ledger_held_rejected": [
+    {
+      "url": "https://www.falingepark.com/2026/12/16/year-7-design-and-discover-our-planet",
+      "title": "Year 7 Design and Discover ‘Our Planet’",
+      "source_name": "Falinge Park High School",
+      "held_because": "already rejected: editorial gate: REJECTED_NON_LOCAL",
+      "outcome": "rejected",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-16T14:56:50.463058Z"
+    },
     {
       "url": "https://www.falingepark.com/2026/12/16/charity-christmas-single",
       "title": "Charity Christmas Single",
@@ -219,8 +220,8 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 158,
-    "website_discovery": 12,
+    "rss_and_google_news": 161,
+    "website_discovery": 13,
     "aggregator_discovery": 0,
     "live_service_pages": 3,
     "facebook_official": 0,
@@ -234,8 +235,7 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — priority:roads": "google news block page (not RSS)"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -253,22 +253,6 @@
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
       "bozo": false,
       "feed_title": "MEN - Littleborough"
-    },
-    "St Cuthbert's RC High School": {
-      "url": "https://stcuthberts.com/feed/",
-      "http_status": 403,
-      "content_type": "text/html",
-      "final_url": "https://stcuthberts.com/feed/",
-      "bozo": true,
-      "feed_title": ""
-    },
-    "Hopwood Hall College": {
-      "url": "https://www.hopwood.ac.uk/feed/",
-      "http_status": 403,
-      "content_type": "text/html",
-      "final_url": "https://www.hopwood.ac.uk/feed/",
-      "bozo": true,
-      "feed_title": ""
     },
     "Greater Manchester Police": {
       "url": "https://www.gmp.police.uk/news/greater-manchester/news/GetNewsRss/",
@@ -297,14 +281,14 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 17,
+      "rochdaleafc.co.uk: HTTP 200": 20,
       "rochdaletimes.co.uk: HTTP 200": 2,
-      "www.falingepark.com: HTTP 200": 3,
+      "www.falingepark.com: HTTP 200": 2,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 6,
-      "www.manchestereveningnews.co.uk: HTTP 200": 10,
+      "www.manchestereveningnews.co.uk: HTTP 200": 8,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 26
+      "www.rochdaletimes.co.uk: HTTP 200": 32
     }
   },
   "men_newsletter": {
@@ -410,31 +394,35 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 62,
-    "Roch Valley Radio": 35,
+    "rochdaledaily.co.uk": 63,
+    "Roch Valley Radio": 43,
     "Rochdale Times": 20,
     "Rochdale AFC": 9,
-    "Rochdale Borough Council": 9,
-    "Facebook": 5,
-    "Manchester Evening News": 5,
-    "Falinge Park High School": 4,
-    "InYourArea": 4,
+    "Falinge Park High School": 5,
+    "Facebook": 4,
     "Roch Valley Radio Local News": 4,
+    "Manchester Evening News": 3,
+    "EasternEye": 3,
+    "Rochdale Borough Council": 3,
     "Bee Network live travel alerts": 3,
     "Food Standards Agency": 3,
     "Manchester Evening News — Rochdale": 2,
     "Oldham Times": 2,
     "About Manchester": 2,
     "Greater Manchester Police": 2,
+    "Place North West": 2,
     "Rochdale Borough Council RSS": 1,
     "Rochdale Town Hall": 1,
-    "EasternEye": 1,
     "OpIndia": 1,
+    "Sofascore": 1,
+    "ESPN": 1,
     "Rochdale Borough Council News": 1,
-    "Pennine Care NHS": 1
+    "Pennine Care NHS": 1,
+    "Northern Care Alliance News": 1
   },
   "selected_by_category": {
-    "education": 1
+    "health": 1,
+    "sport": 1
   },
   "published_by_category": {
     "business": 99,
@@ -473,10 +461,12 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "education-v3-690006caf3613ebc5f75"
+    "sport-v3-d203fe2e6744bae77a10",
+    "health-v3-a5e2838e28cf524dcb01"
   ],
   "selected_candidate_urls": [
-    "https://www.falingepark.com/2026/12/16/year-7-design-and-discover-our-planet/"
+    "https://www.rochdaletimes.co.uk/funding-formula-helps-hands-on-chemistry-drive-continue/",
+    "https://www.northerncarealliance.nhs.uk/nca-news/nca-urges-residents-choose-right-nhs-service-christmas?q=%2Fnews%2Fnca-news"
   ],
   "x_social_records": 0,
   "facebook_social_records": 0,
@@ -488,31 +478,33 @@
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
     "available_categories": [
-      "education"
+      "health",
+      "sport"
     ],
     "selected_categories": [
-      "education"
+      "health",
+      "sport"
     ],
     "available_wards": [],
     "selected_wards": [],
-    "available_areas": [
-      "falinge"
-    ],
+    "available_areas": [],
     "selected_areas": [
-      "falinge"
+      "rochdale"
     ],
     "uncovered_categories": [],
     "uncovered_wards": [],
     "uncovered_areas": [],
     "selected_by_category": {
-      "education": 1
+      "health": 1,
+      "sport": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "falinge": 1
+      "rochdale": 2
     },
     "selected_by_source": {
-      "falinge park high school": 1
+      "northern care alliance news": 1,
+      "rochdale times": 1
     },
     "must_cover_selected": 0
   },
@@ -593,53 +585,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -647,8 +594,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -656,8 +630,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -665,8 +648,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -674,8 +666,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -683,9 +675,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -875,7 +867,7 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 7,
+  "robots_denied_count": 8,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
@@ -883,15 +875,12 @@
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm"
+    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMHdSMWtMbmFDVm41VHRDZURkYTY1SkRPcDFkX09UWUZVSnMxOGhxX2JUdVZyYkVGVW51Y1dGUWVBc0pab2xYc2RZaFM5WHp3a0E0OVdxZjJ0SjlhTE4zME1xOXgwVG9rR0U2eF9oZDd0V3g5NVdLa3J6alhVb3I2d0JRd1VUVEJPN2Qtdm1TWEkwZw?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
-  "slow_domains_circuit_broken_this_run": [
-    "falingepark.com"
-  ],
-  "slow_domain_failure_counts": {
-    "falingepark.com": 1
-  },
+  "slow_domains_circuit_broken_this_run": [],
+  "slow_domain_failure_counts": {},
   "men_rochdale_source": {
     "enabled": true,
     "mode": "official section RSS",
@@ -901,7 +890,7 @@
   },
   "developing_story_refresh_rule": "A developing story only renews freshness after a material change on its authoritative source; routine re-checks do not change publication freshness.",
   "evergreen_fallback_policy": "After each newsroom run: publish at most one researched evergreen when fewer than 6 qualifying new local stories exist in the trailing 12 hours, only 09:00-20:00 Europe/London, with a 24-hour publication cooldown and a 1-hour failed-attempt backoff.",
-  "evergreen_fallback_attempt_at": "2026-12-16T14:25:02.848897Z",
+  "evergreen_fallback_attempt_at": "2026-12-16T16:01:13.235093Z",
   "evergreen_fallback_attempt_reason": "thin_news_supply",
   "evergreen_fallback_attempt_count": 5,
   "evergreen_fallback": {
@@ -927,7 +916,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-16T16:03:06.801085Z",
+  "frontpage_generated_at": "2026-12-16T16:16:48.780066Z",
   "frontpage_article_count": 20,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -994,7 +983,7 @@
       "castleton": 3,
       "heywood": 1,
       "kirkholt": 1,
-      "rochdale": 21,
+      "rochdale": 20,
       "sudden": 1
     },
     "selected_by_source": {
@@ -1013,8 +1002,8 @@
       "great places housing group communications": 1,
       "inyourarea": 1
     },
-    "pool_size": 27,
-    "primary_pool_size": 27,
+    "pool_size": 26,
+    "primary_pool_size": 26,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
     "frontpage_count": 20,
