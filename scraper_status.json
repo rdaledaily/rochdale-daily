@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-16T00:21:00.504581Z",
+  "last_run_at": "2026-12-16T00:52:09.796720Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-15T23:13:57.359556Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,27 +88,22 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 168,
+  "raw_candidates_before_job_filter": 181,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 168,
+  "raw_candidates": 181,
   "candidate_clusters": 45,
   "google_news_resolution": {
-    "wrappers": 30,
-    "resolved": 1,
-    "text_recovered": 0,
+    "wrappers": 48,
+    "resolved": 4,
+    "text_recovered": 4,
     "reattributed": 0,
-    "images_found": 1
+    "images_found": 4
   },
-  "duplicates_merged": 123,
-  "attempted_rewrites": 1,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "rochdale-mayfield-donates-605-to-whag-s-christmas-toy-appeal",
-      "source_url": "https://www.rochvalleyradio.com/news-features/141/local-sport/1546/rochdale-mayfield-and-rochdale-masters-donate-605-to-whag-christmas-appeal"
-    }
-  ],
-  "new_articles": 1,
+  "duplicates_merged": 136,
+  "attempted_rewrites": 0,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 967,
   "same_event_folds": [],
   "skipped": 0,
@@ -169,20 +173,16 @@
       "last_attempt_at": "2026-12-14T05:21:12.507380Z"
     }
   ],
-  "published_with_style_issues": {
-    "The source names a road, time, figure or organisation and the draft does not. Carry the specific detail through.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "not eligible: crime, court, police or death": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 149,
-    "website_discovery": 12,
+    "rss_and_google_news": 163,
+    "website_discovery": 11,
     "aggregator_discovery": 0,
     "live_service_pages": 3,
     "facebook_official": 0,
@@ -214,14 +214,6 @@
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
       "bozo": false,
       "feed_title": "MEN - Littleborough"
-    },
-    "Rochdale Times": {
-      "url": "https://www.rochdaletimes.co.uk/feed/",
-      "http_status": 304,
-      "content_type": "application/octet-stream",
-      "final_url": "https://www.rochdaletimes.co.uk/feed/",
-      "bozo": false,
-      "feed_title": ""
     },
     "Greater Manchester Police": {
       "url": "https://www.gmp.police.uk/news/greater-manchester/news/GetNewsRss/",
@@ -255,10 +247,9 @@
       "www.falingepark.com: HTTP 200": 5,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 5,
-      "www.manchestereveningnews.co.uk: HTTP 200": 11,
+      "www.manchestereveningnews.co.uk: HTTP 200": 9,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 31,
-      "www.rochdaletimes.co.uk: HTTP 304": 1
+      "www.rochdaletimes.co.uk: HTTP 200": 23
     }
   },
   "men_newsletter": {
@@ -374,32 +365,33 @@
   "immediate_first": [],
   "source_counts": {
     "rochdaledaily.co.uk": 53,
-    "Roch Valley Radio": 36,
-    "Rochdale Times": 20,
-    "Rochdale Borough Council": 7,
+    "Roch Valley Radio": 44,
+    "Rochdale Times": 30,
     "Rochdale AFC": 6,
-    "Manchester Evening News": 6,
-    "Facebook": 5,
-    "InYourArea": 4,
-    "Roch Valley Radio Local News": 4,
+    "Facebook": 4,
+    "Manchester Evening News": 4,
+    "Rochdale Borough Council": 4,
     "Food Standards Agency": 4,
     "Manchester Evening News — Rochdale": 3,
     "Falinge Park High School": 3,
     "About Manchester": 3,
+    "EasternEye": 3,
+    "Roch Valley Radio Local News": 3,
     "Bee Network live travel alerts": 3,
-    "OpIndia": 2,
     "Oldham Times": 2,
+    "Place North West": 2,
     "Rochdale Borough Council RSS": 1,
     "Rochdale Town Hall": 1,
-    "EasternEye": 1,
+    "OpIndia": 1,
     "Greater Manchester Police": 1,
+    "Sofascore": 1,
+    "Squawka": 1,
+    "ESPN": 1,
     "Yahoo News UK": 1,
     "Rochdale Borough Council News": 1,
     "Pennine Care NHS": 1
   },
-  "selected_by_category": {
-    "sport": 1
-  },
+  "selected_by_category": {},
   "published_by_category": {
     "business": 98,
     "community": 161,
@@ -436,12 +428,8 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [
-    "sport-v3-face605e160dfd2e1aa5"
-  ],
-  "selected_candidate_urls": [
-    "https://www.rochvalleyradio.com/news-features/141/local-sport/1546/rochdale-mayfield-and-rochdale-masters-donate-605-to-whag-christmas-appeal"
-  ],
+  "selected_story_keys": [],
+  "selected_candidate_urls": [],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -451,31 +439,6 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
-    "available_categories": [
-      "sport"
-    ],
-    "selected_categories": [
-      "sport"
-    ],
-    "available_wards": [],
-    "selected_wards": [],
-    "available_areas": [],
-    "selected_areas": [
-      "rochdale"
-    ],
-    "uncovered_categories": [],
-    "uncovered_wards": [],
-    "uncovered_areas": [],
-    "selected_by_category": {
-      "sport": 1
-    },
-    "selected_by_ward": {},
-    "selected_by_area": {
-      "rochdale": 1
-    },
-    "selected_by_source": {
-      "roch valley radio local news": 1
-    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -555,53 +518,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -609,8 +527,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -618,8 +563,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -627,8 +581,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -636,8 +599,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -645,9 +608,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -884,8 +847,8 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-16T00:24:23.292027Z",
-  "frontpage_article_count": 21,
+  "frontpage_generated_at": "2026-12-16T00:54:57.234425Z",
+  "frontpage_article_count": 20,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
     "available_categories": [
@@ -952,12 +915,11 @@
       "health": 4,
       "environment": 1,
       "news": 4,
-      "education": 2
+      "education": 1
     },
     "selected_by_ward": {
       "borough-wide": 17,
-      "Castleton": 3,
-      "Spotland and Falinge": 1
+      "Castleton": 3
     },
     "selected_by_area": {
       "castleton": 3,
@@ -978,7 +940,6 @@
       "united utilities press office": 1,
       "great places housing group communications": 1,
       "nhs greater manchester press office": 2,
-      "falinge park high school": 1,
       "robert hampson, mpe roofing": 1,
       "rochdale daily": 1,
       "pennine care nhs": 1,
@@ -988,11 +949,11 @@
     "primary_pool_size": 28,
     "fallback_stories_used": 0,
     "selection_window_days": 2,
-    "frontpage_count": 21,
+    "frontpage_count": 20,
     "homepage_freshness_hours": 36,
     "fresh_under_24h": 11,
-    "fresh_under_homepage_window": 20,
-    "short_briefs_selected": 10,
+    "fresh_under_homepage_window": 19,
+    "short_briefs_selected": 9,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
@@ -1014,10 +975,8 @@
   "category_archive_count": 11,
   "area_archive_count": 31,
   "whats_on_event_count": 20,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "rochdale-mayfield-donates-605-to-whag-s-christmas-toy-appeal"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
