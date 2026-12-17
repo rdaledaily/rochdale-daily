@@ -742,6 +742,28 @@ def locality_evidence(
     source_name: str = "",
     source_url: str = "",
 ) -> dict[str, Any]:
+    """Locality verdict for one text, memoised for the life of the process.
+
+    The verdict depends only on these three strings and this module's fixed
+    tables, and every run checks the same ~1,000 archive articles at the start
+    and again at the end (and is_local / has_disqualifying_evidence repeat it
+    within one check). Callers get their own copy, so mutating it is safe.
+    """
+    cached = _locality_evidence_cached(str(text or ""), str(source_name or ""), str(source_url or ""))
+    return {"local": cached[0], "score": cached[1], "evidence": list(cached[2])}
+
+
+@functools.lru_cache(maxsize=8192)
+def _locality_evidence_cached(text: str, source_name: str, source_url: str) -> tuple[bool, int, tuple[str, ...]]:
+    result = _locality_evidence_uncached(text, source_name, source_url)
+    return (result["local"], result["score"], tuple(result["evidence"]))
+
+
+def _locality_evidence_uncached(
+    text: str,
+    source_name: str = "",
+    source_url: str = "",
+) -> dict[str, Any]:
     plain = normalise_text(text)
     # Impostor and rival checks also see the source name and domain, so a
     # "Swanage News" byline counts against an otherwise bare "near Norden".
