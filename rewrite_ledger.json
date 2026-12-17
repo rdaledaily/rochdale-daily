@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T10:17:37.278941Z",
+  "updated_at": "2026-12-17T11:09:21.714181Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 198,
+  "count": 197,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -806,13 +806,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T10:17:37.278597Z",
+      "last_attempt_at": "2026-12-17T11:09:21.714022Z",
       "outcome": "published",
       "reason": "",
       "title": "Dale Face Bolton In Midweek Cup Tie",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "469b6c23fbec4317"
+      "text_fingerprint": "469b6c23fbec4317",
+      "recovery_attempts": 1
     },
     "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool": {
       "first_attempt_at": "2026-12-14T11:03:25.977521Z",
@@ -1384,7 +1385,7 @@
     },
     "https://www.falingepark.com/2026/12/17/the-female-empowerment-club": {
       "first_attempt_at": "2026-12-17T10:10:44.148890Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.falingepark.com/2026/12/17/the-female-empowerment-club"
       ],
@@ -1392,9 +1393,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T10:10:44.148890Z",
+      "last_attempt_at": "2026-12-17T11:08:17.512638Z",
       "outcome": "rejected",
-      "reason": "quality check: Source fidelity: the name(s) Park, High, School do not appear in the source. Name only people, places and",
+      "reason": "editorial gate: REJECTED_NON_LOCAL",
       "title": "The Female Empowerment Club",
       "source_name": "Falinge Park High School",
       "category": "education",
@@ -1764,7 +1765,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/everything-know-far-serious-six-35066832": {
       "first_attempt_at": "2026-12-17T08:49:32.867489Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/everything-know-far-serious-six-35066832"
       ],
@@ -1772,7 +1773,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T10:10:34.954706Z",
+      "last_attempt_at": "2026-12-17T11:08:23.221759Z",
       "outcome": "rejected",
       "reason": "quality gate: fact-note rebuild unavailable after source overlap",
       "title": "Everything we know so far as 'serious' six car smash sees the M62 shut",
@@ -2267,7 +2268,7 @@
     },
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ": {
       "first_attempt_at": "2026-12-17T08:49:47.731245Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ"
       ],
@@ -2275,13 +2276,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T10:17:37.278752Z",
-      "outcome": "published",
-      "reason": "",
+      "last_attempt_at": "2026-12-17T11:08:13.415343Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Who is Maggie Oliver? Ex-detective who quit over Rochdale and spoke to grooming gangs inquiry - Nacionale",
       "source_name": "Nacionale",
-      "category": "crime",
-      "text_fingerprint": "f285628c718ac568"
+      "category": "environment",
+      "text_fingerprint": "f285628c718ac568",
+      "recovery_attempts": 1
     },
     "https://www.newsbytesapp.com/news/world/six-men-convicted-in-rochdale-child-sexual-exploitation-case/tldr": {
       "first_attempt_at": "2026-12-15T08:44:17.525716Z",
@@ -2697,25 +2699,6 @@
       "source_name": "Rochdale Times",
       "category": "news",
       "text_fingerprint": "31ac32d41fc8673a"
-    },
-    "https://www.rochdaletimes.co.uk/child-obesity-plays-key-role-in-takeaway-plan-decision": {
-      "first_attempt_at": "2026-12-09T11:01:29.904903Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaUxKWWFxVjIyX1cxVGpHOHZIWFhrT3BRazRUOEhQYzdVRGgtcmFaelMybTFxczcwWmRjWnI1YXFOdm9ycV81WXpLLVBnVFotc1hJODJGY05ZdnBpeC1aeTNXQXdBWGR3VEdEMG5HSDIwcWhRYzh4VE1sVElzZTMwSW5ZenE3SEl0ZUxZZW5mN08?oc=5",
-        "https://www.rochdaletimes.co.uk/child-obesity-plays-key-role-in-takeaway-plan-decision"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-09T11:01:29.904903Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Child obesity plays key role in takeaway plan decision - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "education",
-      "text_fingerprint": "87d864fcf8e14bfd"
     },
     "https://www.rochdaletimes.co.uk/childrens-toy-sparked-schools-lockdown": {
       "first_attempt_at": "2026-12-11T13:44:27.927107Z",
@@ -3796,7 +3779,7 @@
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
       "first_attempt_at": "2026-12-17T08:49:28.367250Z",
-      "attempts": 2,
+      "attempts": 1,
       "urls": [
         "https://www.tntsports.co.uk/geoblocking.shtml"
       ],
@@ -3804,9 +3787,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T10:10:30.511613Z",
-      "outcome": "rejected",
-      "reason": "editorial gate: REJECTED_NON_LOCAL",
+      "last_attempt_at": "2026-12-17T11:08:13.161099Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "York City - Rochdale Related Videos: Live Football Updates - TNT Sports",
       "source_name": "TNT Sports",
       "category": "sport",
