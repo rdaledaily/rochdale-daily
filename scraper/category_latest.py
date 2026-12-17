@@ -36,7 +36,8 @@ def build(articles: Iterable[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]
             continue
         if str(item.get("status") or "published").lower() != "published":
             continue
-        if any(item.get(key) for key in ("draft", "hidden", "requires_approval", "noindex", "sponsored", "briefing_slot")):
+        if any(item.get(key) for key in ("draft", "hidden", "requires_approval", "noindex", "sponsored", "briefing_slot",
+                                         "frontpage_source_quality_reason")):
             continue
         if item.get("event_start_at") or str(item.get("category") or "").lower() == "events":
             continue
