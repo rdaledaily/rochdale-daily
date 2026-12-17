@@ -3,10 +3,41 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
 import frontpage_source_quality as guard
 
 
+def check_invalid_feeds() -> None:
+    with TemporaryDirectory() as tmp:
+        archive, front = Path(tmp) / "archive.json", Path(tmp) / "front.json"
+        with patch.object(guard, "ARTICLES", archive), patch.object(guard, "FRONTPAGE", front):
+            for left, right in (
+                ('[{"id":', '{"articles": []}'), ('[{"id":"keep"}]', '{"articles":'),
+                ('[]', '{}'), ('[]', '{"articles":[null]}'), ('{}', '{"articles":[]}'),
+            ):
+                archive.write_text(left, encoding="utf-8")
+                front.write_text(right, encoding="utf-8")
+                try:
+                    guard.main()
+                except SystemExit as exc:
+                    assert exc.code
+                else:
+                    raise AssertionError("Damaged feed was accepted")
+                assert archive.read_text(encoding="utf-8") == left
+                assert front.read_text(encoding="utf-8") == right
+            archive.write_text('[{"id":"keep"}]', encoding="utf-8")
+            guard.main()
+            assert json.loads(archive.read_text(encoding="utf-8"))[0]["id"] == "keep"
+            assert json.loads(front.read_text(encoding="utf-8"))["articles"] == []
+            assert set(Path(tmp).iterdir()) == {archive, front}
+
+
 def main() -> None:
+    check_invalid_feeds()
     weak_result = {
         "id": "sport-1",
         "title": "Newport County Defeats Rochdale in EFL Season Opener",
@@ -103,6 +134,13 @@ def main() -> None:
              "first_published_at": "2026-12-16T21:08:32Z"}
     assert guard.exclusion_reason(stale)
     assert not guard.exclusion_reason(dict(stale, editorial_lock=True))
+    owned = [dict(stale), dict(stale, exclude_from_frontpage=True)]
+    guard.apply(owned, {"articles": []})
+    for row in owned:
+        row["manual_article"] = True
+    guard.apply(owned, {"articles": []})
+    assert not owned[0].get("exclude_from_frontpage")
+    assert owned[1]["exclude_from_frontpage"] is True
     print("Frontpage source-quality checks passed.")
 
 
