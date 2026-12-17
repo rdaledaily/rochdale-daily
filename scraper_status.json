@@ -1,17 +1,10 @@
 {
-  "last_run_at": "2026-12-17T05:58:04.794889Z",
+  "last_run_at": "2026-12-17T06:25:58.061739Z",
   "primary_data": {
     "council_roadworks": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 4,
-      "offered_today": 0,
-      "listed": 39,
-      "already_seen": 15,
-      "started_long_ago": 0,
-      "too_far_ahead": 22,
-      "undated": 2,
-      "in_window": 0
+      "status": "not due",
+      "last_checked": "2026-12-17T05:54:40.533963Z",
+      "interval_hours": 6
     },
     "gazette_insolvency": {
       "status": "not due",
@@ -19,15 +12,9 @@
       "interval_hours": 12
     },
     "written_answers": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 3,
-      "offered_today": 0,
-      "listed": 1,
-      "unanswered_or_holding": 0,
-      "not_about_the_borough": 0,
-      "already_seen": 1,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-17T05:54:40.533963Z",
+      "interval_hours": 6
     },
     "gmca_decisions": {
       "status": "not due",
@@ -40,27 +27,14 @@
       "interval_hours": 24
     },
     "contract_notices": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 3,
-      "offered_today": 0,
-      "pages": 1,
-      "releases": 3,
-      "borough_buyer": 0,
-      "not_story_type": 0,
-      "already_seen": 0,
-      "new": 0,
-      "complete": 1
+      "status": "not due",
+      "last_checked": "2026-12-17T05:54:40.533963Z",
+      "interval_hours": 6
     },
     "weather_warnings": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 2,
-      "offered_today": 0,
-      "listed": 0,
-      "not_rochdale": 0,
-      "already_seen": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-17T05:54:40.533963Z",
+      "interval_hours": 6
     },
     "claimant_count": {
       "status": "not due",
@@ -73,17 +47,9 @@
       "interval_hours": 1
     },
     "fixmystreet_weekly": {
-      "status": "ok",
-      "offered": 0,
-      "daily_cap": 1,
-      "offered_today": 0,
-      "listed": 20,
-      "banked_new": 0,
-      "banked_total": 51,
-      "weeks_ready": 0,
-      "thin_weeks": 0,
-      "incomplete_weeks": 0,
-      "new": 0
+      "status": "not due",
+      "last_checked": "2026-12-17T05:54:40.533963Z",
+      "interval_hours": 6
     },
     "price_paid": {
       "status": "not due",
@@ -113,21 +79,26 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 186,
+  "raw_candidates_before_job_filter": 168,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 186,
-  "candidate_clusters": 49,
+  "raw_candidates": 168,
+  "candidate_clusters": 51,
   "google_news_resolution": {
-    "wrappers": 42,
-    "resolved": 37,
-    "text_recovered": 20,
-    "reattributed": 13,
-    "images_found": 25
+    "wrappers": 35,
+    "resolved": 28,
+    "text_recovered": 14,
+    "reattributed": 11,
+    "images_found": 19
   },
-  "duplicates_merged": 137,
-  "attempted_rewrites": 0,
-  "draft_rewrites_created": 0,
-  "drafted_articles": [],
+  "duplicates_merged": 117,
+  "attempted_rewrites": 1,
+  "draft_rewrites_created": 1,
+  "drafted_articles": [
+    {
+      "slug": "six-car-collision-closes-m62-eastbound-near-heywood",
+      "source_url": "https://demokratis.co.id/en/six-car-crash-closes-m62"
+    }
+  ],
   "new_articles": 0,
   "live_articles": 992,
   "same_event_folds": [],
@@ -154,8 +125,8 @@
       "published": 131,
       "rejected": 49
     },
-    "held_back_this_run": 42,
-    "held_already_published": 31,
+    "held_back_this_run": 41,
+    "held_already_published": 30,
     "held_rejected": 11,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -261,16 +232,20 @@
       "last_attempt_at": "2026-12-14T12:18:56.083409Z"
     }
   ],
-  "published_with_style_issues": {},
+  "published_with_style_issues": {
+    "Remove filler phrasing such as \"a major route\", \"in the area\" and \"further updates will be provided\". Name the road, the": 1
+  },
   "local_impact": {
-    "shown": 0,
-    "outcomes": {},
+    "shown": 1,
+    "outcomes": {
+      "shown": 1
+    },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 164,
-    "website_discovery": 15,
+    "rss_and_google_news": 147,
+    "website_discovery": 14,
     "aggregator_discovery": 0,
     "live_service_pages": 3,
     "facebook_official": 0,
@@ -284,7 +259,9 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:environment": "google news block page (not RSS)"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -330,12 +307,12 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 22,
+      "rochdaleafc.co.uk: HTTP 200": 21,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 6,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 4,
-      "www.manchestereveningnews.co.uk: HTTP 200": 13,
+      "www.manchestereveningnews.co.uk: HTTP 200": 12,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
       "www.rochdaletimes.co.uk: HTTP 200": 31
     }
@@ -442,32 +419,34 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 58,
-    "Roch Valley Radio": 37,
-    "Rochdale Times": 27,
-    "Rochdale AFC": 11,
-    "Id": 8,
-    "Manchester Evening News": 8,
-    "Rochdaledaily": 5,
+    "rochdaledaily.co.uk": 48,
+    "Roch Valley Radio": 30,
+    "Rochdale Times": 23,
+    "Rochdale AFC": 10,
+    "Id": 7,
+    "Manchester Evening News": 7,
+    "Rochdale Borough Council": 5,
     "Falinge Park High School": 4,
+    "Rochdaledaily": 4,
+    "gadget.qoo10.co.id": 4,
     "Roch Valley Radio Local News": 4,
     "Manchester Evening News — Rochdale": 3,
+    "InYourArea": 3,
     "Bee Network live travel alerts": 3,
     "Food Standards Agency": 3,
     "Oldham Times": 2,
-    "Place North West": 2,
-    "Rochdale Valiant": 2,
     "Yahoo News UK": 1,
+    "Nacionale": 1,
     "About Manchester": 1,
-    "Rochdale Borough Council": 1,
-    "TNT Sports": 1,
-    "Sofascore": 1,
-    "ESPN Global": 1,
+    "OpIndia": 1,
     "Rochdale Development Agency": 1,
+    "Rochdale Valiant": 1,
     "Northern Care Alliance News": 1,
     "Greater Manchester Police": 1
   },
-  "selected_by_category": {},
+  "selected_by_category": {
+    "traffic": 1
+  },
   "published_by_category": {
     "business": 100,
     "community": 164,
@@ -504,8 +483,12 @@
     "classified/spam denylist",
     "captcha/challenge endpoints"
   ],
-  "selected_story_keys": [],
-  "selected_candidate_urls": [],
+  "selected_story_keys": [
+    "transport-v3-3374c7958a8327167920"
+  ],
+  "selected_candidate_urls": [
+    "https://demokratis.co.id/en/six-car-crash-closes-m62"
+  ],
   "x_social_records": 0,
   "facebook_social_records": 0,
   "stories_with_social_context": 0,
@@ -515,6 +498,33 @@
   "story_identity_rule": "Stories are clustered by named entities, subject terms, area, category and date; interviews/reactions are merged into the underlying announcement where they describe the same event.",
   "selection_policy": "One story is reserved for each represented category and each represented official ward before source-rotating fill selection.",
   "coverage": {
+    "available_categories": [
+      "traffic"
+    ],
+    "selected_categories": [
+      "traffic"
+    ],
+    "available_wards": [],
+    "selected_wards": [],
+    "available_areas": [
+      "heywood"
+    ],
+    "selected_areas": [
+      "heywood"
+    ],
+    "uncovered_categories": [],
+    "uncovered_wards": [],
+    "uncovered_areas": [],
+    "selected_by_category": {
+      "traffic": 1
+    },
+    "selected_by_ward": {},
+    "selected_by_area": {
+      "heywood": 1
+    },
+    "selected_by_source": {
+      "id": 1
+    },
     "must_cover_selected": 0
   },
   "official_ward_count": 20,
@@ -594,36 +604,36 @@
       "location_name": ""
     },
     {
-      "label": "category:politics",
-      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
-      "category": "politics",
+      "label": "category:transport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
+      "category": "transport",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:sport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
-      "category": "sport",
+      "label": "category:education",
+      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
+      "category": "education",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:business",
-      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
-      "category": "business",
+      "label": "category:events",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
+      "category": "events",
       "ward": "",
       "person": "",
       "location_slug": "",
       "location_name": ""
     },
     {
-      "label": "category:health",
-      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
-      "category": "health",
+      "label": "category:community",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
+      "category": "community",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -631,7 +641,7 @@
     },
     {
       "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -639,54 +649,54 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-rochdale",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:water",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "wards:1",
-      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "wards:3",
-      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "parties:sites",
-      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "label": "priority:reform-rochdale-local",
+      "query": "Rochdale \"Reform UK\" councillor when:2d",
       "category": "politics",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:planning-council",
+      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:power",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "fallback:local-public-posts-today",
+      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:2",
+      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "category": "news",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:4",
+      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "category": "news",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -876,7 +886,7 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 7,
+  "robots_denied_count": 8,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
@@ -884,7 +894,8 @@
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
     "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm"
+    "https://aboutmanchester.co.uk/man-in-his-70s-killed-after-being-hit-by-car-in-centre-of-rochdale/?__cf_chl_rt_tk=Cv-UbWmEAgS7Tm9rOsHhqOk9qYdlh2MZMzBVlZPTnJYb8EUergmV55oyO1B3A5EJIn3lPKQctm6fnQbtNzGEWf2-ScWnN-PbOIm2fyxNWhGnsSiOscNT1qimHcmdpDcfSFFdgIEio6MtMVIpTupcIvcsC3NQc4Tm",
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUml3SG0zR2lmXy05VVZZZldPT09UcjlKYXhnX0tSV0ZCYTdEeTBJaVRKSF9XRVl6UWk1dVItN3JPOGVObkF0ZGJ3X1BaZlp2QmZzYV9GMnZsTWxfb3VpS29pcWwxZThsbmJKZ3F5anZqSFVPLUpiOHJRMlZieml1SkRLSDhmZw?oc=5"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -924,7 +935,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-17T06:00:34.372035Z",
+  "frontpage_generated_at": "2026-12-17T06:28:56.120593Z",
   "frontpage_article_count": 18,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1041,7 +1052,7 @@
   "whats_on_event_count": 20,
   "published_after_editorial_gate": 0,
   "published_new_slugs": [],
-  "drafts_not_published": 0,
-  "publication_health": "ready",
+  "drafts_not_published": 1,
+  "publication_health": "blocked",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
