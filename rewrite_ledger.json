@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T12:59:00.574875Z",
+  "updated_at": "2026-12-17T13:18:30.537665Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 201,
+  "count": 203,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -816,7 +816,7 @@
     },
     "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas": {
       "first_attempt_at": "2026-12-17T12:19:17.754773Z",
-      "attempts": 3,
+      "attempts": 4,
       "urls": [
         "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas"
       ],
@@ -824,7 +824,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:57:53.029287Z",
+      "last_attempt_at": "2026-12-17T13:17:13.566175Z",
       "outcome": "failed",
       "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
       "title": "Your Guide To Our Final Game Before Christmas",
@@ -843,14 +843,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:59:00.574578Z",
+      "last_attempt_at": "2026-12-17T13:18:30.537371Z",
       "outcome": "published",
       "reason": "",
       "title": "Dale Face Bolton In Midweek Cup Tie",
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "469b6c23fbec4317",
-      "recovery_attempts": 1,
+      "recovery_attempts": 2,
       "evidence_recovery_policy": 1
     },
     "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool": {
@@ -2306,7 +2306,7 @@
     },
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ": {
       "first_attempt_at": "2026-12-17T08:49:47.731245Z",
-      "attempts": 7,
+      "attempts": 8,
       "urls": [
         "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ"
       ],
@@ -2314,12 +2314,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:57:52.490366Z",
+      "last_attempt_at": "2026-12-17T13:17:12.551674Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Who is Maggie Oliver? Ex-detective who quit over Rochdale and spoke to grooming gangs inquiry - Nacionale",
       "source_name": "Nacionale",
-      "category": "crime",
+      "category": "environment",
       "text_fingerprint": "f285628c718ac568",
       "recovery_attempts": 1
     },
@@ -2700,6 +2700,24 @@
       "recovery_attempts": 0,
       "evidence_recovery_policy": 1
     },
+    "https://www.rochdalesfc.ac.uk/news-information/news/item/43/celebration-evening-2026": {
+      "first_attempt_at": "2026-12-17T13:17:41.354595Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdalesfc.ac.uk/news-information/news/item/43/celebration-evening-2026"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-17T13:17:41.354595Z",
+      "outcome": "rejected",
+      "reason": "quality gate after 4 repairs: Rewrite the long verbatim source passage.",
+      "title": "Celebration Evening 2026",
+      "source_name": "Rochdale Sixth Form College",
+      "category": "education",
+      "text_fingerprint": "03ed4522784ca3c0"
+    },
     "https://www.rochdaletimes.co.uk/appeal-for-witnesses-as-man-found-dead-in-canal": {
       "first_attempt_at": "2026-12-15T15:13:02.835519Z",
       "attempts": 1,
@@ -3040,6 +3058,24 @@
       "source_name": "Rochdale Times",
       "category": "sport",
       "text_fingerprint": "04709b3a86a54399"
+    },
+    "https://www.rochdaletimes.co.uk/rochdale-afc-young-players-step-up-for-food-bank": {
+      "first_attempt_at": "2026-12-17T13:18:30.537557Z",
+      "attempts": 1,
+      "urls": [
+        "https://www.rochdaletimes.co.uk/rochdale-afc-young-players-step-up-for-food-bank"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-17T13:18:30.537557Z",
+      "outcome": "published",
+      "reason": "",
+      "title": "Rochdale AFC young players step up for food bank - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "category": "community",
+      "text_fingerprint": "9987edf821062e30"
     },
     "https://www.rochdaletimes.co.uk/sudden-junction-roadworks-to-end-this-week": {
       "first_attempt_at": "2026-12-15T08:08:59.366095Z",
@@ -3853,7 +3889,7 @@
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
       "first_attempt_at": "2026-12-17T08:49:28.367250Z",
-      "attempts": 6,
+      "attempts": 7,
       "urls": [
         "https://www.tntsports.co.uk/geoblocking.shtml"
       ],
@@ -3861,7 +3897,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:57:54.796863Z",
+      "last_attempt_at": "2026-12-17T13:17:12.789530Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "York City - Rochdale Related Videos: Live Football Updates - TNT Sports",
