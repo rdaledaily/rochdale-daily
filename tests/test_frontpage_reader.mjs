@@ -82,3 +82,38 @@ test('first load and alerts share one request, failed refresh preserves the news
   assert.ok(api.eventTagsForStory(card, new Date()).includes('free'));
   assert.equal(api.prepareStories([{...event, title:'Virtual book club'}]).length, 0);
 });
+
+test('the delivered ad bundle cannot replace the event grid or reload the homepage', async () => {
+  const { onRequest: assets } = await import('../functions/assets/_middleware.js');
+  const result = await assets({request: new Request('https://example.org/assets/ads.js'),
+    next: async () => new Response(readFileSync('assets/ads.js', 'utf8'))});
+  const bundle = await result.text();
+  assert.doesNotMatch(bundle, /window\.(?:renderEvents|eventTagsForStory|isCurrentOrFutureEvent)\s*=|whats-on-community-fix|loadArticleFeed\(/);
+  assert.match(bundle, /democracy-hover/);
+  const legacy = readFileSync('assets/whats-on-community-fix.js', 'utf8');
+  new Function('eventStories', legacy)([]);
+});
+
+test('the event grid uses its own feed even when there are no news records', () => {
+  const grid = {};
+  const script = code + slice('    function renderEvents(', '    function reportBoxMarkup(') +
+    slice('    const areaLabels =', '    function areaLabel(') +
+    slice('    function areaLabel(', '\n    }') + '\n    }\n' +
+    (code.includes('const formatEventDate') ? '' : slice('    const formatEventDate', '    // Tidy the credit')) +
+    (code.includes('let communityEvents') ? '' : 'let communityEvents = [];') +
+    'return rows => { if (rows) { feedReady = true; eventStories = prepareStories(rows); } renderEvents("week"); };';
+  const show = new Function('window', 'document', script)({}, {getElementById: () => grid});
+  assert.doesNotMatch(html, /^\s+renderEvents\(\);/m);
+  grid.innerHTML = '<a href="/articles/dated-fallback">Fair</a>';
+  show(null);
+  assert.match(grid.innerHTML, /dated-fallback/);
+  const tomorrow = new Date(Date.now() + 86400000).toISOString();
+  const yesterday = new Date(Date.now() - 86400000).toISOString();
+  const event = { ...item, slug: 'wardle-fair', title: 'Wardle fair', source_kind: 'event',
+    category: 'events', event_location: 'Wardle Club', manual_event: true, event_start_at: yesterday,
+    event_end_at: tomorrow, excerpt: 'Family activities. Book online.', content_html: '' };
+  show([event]);
+  assert.match(grid.innerHTML, /href="\/articles\/wardle-fair"/);
+  show([{...event, event_end_at: yesterday}]);
+  assert.doesNotMatch(grid.innerHTML, /wardle-fair/);
+});

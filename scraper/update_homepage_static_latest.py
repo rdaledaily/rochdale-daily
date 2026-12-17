@@ -292,6 +292,43 @@ def article_page_exists(slug: object) -> bool:
     ).is_file()
 
 
+def event_fallback(text: str, events: list, now: datetime) -> str:
+    """Write dated links for readers without JavaScript and during feed outages."""
+    from story_blocklist import is_blocked_article, load_blocklist
+
+    blocklist = load_blocklist()
+    selected = {}
+    for row in events:
+        if not isinstance(row, dict) or row.get("category") != "events" or row.get("source_kind") != "event":
+            continue
+        slug = clean(row.get("slug"))
+        title = clean(row.get("title"))
+        start = parse_dt(row.get("event_start_at"))
+        if not (now <= start < now + timedelta(days=7)) or not title:
+            continue
+        if row.get("status") != "published" or any(row.get(key) for key in (
+            "draft", "hidden", "requires_approval", "exclude_from_frontpage", "frontpage_source_quality_reason",
+        )):
+            continue
+        if not re.fullmatch(r"[a-z0-9-]+", slug) or not article_page_exists(slug) or is_blocked_article(row, blocklist):
+            continue
+        selected.setdefault(slug, (start, title))
+
+    rows = []
+    for slug, (start, title) in sorted(selected.items(), key=lambda entry: entry[1][0])[:4]:
+        label = start.astimezone(LOCAL_TZ).strftime("%a %d %b")
+        rows.append(
+            f'<article class="event-card"><div class="event-body"><div class="event-date">{label}</div>'
+            f'<h3><a href="/articles/{slug}">{html.escape(title, quote=False)}</a></h3></div></article>'
+        )
+    prefix = '<div class="events-grid" id="events-grid">'
+    begin, end = '<!-- STATIC_EVENTS_START -->', '<!-- STATIC_EVENTS_END -->'
+    block = begin + "\n" + "\n".join(rows) + "\n" + end
+    if begin in text and end in text:
+        return re.sub(re.escape(begin) + r".*?" + re.escape(end), lambda _: block, text, count=1, flags=re.S)
+    return text.replace(prefix + "</div>", prefix + block + "</div>", 1)
+
+
 def main() -> int:
     rows = json.loads(ARTICLES.read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc)
@@ -342,6 +379,10 @@ def main() -> int:
             raise SystemExit("Homepage news-grid placeholder not found; refusing a broad HTML rewrite")
         updated = text.replace(needle, replacement, 1)
 
+    front = ROOT / "articles" / "frontpage.json"
+    if front.is_file():
+        snapshot = json.loads(front.read_text(encoding="utf-8"))
+        updated = event_fallback(updated, snapshot.get("events") or [], now)
     updated = externalise_inline_masthead_logo(updated)
     updated = enable_multi_category_homepage(updated)
 

@@ -10,6 +10,10 @@
 (function () {
   "use strict";
 
+  // A cached loader may request this file. The current homepage manages its
+  // own approved events and filters independently of the news list.
+  if (typeof eventStories !== "undefined") return;
+
   function eventStart(value) {
     var start = new Date(value || "").getTime();
     return Number.isFinite(start) ? start : NaN;
