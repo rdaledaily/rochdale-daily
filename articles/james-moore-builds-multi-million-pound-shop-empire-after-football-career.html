@@ -325,12 +325,12 @@ svg {
             <h3>Legal and editorial note</h3>
             <p>This article was compiled from identified public sources and may be updated when further verified information becomes available.</p>
             <p><strong>Right to reply:</strong> Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.</p>
-            <p class="legal-links"><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/accessibility">Accessibility</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>
+            <p class="legal-links"><a href="/editorial-standards">Editorial standards</a> &middot; <a href="/corrections-log">Corrections</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/accessibility">Accessibility</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>
           </section>
           
         </div>
         <aside class="article-sidebar">
-          <div class="sidebar-box"><h3 class="rail-title">More on this</h3><a class="related-story" href="sponsored-precision-multitrade-services-property-maintenance"><img src="https://rochdaledaily.co.uk/assets/img/cards/6a46c565ef76-place-generated-card.jpg" alt="Illustration: Rochdale, business. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Sponsored: Precision Multitrade Services offers property maintenance with a 24-hour call-out</span></a><a class="related-story" href="sponsored-rafs-cleaning-service-carpet-upholstery-cleaning"><img src="https://rochdaledaily.co.uk/assets/img/cards/6a46c565ef76-place-generated-card.jpg" alt="Illustration: Rochdale, business. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Sponsored: Raf&#x27;s Cleaning Service offers carpet and upholstery cleaning across Rochdale and Middleton</span></a><a class="related-story" href="plans-approved-for-21-new-apartments-in-former-office-block-in-rochdale"><img src="https://rochdaledaily.co.uk/assets/img/cards/148db548691f8a4d-commons-photo.jpg" alt="File image: Yorkshire Street. Not a photograph of this event." loading="lazy" decoding="async"><span class="related-title">Plans approved for 21 new apartments in former office block in Rochdale</span></a><a class="related-story" href="cygnet-social-care-acquires-healey-care-rochdale-heywood"><img src="https://rochdaledaily.co.uk/assets/img/cards/healey-care-properties-cygnet-acquisition-supplied.jpg" alt="A six-image collage showing stone-built Healey Care properties in and around Rochdale" loading="lazy" decoding="async"><span class="related-title">Cygnet Social Care acquires Healey Care with services in Rochdale and Heywood</span></a><a class="related-story" href="finalists-announced-for-rochdale-business-awards-2026"><img src="https://rochdaledaily.co.uk/assets/img/cards/rochdale-business-awards-2026-logo.jpg" alt="The Rochdale Business Awards 2026 logo" loading="lazy" decoding="async"><span class="related-title">Rochdale Business Awards 2026: every finalist and what they are up for</span></a><a class="related-story" href="north-west-removals-and-storage-limited-to-be-wound-up-voluntarily"><img src="https://rochdaledaily.co.uk/assets/img/cards/6a46c565ef76-place-generated-card.jpg" alt="Illustration: Rochdale, business. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">North West Removals and Storage Limited to be wound up voluntarily</span></a></div>
+          <div class="sidebar-box"><h3 class="rail-title">More local reporting</h3><a class="related-story" href="plans-approved-for-21-new-apartments-in-former-office-block-in-rochdale"><img src="https://rochdaledaily.co.uk/assets/img/cards/148db548691f8a4d-commons-photo.jpg" alt="File image: Yorkshire Street. Not a photograph of this event." loading="lazy" decoding="async"><span class="related-title">Plans approved for 21 new apartments in former office block in Rochdale</span></a><a class="related-story" href="cygnet-social-care-acquires-healey-care-rochdale-heywood"><img src="https://rochdaledaily.co.uk/assets/img/cards/healey-care-properties-cygnet-acquisition-supplied.jpg" alt="A six-image collage showing stone-built Healey Care properties in and around Rochdale" loading="lazy" decoding="async"><span class="related-title">Cygnet Social Care acquires Healey Care with services in Rochdale and Heywood</span></a><a class="related-story" href="finalists-announced-for-rochdale-business-awards-2026"><img src="https://rochdaledaily.co.uk/assets/img/cards/rochdale-business-awards-2026-logo.jpg" alt="The Rochdale Business Awards 2026 logo" loading="lazy" decoding="async"><span class="related-title">Rochdale Business Awards 2026: every finalist and what they are up for</span></a><a class="related-story" href="north-west-removals-and-storage-limited-to-be-wound-up-voluntarily"><img src="https://rochdaledaily.co.uk/assets/img/cards/6a46c565ef76-place-generated-card.jpg" alt="Illustration: Rochdale, business. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">North West Removals and Storage Limited to be wound up voluntarily</span></a><a class="related-story" href="rochdale-zen-poor-wifi-small-business-sales"><img src="https://rochdaledaily.co.uk/assets/img/cards/6a46c565ef76-place-generated-card.jpg" alt="Illustration: Rochdale, business. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale-based Zen warns poor WiFi is costing small firms sales</span></a><a class="related-story" href="best-beauty-salons-in-rochdale-ranked"><img src="https://rochdaledaily.co.uk/assets/img/cards/best-beauty-salons-in-rochdale-ranked-supplied.jpg" alt="The Aesthetic Rooms logo: the words The Aesthetic Rooms, Medical, Skin, Beauty, in black on a cream circle" loading="lazy" decoding="async"><span class="related-title">The best beauty salons in Rochdale ranked</span></a></div>
           <section class="rail-newsletter" aria-labelledby="article-newsletter-title">
             <div class="rail-newsletter-kicker">Newsletter</div>
             <h3 id="article-newsletter-title">The borough in your inbox</h3>
@@ -391,7 +391,7 @@ svg {
         fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, consent: true, website: "", source: "article" }) })
           .then(function (res) { return res.json().catch(function () { return {}; }); })
           .then(function (data) {
-            if (data && data.ok) { status.textContent = data.message || "Thanks. You're on the list."; form.reset(); try { localStorage.setItem("rd_newsletter_done", "1"); } catch (e) {} }
+            if (data && data.ok) { status.textContent = data.message || "Thanks. You're on the list."; form.reset(); try { localStorage.setItem("rd_newsletter_done", "1"); } catch (e) {} try { document.dispatchEvent(new CustomEvent("rd:newsletter-saved")); } catch (e) {} }
             else { status.textContent = (data && data.error) || "Something went wrong. Please try again."; }
           })
           .catch(function () { status.textContent = "Something went wrong. Please try again."; });
@@ -419,13 +419,29 @@ svg {
       function set(store, key, value) { try { window[store].setItem(key, value); return true; } catch (e) { return false; } }
       var modal = document.getElementById("rd-newsletter-modal");
       if (!modal || !document.body.classList.contains("single-article")) return;
-      var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
-      // Without session storage there is no count to trust: never prompt.
-      if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+      // Inline markup runs before deferred cookie-consent.js. Start only
+      // once the choice is known, including a later opt-in on this page.
+      function allowed() {
+        return typeof window.rdPersonalisationConsent === "function"
+          && window.rdPersonalisationConsent() === true;
+      }
+      var counted = false;
+      function considerPrompt() {
+        if (!allowed()) {
+          if (!modal.hidden) close();
+          return;
+        }
+        if (counted) return;
+        counted = true;
+        var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
+        // Without session storage there is no count to trust: never prompt.
+        if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+        if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        setTimeout(window.showNewsletterModal, 5000);
+      }
       // rd_newsletter_done is the site-wide subscriber marker (menu.js, article-signup.js,
       // retention.js); rd_subscribed is honoured for anyone who signed up here first.
       function subscribed() { return get("localStorage", "rd_newsletter_done") || get("localStorage", "rd_subscribed"); }
-      if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
       var lastFocus = null;
       function close() {
         modal.hidden = true;
@@ -435,8 +451,8 @@ svg {
       }
       function onKey(event) { if (event.key === "Escape") close(); }
       window.showNewsletterModal = function () {
-        if (get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
-        set("sessionStorage", "rd_newsletter_prompted", "1");
+        if (!allowed() || !counted || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        if (!set("sessionStorage", "rd_newsletter_prompted", "1")) return;
         lastFocus = document.activeElement;
         modal.hidden = false;
         modal.style.display = "flex";
@@ -455,10 +471,11 @@ svg {
       });
       var form = document.getElementById("rd-newsletter-modal-form");
       var status = document.getElementById("rd-newsletter-modal-status");
+      if (!form || !status || !document.getElementById("rd-newsletter-modal-email")) return;
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var email = (document.getElementById("rd-newsletter-modal-email").value || "").trim();
-        var trap = form.querySelector('input[name="website"]').value;
+        var trap = (form.querySelector('input[name="website"]') || {}).value || "";
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
         status.textContent = "Signing you up\u2026";
         fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -474,7 +491,9 @@ svg {
           })
           .catch(function () { status.textContent = "Something went wrong. Please try again."; });
       });
-      setTimeout(window.showNewsletterModal, 5000);
+      window.addEventListener("rd:consent", considerPrompt);
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", considerPrompt);
+      else considerPrompt();
     })();
   </script>
   <script defer src="/assets/js/menu.js"></script>

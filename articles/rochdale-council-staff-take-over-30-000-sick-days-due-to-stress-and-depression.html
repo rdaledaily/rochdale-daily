@@ -333,12 +333,12 @@ svg {
             <h3>Legal and editorial note</h3>
             <p>This article was compiled from identified public sources and may be updated when further verified information becomes available.</p>
             <p><strong>Right to reply:</strong> Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.</p>
-            <p class="legal-links"><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/accessibility">Accessibility</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>
+            <p class="legal-links"><a href="/editorial-standards">Editorial standards</a> &middot; <a href="/corrections-log">Corrections</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/accessibility">Accessibility</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>
           </section>
           
         </div>
         <aside class="article-sidebar">
-          <div class="sidebar-box"><h3 class="rail-title">More on this</h3><a class="related-story" href="rochdale-house-prices-rise-by-4-1-over-the-past-year"><img src="https://rochdaledaily.co.uk/assets/img/cards/4217e0f83d9e-place-generated-card.jpg" alt="Illustration: Rochdale, news. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale house prices rise by 4.1% over the past year</span></a><a class="related-story" href="rochdale-council-generates-nearly-3-million-from-parking-fines-over-three-years"><span class="related-title">Rochdale Council generates nearly £3 million from parking fines over three years</span></a><a class="related-story" href="rochdale-150-warm-home-discount-letters-winter-2026"><img src="https://rochdaledaily.co.uk/assets/img/cards/4217e0f83d9e-place-generated-card.jpg" alt="Illustration: Rochdale, news. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">£150 off energy bills: Rochdale households urged to watch for important letter</span></a><a class="related-story" href="rochdale-christmas-grief-loneliness-mental-health-support-2026"><img src="https://rochdaledaily.co.uk/assets/img/cards/health-card.jpg" alt="Rochdale Daily health card" loading="lazy" decoding="async"><span class="related-title">Grief and loneliness at Christmas: local groups, NHS help and coping tips for Rochdale residents</span></a><a class="related-story" href="rochdale-house-prices-average-211-000-below-uk-average-of-273-100"><img src="https://rochdaledaily.co.uk/assets/img/cards/4217e0f83d9e-place-generated-card.jpg" alt="Illustration: Rochdale, news. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale house prices average £211,000, below UK average of £273,100</span></a><a class="related-story" href="rochdale-10-6-million-roads-maintenance-spending-2026-27"><img src="https://rochdaledaily.co.uk/assets/img/cards/35c8a2fb2d31-place-generated-card.jpg" alt="Illustration: Rochdale, transport. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale projects £10.6 million spending on roads as repair programme targets borough streets</span></a></div>
+          <div class="sidebar-box"><h3 class="rail-title">More local reporting</h3><a class="related-story" href="rochdale-house-prices-rise-by-4-1-over-the-past-year"><img src="https://rochdaledaily.co.uk/assets/img/cards/4217e0f83d9e-place-generated-card.jpg" alt="Illustration: Rochdale, news. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale house prices rise by 4.1% over the past year</span></a><a class="related-story" href="rochdale-council-generates-nearly-3-million-from-parking-fines-over-three-years"><span class="related-title">Rochdale Council generates nearly £3 million from parking fines over three years</span></a><a class="related-story" href="rochdale-150-warm-home-discount-letters-winter-2026"><img src="https://rochdaledaily.co.uk/assets/img/cards/4217e0f83d9e-place-generated-card.jpg" alt="Illustration: Rochdale, news. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">£150 off energy bills: Rochdale households urged to watch for important letter</span></a><a class="related-story" href="rochdale-christmas-grief-loneliness-mental-health-support-2026"><img src="https://rochdaledaily.co.uk/assets/img/cards/health-card.jpg" alt="Rochdale Daily health card" loading="lazy" decoding="async"><span class="related-title">Grief and loneliness at Christmas: local groups, NHS help and coping tips for Rochdale residents</span></a><a class="related-story" href="rochdale-house-prices-average-211-000-below-uk-average-of-273-100"><img src="https://rochdaledaily.co.uk/assets/img/cards/4217e0f83d9e-place-generated-card.jpg" alt="Illustration: Rochdale, news. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale house prices average £211,000, below UK average of £273,100</span></a><a class="related-story" href="rochdale-10-6-million-roads-maintenance-spending-2026-27"><img src="https://rochdaledaily.co.uk/assets/img/cards/35c8a2fb2d31-place-generated-card.jpg" alt="Illustration: Rochdale, transport. Not a photograph of the event." loading="lazy" decoding="async"><span class="related-title">Rochdale projects £10.6 million spending on roads as repair programme targets borough streets</span></a></div>
           <section class="rail-newsletter" aria-labelledby="article-newsletter-title">
             <div class="rail-newsletter-kicker">Newsletter</div>
             <h3 id="article-newsletter-title">The borough in your inbox</h3>
@@ -399,7 +399,7 @@ svg {
         fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, consent: true, website: "", source: "article" }) })
           .then(function (res) { return res.json().catch(function () { return {}; }); })
           .then(function (data) {
-            if (data && data.ok) { status.textContent = data.message || "Thanks. You're on the list."; form.reset(); try { localStorage.setItem("rd_newsletter_done", "1"); } catch (e) {} }
+            if (data && data.ok) { status.textContent = data.message || "Thanks. You're on the list."; form.reset(); try { localStorage.setItem("rd_newsletter_done", "1"); } catch (e) {} try { document.dispatchEvent(new CustomEvent("rd:newsletter-saved")); } catch (e) {} }
             else { status.textContent = (data && data.error) || "Something went wrong. Please try again."; }
           })
           .catch(function () { status.textContent = "Something went wrong. Please try again."; });
@@ -427,13 +427,29 @@ svg {
       function set(store, key, value) { try { window[store].setItem(key, value); return true; } catch (e) { return false; } }
       var modal = document.getElementById("rd-newsletter-modal");
       if (!modal || !document.body.classList.contains("single-article")) return;
-      var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
-      // Without session storage there is no count to trust: never prompt.
-      if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+      // Inline markup runs before deferred cookie-consent.js. Start only
+      // once the choice is known, including a later opt-in on this page.
+      function allowed() {
+        return typeof window.rdPersonalisationConsent === "function"
+          && window.rdPersonalisationConsent() === true;
+      }
+      var counted = false;
+      function considerPrompt() {
+        if (!allowed()) {
+          if (!modal.hidden) close();
+          return;
+        }
+        if (counted) return;
+        counted = true;
+        var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
+        // Without session storage there is no count to trust: never prompt.
+        if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+        if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        setTimeout(window.showNewsletterModal, 5000);
+      }
       // rd_newsletter_done is the site-wide subscriber marker (menu.js, article-signup.js,
       // retention.js); rd_subscribed is honoured for anyone who signed up here first.
       function subscribed() { return get("localStorage", "rd_newsletter_done") || get("localStorage", "rd_subscribed"); }
-      if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
       var lastFocus = null;
       function close() {
         modal.hidden = true;
@@ -443,8 +459,8 @@ svg {
       }
       function onKey(event) { if (event.key === "Escape") close(); }
       window.showNewsletterModal = function () {
-        if (get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
-        set("sessionStorage", "rd_newsletter_prompted", "1");
+        if (!allowed() || !counted || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        if (!set("sessionStorage", "rd_newsletter_prompted", "1")) return;
         lastFocus = document.activeElement;
         modal.hidden = false;
         modal.style.display = "flex";
@@ -463,10 +479,11 @@ svg {
       });
       var form = document.getElementById("rd-newsletter-modal-form");
       var status = document.getElementById("rd-newsletter-modal-status");
+      if (!form || !status || !document.getElementById("rd-newsletter-modal-email")) return;
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var email = (document.getElementById("rd-newsletter-modal-email").value || "").trim();
-        var trap = form.querySelector('input[name="website"]').value;
+        var trap = (form.querySelector('input[name="website"]') || {}).value || "";
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
         status.textContent = "Signing you up\u2026";
         fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -482,7 +499,9 @@ svg {
           })
           .catch(function () { status.textContent = "Something went wrong. Please try again."; });
       });
-      setTimeout(window.showNewsletterModal, 5000);
+      window.addEventListener("rd:consent", considerPrompt);
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", considerPrompt);
+      else considerPrompt();
     })();
   </script>
   <script defer src="/assets/js/menu.js"></script>
