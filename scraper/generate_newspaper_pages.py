@@ -146,57 +146,35 @@ def _article_types(article) -> set[str]:
     return {str(value).strip().lower() for value in raw if str(value).strip()}
 
 
-# Working out an article's ward is a regex scan of its whole text. Related
-# stories are chosen by scoring every article against every other one, so
-# without this cache the scan ran once per PAIR: measured 19 October 2026 on a
-# 327-story feed, 196,745 scans took 416 of the generator's 512 seconds, and
-# the deep lane's 12-minute page-generation step started timing out. The ward
-# of one article does not change during a run, so it is worked out once. The
-# key includes the fields the ward is read from, so an edited article is
-# never given a stale ward.
-_WARD_CACHE: dict = {}
-
-
-def _ward_of(article):
-    key = (
-        str(article.get("slug") or article.get("id") or ""),
-        str(article.get("title") or ""),
-        str(article.get("area") or ""),
-        len(str(article.get("content_html") or article.get("body") or "")),
-        len(str(article.get("excerpt") or article.get("summary") or "")),
+def _related_features(article):
+    return (
+        _normalised_area(article),
+        str(fp.ward_for_item(article) or "").strip().lower(),
+        fp.article_category(article),
+        _article_types(article),
+        _headline_terms(article),
+        int(bool(article.get("manual_article") or article.get("editorial_lock"))),
+        generate_pages.parse_iso(generate_pages.first_published_at(article)),
     )
-    if key not in _WARD_CACHE:
-        _WARD_CACHE[key] = str(fp.ward_for_item(article) or "").strip().lower()
-    return _WARD_CACHE[key]
 
 
 def _related_score(current, candidate):
-    score = 0
-    current_area = _normalised_area(current)
-    candidate_area = _normalised_area(candidate)
-    if current_area and candidate_area and current_area == candidate_area:
+    return _feature_score(_related_features(current), _related_features(candidate))
+
+
+def _feature_score(current, candidate):
+    area, ward, category, types, terms, _, _ = current
+    other_area, other_ward, other_category, other_types, other_terms, bonus, published = candidate
+    score = bonus
+    if area and area == other_area:
         score += 8
-
-    current_ward = _ward_of(current)
-    candidate_ward = _ward_of(candidate)
-    if current_ward and candidate_ward and current_ward == candidate_ward:
+    if ward and ward == other_ward:
         score += 10
-
-    if fp.article_category(current) == fp.article_category(candidate):
+    if category == other_category:
         score += 5
-
-    shared_types = _article_types(current) & _article_types(candidate)
-    score += min(3, len(shared_types) * 2)
-
-    shared_terms = _headline_terms(current) & _headline_terms(candidate)
-    score += min(8, len(shared_terms) * 2)
-
-    if candidate.get("manual_article") or candidate.get("editorial_lock"):
-        score += 1
-
-    published = generate_pages.parse_iso(generate_pages.first_published_at(candidate))
-    return (score, published)
-
+    score += min(3, len(types & other_types) * 2)
+    score += min(8, len(terms & other_terms) * 2)
+    return score, published
 
 
 from datetime import timezone as _tz
@@ -256,8 +234,23 @@ def _area_destination(area: str) -> str:
     return f"/wards/{slug}.html"
 
 
-def _recirc_pool(article, all_articles):
-    seen = {article.get("slug")}
+class _Edition(list):
+    """Prepare the unchanged edition once for all article pages, including the sidebar."""
+
+    def __init__(self, articles):
+        super().__init__(articles)
+        self.eligible = _eligible_recommendations(self)
+        self.ordinary = [row for row in self.eligible if not _sensitive(row)]
+        # Keep the data in this render pass. In particular, an edit with the
+        # same body length on a later pass must trigger a fresh ward lookup.
+        self.by_record = {id(row): _related_features(row) for row in self.eligible}
+
+    def features(self, row):
+        return self.by_record.get(id(row)) or _related_features(row)
+
+
+def _eligible_recommendations(all_articles):
+    seen = set()
     now = datetime.now(timezone.utc)
     pool = []
     for candidate in all_articles:
@@ -274,6 +267,17 @@ def _recirc_pool(article, all_articles):
         seen.add(slug)
         pool.append(candidate)
     return pool
+
+
+def _recirc_pool(article, all_articles):
+    if isinstance(all_articles, _Edition):
+        pool = all_articles.eligible if _sensitive(article) else all_articles.ordinary
+    else:
+        pool = _eligible_recommendations(all_articles)
+        if not _sensitive(article):
+            pool = [row for row in pool if not _sensitive(row)]
+    slug = article.get("slug")
+    return [row for row in pool if row["slug"] != slug]
 
 
 def _newest_first(items):
@@ -340,12 +344,10 @@ def _read_next_pool(article, all_articles):
         return []
     from generate_afc_hub import is_dale_story
     dale = is_dale_story(article)
-    source_sensitive = _sensitive(article)
     return [
         c for c in _recirc_pool(article, all_articles)
         if str(c.get("category") or "").strip().lower() == category
         and (not dale or is_dale_story(c))
-        and (source_sensitive or not _sensitive(c))
     ]
 
 
@@ -412,10 +414,11 @@ def _newsroom_related_stories_markup(article, all_articles):
     # reappearing in the sidebar after being excluded from Read next.
     from generate_afc_hub import is_dale_story
     dale = is_dale_story(article)
-    sensitive = _sensitive(article)
     related = [candidate for candidate in _recirc_pool(article, all_articles)
-               if (not dale or is_dale_story(candidate)) and (sensitive or not _sensitive(candidate))]
-    related.sort(key=lambda candidate: _related_score(article, candidate), reverse=True)
+               if not dale or is_dale_story(candidate)]
+    features = all_articles.features if isinstance(all_articles, _Edition) else _related_features
+    current = features(article)
+    related.sort(key=lambda candidate: _feature_score(current, features(candidate)), reverse=True)
     related = related[:6]
     if not related:
         return ""
@@ -525,6 +528,7 @@ def main() -> None:
     fp.is_low_quality_article = _newsroom_low_quality
     fp._article_rank = _newsroom_rank
     fp.select_frontpage = _newsroom_select_frontpage
+    generate_pages.prepare_recommendations = _Edition
     generate_pages.related_stories_markup = _newsroom_related_stories_markup
     generate_pages.read_next_markup = _newsroom_read_next_markup
     generate_pages.main()

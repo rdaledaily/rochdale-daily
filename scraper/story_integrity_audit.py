@@ -39,6 +39,10 @@ CATEGORY_OVERRIDES: dict[str, str] = {
     # Editor, 15 Nov 2026: analysis of prison inspection findings, filed as news.
     # "prison" in the headline would otherwise force crime and the police photo.
     "buckley-hall-prison-drugs-self-harm-requires-improvement": "news",
+    # Editor, 15 Dec 2026: "This is not an event." A police performance
+    # ranking was filed under What's On by the bare word "performance"; the
+    # word rule is fixed, this repairs the record it already misfiled.
+    "greater-manchester-police-retains-top-performance-ranking-as-level-1-force": "news",
     "rochdale-valiant-launches-new-media-portal-for-local-news": "news",
     "restoration-of-historic-packer-spout-steps-completed-in-rochdale-town-centre": "news",
     "rochdale-boroughwide-housing-appoints-paul-roberts-as-permanent-chair": "business",
@@ -160,7 +164,7 @@ def headline_category(article: dict[str, Any]) -> str | None:
         return "health"
 
     if hit(
-        r"\b(?:school|college|university|ofsted|teacher|headteacher|pupil|student|GCSE|A[- ]level|"
+        r"\b(?:school|college|university|ofsted|teacher|headteacher|pupil|student|GCSE|(?-i:A)[- ](?:L|l)evels?(?!\s*\d)|"
         r"education results?|exam results?)\b",
         title,
     ):
@@ -189,7 +193,11 @@ def headline_category(article: dict[str, Any]) -> str | None:
         return "environment"
 
     if hit(
-        r"\b(?:festival|concert|gig|exhibition|performance|parade|fair|bingo|open day|community event|"
+        r"\b(?:festival|concert|gig|exhibition|parade|fair|bingo|open day|community event|"
+        # Bare "performance" is also a ranking/match word (editor, 15 Dec
+        # 2026: "GMP retains top performance ranking" is not an event).
+        r"performances|(?:live|stage|dance|musical|theatre|choir|choral|band|"
+        r"orchestral|festive|christmas|comedy|drama|debut) performance|"
         r"live music|show at|tour at|fun day)\b",
         title,
     ):
