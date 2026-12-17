@@ -1488,6 +1488,41 @@ def extract_fact_notes(client, model: str, source_text: str, logger) -> list[str
         return []
 
 
+# A publisher headline can be repeated in an RSS summary or Google wrapper.
+# Require detail about this story before spending a model call on a rewrite.
+MIN_SOURCE_WORDS_BEYOND_HEADLINE = 20
+HEADLINE_GATED_KINDS = {"article", "publisher_rss", "aggregator_discovered_article"}
+
+
+def source_words_beyond_headlines(candidate, source_records) -> int:
+    """Count distinct words in primary and same-incident evidence only."""
+    def words(value):
+        text = re.sub(r"https?://\S+", " ", plain_text(value), flags=re.I)
+        return set(re.findall(r"[^\W_]+", text.casefold()))
+
+    known = words(getattr(candidate, "source_title", "")) | words(getattr(candidate, "source_name", ""))
+    detail = set()
+    for record in source_records or []:
+        if not isinstance(record, dict):
+            continue
+        # Ordinary source records in the story cluster predate context tags.
+        # Context research must identify the same incident, never background.
+        if record.get("context_is_same_incident", True) is not True:
+            continue
+        if record.get("context_role") not in (None, "", "primary", "same_incident"):
+            continue
+        if record.get("source_kind") == "official_social" and not record.get("context_is_same_incident"):
+            continue
+        for field in ("name", "source_name", "title"):
+            known.update(words(record.get(field)))
+        for field in ("summary", "body_excerpt"):
+            detail.update(words(record.get(field)))
+    if not source_records:
+        detail.update(words(getattr(candidate, "source_summary", "")))
+        detail.update(words(getattr(candidate, "source_body_excerpt", "")))
+    return len(detail - known)
+
+
 def request_article(
     *,
     client,
@@ -1521,6 +1556,19 @@ def request_article(
     if is_non_article_service_page(getattr(candidate, "source_url", "")):
         skip("editorial gate: REJECTED_NON_NEWS")
         return None
+
+    # The structured feeds, live alerts and GMP press releases have their
+    # own evidence format. Keep them and public-body sources on their own path.
+    kind = str(getattr(candidate, "source_kind", "") or "article").strip().casefold()
+    if kind in HEADLINE_GATED_KINDS:
+        from outlet_credibility import verdict_without_page
+        source = verdict_without_page(getattr(candidate, "source_url", "")) or {}
+        if not source.get("official"):
+            count = source_words_beyond_headlines(candidate, source_records)
+            if count < MIN_SOURCE_WORDS_BEYOND_HEADLINE:
+                skip(f"waiting for source text: {count} distinct words beyond the headlines "
+                     f"(needs {MIN_SOURCE_WORDS_BEYOND_HEADLINE})")
+                return None
 
     system_message = HOUSE_STYLE_SYSTEM
     source_kind = str(getattr(candidate, "source_kind", "") or "")
