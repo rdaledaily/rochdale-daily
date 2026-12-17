@@ -101,8 +101,12 @@ test('the event grid uses its own feed even when there are no news records', () 
     slice('    function areaLabel(', '\n    }') + '\n    }\n' +
     (code.includes('const formatEventDate') ? '' : slice('    const formatEventDate', '    // Tidy the credit')) +
     (code.includes('let communityEvents') ? '' : 'let communityEvents = [];') +
-    'return rows => { eventStories = prepareStories(rows); renderEvents("week"); };';
+    'return rows => { if (rows) { feedReady = true; eventStories = prepareStories(rows); } renderEvents("week"); };';
   const show = new Function('window', 'document', script)({}, {getElementById: () => grid});
+  assert.doesNotMatch(html, /^\s+renderEvents\(\);/m);
+  grid.innerHTML = '<a href="/articles/dated-fallback">Fair</a>';
+  show(null);
+  assert.match(grid.innerHTML, /dated-fallback/);
   const tomorrow = new Date(Date.now() + 86400000).toISOString();
   const yesterday = new Date(Date.now() - 86400000).toISOString();
   const event = { ...item, slug: 'wardle-fair', title: 'Wardle fair', source_kind: 'event',
