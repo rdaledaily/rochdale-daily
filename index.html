@@ -1804,7 +1804,12 @@
             <button class="event-filter" type="button" data-event-filter="free">Free</button>
             <a class="event-filter event-filter-all" href="/whats-on">See everything on</a>
           </div>
-          <div class="events-grid" id="events-grid"></div>
+          <div class="events-grid" id="events-grid"><!-- STATIC_EVENTS_START -->
+<article class="event-card"><div class="event-body"><div class="event-date">Sat 19 Dec</div><h3><a href="/articles/wardle-club-children-s-christmas-party">Wardle Club Children's Christmas Party</a></h3></div></article>
+<article class="event-card"><div class="event-body"><div class="event-date">Sat 19 Dec</div><h3><a href="/articles/bottomless-santa-at-the-albion-inn-whitworth-road">Bottomless Santa at the Albion Inn, Whitworth Road</a></h3></div></article>
+<article class="event-card"><div class="event-body"><div class="event-date">Sat 19 Dec</div><h3><a href="/articles/making-waves-recovery-pool-party-christmas-special-whitworth">Making Waves Recovery Pool Party: Christmas special, Whitworth</a></h3></div></article>
+<article class="event-card"><div class="event-body"><div class="event-date">Sat 19 Dec</div><h3><a href="/articles/bombay-boozy-bingo-2026">Bombay Boozy Bingo 2026</a></h3></div></article>
+<!-- STATIC_EVENTS_END --></div>
 
           <section class="add-event" id="add-event" aria-labelledby="add-event-title">
             <div class="add-event-head" id="add-event-head" role="button" tabindex="0"
@@ -4322,7 +4327,7 @@ function shareIconMarkup(action, label) {
         communityEvents = payload.events.filter(event => event && (!event.status || event.status === "published" || event.status === "approved"))
           .map(normaliseArticle);
         const activeFilter = document.querySelector("[data-event-filter].active");
-        renderEvents(activeFilter ? activeFilter.dataset.eventFilter : "week");
+        if (feedReady || communityEvents.length) renderEvents(activeFilter ? activeFilter.dataset.eventFilter : "week");
       } catch (error) {
         // Community events are additive. If the endpoint is unreachable the
         // page carries on with the scraped feed exactly as before.
