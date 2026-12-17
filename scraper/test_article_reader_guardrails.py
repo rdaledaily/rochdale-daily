@@ -44,13 +44,13 @@ def test_original_image_dimensions_and_visible_file_photo_note():
 def test_no_hidden_sponsored_or_crime_recommendations_on_ordinary_stories():
     story = {"slug": "cafe", "title": "Local cafe", "category": "community",
              "first_published_at": "2026-12-16T18:00:00Z", "area": "heywood"}
-    match = dict(story, slug="festival", title="Winter festival")
+    match = dict(story, slug="pantry", title="Community pantry receives funding")
     blocked = [dict(story, slug=flag, **{flag: True}) for flag in
                ("requires_approval", "draft", "hidden", "noindex", "sponsored", "briefing_slot")]
     crime = dict(story, slug="case", title="Man convicted after trial")
     for renderer in (newsroom._newsroom_read_next_markup, newsroom._newsroom_related_stories_markup):
         markup = renderer(story, [story, match, *blocked, crime, match])
-        assert markup.count('href="festival.html"') == 1
+        assert markup.count('href="pantry.html"') == 1
         assert all(f'href="{item["slug"]}.html"' not in markup for item in [*blocked, crime, story])
     feed = category_latest.build([match, *blocked])
-    assert [entry["slug"] for entry in feed["community"]] == ["festival"]
+    assert [entry["slug"] for entry in feed["community"]] == ["pantry"]
