@@ -2824,7 +2824,6 @@
         // the static edition is the best thing on the page. Leave it — but the
         // side "Latest" panel is built entirely from the feed, so with no feed
         // it would sit there as an empty labelled box. Hide it instead.
-        renderEvents();
         const latestList = document.getElementById("latest-list");
         if (latestList && !latestList.children.length) {
           const panel = latestList.closest(".latest-panel");
@@ -3509,6 +3508,8 @@
     }
 
     function renderEvents(filter = "week") {
+      // Preserve the dated HTML links until we have a real response.
+      if (!feedReady && !communityEvents.length) return;
       const submitted = new Set(eventStories.map(item => item.id));
       const liveEvents = [...eventStories, ...communityEvents.filter(item => !submitted.has(item.id))]
         .filter(story => story.category === "events")
@@ -4221,7 +4222,6 @@ function shareIconMarkup(action, label) {
     // and two empty lists — so a slow or blocked fetch left the reader with less
     // than a reader with JavaScript switched off. The feed renders when it
     // arrives; until then the static edition stands.
-    renderEvents();
     // Start the ticker immediately, independently of the article feed.
     restartBreakingTicker();
 
@@ -4327,7 +4327,7 @@ function shareIconMarkup(action, label) {
         communityEvents = payload.events.filter(event => event && (!event.status || event.status === "published" || event.status === "approved"))
           .map(normaliseArticle);
         const activeFilter = document.querySelector("[data-event-filter].active");
-        if (feedReady || communityEvents.length) renderEvents(activeFilter ? activeFilter.dataset.eventFilter : "week");
+        renderEvents(activeFilter ? activeFilter.dataset.eventFilter : "week");
       } catch (error) {
         // Community events are additive. If the endpoint is unreachable the
         // page carries on with the scraped feed exactly as before.
