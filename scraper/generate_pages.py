@@ -721,6 +721,11 @@ def comments_markup(article: dict[str, Any], slug: str, category: str) -> str:
     )
 
 
+def prepare_recommendations(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Hook for edition-wide indexing in generate_newspaper_pages."""
+    return articles
+
+
 def read_next_markup(article: dict[str, Any], all_articles: list[dict[str, Any]]) -> str:
     """End-of-story recirculation. Overridden by generate_newspaper_pages."""
     return ""
@@ -1890,6 +1895,7 @@ def main() -> None:
         checks, origin = story_checks.load_checks()
         articles = [dict(a, checked_at=checks[str(a.get('slug'))]) if str(a.get('slug')) in checks else a for a in articles]
         print(f'Newsdesk checks: {sum(1 for a in articles if a.get("checked_at"))} published page(s) carry a check (from {origin}).')
+    edition = prepare_recommendations(articles)
     for article in articles:
         slug = str(article['slug'])
         out_path = OUTPUT_DIR / f'{slug}.html'
@@ -1898,7 +1904,7 @@ def main() -> None:
             slugs_with_dates.append((slug, lastmod))
         if out_path.exists():
             updated_existing += 1
-        page_html = render_article_page(article, articles)
+        page_html = render_article_page(article, edition)
         out_path.write_text(page_html, encoding='utf-8')
         written += 1
 
