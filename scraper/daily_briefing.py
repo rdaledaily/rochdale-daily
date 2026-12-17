@@ -56,6 +56,7 @@ SLOTS = {
 # holds them below the top nine on the homepage.
 from feature_policy import is_public_warning, is_reserve_feature, is_traffic_notice  # noqa: E402
 from excerpt_clip import repair  # noqa: E402
+from locality_rules import normalise_text, overseas_namesake  # noqa: E402
 
 # Significance, not the clock, decides the order. A topic covered by several
 # stories in the window (Remembrance Sunday: seven) is the day's big story and
@@ -342,6 +343,15 @@ def weather_line(now_local):
     return ""
 
 
+def outside_borough(story):
+    """Catch overseas namesakes already present in an older or imported feed."""
+    text = " ".join(str(story.get(key) or "") for key in (
+        "title", "excerpt", "summary", "event_location", "source_title", "source_summary",
+        "source_body_excerpt", "content_html", "body",
+    ))
+    return bool(overseas_namesake(normalise_text(text)))
+
+
 def events_section(now_local, slot):
     """What is on today."""
     data = load(FRONTPAGE, {})
@@ -353,7 +363,8 @@ def events_section(now_local, slot):
             continue
         if start.astimezone(LONDON).date() != target:
             continue
-        hits.append(event)
+        if not outside_borough(event):
+            hits.append(event)
     if not hits:
         return ""
     items = "".join(
@@ -467,6 +478,7 @@ def build(slot: str, now_local: datetime):
         and story.get("sponsored") is not True
         # Traffic and roadworks notices never take a place in the briefing.
         and not is_traffic_notice(story)
+        and not outside_borough(story)
     ]
     fresh = []
     for story in published:

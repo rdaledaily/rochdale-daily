@@ -31,7 +31,7 @@ Negative evidence (new):
      city outside Greater Manchester, or a postcode outside the borough's
      OL / M / BL areas — the article is rejected.
 
-A genuine Rochdale mention or a trusted first-party source always outranks
+Except for explicit overseas namesakes, a trusted first-party source outranks
 rival geography: "A Rochdale man was jailed at Dorchester Crown Court" is
 still local news.
 """
@@ -700,6 +700,26 @@ def has_geographical_context(text: str, term: str) -> bool:
     return any(re.search(pattern, text, flags=re.IGNORECASE) for pattern in patterns)
 
 
+# Issue 104. An assigned area, a publisher or a rewrite can all add the
+# word "Rochdale" to a Canadian street story. Match the original location
+# before applying any of the source, traffic or newsletter exceptions.
+_REGINA_STREET_RE = re.compile(r"\brochdale[\s-]+(?:boulevard|blvd)\b", re.I)
+_MIDDLETON_RE = re.compile(r"\bmiddleton\b", re.I)
+_MIDDLETON_FOREIGN_RE = re.compile(
+    r"\b(?:Idaho|Boise|Nampa|Kuna|Treasure Valley|Nova Scotia|Wisconsin)\b"
+    r"|\bMiddleton,\s*ID\b", re.I,
+)
+
+
+def overseas_namesake(text: str) -> str:
+    """Return the ambiguous borough name when the location is demonstrably overseas."""
+    if _REGINA_STREET_RE.search(text):
+        return "rochdale"
+    if _MIDDLETON_RE.search(text) and _MIDDLETON_FOREIGN_RE.search(text):
+        return "middleton"
+    return ""
+
+
 def locality_evidence(
     text: str,
     source_name: str = "",
@@ -719,6 +739,10 @@ def locality_evidence(
 
     if source_is_denied(source_name, source_url):
         return {"local": False, "score": 0, "evidence": ["denied-source"]}
+
+    overseas = overseas_namesake(scan_text)
+    if overseas:
+        return {"local": False, "score": 0, "evidence": [f"impostor:{overseas}"]}
 
     if source_is_trusted_local(source_name, source_url):
         score += 5
@@ -758,7 +782,8 @@ def locality_evidence(
         if term_is_impostor(scan_text, term):
             evidence.append(f"impostor:{term}")
             continue
-        if term in HEAVY_NAMESAKE_TERMS and not (anchored or known_gm):
+        qualified = re.search(rf"{term_pattern(term)}\s*,\s*Greater Manchester\b", plain, re.I)
+        if term in HEAVY_NAMESAKE_TERMS and not (anchored or known_gm or qualified):
             score += 1
         else:
             score += 2
@@ -767,8 +792,10 @@ def locality_evidence(
     source_text = " ".join(
         part for part in (normalise_text(source_name), domain_of(source_url)) if part
     )
-    rivals = rival_geography_evidence(plain, source_text)
-    if rivals and not anchored:
+    # Rival evidence only affects unanchored stories. Avoid scanning the
+    # full text for every county and city when the decision is already made.
+    rivals = [] if anchored else rival_geography_evidence(plain, source_text)
+    if rivals:
         # The only positive evidence is ambiguous single-word terms, and the
         # article names somewhere else entirely. Treat it as non-local.
         evidence.extend(rivals)
@@ -806,6 +833,9 @@ def detect_area(
         if part
     )
 
+    if overseas_namesake(scan_text):
+        return ""
+
     # Specific area matching first.
     for area, terms in AREA_KEYWORDS.items():
         if area == "rochdale":
@@ -820,7 +850,7 @@ def detect_area(
                 return area
 
     if contains_term(plain, "rochdale"):
-        return "rochdale"
+        return "" if term_is_impostor(scan_text, "rochdale") else "rochdale"
 
     if fallback and source_is_trusted_local(source_name, source_url):
         return fallback

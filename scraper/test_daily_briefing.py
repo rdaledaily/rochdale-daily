@@ -63,6 +63,30 @@ class Contents(unittest.TestCase):
         self.assertNotIn("sponsored-example-plumber", article["content_html"])
         self.assertTrue(article["excerpt"].startswith("1 new story"), article["excerpt"])
 
+    def test_overseas_namesakes_never_reach_briefing_or_quiet_fallback(self) -> None:
+        for age in (1, 72):
+            when = london(9, 5) - timedelta(hours=age)
+            article = self.build([
+                story("canadian-report", when, title="Police on Rochdale Boulevard in Regina", category="crime"),
+                story("idaho-report", when, excerpt="Results for Middleton, Kuna, Nampa and Boise."),
+                story("local-report", when, title="New homes in Middleton, Greater Manchester"),
+            ])
+            self.assertIn("local-report", article["content_html"])
+            self.assertNotIn("canadian-report", article["content_html"])
+            self.assertNotIn("idaho-report", article["content_html"])
+            if age == 1:
+                self.assertTrue(article["excerpt"].startswith("1 new story"), article["excerpt"])
+
+    def test_events_section_checks_event_location(self) -> None:
+        start = london(11).isoformat()
+        events = [{"event_start_at": start, "slug": slug, "event_location": place}
+                  for slug, place in (("local-event", "Middleton, Greater Manchester"),
+                                      ("outside-event", "Middleton, Idaho"))]
+        with mock.patch.object(briefing, "load", return_value={"events": events}):
+            html = briefing.events_section(london(9), "morning")
+        self.assertIn("local-event", html)
+        self.assertNotIn("outside-event", html)
+
     def test_quiet_night_does_not_fall_back_to_adverts(self) -> None:
         old = london(9, 5) - timedelta(days=3)
         article = self.build([story("sponsored-example-plumber", old, sponsored=True), story("older-news", old)])
