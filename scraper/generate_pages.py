@@ -128,6 +128,7 @@ def scrub_legacy_comment_markup(pages_dir: Path, skip: set[str]) -> int:
         cleaned = original
         for pattern in LEGACY_COMMENT_MARKUP:
             cleaned = pattern.sub('', cleaned)
+        cleaned = refresh_archived_newsletter(cleaned)
         if cleaned != original:
             path.write_text(cleaned, encoding='utf-8')
             scrubbed += 1
@@ -686,7 +687,13 @@ def report_box_markup() -> str:
     310px rail; in the 600px body column they left most of the line empty."""
     return '<section class="report-box article-report" style="margin-top:28px">\n        <h2 class="report-title">Report what you know</h2>\n        <p>This article is marked as a police matter. Send information directly through an official reporting channel, not to Rochdale Daily.</p>\n        <div class="report-chips">\n          <a class="report-chip primary" href="tel:999">Emergency &middot; 999</a>\n          <a class="report-chip" href="https://crimestoppers-uk.org/give-information/forms/give-information-anonymously" target="_blank" rel="noopener">Crimestoppers &middot; 0800 555 111</a>\n          <a class="report-chip" href="https://www.gmp.police.uk/ro/report/" target="_blank" rel="noopener">Report to GMP</a>\n        </div>\n      </section>'
 
-NO_COMMENT_CATEGORIES = {"crime"}
+NO_COMMENT_CATEGORIES = {"crime", "court", "courts", "police"}
+# Mirror the server-side check (functions/api/comments.js) on stories that
+# still carry their original section after a police update.
+CRIME_HEADLINE = re.compile(
+    r"\b(?:assault(?:ed|s)?(?![ -]+courses?\b)|arrest(?:ed|s)|stabb(?:ed|ings?)|murder(?!\s+mystery)|manslaughter|rape|sexual abuse|jailed|sentenced|convicted|charged with|pleads? (?:not )?guilty|crown court|magistrates[’']? court)\b",
+    re.I,
+)
 
 
 def comments_markup(article: dict[str, Any], slug: str, category: str) -> str:
@@ -698,7 +705,9 @@ def comments_markup(article: dict[str, Any], slug: str, category: str) -> str:
     Every other section is open: participation is the point, crime is the
     exception.
     """
-    if str(category or "").strip().lower() in NO_COMMENT_CATEGORIES or article.get("police_matter"):
+    if (str(category or "").strip().lower() in NO_COMMENT_CATEGORIES
+            or article.get("police_matter") or article.get("comments_disabled")
+            or article.get("comments_closed") or CRIME_HEADLINE.search(str(article.get("title") or ""))):
         return (
             '<section class="comments-closed">'
             "<p>Comments are closed on crime and court reporting. "
@@ -1066,10 +1075,16 @@ def hero_image_markup(article: dict[str, Any], image_url: str) -> str:
                 '</figcaption>'
             )
 
+    if not caption and note_html:
+        caption = '<figcaption class="article-image-credit">' + note_html + '</figcaption>'
+    # Reserve space for the original photograph, never a social-preview crop.
+    from og_images import image_size
+    size = image_size(image_url)
+    dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ''
     return (
         '<figure class="article-hero-image">'
         '<img src="' + esc(image_url) + '" alt="' + esc(alt) + '" loading="eager" '
-        'fetchpriority="high">'
+        'fetchpriority="high"' + dimensions + '>'
         + caption +
         '</figure>'
     )
@@ -1243,13 +1258,29 @@ NEWSLETTER_MODAL = """  <div id="rd-newsletter-modal" class="rd-newsletter-modal
       function set(store, key, value) { try { window[store].setItem(key, value); return true; } catch (e) { return false; } }
       var modal = document.getElementById("rd-newsletter-modal");
       if (!modal || !document.body.classList.contains("single-article")) return;
-      var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
-      // Without session storage there is no count to trust: never prompt.
-      if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+      // Inline markup runs before deferred cookie-consent.js. Start only
+      // once the choice is known, including a later opt-in on this page.
+      function allowed() {
+        return typeof window.rdPersonalisationConsent === "function"
+          && window.rdPersonalisationConsent() === true;
+      }
+      var counted = false;
+      function considerPrompt() {
+        if (!allowed()) {
+          if (!modal.hidden) close();
+          return;
+        }
+        if (counted) return;
+        counted = true;
+        var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
+        // Without session storage there is no count to trust: never prompt.
+        if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+        if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        setTimeout(window.showNewsletterModal, 5000);
+      }
       // rd_newsletter_done is the site-wide subscriber marker (menu.js, article-signup.js,
       // retention.js); rd_subscribed is honoured for anyone who signed up here first.
       function subscribed() { return get("localStorage", "rd_newsletter_done") || get("localStorage", "rd_subscribed"); }
-      if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
       var lastFocus = null;
       function close() {
         modal.hidden = true;
@@ -1259,8 +1290,8 @@ NEWSLETTER_MODAL = """  <div id="rd-newsletter-modal" class="rd-newsletter-modal
       }
       function onKey(event) { if (event.key === "Escape") close(); }
       window.showNewsletterModal = function () {
-        if (get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
-        set("sessionStorage", "rd_newsletter_prompted", "1");
+        if (!allowed() || !counted || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        if (!set("sessionStorage", "rd_newsletter_prompted", "1")) return;
         lastFocus = document.activeElement;
         modal.hidden = false;
         modal.style.display = "flex";
@@ -1279,10 +1310,11 @@ NEWSLETTER_MODAL = """  <div id="rd-newsletter-modal" class="rd-newsletter-modal
       });
       var form = document.getElementById("rd-newsletter-modal-form");
       var status = document.getElementById("rd-newsletter-modal-status");
+      if (!form || !status || !document.getElementById("rd-newsletter-modal-email")) return;
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var email = (document.getElementById("rd-newsletter-modal-email").value || "").trim();
-        var trap = form.querySelector('input[name="website"]').value;
+        var trap = (form.querySelector('input[name="website"]') || {}).value || "";
         if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
         status.textContent = "Signing you up\\u2026";
         fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -1298,9 +1330,27 @@ NEWSLETTER_MODAL = """  <div id="rd-newsletter-modal" class="rd-newsletter-modal
           })
           .catch(function () { status.textContent = "Something went wrong. Please try again."; });
       });
-      setTimeout(window.showNewsletterModal, 5000);
+      window.addEventListener("rd:consent", considerPrompt);
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", considerPrompt);
+      else considerPrompt();
     })();
   </script>"""
+
+
+def refresh_archived_newsletter(page: str) -> str:
+    """Older articles retain inline scripts even after a full publication run."""
+    if "rd_visit_count" not in page:
+        return page
+    current = NEWSLETTER_MODAL[NEWSLETTER_MODAL.index("<script>"):]
+
+    def upgrade(match: re.Match) -> str:
+        script = match.group(0)
+        if ("rd_visit_count" in script and "rd-newsletter-modal" in script
+                and "rdPersonalisationConsent" not in script):
+            return current
+        return script
+
+    return re.sub(r"<script>.*?</script>", upgrade, page, flags=re.S)
 
 
 SEO_OVERRIDES_JSON = Path(os.getenv('SEO_OVERRIDES_JSON', 'seo_overrides.json'))
@@ -1397,6 +1447,8 @@ def render_article_page(article: dict[str, Any], all_articles: list[dict[str, An
         content = story_series.insert(content, article, all_articles)
     except Exception as exc:  # never let a link pass block a page
         print(f'Series links skipped for {article.get("slug")}: {type(exc).__name__}: {exc}')
+    comments = comments_markup(article, slug, category)
+    comment_script = '<script defer src="/assets/js/article-comments.js"></script>' if 'id="comments-root"' in comments else ''
     hero = hero_image_markup(article, image_url)
     # A photograph of the story goes straight under the headline, so it is on
     # the first screen of a phone (measured 6 Nov 2026: it started at 957px on
@@ -1469,8 +1521,8 @@ def render_article_page(article: dict[str, Any], all_articles: list[dict[str, An
     )
     robots = 'noindex,follow,max-image-preview:large' if article_should_noindex(article) else 'index,follow,max-image-preview:large'
     return f'''<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <meta name="robots" content="{robots}">\n  <link rel="alternate" type="application/rss+xml" title="Rochdale Daily stories" href="/rss.xml">\n  <title>{esc(_title_tag(str(article.get('seo_title') or '').strip() or title))}</title>\n  <meta name="description" content="{esc(description)}">\n  <link rel="canonical" href="{esc(canonical_url)}">\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  {TOKEN_STYLESHEET_LINK}\n  <style>{SITE_CSS}</style>\n  {EDITORIAL_STYLESHEET_LINK}\n\n  <meta property="og:type" content="article">\n  <meta property="og:site_name" content="Rochdale Daily">\n  <meta name="author" content="{byline}">\n  <meta name="keywords" content="{esc(seo_keywords(article))}">\n  <meta property="og:title" content="{esc(social_title)}">\n  <meta property="og:description" content="{esc(description)}">\n{og_image_tags(article, image_url)}  <meta property="og:url" content="{esc(canonical_url)}">\n  <meta property="article:published_time" content="{esc(published)}">\n  <meta property="article:modified_time" content="{esc(last_modified_at(article) or published)}">\n  <meta property="article:section" content="{esc(category_label(category))}">\n  <meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:title" content="{esc(social_title)}">\n  <meta name="twitter:description" content="{esc(description)}">\n  <meta name="twitter:image" content="{esc(twitter_image(article, image_url))}">\n  <meta name="twitter:image:alt" content="{esc(image_alt_text(article, image_url))}">\n  <meta name="news_keywords" content="{esc(seo_keywords(article))}">\n{article_tag_markup(article)}\n  <script type="application/ld+json">{json_ld(article, canonical_url, image_url)}</script>\n{live_ld_tag}</head>\n<body class="single-article">\n  {site_shell_markup("../index.html")}\n\n  <div class="page-shell">\n    <div class="wrap article-body">\n      <div class="ad-slot ad-slot-leaderboard" data-ad-slot="article-leaderboard" role="presentation" aria-hidden="true"></div>\n      <div class="article-layout">\n        <div class="article-main" data-live-slug="{esc(slug)}">\n          <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Rochdale News</a><span aria-hidden="true">/</span><a href="/news/{esc(category)}.html">{esc(category_label(category))}</a>{ongoing_chip}</nav>\n          <h1>{esc(title)}</h1>\n          {hero if hero_first else ''}\n          <p class="article-standfirst">{esc(article.get('excerpt') or article.get('summary') or '')}</p>\n          <div class="article-byline">\n            <span>By {byline}</span>\n            {byline_date_span}\n            {share_icons_markup(canonical_url, title)}\n          </div>\n          {live_block if live_block else developing_note}\n          {'' if hero_first else hero}\n          <div class="article-copy">{content}\n          {sources_markup(article)}</div>
-          <p class="whatsapp-follow"><a href="https://whatsapp.com/channel/0029VbEPhzKHQbS01ZCio506" target="_blank" rel="noopener">Get breaking Rochdale news first: follow Rochdale Daily on WhatsApp</a></p>\n          {corrections_markup(article)}\n          {comments_markup(article, slug, category)}\n          {read_next_markup(article, all_articles)}\n          <section class="editorial-legal-note">\n            <h3>Legal and editorial note</h3>\n            <p>{esc(article.get('legal_disclaimer') or ('No finding of guilt should be inferred from an arrest, allegation or charge. Anyone accused is presumed innocent unless and until convicted.' if article.get('sensitive_story') else 'This article was compiled from identified public sources and may be updated.'))}</p>\n            <p><strong>Right to reply:</strong> {esc(article.get('right_to_reply') or 'Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.')}</p>\n            <p class="legal-links"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/accessibility.html">Accessibility</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>\n          </section>\n          {(report_box_markup() if police_matter else '')}\n        </div>\n        <aside class="article-sidebar">\n          {related_stories_markup(article, all_articles)}\n          {newsletter_box_markup("article-newsletter")}\n          <div class="ad-slot ad-slot-mrec" data-ad-slot="article-mrec" data-ad-optional hidden aria-hidden="true"></div>\n        </aside>\n      </div>\n    </div>\n  </div>\n\n  <script>\n    document.addEventListener("click", function(event) {{\n      var trigger = event.target.closest("[data-share]");\n      if (!trigger) return;\n      var action = trigger.dataset.share;\n      var url = trigger.dataset.url;\n      if (action === "copy") {{\n        navigator.clipboard.writeText(url).catch(function() {{}});\n      }}\n      if (action === "facebook") {{\n        window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "whatsapp") {{\n        window.open("https://wa.me/?text=" + encodeURIComponent((trigger.dataset.title || "") + " " + url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "x") {{\n        window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(trigger.dataset.title || "") + "&url=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "bluesky") {{\n        window.open("https://bsky.app/intent/compose?text=" + encodeURIComponent((trigger.dataset.title || "") + " " + url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "email") {{\n        window.location.href = "mailto:?subject=" + encodeURIComponent(trigger.dataset.title || "") + "&body=" + encodeURIComponent(url);\n      }}\n    }});\n\n    // The sidebar newsletter box. Same endpoint and same payload shape as the\n    // homepage, so there is one subscriber list; source says which box it came\n    // from. Guarded on the element so a page rendered without the box is fine.\n    (function () {{\n      var form = document.getElementById("article-newsletter-form");\n      if (!form) return;\n      var status = document.getElementById("article-newsletter-status");\n      form.addEventListener("submit", function (event) {{\n        event.preventDefault();\n        var email = (document.getElementById("article-newsletter-email").value || "").trim();\n        if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/.test(email)) {{ status.textContent = "Please enter a valid email address."; return; }}\n        status.textContent = "Signing you up\\u2026";\n        fetch("/api/newsletter", {{ method: "POST", headers: {{ "Content-Type": "application/json" }}, body: JSON.stringify({{ email: email, consent: true, website: "", source: "article" }}) }})\n          .then(function (res) {{ return res.json().catch(function () {{ return {{}}; }}); }})\n          .then(function (data) {{\n            if (data && data.ok) {{ status.textContent = data.message || "Thanks. You're on the list."; form.reset(); try {{ localStorage.setItem("rd_newsletter_done", "1"); }} catch (e) {{}} }}\n            else {{ status.textContent = (data && data.error) || "Something went wrong. Please try again."; }}\n          }})\n          .catch(function () {{ status.textContent = "Something went wrong. Please try again."; }});\n      }});\n    }})();\n      </script>\n{NEWSLETTER_MODAL}\n  <script defer src="/assets/js/menu.js"></script>
-  <script defer src="/assets/js/new-story-alerts.js"></script>\n  <script defer src="/assets/js/article-comments.js"></script>\n  <script defer src="/assets/js/read-next.js"></script>\n  <script defer src="/assets/js/live-blog.js"></script>\n  <script defer src="/assets/js/article-checked.js"></script>\n  <script defer src="/assets/js/cookie-consent.js"></script>\n  <script defer src="/assets/ads.js"></script>\n</body>\n</html>\n'''
+          <p class="whatsapp-follow"><a href="https://whatsapp.com/channel/0029VbEPhzKHQbS01ZCio506" target="_blank" rel="noopener">Get breaking Rochdale news first: follow Rochdale Daily on WhatsApp</a></p>\n          {corrections_markup(article)}\n          {comments}\n          {read_next_markup(article, all_articles)}\n          <section class="editorial-legal-note">\n            <h3>Legal and editorial note</h3>\n            <p>{esc(article.get('legal_disclaimer') or ('No finding of guilt should be inferred from an arrest, allegation or charge. Anyone accused is presumed innocent unless and until convicted.' if article.get('sensitive_story') else 'This article may be updated as more information becomes available.'))}</p>\n            <p><strong>Right to reply:</strong> {esc(article.get('right_to_reply') or 'Anyone directly affected may request a correction or right of reply by emailing news@rochdaledaily.co.uk.')}</p>\n            <p class="legal-links"><a href="/editorial-standards.html">Editorial standards</a> &middot; <a href="/corrections-log.html">Corrections</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/accessibility.html">Accessibility</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></p>\n          </section>\n          {(report_box_markup() if police_matter else '')}\n        </div>\n        <aside class="article-sidebar">\n          {related_stories_markup(article, all_articles)}\n          {newsletter_box_markup("article-newsletter")}\n          <div class="ad-slot ad-slot-mrec" data-ad-slot="article-mrec" data-ad-optional hidden aria-hidden="true"></div>\n        </aside>\n      </div>\n    </div>\n  </div>\n\n  <script>\n    document.addEventListener("click", function(event) {{\n      var trigger = event.target.closest("[data-share]");\n      if (!trigger) return;\n      var action = trigger.dataset.share;\n      var url = trigger.dataset.url;\n      if (action === "copy") {{\n        navigator.clipboard.writeText(url).catch(function() {{}});\n      }}\n      if (action === "facebook") {{\n        window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "whatsapp") {{\n        window.open("https://wa.me/?text=" + encodeURIComponent((trigger.dataset.title || "") + " " + url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "x") {{\n        window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(trigger.dataset.title || "") + "&url=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "bluesky") {{\n        window.open("https://bsky.app/intent/compose?text=" + encodeURIComponent((trigger.dataset.title || "") + " " + url), "_blank", "noopener,noreferrer");\n      }}\n      if (action === "email") {{\n        window.location.href = "mailto:?subject=" + encodeURIComponent(trigger.dataset.title || "") + "&body=" + encodeURIComponent(url);\n      }}\n    }});\n\n    // The sidebar newsletter box. Same endpoint and same payload shape as the\n    // homepage, so there is one subscriber list; source says which box it came\n    // from. Guarded on the element so a page rendered without the box is fine.\n    (function () {{\n      var form = document.getElementById("article-newsletter-form");\n      if (!form) return;\n      var status = document.getElementById("article-newsletter-status");\n      form.addEventListener("submit", function (event) {{\n        event.preventDefault();\n        var email = (document.getElementById("article-newsletter-email").value || "").trim();\n        if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/.test(email)) {{ status.textContent = "Please enter a valid email address."; return; }}\n        status.textContent = "Signing you up\\u2026";\n        fetch("/api/newsletter", {{ method: "POST", headers: {{ "Content-Type": "application/json" }}, body: JSON.stringify({{ email: email, consent: true, website: "", source: "article" }}) }})\n          .then(function (res) {{ return res.json().catch(function () {{ return {{}}; }}); }})\n          .then(function (data) {{\n            if (data && data.ok) {{ status.textContent = data.message || "Thanks. You're on the list."; form.reset(); try {{ localStorage.setItem("rd_newsletter_done", "1"); }} catch (e) {{}} try {{ document.dispatchEvent(new CustomEvent("rd:newsletter-saved")); }} catch (e) {{}} }}\n            else {{ status.textContent = (data && data.error) || "Something went wrong. Please try again."; }}\n          }})\n          .catch(function () {{ status.textContent = "Something went wrong. Please try again."; }});\n      }});\n    }})();\n      </script>\n{NEWSLETTER_MODAL}\n  <script defer src="/assets/js/menu.js"></script>
+  <script defer src="/assets/js/new-story-alerts.js"></script>\n  {comment_script}\n  <script defer src="/assets/js/read-next.js"></script>\n  <script defer src="/assets/js/live-blog.js"></script>\n  <script defer src="/assets/js/article-checked.js"></script>\n  <script defer src="/assets/js/cookie-consent.js"></script>\n  <script defer src="/assets/ads.js"></script>\n</body>\n</html>\n'''
 
 def load_articles(blocklist: Any | None = None) -> list[dict[str, Any]]:
     if not ARTICLES_JSON.exists():

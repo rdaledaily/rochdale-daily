@@ -516,7 +516,12 @@ def apply(root: Path, rows=None, images=False, network_images=True):
             # An explicit caption distinguishes a file image/place illustration
             # from a photograph of the reported incident.
             hero_src=raw_image if raw_image.startswith(('https://','http://')) else '/'+raw_image.lstrip('/')
-            figure='<figure class="article-hero-image"><img src="'+html.escape(hero_src,quote=True)+'" alt="'+html.escape(str(row.get('image_alt') or row['title']),quote=True)+'" loading="eager"><figcaption>'+_image_note_html(row)+html.escape(str(row.get('image_credit') or 'Rochdale Daily'))
+            # The archive pass replaces the original figure. Keep its priority
+            # and reserve the dimensions of the new photograph after a swap.
+            from og_images import image_size
+            size = image_size(raw_image, root)
+            dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ''
+            figure='<figure class="article-hero-image"><img src="'+html.escape(hero_src,quote=True)+'" alt="'+html.escape(str(row.get('image_alt') or row['title']),quote=True)+'" loading="eager" fetchpriority="high"'+dimensions+'><figcaption>'+_image_note_html(row)+html.escape(str(row.get('image_credit') or 'Rochdale Daily'))
             if row.get('image_credit_url'):
                 figure+=' <a href="'+html.escape(row['image_credit_url'],quote=True)+'" rel="noopener noreferrer">Image source</a>'
             figure+='</figcaption></figure>'
