@@ -23,7 +23,10 @@ class FakeClient:
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(draft)))])
 
 
-def run(client, issues_by_attempt):
+BODY = " ".join(f"fact{i}" for i in range(20))
+
+
+def run(client, issues_by_attempt, *, candidate=None, records=None):
     """Drive request_article with quality_issues stubbed per attempt."""
     skips = []
     calls = {"n": 0}
@@ -36,8 +39,8 @@ def run(client, issues_by_attempt):
     with mock.patch.object(eu, "quality_issues", fake_quality), \
          mock.patch.object(eu, "normalise_draft", lambda d: d):
         result = eu.request_article(
-            client=client, model="test", schema={}, candidate=SimpleNamespace(source_url="u", source_name="s"),
-            source_records=[], social_context=[], source_text="x " * 200, sensitive=False,
+            client=client, model="test", schema={}, candidate=candidate or SimpleNamespace(source_url="u", source_name="s"),
+            source_records=records if records is not None else [{"body_excerpt": BODY}], social_context=[], source_text="x " * 200, sensitive=False,
             right_to_reply_email="n@x", logger=logging.getLogger("t"), on_skip=skips.append,
         )
     return result, skips
@@ -87,10 +90,56 @@ class RewriteSkipReasons(unittest.TestCase):
         with mock.patch.object(eu, "quality_issues", lambda *a, **k: []), mock.patch.object(eu, "normalise_draft", lambda d: d):
             result = eu.request_article(
                 client=client, model="test", schema={}, candidate=SimpleNamespace(source_url="u"),
-                source_records=[], social_context=[], source_text="x", sensitive=False,
+                source_records=[{"body_excerpt": BODY}], social_context=[], source_text="x", sensitive=False,
                 right_to_reply_email="n@x", logger=logging.getLogger("t"),
             )
         self.assertIsNone(result)
+
+
+class PublisherEvidence(unittest.TestCase):
+    def candidate(self, kind="article", url="https://example.org/news/appeal"):
+        return SimpleNamespace(source_title="Rochdale appeal", source_name="Local Paper", source_url=url,
+                               source_kind=kind, source_summary="Rochdale appeal - Local Paper", source_body_excerpt="")
+
+    def test_headlines_and_background_cannot_trigger_rewrites(self):
+        from scraper import rewrite_outcome_for_reason
+        records = [{"name": "Local Paper", "title": "Rochdale appeal", "summary": "Rochdale appeal Local Paper"}]
+        for role in ("public_background", "historical_comparison", "policing_priorities"):
+            records.append({"context_role": role, "context_is_same_incident": False, "body_excerpt": BODY})
+        records.append({"context_role": "public_background", "body_excerpt": BODY})
+        records.append({"context_is_same_incident": False, "body_excerpt": BODY})
+        for kind in ("publisher_rss", "article", "aggregator_discovered_article"):
+            with self.subTest(kind=kind):
+                client = FakeClient(lambda _: DRAFT)
+                result, reasons = run(client, [[]], candidate=self.candidate(kind), records=records)
+                self.assertIsNone(result)
+                self.assertEqual(client.calls, 0)
+                self.assertEqual(len(reasons), 1)
+                self.assertTrue(reasons[0].startswith("waiting for source text: 0 "))
+                self.assertEqual(rewrite_outcome_for_reason(reasons[0]), "failed")
+
+    def test_distinct_threshold_and_same_incident_corroboration(self):
+        candidate = self.candidate("publisher_rss")
+        self.assertEqual(eu.source_words_beyond_headlines(candidate, []), 0)
+        short = BODY.rsplit(" ", 1)[0]
+        client = FakeClient(lambda _: DRAFT)
+        records = [{"summary": short, "body_excerpt": short}]
+        run(client, [[]], candidate=candidate, records=records)
+        self.assertEqual(client.calls, 0)
+        records.append({"context_role": "same_incident", "context_is_same_incident": True,
+                        "body_excerpt": "fact19"})
+        self.assertEqual(run(client, [[]], candidate=candidate, records=records), (DRAFT, []))
+        self.assertEqual(client.calls, 1)
+
+    def test_short_official_sources_and_structured_records_keep_their_own_rules(self):
+        cases = [self.candidate("article", "https://www.rochdale.gov.uk/news/article/1")]
+        cases.extend(self.candidate(kind) for kind in ("primary_data", "live", "inspection_register",
+                                                      "food_hygiene_rating", "press_release"))
+        for candidate in cases:
+            with self.subTest(kind=candidate.source_kind):
+                client = FakeClient(lambda _: DRAFT)
+                self.assertEqual(run(client, [[]], candidate=candidate, records=[]), (DRAFT, []))
+                self.assertEqual(client.calls, 1)
 
 
 if __name__ == "__main__":

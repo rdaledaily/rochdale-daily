@@ -39,6 +39,7 @@ still local news.
 from __future__ import annotations
 
 import html
+import functools
 import re
 from typing import Any
 from urllib.parse import urlparse
@@ -590,12 +591,34 @@ def source_is_trusted_local(source_name: str = "", source_url: str = "") -> bool
     )
 
 
+# PLACE_PREFIXES / PLACE_SUFFIXES are fixed tuples, so their regex
+# alternations are built once rather than on every term of every article.
+_PREFIX_ALTERNATION = "|".join(
+    re.escape(prefix) for prefix in sorted(PLACE_PREFIXES, key=len, reverse=True)
+)
+_SUFFIX_ALTERNATION = "|".join(
+    re.escape(suffix) for suffix in sorted(PLACE_SUFFIXES, key=len, reverse=True)
+)
+
+
+@functools.lru_cache(maxsize=None)
+def _compiled(pattern: str, flags: int) -> "re.Pattern[str]":
+    """Compile each locality pattern once per process.
+
+    The checks build several thousand distinct patterns (every rival and local
+    term against the place prefixes). That is far more than the re module's
+    own 512-entry cache holds, so without this every call recompiled them and
+    re-checking the archive took about five minutes a run.
+    """
+    return re.compile(pattern, flags)
+
+
 def term_pattern(term: str) -> str:
     return rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])"
 
 
 def contains_term(text: str, term: str) -> bool:
-    return bool(re.search(term_pattern(term), text, flags=re.IGNORECASE))
+    return bool(_compiled(term_pattern(term), re.IGNORECASE).search(text))
 
 
 def mentioned_as_surname(text: str, term: str) -> bool:
@@ -648,14 +671,12 @@ def rival_term_used_as_place(text: str, term: str) -> bool:
     if " " in term:
         return contains_term(text, term)
     escaped_term = term_pattern(term)
-    prefixes = "|".join(
-        re.escape(prefix) for prefix in sorted(PLACE_PREFIXES, key=len, reverse=True)
-    )
+    prefixes = _PREFIX_ALTERNATION
     patterns = (
         rf"\b(?:{prefixes})\s+(?:the\s+)?{escaped_term}",
         rf",\s*{escaped_term}",
     )
-    return any(re.search(pattern, text, flags=re.IGNORECASE) for pattern in patterns)
+    return any(_compiled(pattern, re.IGNORECASE).search(text) for pattern in patterns)
 
 
 def rival_geography_evidence(text: str, source_text: str = "") -> list[str]:
@@ -684,12 +705,8 @@ def has_geographical_context(text: str, term: str) -> bool:
         return False
 
     escaped_term = term_pattern(term)
-    prefixes = "|".join(
-        re.escape(prefix) for prefix in sorted(PLACE_PREFIXES, key=len, reverse=True)
-    )
-    suffixes = "|".join(
-        re.escape(suffix) for suffix in sorted(PLACE_SUFFIXES, key=len, reverse=True)
-    )
+    prefixes = _PREFIX_ALTERNATION
+    suffixes = _SUFFIX_ALTERNATION
 
     patterns = (
         rf"\b(?:{prefixes})\s+(?:the\s+)?{escaped_term}",
@@ -697,7 +714,7 @@ def has_geographical_context(text: str, term: str) -> bool:
         rf"{escaped_term}\s*,\s*(?:Rochdale|Greater Manchester)\b",
         rf"{escaped_term}.{{0,80}}\b(?:OL|M)\d{{1,2}}\s*\d[A-Z]{{2}}\b",
     )
-    return any(re.search(pattern, text, flags=re.IGNORECASE) for pattern in patterns)
+    return any(_compiled(pattern, re.IGNORECASE).search(text) for pattern in patterns)
 
 
 # Issue 104. An assigned area, a publisher or a rewrite can all add the
