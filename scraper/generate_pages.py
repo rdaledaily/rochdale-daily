@@ -721,6 +721,11 @@ def comments_markup(article: dict[str, Any], slug: str, category: str) -> str:
     )
 
 
+def prepare_recommendations(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Hook for edition-wide indexing in generate_newspaper_pages."""
+    return articles
+
+
 def read_next_markup(article: dict[str, Any], all_articles: list[dict[str, Any]]) -> str:
     """End-of-story recirculation. Overridden by generate_newspaper_pages."""
     return ""
@@ -730,7 +735,7 @@ def related_stories_markup(article: dict[str, Any], all_articles: list[dict[str,
     category = str(article.get('category') or 'news').lower()
     slug = article.get('slug')
     area = str(article.get('area') or '').lower().strip()
-    candidates = [a for a in all_articles if a.get('slug') != slug and not article_should_noindex(a)]
+    candidates = [a for a in all_articles if a.get('slug') != slug and not a.get('frontpage_source_quality_reason') and not article_should_noindex(a)]
     related = [a for a in candidates if str(a.get('category') or 'news').lower() == category and str(a.get('area') or '').lower().strip() == area]
     if len(related) < 3:
         related += [a for a in candidates if a not in related and str(a.get('category') or 'news').lower() == category]
@@ -1530,6 +1535,7 @@ def load_articles(blocklist: Any | None = None) -> list[dict[str, Any]]:
     payload = json.loads(ARTICLES_JSON.read_text(encoding='utf-8'))
     articles = payload if isinstance(payload, list) else payload.get('articles', [])
     active_blocklist = blocklist if blocklist is not None else load_blocklist()
+    from frontpage_source_quality import exclusion_reason
     published = []
     for article in articles:
         if not isinstance(article, dict):
@@ -1543,7 +1549,12 @@ def load_articles(blocklist: Any | None = None) -> list[dict[str, Any]]:
             continue
         if is_blocked_article(article, active_blocklist):
             continue
+        # The persisted quality pass may run *after* page generation. Evaluate
+        # once per article here, before any sidebar or read-next pool is built.
+        hold = exclusion_reason(article)
         article = sanitise_article(article)
+        if hold:
+            article["frontpage_source_quality_reason"] = hold
         # UK date order ("8 November 2026", never "November 8, 2026") on
         # every headline the site shows (story, lists, read-next, homepage),
         # the editor's own included; quoted words are left as spoken.
@@ -1884,6 +1895,7 @@ def main() -> None:
         checks, origin = story_checks.load_checks()
         articles = [dict(a, checked_at=checks[str(a.get('slug'))]) if str(a.get('slug')) in checks else a for a in articles]
         print(f'Newsdesk checks: {sum(1 for a in articles if a.get("checked_at"))} published page(s) carry a check (from {origin}).')
+    edition = prepare_recommendations(articles)
     for article in articles:
         slug = str(article['slug'])
         out_path = OUTPUT_DIR / f'{slug}.html'
@@ -1892,7 +1904,7 @@ def main() -> None:
             slugs_with_dates.append((slug, lastmod))
         if out_path.exists():
             updated_existing += 1
-        page_html = render_article_page(article, articles)
+        page_html = render_article_page(article, edition)
         out_path.write_text(page_html, encoding='utf-8')
         written += 1
 

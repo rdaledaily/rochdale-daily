@@ -89,3 +89,51 @@ def test_dale_links_use_real_hub_sections_and_stay_with_the_first_team():
     assert "We have no confirmed fixture listed yet" in page
     assert "Match under way" not in page
     assert "/articles/update" in page and "/articles/rugby" not in page and "/articles/future" not in page
+
+
+def test_new_holds_apply_before_frontpage_file_is_written():
+    import json
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    lead = {"slug": "lead", "title": "Heywood police update", "category": "crime",
+            "first_published_at": "2026-12-12T11:00:00Z", "area": "heywood"}
+    weak = dict(lead, slug="unchecked", source_name="Id", source_url="https://example.co.id/item",
+                core_fact_check={"status": "unchecked"})
+    assert [a["slug"] for a in category_latest.build([lead, weak])["crime"]] == ["lead"]
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "articles.json"
+        path.write_text(json.dumps([lead, weak]), encoding="utf-8")
+        with patch.object(gp, "ARTICLES_JSON", path), patch.object(gp, "sanitise_article", lambda a: a):
+            with patch.object(gp, "source_is_denied", return_value=False), patch.object(gp, "is_blocked_article", return_value=False):
+                rendered = gp.load_articles(blocklist={})
+        assert len(rendered) == 2
+        assert rendered[1]["frontpage_source_quality_reason"]
+        assert not newsroom._recirc_pool(rendered[0], rendered)
+        assert json.loads(path.read_text(encoding="utf-8")) == [lead, weak]
+
+
+def test_edition_indexes_once_and_keeps_recommendations_identical():
+    def item(slug, title, **fields):
+        return dict({"slug": slug, "title": title, "area": "heywood", "category": "community",
+                     "first_published_at": "2026-12-12T11:00:00Z"}, **fields)
+
+    rows = [item("lead", "Heywood library wins funding"), item("related", "Library grant secured"),
+            item("crime", "Police appeal after assault", police_matter=True, category="crime"),
+            item("sensitive", "New update", sensitive_story=True),
+            item("hidden", "Library plans", hidden=True), item("related", "Duplicate")]
+    def render(collection):
+        return [(newsroom._newsroom_read_next_markup(row, collection),
+                 newsroom._newsroom_related_stories_markup(row, collection)) for row in rows[:4]]
+
+    with patch.object(newsroom.fp, "ward_for_item", return_value="Heywood") as ward:
+        expected = render(rows)
+        ward.reset_mock()
+        edition = newsroom._Edition(rows)
+        assert render(edition) == expected
+        assert ward.call_count == 4
+        assert 'href="crime.html"' not in expected[0][1]
+        assert 'href="related.html"' in expected[0][1]
+        assert 'href="sensitive.html"' in expected[2][1]
+        ward.return_value = "Milnrow"
+        assert newsroom._Edition(rows).features(rows[0])[1] == "milnrow"

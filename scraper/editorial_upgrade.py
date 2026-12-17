@@ -81,7 +81,11 @@ CATEGORY_ORDER = (
     )),
     ("education", re.compile(
         r"\b(?:school|academy|college|university|Ofsted|teacher|pupil|student|"
-        r"GCSE|A[- ]level|education|headteacher)\b",
+        r"GCSE|education|headteacher|"
+        # The exam, not "a level of quality" or "a Level 1 force" (GMP's
+        # performance tier scored education, 15 Dec 2026): capital A, and
+        # never followed by a number.
+        r"(?-i:A)[- ](?:L|l)evels?(?!\s*\d))\b",
         re.I,
     )),
     ("health", re.compile(
@@ -191,7 +195,13 @@ CATEGORY_ORDER = (
         re.I,
     )),
     ("events", re.compile(
-        r"\b(?:festival|concert|gig|exhibition|performance|parade|fair|"
+        r"\b(?:festival|concert|gig|exhibition|parade|fair|"
+        # "performance" alone is also a league-table, inspection and match
+        # word: "GMP retains top performance ranking" and "criticises Bees'
+        # performance" were both filed as What's On (15 Dec 2026). Only the
+        # plural or an arts-qualified singular is an event.
+        r"performances|(?:live|stage|dance|musical|theatre|choir|choral|band|"
+        r"orchestral|festive|christmas|comedy|drama|debut) performance|"
         r"ticketed event|what'?s on|open day|coffee morning|reform club event|"
         # 6 Nov 2026: events stories are no longer deleted for coming from
         # outside the box office, so What's On news can be filed here. These
@@ -512,6 +522,9 @@ CATEGORY_ORDER = tuple(
 )
 
 
+AMBIGUOUS_CRIME_TERMS = frozenset({"police"})
+
+
 def deterministic_category(value: Any, fallback: str = "news") -> str:
     # Editorial furniture (the Crimestoppers service sentence, the sympathy
     # line) is Rochdale Daily's own added text, not story evidence. It must
@@ -532,12 +545,14 @@ def deterministic_category(value: Any, fallback: str = "news") -> str:
     best_category = ""
     best_score = 0
     scores: dict[str, int] = {}
+    matched: dict[str, set[str]] = {}
     for category, pattern in CATEGORY_ORDER:
         # Multiword phrases ("safe haven", "food bank", "factory site") are
         # far less ambiguous than single words, so they count double.
         terms = {match.group(0).lower() for match in pattern.finditer(text)}
         score = sum(2 if " " in term else 1 for term in terms)
         scores[category] = score
+        matched[category] = terms
         if score > best_score:
             best_category = category
             best_score = score
@@ -551,6 +566,19 @@ def deterministic_category(value: Any, fallback: str = "news") -> str:
             cat for cat, _ in CATEGORY_ORDER
             if cat != "crime" and scores[cat] == best_score
         )
+    # "police" alone, with no incident marker, is a police-as-institution
+    # story, not a crime report: "GMP retains top performance ranking"
+    # scored crime 1 on "police" and would have led the front page, where
+    # crime is always #1 (editor, 15 Dec 2026). Only that ambiguous word is
+    # discounted; an unambiguous single term (fraud, shooting) still counts.
+    if (
+        best_category == "crime"
+        and matched.get("crime", set()) <= AMBIGUOUS_CRIME_TERMS
+        and str(fallback or "").lower() != "crime"
+        and not CRIME_INCIDENT_RE.search(text)
+    ):
+        best_category = ""
+        best_score = 0
     # A story already filed as crime that describes a genuine incident or
     # police process must stay crime, whatever else its text mentions. A
     # child-attacks investigation was reclassified as community because
@@ -1492,6 +1520,41 @@ def extract_fact_notes(client, model: str, source_text: str, logger) -> list[str
         return []
 
 
+# A publisher headline can be repeated in an RSS summary or Google wrapper.
+# Require detail about this story before spending a model call on a rewrite.
+MIN_SOURCE_WORDS_BEYOND_HEADLINE = 20
+HEADLINE_GATED_KINDS = {"article", "publisher_rss", "aggregator_discovered_article"}
+
+
+def source_words_beyond_headlines(candidate, source_records) -> int:
+    """Count distinct words in primary and same-incident evidence only."""
+    def words(value):
+        text = re.sub(r"https?://\S+", " ", plain_text(value), flags=re.I)
+        return set(re.findall(r"[^\W_]+", text.casefold()))
+
+    known = words(getattr(candidate, "source_title", "")) | words(getattr(candidate, "source_name", ""))
+    detail = set()
+    for record in source_records or []:
+        if not isinstance(record, dict):
+            continue
+        # Ordinary source records in the story cluster predate context tags.
+        # Context research must identify the same incident, never background.
+        if record.get("context_is_same_incident", True) is not True:
+            continue
+        if record.get("context_role") not in (None, "", "primary", "same_incident"):
+            continue
+        if record.get("source_kind") == "official_social" and not record.get("context_is_same_incident"):
+            continue
+        for field in ("name", "source_name", "title"):
+            known.update(words(record.get(field)))
+        for field in ("summary", "body_excerpt"):
+            detail.update(words(record.get(field)))
+    if not source_records:
+        detail.update(words(getattr(candidate, "source_summary", "")))
+        detail.update(words(getattr(candidate, "source_body_excerpt", "")))
+    return len(detail - known)
+
+
 def request_article(
     *,
     client,
@@ -1525,6 +1588,19 @@ def request_article(
     if is_non_article_service_page(getattr(candidate, "source_url", "")):
         skip("editorial gate: REJECTED_NON_NEWS")
         return None
+
+    # The structured feeds, live alerts and GMP press releases have their
+    # own evidence format. Keep them and public-body sources on their own path.
+    kind = str(getattr(candidate, "source_kind", "") or "article").strip().casefold()
+    if kind in HEADLINE_GATED_KINDS:
+        from outlet_credibility import verdict_without_page
+        source = verdict_without_page(getattr(candidate, "source_url", "")) or {}
+        if not source.get("official"):
+            count = source_words_beyond_headlines(candidate, source_records)
+            if count < MIN_SOURCE_WORDS_BEYOND_HEADLINE:
+                skip(f"waiting for source text: {count} distinct words beyond the headlines "
+                     f"(needs {MIN_SOURCE_WORDS_BEYOND_HEADLINE})")
+                return None
 
     system_message = HOUSE_STYLE_SYSTEM
     source_kind = str(getattr(candidate, "source_kind", "") or "")

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -46,16 +47,27 @@ SOCIAL_HOSTS = {
 }
 
 
-def _read(path: Path, default: Any) -> Any:
+def _read(path: Path) -> Any:
+    # These are existing publication feeds. Neither file is optional here.
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return default
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"Cannot read {path}, leaving both feeds untouched: {exc}") from exc
 
 
 def _write(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Never leave half a JSON document if the runner is interrupted mid-write.
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
+    ) as stream:
+        pending = Path(stream.name)
+        try:
+            stream.write(json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+            stream.close()
+            pending.chmod(path.stat().st_mode & 0o777)
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 def _editorial(article: dict[str, Any]) -> bool:
@@ -200,11 +212,14 @@ def apply(
         reason = exclusion_reason(raw)
         if not reason:
             if raw.pop("frontpage_source_quality_reason", None):
-                # This guard owns only exclusions bearing its reason.
-                raw.pop("exclude_from_frontpage", None)
+                # A previous exclusion from another check or an editor must survive.
+                if not raw.pop("frontpage_excluded_before_quality_check", False):
+                    raw.pop("exclude_from_frontpage", None)
             continue
         if raw.get("slug"):
             held_slugs.add(str(raw["slug"]))
+        if raw.get("exclude_from_frontpage") and not raw.get("frontpage_source_quality_reason"):
+            raw["frontpage_excluded_before_quality_check"] = True
         raw["exclude_from_frontpage"] = True
         raw["frontpage_source_quality_reason"] = reason
         ident = _identity(raw)
@@ -247,12 +262,14 @@ def apply(
 
 
 def main() -> None:
-    articles = _read(ARTICLES, [])
-    frontpage = _read(FRONTPAGE, {})
+    articles = _read(ARTICLES)
+    frontpage = _read(FRONTPAGE)
     if not isinstance(articles, list):
         raise SystemExit("articles.json must contain a JSON array")
-    if not isinstance(frontpage, dict):
-        raise SystemExit("articles/frontpage.json must contain a JSON object")
+    if not isinstance(frontpage, dict) or not isinstance(frontpage.get("articles"), list):
+        raise SystemExit("articles/frontpage.json must contain an articles array")
+    if any(not isinstance(row, dict) for row in articles + frontpage["articles"]):
+        raise SystemExit("Each article must be a JSON object")
     before = len(frontpage.get("articles") or [])
     marked, removed = apply(articles, frontpage)
     after = len(frontpage.get("articles") or [])

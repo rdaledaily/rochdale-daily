@@ -74,5 +74,37 @@ class HeadlineCategoryRules(unittest.TestCase):
             self.assertNotEqual(unlocked["category"], "crime")
 
 
+    def test_performance_is_not_an_event(self) -> None:
+        # Editor, 15 Dec 2026: "This is not an event." The bare word
+        # "performance" filed a police performance ranking (and a match
+        # report) under What's On; with that fixed, the lone word "police"
+        # must not make it crime, and "a Level 1 force" is not the A-level.
+        import editorial_upgrade as eu
+        import story_integrity_audit as sa
+        title = "Greater Manchester Police retains top performance ranking for second time"
+        body = ("Greater Manchester Police (GMP) has retained its top performance ranking as a "
+                "Level 1 force for the second consecutive time.")
+        self.assertIsNone(sa.headline_category({"title": title}))
+        self.assertNotEqual(sa.headline_category(
+            {"title": "Rochdale defeats Barnet 2-1 as Dean Brennan criticises Bees' performance"}), "events")
+        self.assertEqual(sa.headline_category(
+            {"title": "Feel Good Festival features performances from major artists"}), "events")
+        self.assertEqual(sa.headline_category(
+            {"title": "Live performance at Rochdale Town Hall this Friday"}), "events")
+        self.assertEqual(eu.deterministic_category(f"{title} {body}", "news"), "news")
+        self.assertNotEqual(eu.deterministic_category(f"{title} {body}", "events"), "crime")
+        self.assertEqual(eu.deterministic_category(
+            "Police appeal for witnesses after a man was assaulted on Yorkshire Street", "news"), "crime")
+        # Only the ambiguous "police" is discounted, not unambiguous single terms.
+        self.assertEqual(eu.deterministic_category("Residents lose thousands to fraud", "community"), "crime")
+        self.assertEqual(eu.deterministic_category("Shooting reported near Rochdale town centre", "community"), "crime")
+        edu = dict(eu.CATEGORY_ORDER)["education"]
+        for text in ("A-level results day", "many A Level courses ask for", "A levels and BTECs"):
+            self.assertTrue(edu.search(text), text)
+        for text in ("as a Level 1 force", "offers a level of quality", "hold a Level 3 qualification"):
+            self.assertFalse(edu.search(text), text)
+        slug = "greater-manchester-police-retains-top-performance-ranking-as-level-1-force"
+        self.assertEqual(sa.headline_category({"title": title, "slug": slug}), "news")
+
 if __name__ == "__main__":
     unittest.main()
