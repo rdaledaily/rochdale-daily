@@ -1,17 +1,16 @@
 """Keep sitemap lastmod timestamps honest at the final deployment boundary.
 
-Scraper polling timestamps are operational metadata, not article modifications.
-For automated stories, use the original publication time unless there is a
-real timestamped live update or correction. Editorial/manual stories may use
-last_updated_at because that field is controlled by the newsdesk.
+Use the same rule as article JSON-LD for both clean and legacy URLs.
+Preserve dated live desk updates folded into pages at render time.
 """
 from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+from generate_pages import archive_page_lastmod, last_modified_at, parse_iso
 
 ARTICLES_JSON = Path("articles.json")
 SITEMAP = Path("sitemap.xml")
@@ -19,50 +18,12 @@ NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("", NS)
 
 
-def parse_iso(value: object) -> datetime:
-    text = str(value or "").strip()
-    if not text:
-        return datetime.min.replace(tzinfo=timezone.utc)
-    try:
-        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
-    except ValueError:
-        return datetime.min.replace(tzinfo=timezone.utc)
-    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-
-
 def meaningful_lastmod(article: dict) -> str:
-    published = str(article.get("first_published_at") or article.get("published_at") or "").strip()
-    candidates = [published]
-    editorial = bool(article.get("manual_article") or article.get("editorial_lock") or article.get("source_kind") == "editorial")
-    if editorial:
-        candidates.append(str(article.get("last_updated_at") or "").strip())
-
-    for correction in article.get("corrections") or []:
-        if isinstance(correction, dict):
-            candidates.append(str(correction.get("date") or "").strip())
-
-    # A timestamped live-update entry represents an actual published
-    # development. A fresh scraped_at/ingested_at value does not.
-    for key in ("live_updates", "updates", "timeline"):
-        items = article.get(key)
-        if not isinstance(items, list):
-            continue
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            text = str(item.get("text") or item.get("body") or item.get("update") or item.get("title") or "").strip()
-            if not text:
-                continue
-            for time_key in ("timestamp", "published_at", "updated_at", "time", "date"):
-                value = str(item.get(time_key) or "").strip()
-                if value:
-                    candidates.append(value)
-                    break
-
-    valid = [value for value in candidates if parse_iso(value) != datetime.min.replace(tzinfo=timezone.utc)]
-    if not valid:
+    # Missing publication dates must not turn a scraper poll into an edit.
+    if not (article.get("first_published_at") or article.get("published_at")):
         return ""
-    return max(valid, key=parse_iso)
+    value = last_modified_at(article)
+    return value if parse_iso(value).year > 1970 else ""
 
 
 def main() -> None:
@@ -80,13 +41,20 @@ def main() -> None:
         lastmod = node.find(f"{{{NS}}}lastmod")
         if loc is None or lastmod is None or not loc.text:
             continue
-        match = re.search(r"/articles/([^/]+)\.html$", loc.text)
+        match = re.search(r"/articles/([a-z0-9-]+)(?:\.html)?/?$", loc.text.strip())
         if not match:
             continue
         article = by_slug.get(match.group(1))
         if not article:
             continue
         honest = meaningful_lastmod(article)
+        if article.get("live_story") or article.get("breaking_news") or article.get("is_ongoing"):
+            # Live desk entries can be newer than the source file. Keep them
+            # only when the generated page itself confirms that update.
+            page = SITEMAP.parent / "articles" / f"{match.group(1)}.html"
+            rendered = archive_page_lastmod(page)
+            if parse_iso(rendered) > parse_iso(honest):
+                honest = rendered
         if honest and lastmod.text != honest:
             lastmod.text = honest
             changed += 1

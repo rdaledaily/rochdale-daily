@@ -41,7 +41,7 @@ def site_path(root: Path, url: str) -> Path | None:
 
 
 def head_meta(page: str) -> dict[str, str]:
-    head = HEAD.search(page[:45000])
+    head = HEAD.search(page)
     content = head.group(1) if head else page[:12000]
     fields = {}
     for key, regex in (("title", TITLE), ("description", DESC), ("canonical", CANON), ("robots", ROBOTS)):
@@ -123,9 +123,9 @@ def report(root: Path) -> dict:
         if len(group) > 1:
             issue("duplicate_sitemap_canonical", "error", group[0], ", ".join(group[1:4]))
 
-    for hub in ["wards/index.html", "heywood.html", "milnrow.html"]:
+    for hub in ["wards/index.html", "heywood.html", "milnrow.html", "littleborough.html", "middleton.html"]:
         if (root / hub).is_file():
-            url = SITE + ("/wards/" if hub == "wards/index.html" else "/" + hub)
+            url = SITE + ("/wards/" if hub == "wards/index.html" else "/" + hub.removesuffix(".html"))
             if url not in urls:
                 issue("missing_locality_hub", "warning", url)
 

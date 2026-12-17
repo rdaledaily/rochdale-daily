@@ -82,6 +82,51 @@ with tempfile.TemporaryDirectory() as tmp:
     assert twice.count('<meta name="description" content="Rochdale&#x27;s deadline has passed; applications remain open.">') == 1
     assert twice.count('<meta property="og:description" content="Rochdale&#x27;s deadline has passed; applications remain open.">') == 1
 
+# Old archive excerpts included the start of the next paragraph, markup
+# and all. The closing quote of class="first" left hundreds of copies of
+# the paragraph tail after each description in two August articles.
+with tempfile.TemporaryDirectory() as tmp:
+    import html
+    import json
+    from generate_pages import meta_description
+    from archive_quality import repair_description_tags
+
+    root = Path(tmp)
+    (root / 'articles').mkdir()
+    path = root / 'articles' / 'legacy-snippet.html'
+    lead = 'The borough’s new bus route opens on Monday.'
+    excerpt = lead + ' <p class="first">The first bus...'
+    assert meta_description({'excerpt': excerpt}) == lead
+    assert meta_description({'excerpt': html.escape(excerpt)}) == lead
+    assert meta_description({'excerpt': '<strong>Fare</strong> is £2 &amp; children travel free.'}) == 'Fare is £2 & children travel free.'
+    assert meta_description({'meta_description': '2 < 3 and 5 > 4', 'excerpt': excerpt}) == '2 < 3 and 5 > 4'
+
+    keys = ['name="description"', 'property="og:description"', 'name="twitter:description"']
+    tail = '"first">The first bus...' + '"first"&gt;The first bus...' * 915 + '"&gt;'
+    tags = '\n'.join(f'<meta {key} content="{html.escape(excerpt)}{tail}' for key in keys)
+    article = {'@type': 'NewsArticle', 'description': excerpt, 'datePublished': '2026-08-12T09:00:00Z'}
+    body = '<p class="first">The first bus departs from Rochdale.</p>'
+    canonical = '<link rel="canonical" href="https://rochdaledaily.co.uk/articles/legacy-snippet">'
+    path.write_text(
+        '<html><head>\n' + tags + '\n' + canonical +
+        '<script type="application/ld+json">' + json.dumps(article) + '</script>'
+        '</head><body><h1>New bus route</h1><div class="article-copy">' +
+        body + '</div><section class="comments-section"></section></body></html>',
+        encoding='utf-8'
+    )
+    save(root / 'articles.json', [])
+    apply(root)
+    once = path.read_text(encoding='utf-8')
+    assert canonical in once and body in once
+    assert 'The first bus...' not in once and '"first"&gt;' not in once
+    for key in keys:
+        assert once.count(f'<meta {key} content="{lead}">') == 1
+    schema = json.loads(once.split('application/ld+json">')[1].split('</script>')[0])
+    assert schema['description'] == lead and schema['datePublished'] == article['datePublished']
+    assert repair_description_tags(once) == once
+    apply(root)
+    assert path.read_text(encoding='utf-8') == once
+
 # 6 Nov 2026: the low-detail image check may veto generic stock on the wrong
 # story, never a photo named for the story or its subject.
 from image_hierarchy import named_for_story

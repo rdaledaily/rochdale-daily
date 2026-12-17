@@ -90,6 +90,19 @@ def main() -> None:
     assert refill_frontpage["articles"][0]["id"] == "community-fresh"
     assert refill_frontpage["source_quality_guard"]["refilled_frontpage_records"] == 1
 
+    anonymous = {
+        "category": "crime", "source_name": "Id", "source_url": "https://example.co.id/report",
+        "core_fact_check": {"status": "unchecked"}, "title": "Rochdale inquiry update",
+    }
+    assert guard.exclusion_reason(anonymous)
+    assert not guard.exclusion_reason(dict(anonymous, manual_article=True))
+    assert not guard.exclusion_reason(dict(anonymous, core_fact_check={"status": "passed"}))
+    assert not guard.exclusion_reason(dict(anonymous, source_name="Local newspaper"))
+    assert not guard.exclusion_reason(dict(anonymous, source_urls=["https://www.gmp.police.uk/news/report"]))
+    stale = {"title": "Heywood committee meeting scheduled for January 2026",
+             "first_published_at": "2026-12-16T21:08:32Z"}
+    assert guard.exclusion_reason(stale)
+    assert not guard.exclusion_reason(dict(stale, editorial_lock=True))
     print("Frontpage source-quality checks passed.")
 
 

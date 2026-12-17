@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 COUNT = 12
-FIELDS = ("slug", "title", "area", "category", "police_matter", "image_url", "img",
+FIELDS = ("slug", "title", "area", "category", "police_matter", "sensitive_story", "image_url", "img",
           "first_published_at", "published_at")
 
 
@@ -35,6 +35,9 @@ def build(articles: Iterable[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]
         if not isinstance(item, dict) or not item.get("slug"):
             continue
         if str(item.get("status") or "published").lower() != "published":
+            continue
+        if any(item.get(key) for key in ("draft", "hidden", "requires_approval", "noindex", "sponsored", "briefing_slot",
+                                         "frontpage_source_quality_reason")):
             continue
         if item.get("event_start_at") or str(item.get("category") or "").lower() == "events":
             continue

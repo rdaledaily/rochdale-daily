@@ -34,8 +34,39 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES_PATH = ROOT / "afc_fixtures.json"
 OUTPUT = ROOT / "rochdale-afc.html"
 LONDON = ZoneInfo("Europe/London")
-AFC_RE = re.compile(r"\brochdale afc\b|\bdale\b(?! (?:hall|park|street|road))|\bspotland\b|\bcrown oil arena\b|\brochdale (?:boss|manager|striker|midfielder|defender|keeper)\b", re.I)
-EXCLUDE_RE = re.compile(r"\bwomen'?s?\b|\bunder[- ]?\d+|\bu\d{2}\b|\bnetball\b|\bhornets\b|\byouth cup\b", re.I)
+# A shared venue or a generic mention of Dale is not enough. Archive
+# descriptions and live excerpts both describe the story itself.
+AFC_RE = re.compile(
+    r"\b(?:ian henderson|ian watson)\b.*\b(?:manager|coach)\b"
+    r"|\brochdale (?:boss|manager|striker|midfielder|defender|keeper)\b", re.I,
+)
+EXCLUDE_RE = re.compile(
+    r"\bwomen[’']?s?\b|\bunder[- ]?\d+|\bu\d{2}\b|\b(?:netball|hornets|rugby|mayfield|cricket|academy|youth)\b"
+    r"|\b(?:arrested|convicted|charged with|jailed)\b", re.I,
+)
+
+
+def is_dale_story(article: dict) -> bool:
+    """First-team football only. Never use generated links to infer the topic."""
+    if not is_published(article) or str(article.get("category") or "").lower() != "sport":
+        return False
+    if any(article.get(flag) for flag in ("draft", "hidden", "noindex", "sponsored", "requires_approval",
+                                          "briefing_slot", "police_matter", "sensitive_story",
+                                          "frontpage_source_quality_reason")):
+        return False
+    from inline_related import SENSITIVE
+    title = str(article.get("title") or "")
+    summary = str(article.get("excerpt") or article.get("description") or "")
+    text = title + " " + summary
+    if EXCLUDE_RE.search(text) or SENSITIVE.search(title):
+        return False
+    if re.search(r"\brochdale afc\b|\bup the dale\b", text, re.I):
+        return True
+    if not re.search(r"\brochdale\b", text, re.I):
+        return False
+    return bool(AFC_RE.search(text) or re.search(r"\b(?:league two|efl trophy)\b", text, re.I))
+
+
 STAGES = (
     ("preview", re.compile(r"\b(?:preview|set to face|prepares? for|ahead of|face[s]? .* (?:clash|tie))\b", re.I), "Preview"),
     ("team_news", re.compile(r"\b(?:team news|line-?up|starting xi|injur(?:y|ies) (?:update|news))\b", re.I), "Team news"),
@@ -50,13 +81,18 @@ def verified_fixtures(path: Path = FIXTURES_PATH) -> list[dict]:
     for row in rows or []:
         if not isinstance(row, dict) or row.get("verified") is not True:
             continue
-        if not str(row.get("source_url") or "").startswith("https://"):
+        if (not str(row.get("opponent") or "").strip()
+                or str(row.get("venue") or "").lower() not in {"home", "away"}
+                or not str(row.get("source_url") or "").startswith("https://")):
             continue
         try:
             day = date.fromisoformat(str(row.get("date")))
         except ValueError:
             continue
-        out.append({**row, "_date": day})
+        fixture = {**row, "_date": day}
+        if row.get("kickoff") and kickoff_dt(fixture) is None:
+            continue
+        out.append(fixture)
     return sorted(out, key=lambda r: (r["_date"], str(r.get("kickoff") or "")))
 
 
@@ -65,6 +101,8 @@ def kickoff_dt(fixture: dict) -> datetime | None:
     if not re.fullmatch(r"\d{1,2}:\d{2}", kick):
         return None
     hour, minute = (int(x) for x in kick.split(":"))
+    if hour >= 24 or minute >= 60:
+        return None
     return datetime(fixture["_date"].year, fixture["_date"].month, fixture["_date"].day, hour, minute, tzinfo=LONDON)
 
 
@@ -77,13 +115,7 @@ def next_fixture(fixtures: list[dict], now: datetime) -> dict | None:
 
 
 def afc_stories(articles: list[dict]) -> list[dict]:
-    rows = [
-        a for a in articles
-        if isinstance(a, dict) and is_published(a)
-        and str(a.get("category") or "").lower() == "sport"
-        and AFC_RE.search(str(a.get("title") or "") + " " + str(a.get("excerpt") or ""))
-        and not EXCLUDE_RE.search(str(a.get("title") or ""))
-    ]
+    rows = [a for a in articles if isinstance(a, dict) and is_dale_story(a)]
     return sorted(rows, key=lambda a: parse_iso(published_at(a)), reverse=True)
 
 
@@ -128,15 +160,14 @@ def fixture_line(row: dict) -> str:
 
 
 def render(articles: list[dict], fixtures: list[dict], now: datetime) -> str:
-    stories = afc_stories(articles)
+    stories = [s for s in afc_stories(articles) if parse_iso(published_at(s)) <= now]
     nxt = next_fixture(fixtures, now)
     canonical = f"{SITE}/rochdale-afc"
     title = "Rochdale AFC news: fixtures, team news and match reports"
     description = "Rochdale AFC news and matchday hub: the next fixture, previews, team news, live coverage and reports from Rochdale Daily."
 
     parts = ['<span class="rd-kicker">Sport</span><h1>Rochdale AFC</h1>',
-             '<p class="rd-lede">Every Dale matchday in one place: preview, team news about an hour before kick-off, '
-             'live coverage during the game and the report at full time.</p>']
+             '<p class="rd-lede">Follow the Dale with team news, match reports and confirmed fixtures.</p>']
     parts.append('<section class="afc-live" id="afc-live" hidden><span class="live-pill">LIVE</span> '
                  '<a id="afc-live-link" href="#"></a></section>')
 
@@ -157,7 +188,7 @@ def render(articles: list[dict], fixtures: list[dict], now: datetime) -> str:
                     if story else f'<span class="rd-meta">{esc(timing)}</span>')
             steps.append(f'<li class="afc-step{" afc-step--done" if story else ""}" data-stage="{key}"><strong>{esc(label)}</strong>{body}</li>')
         parts.append(
-            '<section class="afc-next" aria-labelledby="afc-next-title">'
+            '<section class="afc-next" id="afc-fixtures" aria-labelledby="afc-next-title">'
             '<h2 class="rd-h2" id="afc-next-title">Next match</h2>'
             f'<p class="afc-fixture"><span class="afc-vs-big">{esc(vs)}</span>'
             f'<span class="afc-when">{esc(when)}{" · " + esc(nxt.get("ground")) if nxt.get("ground") else ""}'
@@ -167,11 +198,13 @@ def render(articles: list[dict], fixtures: list[dict], now: datetime) -> str:
             + '<ol class="afc-steps">' + "".join(steps) + '</ol></section>'
         )
     else:
-        parts.append('<section class="afc-next"><h2 class="rd-h2">Next match</h2>'
-                     '<p class="rd-lede">The next fixture will appear here once it is confirmed by the club.</p></section>')
+        parts.append('<section class="afc-next" id="afc-fixtures"><h2 class="rd-h2">Next match</h2>'
+                     '<p class="rd-lede">We have no confirmed fixture listed yet. '
+                     '<a href="https://rochdaleafc.co.uk/first-team/">Check the club’s first-team page</a>.</p></section>')
 
+    parts.append('<h2 class="rd-h2" id="afc-news">Latest Dale news</h2>')
     if stories:
-        parts.append('<h2 class="rd-h2">Latest Dale news</h2><div class="rd-grid">'
+        parts.append('<div class="rd-grid">'
                      + "".join(story_card(s) for s in stories[:12]) + "</div>")
 
     upcoming = [f for f in fixtures if f["_date"] >= now.astimezone(LONDON).date() and not f.get("result")]
@@ -200,11 +233,15 @@ def render(articles: list[dict], fixtures: list[dict], now: datetime) -> str:
         ".afc-live{border:1px solid var(--breaking,#8c3a25);border-left-width:4px;padding:10px 14px;margin:0 0 18px;display:flex;gap:10px;align-items:center}"
         ".afc-live a{font-family:var(--font-display);font-weight:700;color:var(--ink)}.afc-live[hidden]{display:none}"
     )
+    # Only a live update for an actual first-team article qualifies. A clock
+    # alone cannot tell us a match has started or survived a postponement.
     script = (
         "<script>(function(){var c=document.querySelector('.afc-countdown');if(c){var k=Date.parse(c.getAttribute('data-kickoff'));"
         "function t(){var m=Math.round((k-Date.now())/60000);if(m>2880){c.textContent='';return}"
-        "c.textContent=m>120?'Kick-off in '+Math.floor(m/60)+' hours':m>0?'Kick-off in '+m+' minutes':m>-120?'Match under way':'';}t();setInterval(t,60000);}"
-        "fetch('/api/live-updates?index=1').then(function(r){return r.ok?r.json():null}).then(function(d){var l=(d&&d.live||[]).filter(function(i){return /sport/.test(i.category||'')&&/rochdale|dale/i.test(i.title||'')})[0];"
+        "c.textContent=m>120?'Kick-off in '+Math.floor(m/60)+' hours':m>0?'Kick-off in '+m+' minutes':'';}t();setInterval(t,60000);}"
+        "fetch('/api/live-updates?index=1').then(function(r){return r.ok?r.json():null}).then(function(d){"
+        "var stories=Array.from(document.querySelectorAll('.rd-grid h3 a')).map(function(a){return a.pathname.replace(/\\.html$/,'')});"
+        "var l=(d&&d.live||[]).find(function(i){return i&&stories.indexOf('/articles/'+i.slug)!==-1});"
         "if(!l||!/^[a-z0-9-]+$/.test(l.slug))return;var a=document.getElementById('afc-live-link');a.href='/articles/'+l.slug;a.textContent=l.title;document.getElementById('afc-live').hidden=false;}).catch(function(){});})();</script>"
     )
     return chrome_head(title, description, canonical, css, json_ld) + "".join(parts) + script + FOOT

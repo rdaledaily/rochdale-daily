@@ -1,3 +1,6 @@
+from unittest.mock import patch
+
+import story_identity as identity
 from story_identity import (
     build_story_key,
     canonicalise_url,
@@ -417,3 +420,40 @@ SENTENCE_CASE_REPORT = {
 assert same_story(TITLE_CASE_REPORT, SENTENCE_CASE_REPORT)
 
 print("Venue-divergence and title-case regression tests passed.")
+
+# An archive pass compares many pairs per story. Check that expensive facts
+# are reused within the pass, that callers cannot mutate a cached set, and
+# that a later pass with an edited article sees the new text.
+def check_archive_feature_reuse():
+    entry = dict(TITLE_CASE_REPORT)
+    memo = {id(entry): (entry, {})}
+    with patch.object(identity, "_RECORD_MEMO", memo), patch.object(
+        identity, "STREET_LOCATION_RE", wraps=identity.STREET_LOCATION_RE
+    ) as streets:
+        expected = precise_locations(entry)
+        assert expected and streets.findall.call_count > 0
+        calls = streets.findall.call_count
+        precise_locations(entry).clear()
+        assert precise_locations(entry) == expected
+        assert streets.findall.call_count == calls
+    entry["title"] = entry["summary"] = "New library opens"
+    assert not precise_locations(entry)
+
+    # Compare the actual clustering result with an uncached reference.
+    articles = [SIGNING, INTERVIEW, TICKETS, LITTLEBOROUGH_FIRE_A,
+                LITTLEBOROUGH_FIRE_B, ROBBERY_A, ROBBERY_B, DIFFERENT_ROBBERY,
+                FOOTBALL_SESSIONS, YOGA_SESSIONS, YOGA_SECOND_OUTLET]
+    match = identity._records_match
+
+    def uncached(left, right):
+        with patch.object(identity, "_RECORD_MEMO", None):
+            return match(left, right)
+
+    with patch.object(identity, "_records_match", uncached):
+        baseline = dedupe_article_records(articles)
+    assert dedupe_article_records(articles) == baseline
+    assert identity._RECORD_MEMO is None
+
+
+check_archive_feature_reuse()
+print("Archive feature reuse and clustering equivalence passed.")

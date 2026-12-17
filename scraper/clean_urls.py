@@ -133,6 +133,27 @@ def indexable_as(page: Path, url: str) -> bool:
     return True
 
 
+def article_sitemap_slug(row: object) -> str:
+    """A published feed record may still be editorially held or hidden."""
+    if not isinstance(row, dict):
+        return ""
+    if str(row.get("status") or "published").strip().lower() != "published":
+        return ""
+    if any(row.get(flag) is True for flag in ("draft", "requires_approval", "hidden", "noindex")):
+        return ""
+    slug = str(row.get("slug") or "").strip().strip("/")
+    return slug if re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug) else ""
+
+
+def article_sitemap_page(slug: str, root: Path, redirects: set[str]) -> bool:
+    """Apply the same checks before deduplication in the news and image feeds."""
+    url = f"{SITE}/articles/{slug}"
+    if not slug or is_redirected(url, redirects):
+        return False
+    page = file_for_url(url, root)
+    return page is not None and page.suffix == ".html" and indexable_as(page, url)
+
+
 def redirect_sources(root: Path) -> set[str]:
     """Paths _redirects sends elsewhere, without .html ('/articles/old-slug').
 

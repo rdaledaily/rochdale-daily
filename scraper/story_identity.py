@@ -499,6 +499,7 @@ def title_tokens(item: Any) -> set[str]:
     return set(title_concept_sequence(item))
 
 
+@_per_record
 def content_tokens(item: Any) -> set[str]:
     tokens: set[str] = set()
     for text in text_fields(item):
@@ -506,6 +507,7 @@ def content_tokens(item: Any) -> set[str]:
     return tokens
 
 
+@_per_record
 def title_bigrams(item: Any) -> set[str]:
     sequence = title_concept_sequence(item)
     return {
@@ -515,10 +517,12 @@ def title_bigrams(item: Any) -> set[str]:
     }
 
 
+@_per_record
 def action_tokens(item: Any) -> set[str]:
     return content_tokens(item) & ACTION_CONCEPTS
 
 
+@_per_record
 def incident_tokens(item: Any) -> set[str]:
     """Return canonical crime/emergency concepts explicitly present."""
     return content_tokens(item) & INCIDENT_CONCEPTS
@@ -557,6 +561,7 @@ def _mask_obvious_perpetrators(text: str) -> str:
     return text
 
 
+@_per_record
 def victim_genders(item: Any) -> set[str]:
     """Extract explicitly described victim genders without inferring identity.
 
@@ -595,6 +600,7 @@ def _perpetrator_windows(item: Any) -> list[str]:
     return windows
 
 
+@_per_record
 def perpetrator_genders(item: Any) -> set[str]:
     genders: set[str] = set()
     for window in _perpetrator_windows(item):
@@ -605,6 +611,7 @@ def perpetrator_genders(item: Any) -> set[str]:
     return genders
 
 
+@_per_record
 def perpetrator_ethnicities(item: Any) -> set[str]:
     """Return only explicit ethnicity descriptors; never infer from names."""
     ethnicities: set[str] = set()
@@ -623,6 +630,7 @@ def _normalise_location(value: Any) -> str:
     return " ".join(words)
 
 
+@_per_record
 def precise_locations(item: Any) -> set[str]:
     """Extract street/venue/postcode locations, excluding broad town areas."""
     locations: set[str] = set()
@@ -658,6 +666,7 @@ def precise_locations(item: Any) -> set[str]:
     return locations
 
 
+@_per_record
 def incident_locations(item: Any) -> set[str]:
     """Return all explicit incident locations, from streets down to locality.
 
@@ -740,6 +749,7 @@ def incident_fact_match(left: Any, right: Any) -> bool:
     return False
 
 
+@_per_record
 def subject_tokens(item: Any) -> set[str]:
     tokens = title_tokens(item)
     return {
@@ -799,6 +809,7 @@ def jaccard(left: set[str], right: set[str]) -> float:
     return len(left & right) / len(left | right)
 
 
+@_per_record
 def _parsed_datetime(item: Any) -> datetime | None:
     raw = (
         get_value(item, "event_start_at", "")
@@ -826,6 +837,7 @@ def hours_apart(left: Any, right: Any) -> float:
     return abs((first - second).total_seconds()) / 3600
 
 
+@_per_record
 def category_family(item: Any) -> str:
     category = str(
         get_value(item, "category", "")
@@ -978,6 +990,7 @@ _FIXTURE_SUFFIX_RE = re.compile(
 )
 
 
+@_per_record
 def fixture_opponents(item: Any) -> set[str]:
     """Clubs other than Rochdale named in a headline."""
     title = strip_publisher_suffix(get_value(item, "title", "") or "")
@@ -1929,8 +1942,9 @@ def dedupe_article_records(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     chain two otherwise-unrelated story groups into one merged article on
     every run.  Complete linkage contains such a record instead of letting it
     bridge, and it also stops rolling stories drifting into unrelated topics
-    via weak chained matches.  The feed is small enough that the O(n²)
-    comparison is harmless.
+    via weak chained matches. The two full-archive passes still compare O(n²)
+    pairs. Extract text, locations and incident facts once per record in
+    each pass, keeping the same matching rules and cluster order.
     """
     records = [dict(item) for item in items]
     for record in records:

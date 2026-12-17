@@ -16,6 +16,8 @@ from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 
+from clean_urls import article_sitemap_page, article_sitemap_slug, redirect_sources
+
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES = ROOT / "articles.json"
 OUTPUT = ROOT / "image-sitemap.xml"
@@ -30,14 +32,9 @@ def clean(value: object) -> str:
 def eligible(row: object) -> tuple[str, str] | None:
     if not isinstance(row, dict):
         return None
-    if str(row.get("status") or "published").lower() != "published":
-        return None
-    if row.get("requires_approval") is True:
-        return None
-
-    slug = clean(row.get("slug")).strip("/")
+    slug = article_sitemap_slug(row)
     image = clean(row.get("image_url") or row.get("img")).lstrip("/")
-    if not slug or not image.startswith(CARD_PREFIX):
+    if not slug or not image.startswith(CARD_PREFIX) or ".." in Path(image).parts:
         return None
     if not (ROOT / image).is_file():
         return None
@@ -49,6 +46,7 @@ def main() -> int:
     if not isinstance(rows, list):
         raise SystemExit("articles.json must contain a JSON array")
 
+    redirects = redirect_sources(ROOT)
     seen: set[str] = set()
     entries: list[str] = []
     for row in rows:
@@ -56,7 +54,7 @@ def main() -> int:
         if not item:
             continue
         slug, image = item
-        if slug in seen:
+        if slug in seen or not article_sitemap_page(slug, ROOT, redirects):
             continue
         seen.add(slug)
         page_url = f"{SITE_BASE}/articles/{quote(slug)}"

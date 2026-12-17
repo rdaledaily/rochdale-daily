@@ -44,6 +44,19 @@ def test_quality_gate_blocks_wrong_weekday():
     assert eu.integrity_issues([issue]) == [issue]
 
 
+def test_explicit_preview_compares_to_original_uk_publication_day():
+    ref = "2026-12-16T21:08:32Z"
+    assert dc.outdated_preview("Heywood committee meeting scheduled for January 2026", ref)
+    assert dc.outdated_preview("Roadworks to begin on 15 December 2026", ref)
+    assert not dc.outdated_preview("Roadworks to begin on 16 December 2026", ref)
+    assert not dc.outdated_preview("Meeting scheduled for December 2026", ref)
+    assert not dc.outdated_preview("Meeting scheduled for January 2027", ref)
+    assert not dc.outdated_preview("Meeting scheduled for January", ref)
+    assert not dc.outdated_preview("Meeting scheduled for January 2026 was postponed", ref)
+    assert dc.outdated_preview("Meeting scheduled for 1 July 2026", "2026-07-01T23:15:00Z")
+    assert not dc.outdated_preview("Meeting scheduled for 1 July 2026", "2026-07-01T22:15:00Z")
+
+
 def test_repository_clean():
     found = dc.scan()
     assert not found, found

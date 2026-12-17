@@ -3,7 +3,10 @@
   "use strict";
 
   var KEY = "rd-cookie-choice";
-  var ACCEPTED = "optional-accepted";
+  // Legacy "optional-accepted" predates separate choices. It grants neither.
+  var BOTH = "both-v2";
+  var ANALYTICS = "analytics-v2";
+  var RETURNS = "returns-v2";
   var DECLINED = "essential-only";
   /* Bump this EVERY time editorial-theme.css or any script loaded through
      addStyle/addScript changes. The version rides on the URL as ?v=, so a
@@ -11,39 +14,50 @@
      It was left at -1 through several stylesheet uploads on 10 Sep, so a
      browser that visited in the morning could keep serving that morning's
      stylesheet -- without the river or filter-bar rules -- all day. */
-  var ASSET_VERSION = "20261112-inline-signup";
+  var ASSET_VERSION = "20261217-reader-choices";
 
   function read() {
     try { return window.localStorage.getItem(KEY); } catch (error) { return null; }
   }
 
-  function save(choice) {
-    try { window.localStorage.setItem(KEY, choice); } catch (error) { /* no-op */ }
+  var choice = read();
+  function decided() {
+    return [DECLINED, ANALYTICS, RETURNS, BOTH].indexOf(choice) !== -1;
   }
+  window.rdCookieConsent = function () { return choice === BOTH || choice === ANALYTICS; };
+  window.rdPersonalisationConsent = function () { return choice === BOTH || choice === RETURNS; };
 
-  window.rdCookieConsent = function () { return read() === ACCEPTED; };
-
-  /* Google Analytics 4. Loaded only after a reader chooses "Accept optional",
-     never before: privacy.html promises that nothing optional is set until
-     then, and UK rules (PECR) require consent for analytics cookies. A reader
-     who has not chosen, or chose "Essential only", sends nothing to Google --
-     the script is not even requested. */
+  // Analytics and remembering visits are independent. A newsletter subscription
+  // or an explicit request to remember a ward grants neither.
   var GA_ID = "G-FGW8TMCXBD";
   var analyticsLoaded = false;
 
   function loadAnalytics() {
-    if (analyticsLoaded) return;
+    if (analyticsLoaded || !window.rdCookieConsent()) return;
+    // Never load analytics on lookup or account links carrying private data.
+    if (/[?&](?:postcode|email|token|key|password|q|query|search|code|address)=/i.test(location.search)) return;
     analyticsLoaded = true;
     window["ga-disable-" + GA_ID] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", GA_ID);
+    window.gtag("config", GA_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     script.setAttribute("data-rd-analytics", GA_ID);
     document.head.appendChild(script);
+    var ahrefs = document.createElement("script");
+    ahrefs.async = true;
+    ahrefs.src = "https://analytics.ahrefs.com/analytics.js";
+    ahrefs.setAttribute("data-key", "ig/keOifB1InzE7s+tP1oQ");
+    ahrefs.setAttribute("data-rd-analytics", "ahrefs");
+    document.head.appendChild(ahrefs);
   }
 
   /* Reader actions that build return visits, recorded as GA4 events so they
@@ -52,15 +66,17 @@
      could be measured. Nothing is sent without analytics consent: gtag only
      exists after loadAnalytics(), and ga-disable stops it on withdrawal. */
   function track(name, params) {
-    if (!analyticsLoaded || typeof window.gtag !== "function") return;
+    if (!window.rdCookieConsent() || !analyticsLoaded || typeof window.gtag !== "function") return;
     try { window.gtag("event", name, params || {}); } catch (error) { /* no-op */ }
   }
   window.rdTrack = track;
+  document.addEventListener("rd:newsletter-saved", function () {
+    track("newsletter_signup", { page_type: pageType() });
+  });
   document.addEventListener("submit", function (event) {
     var form = event.target;
     if (!form || !form.id) return;
-    if (/newsletter/i.test(form.id)) track("newsletter_signup", { form_id: form.id, page_type: pageType() });
-    else if (/comment/i.test(form.id + " " + form.className)) track("comment_submit", { page_type: pageType() });
+    if (/comment/i.test(form.id + " " + form.className)) track("comment_submit", { page_type: pageType() });
   }, true);
   document.addEventListener("click", function (event) {
     var el = event.target && event.target.closest ? event.target.closest("a, button") : null;
@@ -68,11 +84,11 @@
     if (el.matches("[data-share]")) {
       track("share", { method: el.getAttribute("data-share"), content_type: "article" });
     } else if (el.closest(".read-next, .next-bar")) {
-      track("read_next_click", { link_url: el.getAttribute("href") || "" });
+      track("read_next_click", { link_url: (el.getAttribute("href") || "").split(/[?#]/)[0] });
     } else if (/facebook\.com\/1240511409139789/.test(el.getAttribute("href") || "")) {
       track("facebook_follow_click", { page_type: pageType() });
     } else if (/\/news-alerts|\/my-rochdale/.test(el.getAttribute("href") || "")) {
-      track("return_tool_click", { link_url: el.getAttribute("href") });
+      track("return_tool_click", { link_url: (el.getAttribute("href") || "").split(/[?#]/)[0] });
     }
   }, true);
   function pageType() {
@@ -88,7 +104,9 @@
     window["ga-disable-" + GA_ID] = true;
     var host = window.location.hostname;
     var domains = ["", host, "." + host, "." + host.replace(/^www\./, "")];
-    document.cookie.split(";").forEach(function (pair) {
+    var cookies;
+    try { cookies = document.cookie; } catch (error) { return; }
+    cookies.split(";").forEach(function (pair) {
       var name = pair.split("=")[0].trim();
       if (name !== "_ga" && name.indexOf("_ga_") !== 0) return;
       domains.forEach(function (domain) {
@@ -99,37 +117,31 @@
   }
 
   function build() {
-    var existing = document.getElementById("cookie-banner");
-    if (existing) return existing;
-    var banner = document.createElement("div");
+    var banner = document.getElementById("cookie-banner") || document.createElement("div");
     banner.className = "cookie";
     banner.id = "cookie-banner";
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", "Cookie choices");
-    /* Two versions of the same notice. editorial-theme.css has carried the
-       .cookie-long / .cookie-short rules since 10 Sep, but this function only
-       ever emitted one <p>, so the shortening never had anything to act on:
-       on a 390px phone the full paragraph ran to eight lines and took roughly
-       half the first screen before a reader saw a headline. The short version
-       says the same thing and links to the same page.
-
-       The Cookie settings link was hardcoded #f5c400 — the gold that was
-       retired two palettes ago, and the last literal of it in the shell. */
+    banner.style.maxHeight = "80vh";
+    banner.style.overflowY = "auto";
     banner.innerHTML =
-      '<div class="wrap cookie-row">' +
-      '<p class="cookie-long"><strong>Cookie choices:</strong> We use strictly necessary cookies and local storage to operate this website, keep it secure and remember your preferences. Optional analytics cookies help us understand how the site is used, while optional advertising cookies may be used to support relevant advertising. Optional cookies remain off unless you consent. You can change your choice at any time using <a href="/privacy#cookies">Cookie settings</a>.</p>' +
-      '<p class="cookie-short"><strong>Cookies:</strong> optional ones stay off unless you allow them. <a href="/privacy#cookies">Read more</a>.</p>' +
-      '<div class="cookie-actions"><button class="cookie-decline" id="cookie-decline" type="button">Essential only</button><button class="cookie-accept" id="cookie-accept" type="button">Accept all</button></div></div>';
-    document.body.appendChild(banner);
+      '<div class="wrap cookie-row"><div>' +
+      '<p>May we remember visits on this device to highlight new stories and use Google Analytics and Ahrefs to measure readership? <a style="color:inherit;text-decoration:underline" href="/privacy#cookies">Privacy</a></p>' +
+      '<details id="cookie-options" style="font-size:14px;margin-top:6px"><summary style="cursor:pointer">Choose separately</summary>' +
+      '<label style="display:block;padding:6px 0"><input type="checkbox" id="cookie-returns"> Remember visits for new stories and newsletter prompts</label>' +
+      '<label style="display:block;padding:6px 0"><input type="checkbox" id="cookie-stats"> Analytics cookies and readership measurement</label>' +
+      '<button type="button" id="cookie-save" class="cookie-decline">Save choices</button></details></div>' +
+      '<div class="cookie-actions"><button class="cookie-decline" id="cookie-decline" type="button">Essential only</button>' +
+      '<button class="cookie-accept" id="cookie-accept" type="button">Accept all</button></div></div>';
+    if (!banner.parentNode) document.body.appendChild(banner);
     return banner;
   }
 
   function addStyle(href) {
     var existing = document.querySelector('link[data-rd-asset="' + href + '"]');
-    if (existing) {
-      existing.href = href + "?v=" + ASSET_VERSION;
-      return;
-    }
+    // Shared CSS revalidates on every navigation. Changing a linked sheet's
+    // URL here makes the browser download it a second time.
+    if (existing) return;
     var style = document.createElement("link");
     style.rel = "stylesheet";
     style.href = href + "?v=" + ASSET_VERSION;
@@ -238,30 +250,84 @@
     var accept = document.getElementById("cookie-accept");
     var decline = document.getElementById("cookie-decline");
 
-    function close(choice) {
-      save(choice);
-      if (choice === ACCEPTED) loadAnalytics();
-      else stopAnalytics();
-      banner.classList.remove("show");
-      var link = document.getElementById("cookie-settings-link");
-      if (link) link.focus();
+    var options = document.getElementById("cookie-options");
+    var stats = document.getElementById("cookie-stats");
+    var returns = document.getElementById("cookie-returns");
+    var opener = null;
+
+    function apply(next) {
+      var reload = analyticsLoaded && next !== BOTH && next !== ANALYTICS;
+      choice = next;
+      stats.checked = window.rdCookieConsent();
+      returns.checked = window.rdPersonalisationConsent();
+      options.open = false;
+      banner.classList.toggle("show", !decided());
+      if (stats.checked) loadAnalytics();
+      else if (reload || next === DECLINED || next === RETURNS || next === "optional-accepted") stopAnalytics();
+      if (!returns.checked) {
+        // Clear old unconsented visit data without reading it. Leave requested
+        // settings such as the saved ward, sound switch and subscriptions alone.
+        try {
+          ["rd_last_visit", "rd_prev_visit", "rd_visit_days", "rd_new_story_seen_v1"].forEach(function (key) {
+            window.localStorage.removeItem(key);
+          });
+        } catch (error) { /* unavailable storage */ }
+        try {
+          ["rd_visit_count", "rd_newsletter_prompted", "rd_new_story_alerted_v1"].forEach(function (key) {
+            window.sessionStorage.removeItem(key);
+          });
+          for (var i = window.sessionStorage.length - 1; i >= 0; i--) {
+            var key = window.sessionStorage.key(i);
+            if (key && key.indexOf("rd_read_next_closed:") === 0) window.sessionStorage.removeItem(key);
+          }
+        } catch (error) { /* unavailable storage */ }
+      }
+      window.dispatchEvent(new CustomEvent("rd:consent", {
+        detail: { analytics: stats.checked, personalisation: returns.checked }
+      }));
+      // Removing an executed script does not detach its listeners. Reload only
+      // when withdrawing measurement on a page that actually loaded the tags.
+      if (reload) window.location.reload();
+    }
+
+    function close(next) {
+      try { window.localStorage.setItem(KEY, next); }
+      catch (error) {
+        // A failed update must never leave an old opt-in on the next page.
+        try { window.localStorage.removeItem(KEY); } catch (ignored) {}
+      }
+      apply(next);
+      if (opener) opener.focus();
+      opener = null;
     }
 
     function open(event) {
-      if (event) event.preventDefault();
+      event.preventDefault();
+      opener = event.currentTarget;
       banner.classList.add("show");
-      if (decline) decline.focus();
+      options.open = true;
+      decline.focus();
     }
 
-    if (accept) accept.addEventListener("click", function () { close(ACCEPTED); });
-    if (decline) decline.addEventListener("click", function () { close(DECLINED); });
+    accept.addEventListener("click", function () { close(BOTH); });
+    decline.addEventListener("click", function () { close(DECLINED); });
+    document.getElementById("cookie-save").addEventListener("click", function () {
+      close(stats.checked ? (returns.checked ? BOTH : ANALYTICS) : (returns.checked ? RETURNS : DECLINED));
+    });
     var links = [].slice.call(document.querySelectorAll("[data-cookie-settings]"));
     var byId = document.getElementById("cookie-settings-link");
     if (byId && links.indexOf(byId) === -1) links.push(byId);
     links.forEach(function (link) { link.addEventListener("click", open); });
 
-    if (!read()) banner.classList.add("show");
-    if (read() === ACCEPTED) loadAnalytics();
+    apply(read());
+    function sync() {
+      var next = read();
+      if (next !== choice) apply(next);
+    }
+    window.addEventListener("storage", function (event) {
+      if (event.key === KEY || event.key === null) sync();
+    });
+    window.addEventListener("pageshow", function (event) { if (event.persisted) sync(); });
     loadHomepageEnhancements();
     addNewsAlertsLink();
     addScript("/assets/js/reader-growth.js");
