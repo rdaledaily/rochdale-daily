@@ -111,3 +111,29 @@ def test_new_holds_apply_before_frontpage_file_is_written():
         assert rendered[1]["frontpage_source_quality_reason"]
         assert not newsroom._recirc_pool(rendered[0], rendered)
         assert json.loads(path.read_text(encoding="utf-8")) == [lead, weak]
+
+
+def test_edition_indexes_once_and_keeps_recommendations_identical():
+    def item(slug, title, **fields):
+        return dict({"slug": slug, "title": title, "area": "heywood", "category": "community",
+                     "first_published_at": "2026-12-12T11:00:00Z"}, **fields)
+
+    rows = [item("lead", "Heywood library wins funding"), item("related", "Library grant secured"),
+            item("crime", "Police appeal after assault", police_matter=True, category="crime"),
+            item("sensitive", "New update", sensitive_story=True),
+            item("hidden", "Library plans", hidden=True), item("related", "Duplicate")]
+    def render(collection):
+        return [(newsroom._newsroom_read_next_markup(row, collection),
+                 newsroom._newsroom_related_stories_markup(row, collection)) for row in rows[:4]]
+
+    with patch.object(newsroom.fp, "ward_for_item", return_value="Heywood") as ward:
+        expected = render(rows)
+        ward.reset_mock()
+        edition = newsroom._Edition(rows)
+        assert render(edition) == expected
+        assert ward.call_count == 4
+        assert 'href="crime.html"' not in expected[0][1]
+        assert 'href="related.html"' in expected[0][1]
+        assert 'href="sensitive.html"' in expected[2][1]
+        ward.return_value = "Milnrow"
+        assert newsroom._Edition(rows).features(rows[0])[1] == "milnrow"
