@@ -448,13 +448,29 @@ svg {
       function set(store, key, value) { try { window[store].setItem(key, value); return true; } catch (e) { return false; } }
       var modal = document.getElementById("rd-newsletter-modal");
       if (!modal || !document.body.classList.contains("single-article")) return;
-      var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
-      // Without session storage there is no count to trust: never prompt.
-      if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+      // Inline markup runs before deferred cookie-consent.js. Start only
+      // once the choice is known, including a later opt-in on this page.
+      function allowed() {
+        return typeof window.rdPersonalisationConsent === "function"
+          && window.rdPersonalisationConsent() === true;
+      }
+      var counted = false;
+      function considerPrompt() {
+        if (!allowed()) {
+          if (!modal.hidden) close();
+          return;
+        }
+        if (counted) return;
+        counted = true;
+        var count = parseInt(get("sessionStorage", "rd_visit_count") || "0", 10) + 1;
+        // Without session storage there is no count to trust: never prompt.
+        if (!set("sessionStorage", "rd_visit_count", String(count))) return;
+        if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        setTimeout(window.showNewsletterModal, 5000);
+      }
       // rd_newsletter_done is the site-wide subscriber marker (menu.js, article-signup.js,
       // retention.js); rd_subscribed is honoured for anyone who signed up here first.
       function subscribed() { return get("localStorage", "rd_newsletter_done") || get("localStorage", "rd_subscribed"); }
-      if (count < 2 || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
       var lastFocus = null;
       function close() {
         modal.hidden = true;
@@ -464,8 +480,8 @@ svg {
       }
       function onKey(event) { if (event.key === "Escape") close(); }
       window.showNewsletterModal = function () {
-        if (get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
-        set("sessionStorage", "rd_newsletter_prompted", "1");
+        if (!allowed() || !counted || get("sessionStorage", "rd_newsletter_prompted") || subscribed()) return;
+        if (!set("sessionStorage", "rd_newsletter_prompted", "1")) return;
         lastFocus = document.activeElement;
         modal.hidden = false;
         modal.style.display = "flex";
@@ -484,10 +500,11 @@ svg {
       });
       var form = document.getElementById("rd-newsletter-modal-form");
       var status = document.getElementById("rd-newsletter-modal-status");
+      if (!form || !status || !document.getElementById("rd-newsletter-modal-email")) return;
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var email = (document.getElementById("rd-newsletter-modal-email").value || "").trim();
-        var trap = form.querySelector('input[name="website"]').value;
+        var trap = (form.querySelector('input[name="website"]') || {}).value || "";
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
         status.textContent = "Signing you up\u2026";
         fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -503,7 +520,9 @@ svg {
           })
           .catch(function () { status.textContent = "Something went wrong. Please try again."; });
       });
-      setTimeout(window.showNewsletterModal, 5000);
+      window.addEventListener("rd:consent", considerPrompt);
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", considerPrompt);
+      else considerPrompt();
     })();
   </script>
   <script defer src="/assets/js/menu.js"></script>
