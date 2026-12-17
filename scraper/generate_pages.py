@@ -549,8 +549,8 @@ def absolute_url(path_or_url: str) -> str:
 
 def meta_description(article: dict[str, Any]) -> str:
     # A hand-written meta_description wins (editor's request, 12 Nov 2026).
-    text = str(article.get('meta_description') or article.get('excerpt') or article.get('summary') or '').strip()
-    text = re.sub('\\s+', ' ', text)
+    from seo_link_hygiene import description_text
+    text = description_text(article.get('meta_description') or article.get('excerpt') or article.get('summary'))
     if len(text) > 155:
         text = text[:152].rsplit(' ', 1)[0] + '...'
     return text

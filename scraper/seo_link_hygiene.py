@@ -236,6 +236,24 @@ def _text(fragment: str) -> str:
     return " ".join(html.unescape(_TAG.sub(" ", fragment)).split())
 
 
+def description_text(value: object) -> str:
+    """Plain text for search, social and NewsArticle descriptions.
+
+    Some older excerpts include a second paragraph complete with a class
+    attribute. Strip markup before shortening the excerpt or quoting a tag.
+    Keep comparisons such as "under 5 < 10" intact.
+    """
+    text = str(value or "")
+    if "<" in text or "&lt;" in text:
+        text = html.unescape(text)
+        # Prefer a complete opening sentence to a clipped second paragraph.
+        first, separator, rest = text.partition('<p class="first">')
+        if separator and first.rstrip().endswith((".", "!", "?")) and rest.rstrip().endswith(("...", "…")):
+            text = first
+        text = re.sub(r"</?[a-zA-Z][\w:.-]*\b[^<>]*>", " ", text)
+    return " ".join(text.split())
+
+
 def _attr(value: str) -> str:
     return html.escape(value, quote=True)
 
