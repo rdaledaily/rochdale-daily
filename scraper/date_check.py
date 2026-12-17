@@ -23,6 +23,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,6 +86,33 @@ def weekday_errors(text: Any, published: Any = None) -> list[tuple[str, str]]:
             errors.append((m.group(0), f"{nearest.day} {MONTHS[nearest.month - 1]} {nearest.year} "
                                        f"is a {WEEKDAYS[nearest.weekday()]}"))
     return errors
+
+
+# Only unambiguous future-tense previews, with an explicit year. A report
+# about a cancellation or a past meeting is legitimate historical coverage.
+PAST_PREVIEW_MARKER = "Preview date precedes publication"
+PREVIEW_RE = re.compile(
+    rf"\b(?:meeting (?:is )?scheduled for|(?:set )?to (?:begin|start|take place) on|"
+    rf"will (?:begin|start|take place) on)\s+"
+    rf"(?:(?:{_W}),?\s+)?(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+)?({_M})\s+(\d{{4}})\s*[.!]?$",
+    re.I,
+)
+
+
+def outdated_preview(title: Any, published: Any = None) -> bool:
+    match = PREVIEW_RE.search(plain(title).strip())
+    if not match:
+        return False
+    zone = ZoneInfo("Europe/London")
+    try:
+        stamp = (dt.datetime.fromisoformat(str(published).replace("Z", "+00:00"))
+                 if published else dt.datetime.now(zone))
+        ref = stamp.astimezone(zone).date() if stamp.tzinfo else stamp.date()
+        day, month, year = match.groups()
+        when = dt.date(int(year), MONTH_INDEX[month.title()], int(day or 1))
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return when < (ref if day else ref.replace(day=1))
 
 
 def record_text(record: dict) -> str:

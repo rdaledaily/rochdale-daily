@@ -549,7 +549,7 @@ const CARD_FIELDS = [...ALERT_FIELDS,
   'frontpage_rank', 'slot', 'priority', 'featured', 'frontpage_until', 'manual_article',
   'breaking', 'breaking_news', 'is_ongoing', 'ongoing_label', 'update_count',
   'police_matter', 'policeMatter', 'sensitive_story', 'source_url', 'source_name',
-  'live_story', 'live_updates', 'comments_disabled'
+  'live_story', 'live_updates', 'comments_disabled', 'comments_closed'
 ];
 
 function readerFeed(data, view) {
@@ -592,8 +592,12 @@ export async function onRequest(context) {
     loadTodaysViews(env, now), loadBreaking(env, request.url, now)
   ]);
   const allowed = a => a && a.slug && a.title && (!a.status || a.status === 'published')
+    && !a.requires_approval && !a.hidden && !a.draft
     && a.id !== 'feel-good-festival-2026-live' && !isBlocked(a, blocklist);
-  const publishable = a => allowed(a) && storyTime(a) <= nowMs;
+  const held = data.source_quality_guard?.held_slugs;
+  const heldSlugs = new Set(Array.isArray(held) ? held : []);
+  const publishable = a => allowed(a) && !a.exclude_from_frontpage && !heldSlugs.has(a.slug)
+    && storyTime(a) <= nowMs;
   if (Array.isArray(data.events)) data.events = data.events.filter(allowed);
   let articles = data.articles.filter(publishable);
   articles = applyExpress(articles, express.filter(publishable));
