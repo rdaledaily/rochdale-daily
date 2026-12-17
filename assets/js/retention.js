@@ -1,101 +1,152 @@
-/* Reasons to come back, built on the research rather than on tricks.
- *
- * Medill's study of 13 TB of local-paper reader data found visit FREQUENCY
- * was the strongest predictor of keeping a reader; reading more articles per
- * visit was not. Their follow-up put it at ten times more important. So this
- * file serves the returning reader, and nothing here manufactures urgency:
- *
- *  1. "New since your last visit": how many stories are new to THIS reader,
- *     with a NEW mark on those headlines. Honest: it says so when nothing is
- *     new, and counts only stories published since their last visit.
- *  2. A one-line invitation to the morning briefing for someone who has come
- *     back three times in a fortnight and has not signed up (newsletters were
- *     Badische Zeitung's habit builder: about 7% of site sessions).
- *  3. Rochdale AFC's next confirmed match, linking to the matchday hub.
- *
- * Everything is stored on the reader's own device (last visit time, visit
- * days, whether they signed up or dismissed the invitation). Nothing is sent
- * anywhere.
+/* Optional return-visit highlights, plus a public Rochdale AFC fixture.
+ * Visit data stays in this browser. Never infer a signup from a submit attempt.
  */
 (function () {
   "use strict";
-  var GAP_MS = 30 * 60 * 1000;          // a new visit after 30 minutes away
+  var GAP_MS = 30 * 60 * 1000;
   var KEY_LAST = "rd_last_visit";
   var KEY_PREV = "rd_prev_visit";
   var KEY_DAYS = "rd_visit_days";
   var KEY_SUB = "rd_newsletter_done";
+  var line = document.getElementById("since-last");
+  var active = false, prev = 0, days = [], signature = "";
+  var feed = [];
 
+  function allowed() {
+    return typeof window.rdPersonalisationConsent === "function" && window.rdPersonalisationConsent() === true;
+  }
   function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
 
-  var now = Date.now();
-  var last = Number(get(KEY_LAST)) || 0;
-  var prev = Number(get(KEY_PREV)) || 0;
-  if (last && now - last > GAP_MS) {
-    prev = last;                         // a new visit: compare with the last one
+  function sync() {
+    var enable = allowed();
+    if (active === enable) return;
+    active = enable;
+    if (!active) {
+      prev = 0;
+      days = [];
+      signature = "";
+      if (line) { line.textContent = ""; line.hidden = true; }
+      markNew(new Set());
+      return;
+    }
+    var now = Date.now();
+    var last = Number(get(KEY_LAST));
+    if (last > 0 && last <= now) {
+      prev = now - last > GAP_MS ? last : Number(get(KEY_PREV));
+      if (!(prev > 0 && prev <= last)) prev = 0;
+    }
     set(KEY_PREV, String(prev));
+    set(KEY_LAST, String(now));
+    var today = new Date(now).toISOString().slice(0, 10);
+    try { days = JSON.parse(get(KEY_DAYS) || "[]"); } catch (e) { days = []; }
+    if (!Array.isArray(days)) days = [];
+    days = days.filter(function (d) { return typeof d === "string" && Date.parse(d) > now - 14 * 864e5 && d <= today; });
+    if (days.indexOf(today) === -1) days.push(today);
+    set(KEY_DAYS, JSON.stringify(days.slice(-14)));
+    render();
   }
-  set(KEY_LAST, String(now));
-  window.addEventListener("pagehide", function () { set(KEY_LAST, String(Date.now())); });
-
-  // Distinct days visited in the last 14 (for the newsletter invitation).
-  var today = new Date().toISOString().slice(0, 10);
-  var days = [];
-  try { days = JSON.parse(get(KEY_DAYS) || "[]"); } catch (e) { days = []; }
-  days = days.filter(function (d) { return typeof d === "string" && Date.parse(d) > now - 14 * 864e5; });
-  if (days.indexOf(today) === -1) days.push(today);
-  set(KEY_DAYS, JSON.stringify(days.slice(-14)));
-
-  document.addEventListener("submit", function (event) {
-    if (event.target && /newsletter/i.test(event.target.id || "")) set(KEY_SUB, "1");
-  }, true);
 
   function clock(ms) {
-    return new Intl.DateTimeFormat("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }).format(new Date(ms));
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London"
+    }).format(new Date(ms));
   }
 
-  /* 1 + 2: the line under "Live now" ----------------------------------- */
-  var line = document.getElementById("since-last");
-  var shown = false;
-  window.addEventListener("rd:feed", function (event) {
-    if (!line || !prev) return;
-    var items = (event.detail || []).filter(function (s) {
-      return s && s.slug && Number.isFinite(s.minutesAgo) && now - s.minutesAgo * 60000 > prev;
+  function render() {
+    if (!line || !active || !prev) return;
+    var now = Date.now(), seen = new Set(), items = [];
+    feed.forEach(function (story) {
+      if (!story || !/^[a-z0-9][a-z0-9-]*$/.test(story.slug || "") || seen.has(story.slug)) return;
+      // Rounding minutesAgo can count updates as new or hide a story posted
+      // seconds after the previous visit. Only use real publication times.
+      var published = Date.parse(story.first_published_at || story.published_at || "");
+      if (!(published > prev && published <= now) || !story.title) return;
+      seen.add(story.slug);
+      items.push({ slug: story.slug, title: story.title, published: published });
     });
-    var fresh = {};
-    items.forEach(function (s) { fresh[s.slug] = true; });
-    markNew(fresh);
-    if (shown) return;
-    shown = true;
-    line.textContent = "";
-    var text = items.length
-      ? (items.length === 1 ? "1 new story" : items.length + " new stories") + " since your last visit (" + clock(prev) + "). "
-      : "Nothing new since your last visit (" + clock(prev) + "). ";
-    line.appendChild(document.createTextNode(text));
-    if (days.length >= 3 && !get(KEY_SUB)) {
-      var a = document.createElement("a");
-      a.href = "#newsletter";
-      a.textContent = "Get the morning briefing by email";
-      line.appendChild(a);
+    markNew(seen);
+    items.sort(function (a, b) { return b.published - a.published; });
+    var top = items.slice(0, 5);
+    var invite = days.length >= 3 && !get(KEY_SUB);
+    var next = JSON.stringify([items.length, top, invite]);
+    if (signature === next) return;
+    signature = next;
+    if (!items.length) { line.textContent = ""; line.hidden = true; return; }
+
+    // Retain keyboard focus and the reader's open/closed choice on refresh.
+    var details = line.querySelector("details");
+    if (!details) {
+      details = document.createElement("details");
+      details.style.cssText = "padding:10px 0;border-bottom:1px solid var(--line,#d6e0e4);font:15px/1.5 var(--font-ui,Arial,sans-serif)";
+      var summary = document.createElement("summary");
+      summary.style.cssText = "font-weight:700;cursor:pointer";
+      details.appendChild(summary);
+      details.appendChild(document.createElement("ul"));
+      line.appendChild(details);
     }
+    details.querySelector("summary").textContent = (items.length > 5 ? "Latest 5 of " : "") +
+      (items.length === 1 ? "1 new story" : items.length + " new stories") + " since your last visit on " + clock(prev);
+    var list = details.querySelector("ul");
+    var focus = document.activeElement;
+    var focused = list.contains(focus) ? focus.getAttribute("href") : null;
+    var restore = null;
+    list.textContent = "";
+    top.forEach(function (story) {
+      var li = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = "/articles/" + story.slug;
+      link.style.cssText = "display:block;padding:8px 0;text-decoration:underline";
+      link.textContent = story.title;
+      if (focused && focused === link.getAttribute("href")) restore = link;
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+    if (focused) (restore || details.querySelector("summary")).focus({ preventScroll: true });
+    var signup = details.querySelector('a[href="#newsletter"]');
+    if (invite && !signup) {
+      signup = document.createElement("a");
+      signup.href = "#newsletter";
+      signup.textContent = "Get the morning briefing by email";
+      details.appendChild(signup);
+    } else if (!invite && signup) signup.remove();
     line.hidden = false;
-  });
+  }
 
   function markNew(fresh) {
     var root = document.getElementById("main-content");
     if (!root) return;
     root.querySelectorAll('a[href*="articles/"]').forEach(function (a) {
       var m = (a.getAttribute("href") || "").match(/articles\/([a-z0-9-]+)/);
-      if (!m || !fresh[m[1]] || a.querySelector(".rd-new-badge")) return;
-      var title = a.querySelector(".latest-title, .lead-headline, .secondary-headline, .card-headline, h2, h3") || a;
+      var existing = a.querySelector(".rd-new-badge");
+      if (!m || !fresh.has(m[1]) || a.closest("#since-last")) {
+        if (existing) existing.remove();
+        return;
+      }
+      var title = a.querySelector(".latest-title, .lead-headline, .secondary-headline, .card-headline, h2, h3");
+      if (existing || !title) return;
       var badge = document.createElement("span");
       badge.className = "rd-new-badge";
-      badge.textContent = "New";
+      badge.style.cssText = "color:var(--brand-accent,#14586b);font:700 12px var(--font-ui,Arial,sans-serif);margin-right:6px";
+      badge.textContent = "New ";
       title.insertBefore(badge, title.firstChild);
     });
   }
 
-  /* 3: Rochdale AFC's next confirmed match ------------------------------ */
+  window.addEventListener("rd:consent", sync);
+  window.addEventListener("pagehide", function () { if (active && allowed()) set(KEY_LAST, String(Date.now())); });
+  document.addEventListener("rd:newsletter-saved", function () {
+    if (!active || !allowed()) return;
+    set(KEY_SUB, "1");
+    render();
+  });
+  window.addEventListener("rd:feed", function (event) {
+    feed = Array.isArray(event.detail) ? event.detail : [];
+    render();
+  });
+  sync();
+
+  /* Rochdale AFC's next confirmed match ------------------------------ */
   var strip = document.getElementById("afc-strip");
   if (strip) {
     fetch("/afc_fixtures.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
