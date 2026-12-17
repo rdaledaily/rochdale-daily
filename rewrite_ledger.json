@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T14:26:31.013643Z",
+  "updated_at": "2026-12-17T14:42:46.086550Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 202,
@@ -483,7 +483,7 @@
     },
     "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank": {
       "first_attempt_at": "2026-12-16T10:11:17.420015Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MV3FnenZiWVN4YWV5RE5fVHhnWVBhMExhYkVNLUdpanptU3VoUDVMdFRsQ01RbWwwcUNWajE4TU9YSFRlTHJJWEJIZThaQ3A3RmVfRm1DQnFKbndnMWRfMWI0WnZnWjUxZGdPWQ?oc=5",
         "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank"
@@ -492,13 +492,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-16T11:05:31.586663Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: We are proud of o",
+      "last_attempt_at": "2026-12-17T14:42:16.216952Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 15 distinct words beyond the headlines (needs 20)",
       "title": "Academy Donate To Local Food Bank",
       "source_name": "Rochdale AFC",
       "category": "community",
-      "text_fingerprint": "4705776a2d7e61d0"
+      "text_fingerprint": "2d6e1c2dd123bbae"
     },
     "https://rochdaleafc.co.uk/adebayo-rowling-suffers-hamstring-injury": {
       "first_attempt_at": "2026-12-14T05:17:28.322646Z",
@@ -520,7 +520,7 @@
     },
     "https://rochdaleafc.co.uk/advanced-development-group-trials": {
       "first_attempt_at": "2026-12-17T13:38:58.026424Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
         "https://rochdaleafc.co.uk/advanced-development-group-trials"
       ],
@@ -528,13 +528,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T14:25:49.402934Z",
+      "last_attempt_at": "2026-12-17T14:42:15.912637Z",
       "outcome": "failed",
       "reason": "waiting for source text: 13 distinct words beyond the headlines (needs 20)",
       "title": "Advanced Development Group Trials",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "35713b2c876b9e4b"
+      "text_fingerprint": "f4456a48d14c364f"
     },
     "https://rochdaleafc.co.uk/allen-on-exeter-defeat": {
       "first_attempt_at": "2026-12-13T08:49:18.155141Z",
@@ -832,23 +832,42 @@
       "category": "sport",
       "text_fingerprint": "34a1e809e084e68e"
     },
+    "https://rochdaleafc.co.uk/women-face-penultimate-league-match": {
+      "first_attempt_at": "2026-12-17T14:42:16.460329Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaleafc.co.uk/women-face-penultimate-league-match"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-17T14:42:16.460329Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
+      "title": "Women Face Penultimate League Match",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "1cec546003041f20"
+    },
     "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas": {
       "first_attempt_at": "2026-12-17T12:19:17.754773Z",
-      "attempts": 7,
+      "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Mb04wNEF2RUlqcnV3VmlXdTRwOEg5cjRqWnRXb2ZkdGZwMkNobUN4SHQ0NHdHMW1ZTS12cDlBUEtsVmIxUFk2UXNmRlRyLW1mdmJ5b2R6REUzcDFSb3lORUFNYlNGS0tNOThWUHUxaFNBV2E3RGtWS0VQQ18?oc=5",
         "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T14:25:50.210804Z",
+      "last_attempt_at": "2026-12-17T14:42:16.633205Z",
       "outcome": "failed",
       "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
       "title": "Your Guide To Our Final Game Before Christmas",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "4b5ffe0e89586d7c"
+      "text_fingerprint": "af0f731414e6e58d"
     },
     "https://rochdaleafc.co.uk/youth-team-at-home-on-saturday": {
       "first_attempt_at": "2026-12-17T10:17:37.278597Z",
@@ -861,13 +880,13 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T13:18:30.537371Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
-      "title": "Dale Face Bolton In Midweek Cup Tie",
+      "last_attempt_at": "2026-12-17T14:42:16.492286Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 17 distinct words beyond the headlines (needs 20)",
+      "title": "Youth Team At Home On Saturday",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "469b6c23fbec4317",
+      "text_fingerprint": "2e9c7a34593f9d69",
       "recovery_attempts": 2,
       "evidence_recovery_policy": 1
     },
@@ -2286,7 +2305,7 @@
     },
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ": {
       "first_attempt_at": "2026-12-17T08:49:47.731245Z",
-      "attempts": 11,
+      "attempts": 12,
       "urls": [
         "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ"
       ],
@@ -2294,12 +2313,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T14:25:51.153030Z",
+      "last_attempt_at": "2026-12-17T14:42:16.230886Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Who is Maggie Oliver? Ex-detective who quit over Rochdale and spoke to grooming gangs inquiry - Nacionale",
       "source_name": "Nacionale",
-      "category": "environment",
+      "category": "crime",
       "text_fingerprint": "f285628c718ac568",
       "recovery_attempts": 1
     },
@@ -3113,25 +3132,6 @@
       "category": "politics",
       "text_fingerprint": "39d2c94444028b84"
     },
-    "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran": {
-      "first_attempt_at": "2026-12-09T13:53:32.640198Z",
-      "attempts": 1,
-      "urls": [
-        "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcTRHUk5DZXRSMlpkcE5oREM1cmJVQTNUa2FUM1JGa2lKUGdyX2YwVXpQdDM0aVRVMWhLcWRwb3duZ0U4WmNtTHhOc2lZRjdqV3ZJcEhJYjBfWXBTUS1wWThIOUZPd04wMmZpZ1VXYldMNXdiU24xVUl1QmpqcGpGc21OV0JiSzBzWXc?oc=5",
-        "https://www.rochdaletimes.co.uk/tributes-to-boroughs-last-surviving-ve-day-veteran"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-09T14:35:39.794235Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Tributes to borough’s last-surviving VE Day veteran - Rochdale Times",
-      "source_name": "Rochdale Times",
-      "category": "news",
-      "text_fingerprint": "7008942c7276d6f2"
-    },
     "https://www.rochvalleyradio.com/local/photos/rochdale-carol-service-2026": {
       "first_attempt_at": "2026-12-11T07:35:40.065534Z",
       "attempts": 1,
@@ -3869,7 +3869,7 @@
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
       "first_attempt_at": "2026-12-17T08:49:28.367250Z",
-      "attempts": 10,
+      "attempts": 11,
       "urls": [
         "https://www.tntsports.co.uk/geoblocking.shtml"
       ],
@@ -3877,7 +3877,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T14:25:50.976675Z",
+      "last_attempt_at": "2026-12-17T14:42:18.229970Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "York City - Rochdale Related Videos: Live Football Updates - TNT Sports",
