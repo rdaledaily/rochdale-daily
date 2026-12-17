@@ -30,6 +30,7 @@ def _stamp(item: dict[str, Any]) -> str:
 
 
 def build(articles: Iterable[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    from frontpage_source_quality import exclusion_reason
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in articles:
         if not isinstance(item, dict) or not item.get("slug"):
@@ -38,6 +39,8 @@ def build(articles: Iterable[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]
             continue
         if any(item.get(key) for key in ("draft", "hidden", "requires_approval", "noindex", "sponsored", "briefing_slot",
                                          "frontpage_source_quality_reason")):
+            continue
+        if exclusion_reason(item):
             continue
         if item.get("event_start_at") or str(item.get("category") or "").lower() == "events":
             continue
