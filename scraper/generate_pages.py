@@ -730,7 +730,7 @@ def related_stories_markup(article: dict[str, Any], all_articles: list[dict[str,
     category = str(article.get('category') or 'news').lower()
     slug = article.get('slug')
     area = str(article.get('area') or '').lower().strip()
-    candidates = [a for a in all_articles if a.get('slug') != slug and not article_should_noindex(a)]
+    candidates = [a for a in all_articles if a.get('slug') != slug and not a.get('frontpage_source_quality_reason') and not article_should_noindex(a)]
     related = [a for a in candidates if str(a.get('category') or 'news').lower() == category and str(a.get('area') or '').lower().strip() == area]
     if len(related) < 3:
         related += [a for a in candidates if a not in related and str(a.get('category') or 'news').lower() == category]
@@ -1530,6 +1530,7 @@ def load_articles(blocklist: Any | None = None) -> list[dict[str, Any]]:
     payload = json.loads(ARTICLES_JSON.read_text(encoding='utf-8'))
     articles = payload if isinstance(payload, list) else payload.get('articles', [])
     active_blocklist = blocklist if blocklist is not None else load_blocklist()
+    from frontpage_source_quality import exclusion_reason
     published = []
     for article in articles:
         if not isinstance(article, dict):
@@ -1543,7 +1544,12 @@ def load_articles(blocklist: Any | None = None) -> list[dict[str, Any]]:
             continue
         if is_blocked_article(article, active_blocklist):
             continue
+        # The persisted quality pass may run *after* page generation. Evaluate
+        # once per article here, before any sidebar or read-next pool is built.
+        hold = exclusion_reason(article)
         article = sanitise_article(article)
+        if hold:
+            article["frontpage_source_quality_reason"] = hold
         # UK date order ("8 November 2026", never "November 8, 2026") on
         # every headline the site shows (story, lists, read-next, homepage),
         # the editor's own included; quoted words are left as spoken.

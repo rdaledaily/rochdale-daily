@@ -89,3 +89,25 @@ def test_dale_links_use_real_hub_sections_and_stay_with_the_first_team():
     assert "We have no confirmed fixture listed yet" in page
     assert "Match under way" not in page
     assert "/articles/update" in page and "/articles/rugby" not in page and "/articles/future" not in page
+
+
+def test_new_holds_apply_before_frontpage_file_is_written():
+    import json
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    lead = {"slug": "lead", "title": "Heywood police update", "category": "crime",
+            "first_published_at": "2026-12-12T11:00:00Z", "area": "heywood"}
+    weak = dict(lead, slug="unchecked", source_name="Id", source_url="https://example.co.id/item",
+                core_fact_check={"status": "unchecked"})
+    assert [a["slug"] for a in category_latest.build([lead, weak])["crime"]] == ["lead"]
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "articles.json"
+        path.write_text(json.dumps([lead, weak]), encoding="utf-8")
+        with patch.object(gp, "ARTICLES_JSON", path), patch.object(gp, "sanitise_article", lambda a: a):
+            with patch.object(gp, "source_is_denied", return_value=False), patch.object(gp, "is_blocked_article", return_value=False):
+                rendered = gp.load_articles(blocklist={})
+        assert len(rendered) == 2
+        assert rendered[1]["frontpage_source_quality_reason"]
+        assert not newsroom._recirc_pool(rendered[0], rendered)
+        assert json.loads(path.read_text(encoding="utf-8")) == [lead, weak]
