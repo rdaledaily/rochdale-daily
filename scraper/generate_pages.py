@@ -1634,6 +1634,12 @@ def locally_indexable_hub_urls(root: Path = Path(".")) -> list[str]:
         pages.extend(sorted((root / "wards").glob("*.html")))
     pages.extend([root / "heywood.html", root / "milnrow.html", root / "middleton.html", root / "littleborough.html",
                   root / "start-here.html", root / "whats-on.html", root / "roadworks.html", root / "rochdale-afc.html"])
+    # Let readers find the publisher, how to challenge a story and local services.
+    # Each page must pass the same on-disk canonical and noindex checks as a ward.
+    pages.extend(root / name for name in (
+        "about.html", "editorial-standards.html", "corrections-and-complaints.html",
+        "contact.html", "food-banks.html", "news-alerts.html",
+    ))
     # Evergreen guides (18 Nov 2026), written by generate_guides.py.
     if (root / "guides").is_dir():
         pages.append(root / "guides" / "index.html")
@@ -1687,18 +1693,29 @@ def locally_indexable_hub_urls(root: Path = Path(".")) -> list[str]:
         if not canonical or _clean(canonical.group(1)) != _clean(expected) or expected in seen:
             continue
         seen.add(expected)
-        urls.append(expected)
+        urls.append(canonical.group(1))
     return urls
 
 
 def write_sitemap(slugs_with_dates: list[tuple[str, str]]) -> None:
-    now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    entries = [f'  <url><loc>{esc(SITE_BASE_URL)}/</loc><lastmod>{now}</lastmod><changefreq>hourly</changefreq></url>',
-               f'  <url><loc>{esc(SITE_BASE_URL)}/corrections-log.html</loc><changefreq>daily</changefreq></url>',
-               f'  <url><loc>{esc(SITE_BASE_URL)}/news/</loc><lastmod>{now}</lastmod><changefreq>hourly</changefreq></url>',
-               f'  <url><loc>{esc(SITE_BASE_URL)}/archive.html</loc><changefreq>daily</changefreq></url>']
+    # A rebuild does not establish when a hub's content changed. Omit lastmod
+    # where there is no dated collection, rather than sending the polling time.
+    entries = [f'  <url><loc>{esc(SITE_BASE_URL)}/</loc><changefreq>hourly</changefreq></url>',
+               f'  <url><loc>{esc(SITE_BASE_URL)}/corrections-log</loc><changefreq>daily</changefreq></url>',
+               f'  <url><loc>{esc(SITE_BASE_URL)}/news/</loc><changefreq>hourly</changefreq></url>',
+               f'  <url><loc>{esc(SITE_BASE_URL)}/archive</loc><changefreq>daily</changefreq></url>']
     for category_slug in category_page_slugs_for_sitemap():
-        entries.append(f'  <url><loc>{esc(SITE_BASE_URL)}/news/{esc(category_slug)}.html</loc><lastmod>{now}</lastmod><changefreq>hourly</changefreq></url>')
+        path = Path("news") / f"{category_slug}.html"
+        try:
+            head = path.read_text(encoding="utf-8", errors="ignore").partition("</head>")[0]
+        except OSError:
+            continue
+        # Match the CollectionPage JSON-LD written by generate_category_pages.
+        modified = DATE_MODIFIED_RE.search(head)
+        lastmod_xml = ""
+        if modified and parse_iso(modified.group(1)).year > 1970:
+            lastmod_xml = f"<lastmod>{esc(modified.group(1))}</lastmod>"
+        entries.append(f'  <url><loc>{esc(SITE_BASE_URL)}/news/{esc(category_slug)}</loc>{lastmod_xml}<changefreq>hourly</changefreq></url>')
     # Useful township and ward search landing pages were previously omitted.
     for hub_url in locally_indexable_hub_urls():
         entries.append(f'  <url><loc>{esc(hub_url)}</loc><changefreq>daily</changefreq></url>')
