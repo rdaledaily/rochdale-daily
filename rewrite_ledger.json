@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T12:02:57.312781Z",
+  "updated_at": "2026-12-17T12:20:13.387282Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 198,
+  "count": 199,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -814,6 +814,24 @@
       "category": "sport",
       "text_fingerprint": "34a1e809e084e68e"
     },
+    "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas": {
+      "first_attempt_at": "2026-12-17T12:19:17.754773Z",
+      "attempts": 1,
+      "urls": [
+        "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas"
+      ],
+      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
+      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
+      "claude_switch_epoch": "2026-11-24-claude-era-v2",
+      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
+      "last_attempt_at": "2026-12-17T12:19:17.754773Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
+      "title": "Your Guide To Our Final Game Before Christmas",
+      "source_name": "Rochdale AFC",
+      "category": "sport",
+      "text_fingerprint": "4b5ffe0e89586d7c"
+    },
     "https://rochdaleafc.co.uk/youth-team-at-home-on-saturday": {
       "first_attempt_at": "2026-12-17T10:17:37.278597Z",
       "attempts": 1,
@@ -825,14 +843,15 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T11:43:45.818440Z",
-      "outcome": "rejected",
-      "reason": "missing from feed after repeated publication attempts; review required",
+      "last_attempt_at": "2026-12-17T12:20:13.387133Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Dale Face Bolton In Midweek Cup Tie",
       "source_name": "Rochdale AFC",
       "category": "sport",
       "text_fingerprint": "469b6c23fbec4317",
-      "recovery_attempts": 2
+      "recovery_attempts": 0,
+      "evidence_recovery_policy": 1
     },
     "https://rochdaleafc.co.uk/youth-team-defeated-at-blackpool": {
       "first_attempt_at": "2026-12-14T11:03:25.977521Z",
@@ -1784,7 +1803,7 @@
     },
     "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/everything-know-far-serious-six-35066832": {
       "first_attempt_at": "2026-12-17T08:49:32.867489Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/everything-know-far-serious-six-35066832"
       ],
@@ -1792,7 +1811,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:02:06.880006Z",
+      "last_attempt_at": "2026-12-17T12:19:28.604846Z",
       "outcome": "rejected",
       "reason": "quality gate: fact-note rebuild unavailable after source overlap",
       "title": "Everything we know so far as 'serious' six car smash sees the M62 shut",
@@ -2287,7 +2306,7 @@
     },
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ": {
       "first_attempt_at": "2026-12-17T08:49:47.731245Z",
-      "attempts": 4,
+      "attempts": 5,
       "urls": [
         "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ"
       ],
@@ -2295,12 +2314,12 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:01:55.611100Z",
+      "last_attempt_at": "2026-12-17T12:19:16.861326Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Who is Maggie Oliver? Ex-detective who quit over Rochdale and spoke to grooming gangs inquiry - Nacionale",
       "source_name": "Nacionale",
-      "category": "environment",
+      "category": "crime",
       "text_fingerprint": "f285628c718ac568",
       "recovery_attempts": 1
     },
@@ -3798,7 +3817,7 @@
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
       "first_attempt_at": "2026-12-17T08:49:28.367250Z",
-      "attempts": 3,
+      "attempts": 4,
       "urls": [
         "https://www.tntsports.co.uk/geoblocking.shtml"
       ],
@@ -3806,7 +3825,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T12:01:55.465468Z",
+      "last_attempt_at": "2026-12-17T12:19:18.085831Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "York City - Rochdale Related Videos: Live Football Updates - TNT Sports",
