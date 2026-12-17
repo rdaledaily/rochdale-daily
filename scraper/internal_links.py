@@ -247,6 +247,7 @@ def membership(root: Path, pages: dict[str, str]) -> tuple[dict[str, list[dict]]
     except (OSError, ValueError):
         index = []
     meta = {str(item.get("slug")): item for item in index if isinstance(item, dict) and item.get("slug")}
+    from generate_afc_hub import is_dale_story
     compiled = [(hub, _compiled(hub)) for hub in HUBS]
     members: dict[str, list[dict]] = defaultdict(list)
     stories = []
@@ -257,6 +258,12 @@ def membership(root: Path, pages: dict[str, str]) -> tuple[dict[str, list[dict]]
         text = f'{item.get("title") or ""} {body_text(html)}'
         stories.append(item)
         for hub, pattern in compiled:
+            if hub["slug"] == "rochdale-afc":
+                # The article HTML can include a recommendation for a Dale
+                # story even on a darts report. Use the story's own metadata.
+                if is_dale_story(item):
+                    members[hub["slug"]].append(item)
+                continue
             if any(_stands_alone(text, m.start(), m.end(), hub["kind"]) for m in pattern.finditer(text)):
                 members[hub["slug"]].append(item)
     for items in members.values():

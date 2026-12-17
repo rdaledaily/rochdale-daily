@@ -258,6 +258,7 @@ def _area_destination(area: str) -> str:
 
 def _recirc_pool(article, all_articles):
     seen = {article.get("slug")}
+    now = datetime.now(timezone.utc)
     pool = []
     for candidate in all_articles:
         slug = candidate.get("slug")
@@ -265,6 +266,8 @@ def _recirc_pool(article, all_articles):
                 or str(candidate.get("status") or "published") != "published"
                 or candidate.get("draft") or candidate.get("hidden") or candidate.get("requires_approval")
                 or candidate.get("briefing_slot") or candidate.get("sponsored")
+                or candidate.get("frontpage_source_quality_reason")
+                or generate_pages.parse_iso(generate_pages.first_published_at(candidate)) > now
                 or _BRIEFING_TITLE.search(str(candidate["title"]))
                 or fp.is_event(candidate) or generate_pages.article_should_noindex(candidate)):
             continue
@@ -335,10 +338,13 @@ def _read_next_pool(article, all_articles):
     category = str(article.get("category") or "").strip().lower()
     if not category:
         return []
+    from generate_afc_hub import is_dale_story
+    dale = is_dale_story(article)
     source_sensitive = _sensitive(article)
     return [
         c for c in _recirc_pool(article, all_articles)
         if str(c.get("category") or "").strip().lower() == category
+        and (not dale or is_dale_story(c))
         and (source_sensitive or not _sensitive(c))
     ]
 
@@ -348,9 +354,12 @@ def _newsroom_read_next_markup(article, all_articles):
     if not pool:
         return ""
 
-    area = _area_key(article)
+    from generate_afc_hub import is_dale_story
+    dale = is_dale_story(article)
+    area = "" if dale else _area_key(article)
     category = str(article.get("category") or "").strip().lower()
-    category_name = generate_pages.category_label(category)
+    category_name = "Rochdale AFC" if dale else generate_pages.category_label(category)
+    destination = "/rochdale-afc" if dale else f"/news/{generate_pages.esc(category)}.html"
 
     # Match the subject first, within the same kind of story.
     from reader_relevance import relevance
@@ -375,7 +384,7 @@ def _newsroom_read_next_markup(article, all_articles):
         columns += _recirc_list(
             cat_rest,
             f"More {category_name}" if not area_rest else f"More {category_name} across the borough",
-            f"/news/{generate_pages.esc(category)}.html",
+            destination,
         )
 
     return (
@@ -401,9 +410,11 @@ def _sensitive(article) -> bool:
 def _newsroom_related_stories_markup(article, all_articles):
     # Shared eligibility prevents a hidden, sponsored or duplicate record
     # reappearing in the sidebar after being excluded from Read next.
+    from generate_afc_hub import is_dale_story
+    dale = is_dale_story(article)
     sensitive = _sensitive(article)
     related = [candidate for candidate in _recirc_pool(article, all_articles)
-               if sensitive or not _sensitive(candidate)]
+               if (not dale or is_dale_story(candidate)) and (sensitive or not _sensitive(candidate))]
     related.sort(key=lambda candidate: _related_score(article, candidate), reverse=True)
     related = related[:6]
     if not related:

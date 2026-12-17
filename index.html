@@ -1798,7 +1798,7 @@
           </div>
           <div class="event-filters" id="event-filters">
             <button class="event-filter active" type="button" data-event-filter="week">Next seven days</button>
-            <button class="event-filter" type="button" data-event-filter="tonight">Tonight</button>
+            <button class="event-filter" type="button" data-event-filter="tonight">Today</button>
             <button class="event-filter" type="button" data-event-filter="weekend">This weekend</button>
             <button class="event-filter" type="button" data-event-filter="family">Family</button>
             <button class="event-filter" type="button" data-event-filter="free">Free</button>
@@ -2410,6 +2410,11 @@
       }).format(new Date(timestamp));
     }
 
+    function validStorySlug(value) {
+      // The only non-article route emitted by the breaking-news service.
+      return typeof value === "string" && /^(?:\.\.\/breaking\/)?[a-z0-9][a-z0-9_-]*$/i.test(value);
+    }
+
     function normaliseArticle(article, index) {
       const reserveFeature = article.is_evergreen === true || Boolean(article.evergreen_id) || article.publication_route === "evergreen_fallback" || article.source_kind === "evergreen";
       if (reserveFeature) {
@@ -2456,7 +2461,7 @@
 
       return {
         id: String(article.id || `article-${index}`),
-        slug: /^[a-z0-9][a-z0-9_-]*$/i.test(article.slug || "") ? article.slug : slugify(article.title),
+        slug: validStorySlug(article.slug) ? article.slug : slugify(article.title),
         storyKey: String(article.story_key || ""),
         rawTitle: stripMarkdownText(article.title),
         first_published_at: article.first_published_at || publishedAt,
@@ -2659,7 +2664,7 @@
             gap.textContent = "     •     ";
             node.appendChild(gap);
           }
-          if (item.slug && /^[a-z0-9-]+$/i.test(item.slug)) {
+          if (validStorySlug(item.slug)) {
             const link = document.createElement("a");
             link.className = "breaking-link";
             link.href = `/articles/${item.slug}`;
@@ -2690,7 +2695,7 @@
     }
 
     function prepareStories(rows) {
-      const incoming = rows.filter(row => row && row.title && row.slug && !row.requires_approval && !row.hidden && !row.draft &&
+      const incoming = rows.filter(row => row && row.title && validStorySlug(row.slug) && !row.requires_approval && !row.hidden && !row.draft &&
         (!row.status || row.status === "published") &&
         (row.category === "events" || !(Date.parse(row.published_at) > Date.now())));
       return dedupeFeedArticles(incoming)
@@ -2710,7 +2715,7 @@
           ) {
             return false;
           }
-          return String(article.category || '').toLowerCase() === "events"
+          return String(article.category || '').trim().toLowerCase() === "events"
             ? isCurrentOrFutureEvent(article)
             : true;
         })
@@ -3210,7 +3215,9 @@
         article.title, article.excerpt, article.summary, article.content_html,
         article.event_location, article.source_url
       ].filter(Boolean).join(" ").toLowerCase();
-      return /\b(online|virtual|webinar|zoom|microsoft teams|google meet|livestream|live stream|remote event|digital event)\b/i.test(text);
+      // "Book online" describes ticketing, not a remote event.
+      const format = text.replace(/\b(?:online (?:booking|tickets?|registration)|(?:book(?:ing)?|register|tickets?|purchase) online)\b/gi, "");
+      return /\b(online|virtual|webinar|zoom|microsoft teams|google meet|livestream|live stream|remote event|digital event)\b/i.test(format);
     }
 
     function articleHasLocalEvidence(article) {
@@ -3222,6 +3229,10 @@
       // pages show them, but this filter alone hid every one from the top of
       // the homepage, including fresh crime leads. The pipeline is the gate.
       if (trustedLocalSources.some(source => sourceName.startsWith(source))) return true;
+      if (article.source_kind === "event" && article.event_location) {
+        if (article.manual_event === true) return true;
+        if (/\b(?:littleborough|wardle|smithy bridge|milnrow|newhey)\b[^.]*\bOL1[56]\s*\d[A-Z]{2}\b/i.test(article.event_location)) return true;
+      }
 
       const text = [
         article.title, article.excerpt, article.summary,
@@ -3475,7 +3486,7 @@
       const tags = [];
       const text = `${story.title} ${story.summary}`.toLowerCase();
       const now = new Date();
-      if (date && date.toDateString() === now.toDateString()) tags.push("tonight");
+      if (date && ukDateKey(date) === ukDateKey(now)) tags.push("tonight");
       if (date) {
         const diffDays = (date.getTime() - now.getTime()) / (24 * 60 * 60 * 1000);
         if (diffDays >= -0.5 && diffDays <= 7) {
@@ -3484,10 +3495,10 @@
              The old check tagged ANY Saturday or Sunday date — which put
              October's Oktoberfest and next June's festival under "This
              weekend" all year round. */
-          if ([0, 6].includes(date.getDay())) tags.push("weekend");
+          if ([0, 6].includes(new Date(ukDateKey(date)).getUTCDay())) tags.push("weekend");
         }
       }
-      if (/free|no charge|free entry/.test(text)) tags.push("free");
+      if (/\b(?:free (?:entry|admission|event|tickets?|activity|family event)|(?:entry|admission|event) is free|free to attend|no (?:admission )?charge)\b/.test(text)) tags.push("free");
       if (/family|children|kids|all ages/.test(text)) tags.push("family");
       return tags;
     }
@@ -3512,7 +3523,7 @@
             tags: eventTagsForStory(story, effective)
           };
         })
-        .filter(item => !item.date || (item.end || item.date).getTime() >= Date.now() - 12 * 60 * 60 * 1000)
+        .filter(item => item.end ? item.end.getTime() >= Date.now() : !item.date || ukDateKey(item.date) >= ukDateKey(new Date()))
         .sort((a, b) => (a.date?.getTime() || Infinity) - (b.date?.getTime() || Infinity));
 
       const list = filter === "all"
@@ -3528,13 +3539,13 @@
       grid.innerHTML = list.slice(0, 12).map(({ story, date, end }) => {
         const fallback = story.imageFallback || stockImage("events");
         const dateLabel = date
-          ? (end && end.toDateString() !== date.toDateString() ? formatEventRange(date, end) : formatEventDate(date))
+          ? (end && ukDateKey(end) !== ukDateKey(date) ? formatEventRange(date, end) : formatEventDate(date))
           : "Date shown in full listing";
         return `<article class="event-card">
           <img src="${story.image}" alt="${story.title}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallback}'">
           <div class="event-body">
             <div class="event-date">${dateLabel}</div>
-            <h3>${story.title}</h3>
+            <h3>${eventStories.includes(story) ? `<a href="/articles/${story.slug}">${story.title}</a>` : story.title}</h3>
             <p>${story.summary}</p>
             <div class="event-facts">
               ${story.eventLocation ? `<span><strong>Location:</strong> ${story.eventLocation}</span>` : ""}
