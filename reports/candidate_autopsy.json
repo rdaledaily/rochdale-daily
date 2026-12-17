@@ -1,44 +1,44 @@
 {
-  "examined_at": "2026-12-16T17:34:28.330242Z",
+  "examined_at": "2026-12-17T13:45:30.932002Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 144,
+  "candidates_examined": 121,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 115,
-    "would publish": 14,
-    "duplicate of published story": 10,
-    "not local": 5
+    "age": 84,
+    "would publish": 23,
+    "duplicate of published story": 11,
+    "not local": 3
   },
-  "would_publish": 14,
+  "would_publish": 23,
   "age_gate_sensitivity": {
-    "6h": 10,
-    "14h": 20,
-    "24h": 29,
-    "48h": 59,
-    "72h": 89,
-    "168h": 144
+    "6h": 14,
+    "14h": 18,
+    "24h": 37,
+    "48h": 60,
+    "72h": 100,
+    "168h": 121
   },
   "gates_unavailable": [],
   "examples": {
-    "duplicate of published story": [
-      "Rochdale Borough Council: Bentmeadows, roadworks in Rochdale from 15 December 2026",
-      "Roch Valley Radio Local News: The Strand Community Café in Kirkholt celebrates first birthday",
-      "Rochdale AFC: Boxing Day Screening In The Ratcliffe - Rochdale AFC"
-    ],
     "would publish": [
-      "Food Standards Agency: 65 Rochdale food businesses currently rated 0 or 1 for hygiene",
+      "Food Standards Agency: 64 Rochdale food businesses currently rated 0 or 1 for hygiene",
       "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
       "Bee Network live travel alerts: Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replaceme"
     ],
     "not local": [
       "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
-      "Falinge Park High School: Lunchtime Library",
-      "Falinge Park High School: Year 7 Design and Discover ‘Our Planet’"
+      "Falinge Park High School: The Female Empowerment Club",
+      "Falinge Park High School: Lunchtime Library"
+    ],
+    "duplicate of published story": [
+      "Rochdale Times: London House demolition to begin as Warwick Mill transformation timeli",
+      "Rochdale Times: London House demolition to begin as Warwick Mill transformation timeli",
+      "Id: M62 Eastbound Carriageway Closed Near Heywood After Six-Car Crash - ga"
     ],
     "age": [
-      "Roch Valley Radio: Rochdale football project to support girls receiving or waiting for me",
-      "Roch Valley Radio: Rochdale couple choose new home over costly renovation of 35-year-old ",
-      "Roch Valley Radio: Rochdale Council confirms Christmas and New Year opening hours and cha"
+      "Rochdale Times: Funding formula helps hands-on chemistry drive continue - Rochdale Tim",
+      "Falinge Park High School: Year 7 Design and Discover ‘Our Planet’",
+      "Manchester Evening News: Modern slavery probe into teen who died from fall ended over lack of e"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
