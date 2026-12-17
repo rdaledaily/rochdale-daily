@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T02:54:30.927113Z",
+  "updated_at": "2026-12-17T03:28:02.840750Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 190,
@@ -175,7 +175,7 @@
     },
     "https://cwibc.co.id/en/oliver-rochdale-abuse-investigation-failures": {
       "first_attempt_at": "2026-12-17T02:19:11.843193Z",
-      "attempts": 2,
+      "attempts": 1,
       "urls": [
         "https://cwibc.co.id/en/oliver-rochdale-abuse-investigation-failures"
       ],
@@ -183,9 +183,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T02:51:26.157501Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The failures in t",
+      "last_attempt_at": "2026-12-17T03:28:02.840566Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Maggie Oliver Exposes Failures in Rochdale Abuse Investigation - cwibc.co.id",
       "source_name": "Id",
       "category": "crime",
@@ -268,7 +268,7 @@
     },
     "https://global.espn.com/football/match?gameId=225144&_slug_=stoke-city-rochdale": {
       "first_attempt_at": "2026-12-17T02:19:12.791197Z",
-      "attempts": 2,
+      "attempts": 3,
       "urls": [
         "https://global.espn.com/football/match?gameId=225144&_slug_=stoke-city-rochdale"
       ],
@@ -276,7 +276,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T02:51:27.377619Z",
+      "last_attempt_at": "2026-12-17T03:23:31.209795Z",
       "outcome": "rejected",
       "reason": "quality check: Source fidelity: the name(s) City do not appear in the source. Name only people, places and organisations",
       "title": "Rochdale 2-2 Stoke (14 Aug, 2007) Final Score - ESPN Global",
@@ -2334,13 +2334,14 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-17T02:27:12.190433Z",
+      "last_attempt_at": "2026-12-17T03:28:02.840686Z",
       "outcome": "published",
       "reason": "",
       "title": "Rochdale house prices and rents: ONS figures updated 16 December 2026",
       "source_name": "Office for National Statistics",
       "category": "business",
-      "text_fingerprint": "cf7e2888efd09830"
+      "text_fingerprint": "cf7e2888efd09830",
+      "recovery_attempts": 1
     },
     "https://www.opindia.com/news-updates/rochdale-uk-6-british-pakistanis-convicted-of-rape-sexual-abuse-of-school-age-girls": {
       "first_attempt_at": "2026-12-16T04:12:23.913483Z",
