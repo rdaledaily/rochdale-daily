@@ -52,6 +52,21 @@ class LinkingTests(unittest.TestCase):
 
 
 class HubTests(unittest.TestCase):
+    def test_dale_membership_ignores_recommended_stories(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = [
+                {"slug": "darts", "category": "sport", "title": "Darts trophy awarded"},
+                {"slug": "dale", "category": "sport", "title": "Rochdale appoints Ian Henderson as interim manager"},
+            ]
+            (root / "archive-index.json").write_text(json.dumps(records))
+            pages = {
+                row["slug"]: f'<link rel="canonical" href="https://rochdaledaily.co.uk/articles/{row["slug"]}">'
+                + body(row["title"], "More sport: Rochdale AFC team news") for row in records
+            }
+            members, _ = il.membership(root, pages)
+            self.assertEqual([s["slug"] for s in members["rochdale-afc"]], ["dale"])
+
     def test_hub_built_only_with_enough_stories_and_lists_them(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

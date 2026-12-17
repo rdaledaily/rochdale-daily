@@ -46,7 +46,8 @@ def test_no_hidden_sponsored_or_crime_recommendations_on_ordinary_stories():
              "first_published_at": "2026-12-16T18:00:00Z", "area": "heywood"}
     match = dict(story, slug="pantry", title="Community pantry receives funding")
     blocked = [dict(story, slug=flag, **{flag: True}) for flag in
-               ("requires_approval", "draft", "hidden", "noindex", "sponsored", "briefing_slot")]
+               ("requires_approval", "draft", "hidden", "noindex", "sponsored", "briefing_slot",
+                "frontpage_source_quality_reason")]
     crime = dict(story, slug="case", title="Man convicted after trial")
     for renderer in (newsroom._newsroom_read_next_markup, newsroom._newsroom_related_stories_markup):
         markup = renderer(story, [story, match, *blocked, crime, match])
@@ -54,3 +55,37 @@ def test_no_hidden_sponsored_or_crime_recommendations_on_ordinary_stories():
         assert all(f'href="{item["slug"]}.html"' not in markup for item in [*blocked, crime, story])
     feed = category_latest.build([match, *blocked])
     assert [entry["slug"] for entry in feed["community"]] == ["pantry"]
+
+
+def test_dale_links_use_real_hub_sections_and_stay_with_the_first_team():
+    from datetime import datetime, timezone
+
+    import generate_afc_hub as hub
+    import inline_related
+
+    story = {"category": "sport", "slug": "appointment", "title": "Rochdale appoints Ian Henderson as interim manager",
+             "published_at": "2026-12-09T20:51:22Z"}
+    team = dict(story, slug="update", title="Rochdale AFC team news")
+    others = [
+        dict(story, slug="rugby", title="Rochdale Hornets play at Crown Oil Arena"),
+        dict(story, slug="youth", title="Rochdale AFC youth team wins"),
+        dict(story, slug="darts", title="Darts trophy awarded"),
+        dict(team, slug="closed", police_matter=True),
+        dict(team, slug="crime", category="crime"),
+        dict(team, slug="private", requires_approval=True),
+        dict(team, slug="weak", frontpage_source_quality_reason="insufficient verification"),
+    ]
+    future = dict(team, slug="future", published_at="2999-12-01T12:00:00Z")
+    articles = [story, team, future] + others
+    assert hub.is_dale_story(story) and all(not hub.is_dale_story(row) for row in others)
+    assert newsroom._read_next_pool(story, articles) == [team]
+    body = "<p>First.</p><p>Second.</p><p>Third.</p>"
+    linked = inline_related.insert(body, story, articles)
+    assert linked.startswith("<p>First.</p><p>Second.</p>") and linked.endswith("<p>Third.</p>")
+    assert inline_related.insert(linked, story, articles) == linked
+    page = hub.render(articles, [], datetime(2026, 12, 10, tzinfo=timezone.utc))
+    for anchor in ("afc-news", "afc-fixtures"):
+        assert f'href="/rochdale-afc#{anchor}"' in linked and f'id="{anchor}"' in page
+    assert "We have no confirmed fixture listed yet" in page
+    assert "Match under way" not in page
+    assert "/articles/update" in page and "/articles/rugby" not in page and "/articles/future" not in page
