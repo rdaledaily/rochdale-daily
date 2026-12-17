@@ -117,11 +117,12 @@ const PAGE = legal => `<!doctype html><html><head></head><body><div class="artic
   <div class="article-copy"><p>One.</p><p>Two.</p></div>
   <section class="editorial-legal-note"><p>${legal || 'This article was compiled from identified public sources and may be updated.'}</p></section></div></body></html>`;
 
-function open({ referrer = '', storage = {}, legal = '', html, fetcher } = {}) {
+function open({ referrer = '', storage = {}, remember = false, legal = '', html, fetcher } = {}) {
   const dom = new JSDOM(html || PAGE(legal), Object.assign({ url: 'https://rochdaledaily.co.uk/articles/a-story', runScripts: 'outside-only' }, referrer ? { referrer } : {}));
   for (const [key, value] of Object.entries(storage)) dom.window.localStorage.setItem(key, value);
   const posts = [];
   dom.window.fetch = fetcher || (async (url, init) => { posts.push({ url, body: JSON.parse(init.body) }); return { ok: true, json: async () => ({ ok: true, message: 'Your signup has been saved.' }) }; });
+  dom.window.rdPersonalisationConsent = () => remember;
   dom.window.eval(SCRIPT);
   return { dom, posts, box: dom.window.document.getElementById('inline-newsletter') };
 }
@@ -137,9 +138,11 @@ boxTest('a second page view gets one box directly under the story', () => {
   dom.window.eval(SCRIPT);
   assert.equal(dom.window.document.querySelectorAll('#inline-newsletter').length, 1);
 });
-boxTest('a returning reader gets it on the first page', () => {
-  assert.ok(open({ storage: { rd_last_visit: String(Date.now() - 86400000) } }).box);
-  assert.equal(open({ storage: { rd_last_visit: String(Date.now() - 60000) } }).box, null);
+boxTest('only readers who selected visit history get a return prompt on the first page', () => {
+  const storage = { rd_last_visit: String(Date.now() - 86400000) };
+  assert.equal(open({ storage }).box, null);
+  assert.ok(open({ storage, remember: true }).box);
+  assert.equal(open({ storage: { rd_last_visit: String(Date.now() - 60000) }, remember: true }).box, null);
 });
 boxTest('never shown to a subscriber, after "Not now", or under a sensitive story', () => {
   const ref = 'https://rochdaledaily.co.uk/';

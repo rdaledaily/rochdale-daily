@@ -24,6 +24,7 @@ from bs4 import BeautifulSoup
 from PIL import Image
 from editorial_contract import category_for, ward_decision, NATURAL_STORY_POLICY
 from reader_copy import strip_closing_html
+from seo_link_hygiene import description_text
 from archive_integrity import _indexable
 from ad_slots import strip_ad_slots, insert_incontent_ad
 
@@ -76,11 +77,27 @@ def fingerprint(row):
     raw = json.dumps([row['title'], row.get('excerpt', ''), plain(row['content_html'])], ensure_ascii=False)
     return hashlib.sha256(raw.encode()).hexdigest()
 
+# A legacy excerpt with <p class="first"> prematurely closed each metadata
+# attribute. The old writer left the trailing text behind on every pass.
+# Repair only the known malformed tag on its own line, before parsing the
+# head or rewriting its fields. Never consume another tag or the next line.
+_BROKEN_DESCRIPTION = re.compile(
+    r'^([ \t]*<meta (?:name="description"|property="og:description"|name="twitter:description") content="[^"<\r\n]*)'
+    r'(?:"first"(?:>|&gt;)[^"<\r\n]*)+"(?:>|&gt;)(?=[ \t]*\r?$)', re.M
+)
+
+
+def repair_description_tags(page):
+    if '"first"&gt;' not in page and '"first">' not in page:
+        return page
+    return _BROKEN_DESCRIPTION.sub(r'\1">', page)
+
+
 def scan(root: Path):
     feed = {r.get('slug'): r for r in load(root / 'articles.json', []) if isinstance(r, dict)}
     rows = []
     for path in sorted((root / 'articles').glob('*.html')):
-        page = path.read_text(encoding='utf-8')
+        page = repair_description_tags(path.read_text(encoding='utf-8'))
         body = article_body(page)
         heading = H1.search(page)
         if not body or not heading or not plain(body):
@@ -103,7 +120,7 @@ def scan(root: Path):
         row.setdefault('area', location.get('name', 'rochdale').lower() if isinstance(location, dict) else 'rochdale')
         row['category'] = str(row.get('category') or meta.get('articleSection') or 'news').casefold()
         row.setdefault('published_at', meta.get('datePublished', ''))
-        row.setdefault('excerpt', meta.get('description', ''))
+        row.setdefault('excerpt', description_text(meta.get('description')))
         image = head.select_one('meta[property="og:image"]')
         row.setdefault('image_url', image.get('content', '') if image else '')
         # Recover what the image IS, not only where it is (7 Nov 2026): the
@@ -420,7 +437,7 @@ def apply(root: Path, rows=None, images=False, network_images=True):
         if review.get('findings') or review.get('structure_findings'):
             report['semantic_findings'].append({'slug': slug, 'findings': review.get('findings', []), 'structure': review.get('structure_findings', [])})
         path = root / 'articles' / (slug + '.html')
-        page = path.read_text(encoding='utf-8')
+        page = repair_description_tags(path.read_text(encoding='utf-8'))
         page = RELATED.sub('', page)
         from uk_update_times import normalise as normalise_update_times
         row['content_html']=normalise_update_times(row['content_html'],row.get('live_updates') or [])
@@ -497,7 +514,7 @@ def apply(root: Path, rows=None, images=False, network_images=True):
         # Descriptions follow generate_pages.meta_description's 155-character
         # cap. Until 30 Nov 2026 this pass wrote the full excerpt back after
         # generate_pages had shortened it (Ahrefs: 438 descriptions too long).
-        short_excerpt=re.sub(r'\s+',' ',str(override.get('meta_description') or row.get('excerpt','') or '')).strip()
+        short_excerpt = description_text(override.get('meta_description') or row.get('excerpt'))
         if len(short_excerpt)>155:
             short_excerpt=short_excerpt[:152].rsplit(' ',1)[0].rstrip(' ,;:-')+'...'
         for key,value in [('og:title',row['title']),('twitter:title',row['title']),('og:description',short_excerpt),('twitter:description',short_excerpt),('description',short_excerpt)]:
@@ -516,7 +533,12 @@ def apply(root: Path, rows=None, images=False, network_images=True):
             # An explicit caption distinguishes a file image/place illustration
             # from a photograph of the reported incident.
             hero_src=raw_image if raw_image.startswith(('https://','http://')) else '/'+raw_image.lstrip('/')
-            figure='<figure class="article-hero-image"><img src="'+html.escape(hero_src,quote=True)+'" alt="'+html.escape(str(row.get('image_alt') or row['title']),quote=True)+'" loading="eager"><figcaption>'+_image_note_html(row)+html.escape(str(row.get('image_credit') or 'Rochdale Daily'))
+            # The archive pass replaces the original figure. Keep its priority
+            # and reserve the dimensions of the new photograph after a swap.
+            from og_images import image_size
+            size = image_size(raw_image, root)
+            dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ''
+            figure='<figure class="article-hero-image"><img src="'+html.escape(hero_src,quote=True)+'" alt="'+html.escape(str(row.get('image_alt') or row['title']),quote=True)+'" loading="eager" fetchpriority="high"'+dimensions+'><figcaption>'+_image_note_html(row)+html.escape(str(row.get('image_credit') or 'Rochdale Daily'))
             if row.get('image_credit_url'):
                 figure+=' <a href="'+html.escape(row['image_credit_url'],quote=True)+'" rel="noopener noreferrer">Image source</a>'
             figure+='</figcaption></figure>'
@@ -535,7 +557,7 @@ def apply(root: Path, rows=None, images=False, network_images=True):
                 if isinstance(node,dict):
                     kind=node.get('@type')
                     if kind=='NewsArticle' or (isinstance(kind,list) and 'NewsArticle' in kind):
-                        node.update(headline=row['title'],description=row.get('excerpt',''),articleSection=category)
+                        node.update(headline=row['title'],description=description_text(row.get('excerpt')),articleSection=category)
                         from publisher_markup import publisher
                         node['publisher']=publisher(node.get('publisher') if isinstance(node.get('publisher'),dict) else None)
                         if not node.get('author'):node['author']={'@type':'Organization','name':'Rochdale Daily Newsdesk','url':'https://rochdaledaily.co.uk/about'}

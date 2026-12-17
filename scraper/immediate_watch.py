@@ -30,7 +30,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import feedparser
 import requests
@@ -84,10 +84,18 @@ def parse_when(value: Any) -> datetime | None:
 
 
 def url_key(url: str) -> str:
-    """Comparable form: no scheme, www, query, fragment, trailing slash or .amp."""
+    """Ignore tracking, fragments and AMP suffixes, preserving WordPress IDs."""
     parsed = urlparse(str(url or "").strip())
     host = parsed.netloc.lower().removeprefix("www.")
     path = re.sub(r"(?:\.amp|/amp)$", "", parsed.path.rstrip("/"))
+    # A WordPress RSS GUID is often https://example.org/?p=123. Dropping
+    # its query gave every item the same key and hid later urgent stories.
+    if not path and parsed.query:
+        query = parse_qs(parsed.query)
+        for field in ("p", "page_id"):
+            value = query.get(field, [""])[0]
+            if value.isdigit():
+                return f"{host}?{field}={value}"
     return f"{host}{path}"
 
 
@@ -123,7 +131,7 @@ def fetch_feed(source: dict[str, Any], get: Callable[..., Any] = requests.get) -
         result["error"] = f"http {response.status_code}"
         return result
     parsed = feedparser.parse(response.content)
-    if parsed.bozo and not parsed.entries:
+    if not parsed.entries and (parsed.bozo or not parsed.get("version")):
         result["error"] = f"not a feed: {getattr(parsed, 'bozo_exception', '')}"[:300]
         return result
     for entry in parsed.entries:
@@ -248,6 +256,13 @@ def poll(state: dict[str, Any], *, now: datetime, token: str = "",
                 continue
             feed["immediate_seen"] += 1
             record = items.get(item["id"])
+            # Migrate an old host-only cache entry only for the same story.
+            # Another article from that host must receive its own record.
+            if record is None and "?" in item["id"]:
+                old_key = item["id"].split("?", 1)[0]
+                old = items.get(old_key)
+                if old and url_key(old.get("link")) == url_key(item["link"]):
+                    record = items[item["id"]] = items.pop(old_key)
             if record is None:
                 record = items[item["id"]] = {
                     "source": source["name"], "kind": kind, "title": item["title"], "link": item["link"],
@@ -261,7 +276,7 @@ def poll(state: dict[str, Any], *, now: datetime, token: str = "",
                     record["covered_at"] = str(article.get("first_published_at") or article.get("published_at") or iso(now))
                     record["covered_by"] = f"/articles/{article.get('slug')}"
             source_time = parse_when(record.get("published_at")) or parse_when(record["first_seen_at"])
-            fresh = source_time is not None and now - source_time <= timedelta(hours=FRESH_HOURS)
+            fresh = source_time is not None and timedelta(0) <= now - source_time <= timedelta(hours=FRESH_HOURS)
             if not record.get("covered_at") and fresh and not record.get("fast_lane_started_at") and not baseline:
                 uncovered_new.append(record)
 

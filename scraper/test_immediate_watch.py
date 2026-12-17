@@ -134,6 +134,39 @@ def test_refusal_is_reported_not_hidden() -> None:
     check(not result["ok"] and result["http_status"] == 403 and result["error"] == "http 403", f"403 reported: {result}")
 
 
+def test_wordpress_guids_do_not_hide_the_next_alert() -> None:
+    first = watch.fetch_feed(MONITORED_SOURCES[0], fake_get(all_feeds()))["items"][0]
+    check(first["id"] == "rochdaletimes.co.uk?p=101", "WordPress post number retained")
+    check(watch.url_key("https://www.rochdaletimes.co.uk/?utm_campaign=feed&p=101") == first["id"],
+          "tracking still ignored")
+    old_key = "rochdaletimes.co.uk"
+    state = {"items": {old_key: {"link": first["link"], "first_seen_at": watch.iso(NOW),
+                                 "covered_at": watch.iso(NOW), "title": first["title"]}}}
+    feed = RT_FEED.replace("<pubDate>Mon, 16", "<guid>https://www.rochdaletimes.co.uk/?p=102</guid>"
+                           "<pubDate>Tue, 17").replace("17:58:30", "08:58:30")
+    empty = Response(200, "<rss version='2.0'><channel></channel></rss>")
+    get = fake_get({"rochdaletimes": Response(200, feed), "rochvalleyradio": empty,
+                    "news.google.com": empty})
+    post = fake_post()
+    outcome = watch.poll(state, now=NOW, token="t", get=get, post=post, published=[])
+    check(set(state["items"]) == {first["id"], "rochdaletimes.co.uk?p=102"}, "one record per post")
+    check(outcome["new_uncovered"] == ["Rochdale Business Awards 2026 winners announced"],
+          "the fresh story alone starts the lane")
+    check(len(post.posts) == 1, "one dispatch for the new story")
+
+
+def test_an_html_page_is_not_a_healthy_feed() -> None:
+    result = watch.fetch_feed(MONITORED_SOURCES[0], fake_get(all_feeds(Response(200, "<html>Busy</html>"))))
+    check(not result["ok"] and result["http_status"] == 200, "HTML outage reported")
+
+
+def test_future_dated_items_wait_for_publication() -> None:
+    post = fake_post()
+    state = {"items": {"seed": {"first_seen_at": watch.iso(NOW)}}}
+    watch.poll(state, now=NOW - timedelta(hours=2), token="t", get=fake_get(all_feeds()), post=post, published=[])
+    check(not post.posts, "future timestamps cannot trigger the lane")
+
+
 def test_baseline_records_without_starting_the_lane() -> None:
     state: dict = {"items": {}}
     post = fake_post()

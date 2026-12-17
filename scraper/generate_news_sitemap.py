@@ -17,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from clean_urls import article_sitemap_page, article_sitemap_slug, redirect_sources
+
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES_PATH = ROOT / "articles.json"
 OUTPUT_PATH = ROOT / "news-sitemap.xml"
@@ -72,30 +74,20 @@ def is_utility_not_news(article: dict) -> bool:
     if isinstance(raw_urls, list): urls.extend(str(url) for url in raw_urls)
     return any(p.search(title) for p in UTILITY_TITLE_PATTERNS) or any(p.search(url) for url in urls for p in UTILITY_URL_PATTERNS)
 
-def article_page_exists(slug: str) -> bool:
-    """True when the story has a page a reader could actually open."""
-    if not slug:
-        return False
-    return (ROOT / "articles" / f"{slug}.html").is_file() or (
-        ROOT / "articles" / slug / "index.html"
-    ).is_file()
-
-
 def eligible_articles(rows: list[dict], now: datetime) -> list[tuple[datetime, dict]]:
     cutoff = now - NEWS_WINDOW
     by_slug: dict[str, tuple[datetime, dict]] = {}
     for article in rows:
         if not isinstance(article, dict): continue
-        if str(article.get("status", "published")).lower() not in {"", "published"}: continue
-        if article.get("hidden") is True or article.get("noindex") is True: continue
+        slug = article_sitemap_slug(article)
+        if not slug: continue
         # Paid-for advertisement features are not news and are never submitted as news.
         if article.get("sponsored") is True: continue
         if str(article.get("source_kind") or "").lower() in {"event", "listing"}: continue
         if is_utility_not_news(article): continue
-        slug = str(article.get("slug") or "").strip().strip("/")
         title = str(article.get("title") or "").strip()
         published = parse_datetime(article.get("first_published_at") or article.get("published_at"))
-        if not slug or not title or published is None: continue
+        if not title or published is None: continue
         if published < cutoff or published > now + timedelta(minutes=5): continue
         previous = by_slug.get(slug)
         if previous is None or published > previous[0]: by_slug[slug] = (published, article)
@@ -130,31 +122,30 @@ def build_sitemap(rows: list[dict], now: datetime | None = None) -> ET.ElementTr
         ET.SubElement(news_el, ET.QName(NEWS_NS, "title")).text = title
     return ET.ElementTree(root)
 
-def article_page_exists(slug: object) -> bool:
-    """True when the story has a page a reader could actually open.
-
-    A feed record can outlive its page when a headline rewrite changes the slug.
-    On 29 August two of the ten URLs in the news sitemap were 404s for exactly
-    that reason, and Google News was being handed both. The page on disk is the
-    authority for what may be syndicated.
-    """
-    name = str(slug or "").strip().strip("/")
-    if not name:
-        return False
-    return (ROOT / "articles" / f"{name}.html").is_file() or (
-        ROOT / "articles" / name / "index.html"
-    ).is_file()
+def published_pages(rows: list, now: datetime) -> list[dict]:
+    """Filter before headline deduplication so a removed winner cannot mask a live story."""
+    redirects = redirect_sources(ROOT)
+    pages = []
+    for row in rows:
+        slug = article_sitemap_slug(row)
+        if not slug:
+            continue
+        published = parse_datetime(row.get("first_published_at") or row.get("published_at"))
+        if published is None or published < now - NEWS_WINDOW:
+            continue
+        if article_sitemap_page(slug, ROOT, redirects):
+            pages.append(row)
+        else:
+            print(f"skipped {slug}: missing, redirected or non-indexable article page")
+    return pages
 
 
 def main() -> int:
     try: rows = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc: raise SystemExit(f"Unable to read {ARTICLES_PATH}: {exc}")
     if not isinstance(rows, list): raise SystemExit("articles.json must contain a JSON array")
-    dropped = [r for r in rows if isinstance(r, dict) and not article_page_exists(r.get("slug"))]
-    rows = [r for r in rows if isinstance(r, dict) and article_page_exists(r.get("slug"))]
-    for row in dropped:
-        print(f"skipped {row.get('slug')}: no article page on disk")
     now = datetime.now(timezone.utc)
+    rows = published_pages(rows, now)
     selected = eligible_articles(rows, now)
     tree = build_sitemap(rows, now); ET.indent(tree, space="  ")
     tree.write(OUTPUT_PATH, encoding="utf-8", xml_declaration=True)

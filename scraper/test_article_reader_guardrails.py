@@ -1,0 +1,56 @@
+"""Checks for the article renderer and its category recommendations."""
+
+from unittest.mock import patch
+
+import category_latest
+import generate_newspaper_pages as newsroom
+import generate_pages as gp
+
+
+def test_crime_guard_survives_a_news_category_and_preserves_ordinary_discussion():
+    for story in [
+        {"title": "Man injured after assault in Rochdale", "police_matter": False},
+        {"title": "Witnesses sought", "police_matter": True},
+        {"title": "Latest report", "comments_closed": True},
+    ]:
+        assert 'id="comments-root"' not in gp.comments_markup(story, "story", "news")
+    assert 'id="comments-root"' not in gp.comments_markup({}, "story", "courts")
+    for title in ["Charity assault course", "Murder mystery night", "Cardiac arrest awareness"]:
+        assert 'id="comments-root"' in gp.comments_markup({"title": title}, "story", "community")
+
+
+def test_archive_refresh_changes_only_a_legacy_signup_script():
+    other = '<script>someOtherFunction()</script>'
+    old = '<script>var modal = "rd-newsletter-modal", counter = "rd_visit_count";</script>'
+    updated = gp.refresh_archived_newsletter(other + old)
+    assert updated.startswith(other)
+    assert "window.rdPersonalisationConsent() === true" in updated
+    assert 'window.addEventListener("rd:consent", considerPrompt)' in updated
+    assert gp.refresh_archived_newsletter(updated) == updated
+    assert gp.refresh_archived_newsletter(other) == other
+
+
+def test_original_image_dimensions_and_visible_file_photo_note():
+    article = {"image_alt": "File photo: Heywood. Not a photograph of this event.",
+               "image_status": "town-file-photo"}
+    with patch("og_images.image_size", return_value=(640, 480)):
+        hero = gp.hero_image_markup(article, "/assets/img/cards/heywood.jpg")
+    assert 'width="640" height="480"' in hero and 'fetchpriority="high"' in hero
+    assert "Not a photograph" in hero.split("<figcaption")[1]
+    with patch("og_images.image_size", return_value=None):
+        assert "width=" not in gp.hero_image_markup(article, "https://example.org/image.jpg")
+
+
+def test_no_hidden_sponsored_or_crime_recommendations_on_ordinary_stories():
+    story = {"slug": "cafe", "title": "Local cafe", "category": "community",
+             "first_published_at": "2026-12-16T18:00:00Z", "area": "heywood"}
+    match = dict(story, slug="pantry", title="Community pantry receives funding")
+    blocked = [dict(story, slug=flag, **{flag: True}) for flag in
+               ("requires_approval", "draft", "hidden", "noindex", "sponsored", "briefing_slot")]
+    crime = dict(story, slug="case", title="Man convicted after trial")
+    for renderer in (newsroom._newsroom_read_next_markup, newsroom._newsroom_related_stories_markup):
+        markup = renderer(story, [story, match, *blocked, crime, match])
+        assert markup.count('href="pantry.html"') == 1
+        assert all(f'href="{item["slug"]}.html"' not in markup for item in [*blocked, crime, story])
+    feed = category_latest.build([match, *blocked])
+    assert [entry["slug"] for entry in feed["community"]] == ["pantry"]

@@ -531,4 +531,24 @@ assert not is_local("Residents of Rochdale Village in South Jamaica marked the c
 assert not is_local("Obituary - Leicester/Rochdale, MA. Born in Worcester, Massachusetts.", "Legacy", "")
 assert is_local("Rochdale AFC were beaten at Edgeley Park on Saturday.", "Google News", "")
 assert is_local("A Rochdale man who moved to New York has returned to open a cafe in Heywood.", "MEN", "")
+# Issue 104: the Canadian street and the Idaho city are never borough
+# evidence, even if a publisher supplied a local label or the rewrite did.
+for text in (
+    "Regina teen charged after BB handgun seized on Rochdale Boulevard",
+    "Police attended the 5200 block of Rochdale Blvd., Regina.",
+    "Closure on Rochdale&nbsp;<b>Boulevard</b>",
+    "New homes in Middleton, Idaho",
+    "Results for Middleton, Star, Kuna, Nampa, Boise, and Meridian.",
+    "Rochdale update: event in Middleton, Nova Scotia",
+):
+    for source in ("", "Rochdale Borough Council", "BBC Manchester"):
+        assert not is_local(text, source), (text, source)
+        assert has_disqualifying_evidence(text, source), (text, source)
+        assert detect_area(text, "rochdale", source) == "", (text, source)
+
+assert is_local("New homes in Middleton, Greater Manchester")
+assert is_local("A Rochdale family returned from Canada to start a business.")
+assert is_local("A football match in Rochdale, Greater Manchester")
+assert detect_area("Work begins in Middleton, Greater Manchester") == "middleton"
+assert detect_area("Work begins in Rochdale Village, Jamaica, Queens") == ""
 print("Rochdale namesake tests passed.")

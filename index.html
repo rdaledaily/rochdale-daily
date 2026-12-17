@@ -1399,7 +1399,7 @@
           <h2 id="live-now-title">Live now</h2>
           <ul class="live-now-list"></ul>
         </section>
-        <p class="since-last" id="since-last" hidden></p>
+        <div class="since-last" id="since-last" hidden></div>
       </div>
       <section class="section" aria-labelledby="top-stories-title">
         <div class="wrap">
@@ -1438,7 +1438,7 @@
                  photograph — never the photograph first. -->
             <article class="lead-story" id="lead-story" data-content-slot="lead">
     <a href="/articles/m62-eastbound-closed-heywood-simister-multi-vehicle-collision" class="story-link">
-      <div class="story-image-wrap"><img src="/assets/img/cards/incident-card.jpg" alt="M62 closed eastbound near Heywood after six-vehicle crash" loading="eager" decoding="async"></div>
+      <div class="story-image-wrap"><img src="/assets/img/cards/incident-card.jpg" alt="M62 closed eastbound near Heywood after six-vehicle crash" loading="eager" fetchpriority="high" decoding="async"></div>
       <span class="story-kicker">Traffic</span>
       <h2 class="lead-headline">M62 closed eastbound near Heywood after six-vehicle crash</h2>
       <p class="story-summary">Two people were cut free after a six-vehicle crash closed the M62 eastbound between Simister Island and Heywood on Wednesday evening, 16 December.</p>
@@ -1488,17 +1488,13 @@
               <section class="rail-newsletter rail-block" aria-labelledby="rail-newsletter-title">
                 <div class="rail-newsletter-kicker">Newsletter</div>
                 <h3 id="rail-newsletter-title">The borough in your inbox</h3>
-                <p>Verified Rochdale news, what's on and the decisions that affect your street. No spam, no selling your address, unsubscribe any time.</p>
-                <form id="rail-newsletter-form" novalidate>
+                <p>Rochdale news, what's on and the decisions that affect your street. No spam, no selling your address, unsubscribe any time.</p>
+                <form id="rail-newsletter-form" action="/api/newsletter" method="post" novalidate>
                   <label class="visually-hidden" for="rail-newsletter-email">Email address</label>
                   <input id="rail-newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" required>
+                  <label class="rail-newsletter-status"><input type="checkbox" name="consent" id="rail-newsletter-consent" required> Send me the Rochdale Daily newsletter by email.</label>
                   <button type="submit">Sign up</button>
-                  <!-- The canvas draws this box with no consent control. The
-                       full band lower down the page keeps its tick box; here
-                       the notice sits beside the button, so the act of
-                       submitting is the consent and the reader is told what
-                       they are consenting to before they do it. -->
-                  <p class="rail-newsletter-status" id="rail-newsletter-note">By signing up you agree to our <a href="/privacy">privacy policy</a>. Unsubscribe any time.</p>
+                  <p class="rail-newsletter-status" id="rail-newsletter-note">Unsubscribe any time. <a href="/privacy">Privacy policy</a></p>
                   <p class="rail-newsletter-status" id="rail-newsletter-status" role="status" aria-live="polite"></p>
                 </form>
               </section>
@@ -1559,7 +1555,8 @@
         <div class="wrap">
           <div class="section-head browse-head">
             <h2 class="section-title" id="latest-news-title">Browse the news</h2>
-            <span class="feed-status" id="feed-status" aria-live="polite">Latest verified local stories</span>
+            <span class="feed-status" id="feed-status" aria-live="polite">Latest local stories</span>
+            <button type="button" class="section-link" id="share-view" hidden>Copy link to these filters</button>
             <a class="section-link" href="/archive">Browse the archive →</a>
             <button class="section-link" id="reset-filters" type="button" style="border-left:0;border-right:0;border-top:0;background:transparent;padding:0;">Show all</button>
           </div>
@@ -1666,11 +1663,11 @@
           <div class="newsletter-copy">
             <span class="story-kicker">Newsletter</span>
             <h2 class="section-title" id="newsletter-title">The borough in your inbox</h2>
-            <p>Verified Rochdale news, what's on and the decisions that affect your street. No spam, no selling your address, unsubscribe any time.</p>
+            <p>Rochdale news, what's on and the decisions that affect your street. No spam, no selling your address, unsubscribe any time.</p>
             <p class="newsletter-whatsapp"><a href="https://whatsapp.com/channel/0029VbEPhzKHQbS01ZCio506" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Breaking news on WhatsApp: follow the Rochdale Daily channel →</a></p>
             <p class="newsletter-podcast" aria-label="Podcast coming soon"><span class="newsletter-pill">Coming soon</span> The Rochdale Daily podcast</p>
           </div>
-          <form class="newsletter-form" id="newsletter-form" novalidate>
+          <form class="newsletter-form" id="newsletter-form" action="/api/newsletter" method="post" novalidate>
             <label class="sr-only" for="newsletter-email">Email address</label>
             <div class="newsletter-row">
               <input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
@@ -2105,11 +2102,6 @@
   </div>
 
   <div class="cookie" id="cookie-banner" role="region" aria-label="Cookie choices">
-    <div class="wrap cookie-row">
-      <p class="cookie-short"><strong>Cookies:</strong> optional ones stay off unless you allow them. <a href="/privacy">Read more</a>.</p>
-      <p class="cookie-long"><strong>Cookie choices:</strong> We use strictly necessary cookies and local storage to operate this website, keep it secure and remember your preferences. Optional analytics cookies help us understand how the site is used, while optional advertising cookies may be used to support relevant advertising. Optional cookies remain off unless you consent. Choose “Accept optional cookies” to allow them, or “Essential only” to continue without them. You can change your choice at any time using Cookie settings.</p>
-      <div class="cookie-actions"><button class="cookie-decline" id="cookie-decline" type="button">Essential only</button><button class="cookie-accept" id="cookie-accept" type="button">Accept all</button></div>
-    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2302,10 +2294,16 @@
     ];
 
     let stories = [];
+    let eventStories = [];
+    let communityEvents = [];
+    let archiveStories = [];
+    let archiveRequest = null;
+    let alertRows = null;
+    let feedReady = false;
 
     // How long a crime story keeps its lead-position boost before recency wins.
-const CRIME_PRIORITY_MS = 36 * 60 * 60 * 1000;
-const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
+    const CRIME_PRIORITY_MS = 14 * 60 * 60 * 1000;
+    const HOME_FEED = "/articles/frontpage.json?view=cards";
     const ARTICLE_REFRESH_MS = 3 * 60 * 1000;
 
     function ukDateKey(value) {
@@ -2376,6 +2374,14 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       if (!raw) return "";
       if (/^(javascript|data|vbscript):/i.test(raw)) return "";
       return escapeHtmlText(raw);
+    }
+
+    function safeExternalLink(value) {
+      try {
+        const url = new URL(String(value || ""));
+        if (/^https?:$/.test(url.protocol)) return escapeHtmlText(url.href);
+      } catch (_) { /* Omit malformed links. */ }
+      return "";
     }
 
     function stripMarkdownText(value) {
@@ -2451,7 +2457,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
           .filter(Boolean)
       ));
 
-      const body = articleBody(article);
+      // Cards link to the canonical story. Avoid parsing every body on arrival.
       const publishedAt = article.published_at || article.updated_at || "";
       const rawImage = String(article.image || article.image_url || "").trim();
       const rawCredit = safeText(article.imageLabel || article.image_label || article.image_credit || article.source_name || "Rochdale Daily");
@@ -2477,11 +2483,16 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
 
       return {
         id: String(article.id || `article-${index}`),
-        slug: String(article.slug || slugify(article.title) || article.id || `article-${index}`),
+        slug: /^[a-z0-9][a-z0-9_-]*$/i.test(article.slug || "") ? article.slug : slugify(article.title),
         storyKey: String(article.story_key || ""),
+        rawTitle: stripMarkdownText(article.title),
+        first_published_at: article.first_published_at || publishedAt,
+        breaking: article.breaking_news === true || article.breaking === true,
+        sponsored: article.sponsored === true,
+        commentsClosed: article.comments_disabled === true || article.sensitive_story === true || Boolean(article.policeMatter || article.police_matter),
         title: safeText(article.title) || "Local news update",
         kicker: safeText(article.kicker || article.section || category || "News"),
-        category,
+        category: /^[a-z0-9_-]+$/.test(category) ? category : "news",
         categories,
         area: escapeHtmlText(String(article.area || "rochdale").toLowerCase()),
         summary: safeText(article.summary || article.excerpt) || "Latest verified local information from the Rochdale Daily newsdesk.",
@@ -2502,7 +2513,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
         ongoingLabel: safeText(article.ongoing_label || (article.is_ongoing ? "ONGOING" : "")),
         updateCount: Number(article.update_count) || 1,
         policeMatter: !reserveFeature && Boolean(article.policeMatter || article.police_matter),
-        body: body.length ? body : ["Further verified details will be added by the Rochdale Daily newsdesk."],
+        get body() { return articleBody(article); },
         slot: article.slot || "",
         // The live feed's order is decided at the edge (crime by seriousness,
         // warnings, most-read). Dropping frontpage_rank here let a stale
@@ -2525,17 +2536,17 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
           ? 100
           : (Number(article.priority) || 0),
         published_at: publishedAt,
-        sourceUrl: article.source_url || "",
+        sourceUrl: safeExternalLink(article.source_url),
         sourceName: safeText(article.source_name || ""),
         sourceNames: Array.isArray(article.source_names) ? article.source_names.map(safeText) : [],
-        sourceUrls: Array.isArray(article.source_urls) ? article.source_urls : [],
+        sourceUrls: Array.isArray(article.source_urls) ? article.source_urls.map(safeExternalLink).filter(Boolean) : [],
         sourceCount: Number(article.source_count) || 1,
         legalDisclaimer: safeText(article.legal_disclaimer || ""),
         rightToReply: safeText(article.right_to_reply || ""),
         sensitiveStory: Boolean(article.sensitive_story),
         eventStartAt: article.event_start_at || "",
         eventEndAt: article.event_end_at || "",
-        eventLocation: stripMarkdownText(article.event_location || article.venue || ""),
+        eventLocation: safeText(article.event_location || article.venue || ""),
         sourceKind: article.source_kind || "article"
       };
     }
@@ -2638,12 +2649,15 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       breakingTickerCycleWidth = 0;
       track.style.transform = "translate3d(0, 0, 0)";
 
-      window.requestAnimationFrame(() => {
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      breakingTickerFrame = window.requestAnimationFrame(() => {
         measureBreakingTicker();
         breakingTickerFrame = window.requestAnimationFrame(animateBreakingTicker);
       });
     }
 
+    const tickerMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    tickerMotion.addEventListener?.("change", restartBreakingTicker);
     // The ticker's headlines are links to their stories (editor, 29 Nov 2026).
     // items: [{ title, slug }]. Titles may arrive HTML-escaped (&#39;, &amp;):
     // they are decoded as plain text and placed with textContent, so nothing
@@ -2688,10 +2702,80 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       restartBreakingTicker();
     }
 
-    // One download at a time, and no repeat within 45 seconds of the last
-    // success. articles.json is 3.2 MB; on 28 Oct 2026 a single page load
-    // fetched it three times (start-up, pageshow and visibilitychange all
-    // called this), and the timer then fetched it again every minute.
+    async function readNews(url, timeout = 12000) {
+      const controller = new AbortController();
+      const deadline = setTimeout(() => controller.abort(), timeout);
+      try {
+        const response = await fetch(url, {
+          cache: "no-store", headers: { Accept: "application/json" }, signal: controller.signal
+        });
+        if (!response.ok) throw new Error("News feed unavailable");
+        return await response.json();
+      } finally {
+        clearTimeout(deadline);
+      }
+    }
+
+    function prepareStories(rows) {
+      const incoming = rows.filter(row => row && row.title && row.slug &&
+        (!row.status || row.status === "published") &&
+        (row.category === "events" || !(Date.parse(row.published_at) > Date.now())));
+      return dedupeFeedArticles(incoming)
+        .filter(article => !article.status || article.status === "published")
+        .filter(article => !isCareerOrVacancyPost(article))
+        .filter(article => !isRejectedOnlineEvent(article))
+        .filter(articleHasLocalEvidence)
+        .filter(article => {
+          const name = String(article.source_name || "").toLowerCase();
+          const url = String(article.source_url || "").toLowerCase();
+          if (
+            name.includes("rochdale online")
+            || url.includes("rochdaleonline.co.uk")
+            || name.includes("rochdale observer")
+            || url.includes("rochdaleobserver.co.uk")
+            || name.includes("pressreader")
+            || url.includes("pressreader.com")
+          ) {
+            return false;
+          }
+          return String(article.category || '').toLowerCase() === "events"
+            ? isCurrentOrFutureEvent(article)
+            : true;
+        })
+        .map(normaliseArticle);
+    }
+
+    // Only an explicit archive lookup needs the full collection. Cache a
+    // single request across searches, area filters and old article links.
+    function loadArchiveStories() {
+      if (archiveRequest) return archiveRequest;
+      archiveRequest = Promise.all([readNews("/articles.json", 30000), readNews("/story_blocklist.json")])
+        .then(([payload, blocked]) => {
+          const rows = Array.isArray(payload) ? payload : payload.articles;
+          if (!Array.isArray(rows)) throw new Error("Invalid archive");
+          const slugs = new Set((Array.isArray(blocked) ? blocked : blocked.slugs || []).map(item => item.slug || item));
+          const patterns = (blocked.title_patterns || []).filter(Boolean).map(value => String(value).toLowerCase());
+          const sources = new Set(blocked.source_urls || []);
+          archiveStories = prepareStories(rows.filter(a => a && !slugs.has(a.slug) &&
+            !sources.has(a.source_url) && !patterns.some(pattern => String(a.title).toLowerCase().includes(pattern))));
+          return true;
+        }).catch(() => {
+          archiveRequest = null;
+          return false;
+        });
+      return archiveRequest;
+    }
+
+    function browseStories() {
+      const seen = new Set();
+      return [...stories, ...eventStories, ...archiveStories].filter(item => {
+        if (seen.has(item.slug)) return false;
+        seen.add(item.slug);
+        return true;
+      });
+    }
+
+    // One foreground request for the front page, alerts and return-visit list.
     let feedInFlight = null;
     let feedLoadedAt = 0;
     function loadArticleFeed(options = {}) {
@@ -2706,88 +2790,49 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       const status = document.getElementById("feed-status");
       if (!quiet && status) status.textContent = "Checking news feed…";
 
-      for (const source of ARTICLE_FEED_SOURCES) {
-        try {
-          const feedUrl = `${source}?v=${Date.now()}`;
-          const response = await fetch(feedUrl, { cache: "no-store", headers: { Accept: "application/json" } });
-          if (!response.ok) continue;
-          const payload = await response.json();
-          const incomingArticles = Array.isArray(payload) ? payload : payload.articles;
-          const incomingEvents = !Array.isArray(payload) && Array.isArray(payload.events) ? payload.events : [];
-          if (!Array.isArray(incomingArticles)) continue;
-          const incoming = [...incomingArticles, ...incomingEvents];
-
-          stories = orderArticles(
-            dedupeFeedArticles(incoming)
-              .filter(article => !article.status || article.status === "published")
-              .filter(article => !isCareerOrVacancyPost(article))
-              .filter(article => !isRejectedOnlineEvent(article))
-              .filter(articleHasLocalEvidence)
-              .filter(article => {
-                const name = String(article.source_name || "").toLowerCase();
-                const url = String(article.source_url || "").toLowerCase();
-                if (
-                  name.includes("rochdale online")
-                  || url.includes("rochdaleonline.co.uk")
-                  || name.includes("rochdale observer")
-                  || url.includes("rochdaleobserver.co.uk")
-                  || name.includes("pressreader")
-                  || url.includes("pressreader.com")
-                ) {
-                  return false;
-                }
-                return String(article.category || '').toLowerCase() === "events"
-                  ? isCurrentOrFutureEvent(article)
-                  : true;
-              })
-              .map(normaliseArticle)
-          );
-          feedLoadedAt = Date.now();
-          renderTopStories();
+      try {
+        const payload = await readNews(HOME_FEED);
+        if (!Array.isArray(payload?.articles)) throw new Error("Invalid front page");
+        const next = orderArticles(prepareStories(payload.articles));
+        if (payload.articles.length && !next.length) throw new Error("No usable headlines");
+        const events = prepareStories(Array.isArray(payload.events) ? payload.events : []);
+        const firstLoad = !feedReady;
+        stories = next;
+        eventStories = events;
+        feedLoadedAt = Date.now();
+        feedReady = true;
+        alertRows = stories.filter(s => !s.sponsored && !s.isReserveFeature).map(s => ({
+          slug: s.slug, story_key: s.storyKey, title: s.rawTitle, minutesAgo: s.minutesAgo,
+          published_at: s.published_at, first_published_at: s.first_published_at
+        }));
+        renderTopStories();
+        if (!firstLoad || !applyFilterFromUrl()) {
           renderNewsGrid();
           renderMobileSections();
-          renderEvents();
-          applyFilterFromUrl();
-          // For assets/js/retention.js: which stories are new since this
-          // reader's last visit. Slug and age only; no reader data leaves.
-          try {
-            window.dispatchEvent(new CustomEvent("rd:feed", { detail: stories.map(s => ({ slug: s.slug, minutesAgo: s.minutesAgo })) }));
-          } catch (error) { /* older browsers: no marker, nothing else changes */ }
-
-          // Ticker items carry their slug so each headline links to its story.
-          const isBreakingFeed = !Array.isArray(payload) && Boolean(payload.breaking);
-          const breakingItems = isBreakingFeed
-            ? incomingArticles.filter(article => article && article.breaking_news === true && article.slug)
-              .map(article => ({ title: article.title, slug: article.slug }))
-            : [];
-          const crimeItems = stories
-            .filter(story => story.category === "crime")
-            .slice(0, 5)
-            .map(story => ({ title: story.title, slug: story.slug }));
-          const tickerItems = breakingItems.length
-            ? breakingItems
-            : crimeItems.length
-              ? crimeItems
-              : stories[0]
-                ? [{ title: stories[0].title, slug: stories[0].slug }]
-                : [{ title: "Rochdale Daily · Independent local news, events and public information", slug: "" }];
-
-          // STATIC_TICKER_LABEL_SYNC
-          const breakingLabel = document.querySelector(".breaking-bar .breaking-label");
-          if (breakingLabel) {
-            breakingLabel.textContent = isBreakingFeed ? "Breaking" : "Latest";
-          }
-          setBreakingTicker(tickerItems);
-
-          if (status) {
-            status.textContent = stories.length
-              ? `Updated ${new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date())}`
-              : "No current verified stories";
-          }
-          return true;
-        } catch (error) {
-          // Try the next configured source. Local file previews intentionally fall back to embedded demonstration content.
         }
+        renderEvents(document.querySelector("[data-event-filter].active")?.dataset.eventFilter || "week");
+        // If a very fast response preceded deferred scripts, replay once at DOM ready.
+        const announce = () => window.dispatchEvent(new CustomEvent("rd:feed", { detail: alertRows }));
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", announce, { once: true });
+        else announce();
+
+        const breakingItems = stories.filter(s => s.breaking && !s.sponsored && !s.isReserveFeature);
+        const isBreakingFeed = breakingItems.length > 0;
+        const tickerItems = isBreakingFeed ? breakingItems : stories
+          .filter(s => !s.sponsored && !s.isReserveFeature)
+          .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+          .slice(0, 5);
+        // STATIC_TICKER_LABEL_SYNC
+        const breakingLabel = document.querySelector(".breaking-bar .breaking-label");
+        if (breakingLabel) breakingLabel.textContent = isBreakingFeed ? "Breaking" : "Latest";
+        setBreakingTicker(tickerItems.length ? tickerItems : [{ title: "Rochdale Daily", slug: "" }]);
+
+        const latest = Math.max(0, ...stories.filter(s => !s.sponsored && !s.isReserveFeature)
+          .map(s => Date.parse(s.first_published_at) || 0));
+        if (status) status.textContent = latest ? "Latest story " + formatArticleTime(latest) : "No current news";
+        return true;
+      } catch (error) {
+        // Keep the pre-rendered edition or last good response on failure.
       }
 
       // All sources failed (offline, laptop asleep, network suspended).
@@ -2812,6 +2857,10 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
 
     window.ROCHDALE_DAILY = {
       refreshArticles: () => loadArticleFeed(),
+      headlines: async () => {
+        if (feedInFlight) await feedInFlight;
+        return alertRows;
+      },
       showSlotLabels: enabled => document.body.classList.toggle("show-slot-labels", Boolean(enabled))
     };
 
@@ -2878,7 +2927,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       "rochdale daily event artwork",
     ]);
 
-    function imageMarkup(story, className = "") {
+    function imageMarkup(story, className = "", lead = false) {
       const fallback = story.imageFallback || stockImage(story.category || "news");
       const source = story.image || fallback;
       const isOwnCard = /area-category-card/i.test(source);
@@ -2903,7 +2952,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;");
-      return `<div class="story-image-wrap ${className}"><img src="${source}" alt="${alt}" loading="lazy" referrerpolicy="origin-when-cross-origin" onerror="this.onerror=null;this.src='${fallback}'">${label}</div>`;
+      return `<div class="story-image-wrap ${className}"><img src="${source}" alt="${alt}" ${lead ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="origin-when-cross-origin" onerror="this.onerror=null;this.src='${fallback}'">${label}</div>`;
     }
 
     function storyButton(story, content, className = "story-link") {
@@ -2918,6 +2967,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
        sourcing that nothing in the record can substantiate, so it is not
        drawn. A chip that decorates rather than reports is worse than none. */
     function statusChip(story) {
+      if (story?.sponsored) return '<span class="kicker-chip">Advertisement</span>';
       if (!story || !story.isOngoing) return "";
       const many = Number(story.updateCount || 0) > 1;
       return `<span class="kicker-chip">${many ? "Updated" : "Live"}</span>`;
@@ -2927,6 +2977,8 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       const leadElement = document.getElementById("lead-story");
       const secondaryElement = document.getElementById("secondary-stories");
       const latestElement = document.getElementById("latest-list");
+      const panel = latestElement.closest(".latest-panel");
+      if (panel) panel.hidden = false;
 
       if (!stories.some(story => !story.isReserveFeature)) {
         const emptyStory = {
@@ -2971,7 +3023,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
             <div class="story-meta card-meta"><span>By ${lead.byline}</span><span>${lead.timeLabel}</span></div>
             <span class="read-more-button" aria-hidden="true">Read the full report →</span>
           </div>
-          ${imageMarkup(lead)}
+          ${imageMarkup(lead, "", true)}
         </div>
       `);
 
@@ -3220,7 +3272,8 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
     }
 
     function filteredStories() {
-      return stories.filter(story => {
+      const pool = activeCategory === "all" && activeArea === "all" ? stories : browseStories();
+      return pool.filter(story => {
         const categoryMatch = activeCategory === "all" || story.categories.includes(activeCategory);
         const areaMatch = areaMatches(story.area, activeArea);
         return categoryMatch && areaMatch;
@@ -3229,9 +3282,9 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
 
     function renderNewsGrid() {
       // The lead, secondary and latest blocks above the grid show the newest
-      // nine stories, so the grid omits them to avoid printing each twice.
+      // ten stories, so the grid omits them to avoid printing each twice.
       //
-      // Those blocks are NOT filtered - they always show the newest nine
+      // Those blocks are NOT filtered - they always show the newest ten
       // site-wide, whatever category or area is selected. Subtracting them
       // while a filter was active therefore removed the newest story in that
       // category from its own view without showing it anywhere else: the most
@@ -3243,7 +3296,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
       // same unfiltered set.
       const filtersActive = activeCategory !== "all" || activeArea !== "all";
       const featuredIds = new Set(
-        filtersActive || !stories.some(story => !story.isReserveFeature) ? [] : stories.slice(0, 9).map(story => story.id)
+        filtersActive || !stories.some(story => !story.isReserveFeature) ? [] : stories.slice(0, 10).map(story => story.id)
       );
       const MAX_EVENTS_IN_MIXED_GRID = 4;
       let eventsShown = 0;
@@ -3268,7 +3321,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
           ${storyButton(story, `
             ${imageMarkup(story)}
             ${story.isOngoing ? '<span class="ongoing-badge">ONGOING</span>' : ''}
-            <span class="story-kicker">${story.kicker}</span>
+            <span class="story-kicker">${story.sponsored ? "Advertisement" : story.kicker}</span>
             <h3 class="card-headline">${story.title}</h3>
             <p class="card-summary">${story.summary}</p>
             <div class="tag-row">
@@ -3322,7 +3375,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
           ${storyButton(story, `
             ${imageMarkup(story)}
             ${story.isOngoing ? '<span class="ongoing-badge">ONGOING</span>' : ''}
-            <span class="story-kicker">${story.kicker}</span>
+            <span class="story-kicker">${story.sponsored ? "Advertisement" : story.kicker}</span>
             <h3 class="card-headline">${story.title}</h3>
             <p class="card-summary">${story.summary}</p>
             <div class="tag-row">
@@ -3468,7 +3521,8 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
     }
 
     function renderEvents(filter = "week") {
-      const liveEvents = stories
+      const submitted = new Set(eventStories.map(item => item.id));
+      const liveEvents = [...eventStories, ...communityEvents.filter(item => !submitted.has(item.id))]
         .filter(story => story.category === "events")
         .map(story => {
           const parsedDate = story.eventStartAt ? new Date(story.eventStartAt) : null;
@@ -3505,7 +3559,7 @@ const ARTICLE_FEED_SOURCES = ["/articles.json", "/articles/frontpage.json"];
           ? (end && end.toDateString() !== date.toDateString() ? formatEventRange(date, end) : formatEventDate(date))
           : "Date shown in full listing";
         return `<article class="event-card">
-          <img src="${story.image}" alt="${story.title}" onerror="this.onerror=null;this.src='${fallback}'">
+          <img src="${story.image}" alt="${story.title}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallback}'">
           <div class="event-body">
             <div class="event-date">${dateLabel}</div>
             <h3>${story.title}</h3>
@@ -3591,7 +3645,7 @@ function shareIconMarkup(action, label) {
           <div class="article-layout">
             <div class="article-main">
               ${story.isOngoing ? `<span class="ongoing-badge">ONGOING · ${story.updateCount} UPDATES</span>` : ''}
-              <span class="story-kicker">${story.kicker}</span>
+              <span class="story-kicker">${story.sponsored ? "Advertisement" : story.kicker}</span>
               <h1 id="modal-title">${story.title}</h1>
               <p class="article-standfirst">${story.summary}</p>
               <div class="article-byline">By ${story.byline} · Updated ${story.timeLabel} ${story.demo ? '· DEMONSTRATION CONTENT' : ''}</div>
@@ -3662,6 +3716,15 @@ function shareIconMarkup(action, label) {
       renderMobileSections();
       decorateCommentCounts();
       syncFilterUrl();
+      const shareView = document.getElementById("share-view");
+      shareView.hidden = activeCategory === "all" && activeArea === "all";
+      if (!shareView.hidden && !archiveStories.length) {
+        loadArchiveStories().then(ok => {
+          if (activeCategory === "all" && activeArea === "all") return;
+          if (ok) { renderNewsGrid(); renderMobileSections(); }
+          else showToast("Showing front-page matches. The archive is unavailable.");
+        });
+      }
       if (!options.silent) {
         document.getElementById("latest-news-title").scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -3699,9 +3762,24 @@ function shareIconMarkup(action, label) {
       }
     }
 
+    document.getElementById("share-view").addEventListener("click", () => {
+      const url = new URL("/", location.origin);
+      if (activeCategory !== "all") url.searchParams.set("section", activeCategory);
+      if (activeArea !== "all") url.searchParams.set("area", activeArea);
+      copyText(url.href, "Link copied. Bookmark it to return to these stories.");
+    });
+
     function searchStories() {
       const query = document.getElementById("site-search").value.trim().toLowerCase();
-      const results = stories.filter(story => [story.title, story.summary, story.category, story.area, story.kicker].join(" ").toLowerCase().includes(query));
+      if (query && !archiveRequest) {
+        loadArchiveStories().then(ok => {
+          if (ok) searchStories();
+          else if (document.getElementById("site-search").value.trim()) {
+            document.getElementById("search-results").insertAdjacentHTML("beforeend", "<p>Archive unavailable. Showing front-page matches only.</p>");
+          }
+        });
+      }
+      const results = browseStories().filter(story => [story.rawTitle, story.summary, story.category, story.area, story.kicker].join(" ").toLowerCase().includes(query));
       document.getElementById("search-results").innerHTML = query ? (results.length ? results.map(story => `<a class="search-result" href="articles/${story.slug}">${story.title}<span class="latest-time">${story.kicker} · ${areaLabel(story.area)}</span></a>`).join("") : "<p>No matching stories.</p>") : "<p>Enter a word, place or topic.</p>";
     }
 
@@ -3959,50 +4037,6 @@ function shareIconMarkup(action, label) {
       }
     });
 
-    const cookieBanner = document.getElementById("cookie-banner");
-    const cookieSettingsLink = document.getElementById("cookie-settings-link");
-
-    function readCookieChoice() {
-      try {
-        return localStorage.getItem("rd-cookie-choice");
-      } catch (error) {
-        return null;
-      }
-    }
-
-    function saveCookieChoice(choice) {
-      try {
-        localStorage.setItem("rd-cookie-choice", choice);
-      } catch (error) {
-        console.warn("Cookie preference could not be stored.", error);
-      }
-    }
-
-    function openCookieSettings(event) {
-      if (event) event.preventDefault();
-      cookieBanner.classList.add("show");
-      document.getElementById("cookie-decline").focus();
-    }
-
-    if (!readCookieChoice()) cookieBanner.classList.add("show");
-
-    document.getElementById("cookie-accept").addEventListener("click", () => {
-      saveCookieChoice("optional-accepted");
-      cookieBanner.classList.remove("show");
-      showToast("Optional cookie preference saved");
-    });
-
-    document.getElementById("cookie-decline").addEventListener("click", () => {
-      saveCookieChoice("essential-only");
-      cookieBanner.classList.remove("show");
-      showToast("Essential cookies only");
-    });
-
-    if (cookieSettingsLink) {
-      cookieSettingsLink.addEventListener("click", openCookieSettings);
-    }
-
-
     function weatherPresentation(code) {
       if (code === 0) return { icon: "☀", label: "Clear" };
       if ([1, 2].includes(code)) return { icon: "◐", label: "Partly cloudy" };
@@ -4222,13 +4256,14 @@ function shareIconMarkup(action, label) {
       document.fonts.ready.then(restartBreakingTicker).catch(() => {});
     }
 
-    loadArticleFeed().then(() => {
+    loadArticleFeed().then(async () => {
       // Legacy deep links (#article-<id>) opened the modal. Redirect them to
       // the generated page so links shared before the modal was removed still
       // reach the article.
       const hashMatch = location.hash.match(/^#article-(\d+)$/);
       if (hashMatch) {
-        const target = stories.find(story => String(story.id) === hashMatch[1]);
+        if (!stories.some(item => String(item.id) === hashMatch[1])) await loadArchiveStories();
+        const target = browseStories().find(item => String(item.id) === hashMatch[1]);
         if (target) location.replace(`articles/${target.slug}`);
       }
     });
@@ -4250,7 +4285,7 @@ function shareIconMarkup(action, label) {
     loadWeather();
     loadForecast();
     window.setInterval(() => { if (!document.hidden) loadArticleFeed({ quiet: true }); }, ARTICLE_REFRESH_MS);
-    window.setInterval(loadWeather, 15 * 60 * 1000);
+    window.setInterval(() => { if (!document.hidden) loadWeather(); }, 15 * 60 * 1000);
 
     /* ---- Back to top ---------------------------------------------------
        Appears once the reader is a screen or so down the page. The scroll
@@ -4289,12 +4324,8 @@ function shareIconMarkup(action, label) {
     })();
 
     /* ---- Community-submitted events ------------------------------------
-       Approved reader submissions from /api/events are merged into the same
-       `stories` array the What's On grid already reads. They have been checked
-       by the newsdesk, so they bypass the scraper's locality and freshness
-       filters: they are known-local by postcode and known-future by date.
-       Failures are silent by design - a missing endpoint must never blank the
-       events grid. */
+       Keep approved submissions separate so an independent feed refresh
+       cannot drop them or overwrite the reader's selected event filter. */
     async function loadCommunityEvents() {
       try {
         const response = await fetch(`/api/events?v=${Date.now()}`, {
@@ -4304,14 +4335,9 @@ function shareIconMarkup(action, label) {
         if (!response.ok) return;
 
         const payload = await response.json();
-        if (!payload || !Array.isArray(payload.events) || !payload.events.length) return;
-
-        const incoming = payload.events.map((event, index) => normaliseArticle(event, index));
-        const existing = new Set(stories.map(story => story.id));
-        const additions = incoming.filter(story => !existing.has(story.id));
-        if (!additions.length) return;
-
-        stories = orderArticles([...stories, ...additions]);
+        if (!Array.isArray(payload?.events)) return;
+        communityEvents = payload.events.filter(event => event && (!event.status || event.status === "published" || event.status === "approved"))
+          .map(normaliseArticle);
         const activeFilter = document.querySelector("[data-event-filter].active");
         renderEvents(activeFilter ? activeFilter.dataset.eventFilter : "week");
       } catch (error) {
@@ -4405,7 +4431,7 @@ function shareIconMarkup(action, label) {
         const category = String((story && story.category) || card.dataset.category ||
           card.querySelector(".story-kicker, .latest-kicker")?.textContent || "").trim().toLowerCase();
         const existing = card.querySelector(".card-comments");
-        if (COMMENTS_CLOSED_CATEGORIES.has(category)) {
+        if (story?.commentsClosed || COMMENTS_CLOSED_CATEGORIES.has(category)) {
           if (existing) existing.remove();
           return;
         }
@@ -4687,7 +4713,7 @@ function shareIconMarkup(action, label) {
 
     loadCommentCounts();
     loadCommunityEvents();
-    window.setInterval(loadCommunityEvents, 5 * 60 * 1000);
+    window.setInterval(() => { if (!document.hidden) loadCommunityEvents(); }, 5 * 60 * 1000);
   </script>
   <script defer src="/assets/ads.js"></script>
   <script>
@@ -5151,64 +5177,8 @@ function shareIconMarkup(action, label) {
   </script>
   <script defer src="/assets/js/cookie-consent.js"></script>
 
-<script data-rd-homepage-feed-bootstrap="true">
-(function () {
-  function startRochdaleDailyFeed() {
-    if (window.ROCHDALE_DAILY && typeof window.ROCHDALE_DAILY.refreshArticles === "function") {
-      window.ROCHDALE_DAILY.refreshArticles();
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startRochdaleDailyFeed, { once: true });
-  } else {
-    startRochdaleDailyFeed();
-  }
-})();
-</script>
-  <script>
-    (function () {
-      var form = document.getElementById("newsletter-form");
-      if (!form) return;
-      var status = document.getElementById("newsletter-status");
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        var email = (document.getElementById("newsletter-email").value || "").trim();
-        var consent = document.getElementById("newsletter-consent").checked;
-        var website = form.querySelector('input[name="website"]').value;
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
-        if (!consent) { status.textContent = "Please tick the box to consent."; return; }
-        status.textContent = "Signing you up\u2026";
-        try {
-          var res = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, consent: true, website: website, source: "homepage", area: (form.querySelector('[name="area"]') || {}).value || "", topics: [].map.call(form.querySelectorAll('[name="topics"]:checked'), function (input) { return input.value; }) }) });
-          var data = await res.json().catch(function () { return {}; });
-          if (res.ok && data.ok) { status.textContent = data.message || "Thanks. You're on the list."; form.reset(); }
-          else { status.textContent = data.error || "Something went wrong. Please try again."; }
-        } catch (err) { status.textContent = "Something went wrong. Please try again."; }
-      });
-    })();
-
-    /* The rail box posts to the same endpoint with the same payload shape, so
-       there is one subscriber list and one place to change if the provider
-       ever does. source distinguishes the two for reporting. */
-    (function () {
-      var form = document.getElementById("rail-newsletter-form");
-      if (!form) return;
-      var status = document.getElementById("rail-newsletter-status");
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        var email = (document.getElementById("rail-newsletter-email").value || "").trim();
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
-        status.textContent = "Signing you up…";
-        try {
-          var res = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, consent: true, website: "", source: "homepage-rail" }) });
-          var data = await res.json().catch(function () { return {}; });
-          if (res.ok && data.ok) { status.textContent = data.message || "Thanks. You're on the list."; form.reset(); }
-          else { status.textContent = data.error || "Something went wrong. Please try again."; }
-        } catch (err) { status.textContent = "Something went wrong. Please try again."; }
-      });
-    })();
-  </script>
-  <script defer src="/assets/js/river.js"></script>
+<!-- menu.js owns both forms, including validation, topic preferences and the saved event. -->
+<script defer src="/assets/js/river.js"></script>
   <script defer src="/assets/js/live-blog.js"></script>
   <script defer src="/assets/js/retention.js"></script>
 <style>.rd-area-badge{display:inline-block;margin:3px 6px;padding:3px 7px;border-radius:12px;background:#e7f4fd;color:#135778;font:700 11px system-ui;text-transform:none}</style>

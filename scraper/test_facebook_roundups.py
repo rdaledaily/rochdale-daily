@@ -248,8 +248,8 @@ def as_published() -> None:
              patch.object(fb, "datetime", FixedDateTime), \
              patch.object(fb, "resolve_page_id", return_value="1234"), \
              patch.object(fb, "graph_photo_post", return_value="1234_1") as photo, \
-             patch.object(fb, "graph_comment", return_value="1_1"), \
-             patch.object(fb, "graph_edit_caption"):
+             patch.object(fb, "graph_comment", return_value="1_1") as comment, \
+             patch.object(fb, "graph_edit_caption") as edit:
             # 14:17 BST is not a slot hour: as-published still posts, newest first.
             FixedDateTime.current = RealDatetime(2026, 10, 14, 13, 17, tzinfo=UTC)
             assert fb.main() == 0
@@ -298,6 +298,27 @@ def as_published() -> None:
             assert fb.main() == 0
             assert photo.call_count == 5
             assert "Daily Facebook limit reached (3 posts)" in json.loads(result_file.read_text())["reason"]
+
+            # The photo succeeded but neither link route worked. Persist the
+            # public photo ID so a later run cannot post the same story again.
+            article_file.write_text(json.dumps([story("link", "2026-10-16T08:15:00Z")]))
+            FixedDateTime.current = RealDatetime(2026, 10, 16, 9, 0, tzinfo=UTC)
+            photo.return_value = "1234_6"
+            comment.side_effect = RuntimeError("comment failed")
+            edit.side_effect = RuntimeError("caption failed")
+            assert fb.main() == 0
+            result = json.loads(result_file.read_text())
+            assert result["status"] == "posted" and result["link_route"] == "missing", result
+            assert "1234_6" in result["reason"]
+            assert json.loads(state_file.read_text())["posted"]["link"]["facebook_post_id"] == "1234_6"
+            FixedDateTime.current = RealDatetime(2026, 10, 16, 10, 0, tzinfo=UTC)
+            assert fb.main() == 0
+            assert photo.call_count == 6
+
+            for invalid in ("{", "{}", '{"posted": []}', '{"posted": {}, "slots": null}'):
+                state_file.write_text(invalid)
+                assert fb.main() == 2
+                assert state_file.read_text() == invalid and photo.call_count == 6
 
     # Breaking news from the last three hours jumps the queue; older breaking does not.
     now = RealDatetime(2026, 10, 14, 13, 0, tzinfo=UTC)
