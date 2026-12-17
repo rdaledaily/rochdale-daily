@@ -159,7 +159,14 @@
   const title = (source.querySelector(".rn-title")?.textContent || "").trim();
   if (!title) return;
   const key = "rd_read_next_closed:" + location.pathname;
-  try { if (sessionStorage.getItem(key)) return; } catch (_) {}
+  function canRemember() {
+    return typeof window.rdPersonalisationConsent === "function" && window.rdPersonalisationConsent() === true;
+  }
+  function wasDismissed() {
+    try { return canRemember() && sessionStorage.getItem(key) === "1"; }
+    catch (_) { return false; }
+  }
+  if (wasDismissed()) return;
 
   const style = document.createElement("style");
   style.textContent = [
@@ -188,7 +195,7 @@
   close.addEventListener("click", () => {
     prompt.remove();
     dismissed = true;
-    try { sessionStorage.setItem(key, "1"); } catch (_) {}
+    try { if (canRemember()) sessionStorage.setItem(key, "1"); } catch (_) {}
     window.removeEventListener("scroll", queue);
   });
   const label = document.createElement("span");
@@ -204,6 +211,16 @@
   document.body.appendChild(prompt);
 
   let dismissed = false, visibleAtRelated = false, scheduled = false;
+  // The consent script can load after read-next on archived articles.
+  function respectDismissal() {
+    if (!dismissed && wasDismissed()) {
+      dismissed = true;
+      prompt.remove();
+      window.removeEventListener("scroll", queue);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", respectDismissal, { once: true });
+  window.addEventListener("rd:consent", respectDismissal);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
       visibleAtRelated = entries.some(entry => entry.isIntersecting);
@@ -274,13 +291,24 @@
   // fetch this needs; the story must never depend on the strip.
   if (!copy || typeof copy.querySelector !== "function" || typeof fetch !== "function") return;
   if (copy.querySelector(".rd-more-today")) return;
+  // An editorial inline link already occupies this space. Keep readers
+  // with the story instead of stacking two recommendation boxes together.
+  if (copy.querySelector(".rd-related-inline")) return;
+  var paras = Array.prototype.filter.call(copy.children, function (el) {
+    return el.tagName === "P" && !el.className;
+  });
+  var anchor = paras[1] || paras[0];
+  if (!anchor) return;
 
   var here = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "").split("/").pop();
   var CRIMEISH = /^(crime|court|courts|police|justice)$/i;
   var BRIEFING = /^(morning briefing|evening (briefing|wrap)|rochdale at 7)/i;
 
+  // Also protect archived feeds where a court report was filed as News.
+  var CRIME_TITLE = /\b(?:assault(?:ed|s)?(?![ -]+courses?\b)|arrest(?:ed|s)|stabb(?:ed|ings?)|murder(?!\s+mystery)|manslaughter|rape|sexual abuse|jailed|sentenced|convicted|charged with|pleads? (?:not )?guilty|crown court|magistrates[’']? court)\b/i;
   function isCrime(story) {
-    return CRIMEISH.test(String(story.category || "")) || story.police_matter === true;
+    return CRIMEISH.test(String(story.category || "")) || story.police_matter === true ||
+      story.sensitive_story === true || CRIME_TITLE.test(String(story.title || ""));
   }
   function esc(value) {
     return String(value).replace(/[&<>"']/g, function (c) {
@@ -296,7 +324,7 @@
   }
 
   var pageCategory = String((document.querySelector("meta[property='article:section']") || {}).content || "").trim().toLowerCase();
-  if (!/^[a-z]+$/.test(pageCategory)) return;
+  if (!/^[a-z]+$/.test(pageCategory) || pageCategory === "events") return;
   var LABELS = { sport: "More sport", news: "More news" };
   var MAX_AGE_MS = 30 * 24 * 3600 * 1000;
 
@@ -305,20 +333,23 @@
     .then(function (data) {
       var all = data && Array.isArray(data.articles) ? data.articles : [];
       var self = null;
-      for (var i = 0; i < all.length; i++) if (all[i].slug === here) self = all[i];
+      for (var i = 0; i < all.length; i++) if (all[i] && all[i].slug === here) self = all[i];
 
       var thisIsCrime = self ? isCrime(self) : CRIMEISH.test(pageCategory);
       var area = String((self && self.area) || "").toLowerCase();
       var now = Date.now();
 
+      var seen = new Set();
       var pool = all.filter(function (s) {
+        if (!s || seen.has(s.slug) || s.requires_approval || s.hidden || s.draft || s.noindex || s.sponsored) return false;
         if (!s || !s.slug || s.slug === here || !s.title) return false;
         if (!/^[a-z0-9-]+$/i.test(s.slug)) return false;
         if (String(s.category || "").toLowerCase() !== pageCategory) return false;
         if (BRIEFING.test(String(s.title))) return false;
         if (!thisIsCrime && isCrime(s)) return false;
         var when = Date.parse(s.first_published_at || s.published_at || "");
-        if (!isFinite(when) || now - when > MAX_AGE_MS) return false;
+        if (!isFinite(when) || when > now || now - when > MAX_AGE_MS) return false;
+        seen.add(s.slug);
         return true;
       });
       if (!pool.length) return;
@@ -343,12 +374,8 @@
       box.setAttribute("aria-label", heading);
       box.innerHTML = '<p class="rd-more-title">' + esc(heading) + "</p><ul>" + items + "</ul>";
 
-      // After the second plain paragraph of the story (skips Read more lines).
-      var paras = Array.prototype.filter.call(copy.children, function (el) {
-        return el.tagName === "P" && !el.className;
-      });
-      var anchor = paras[1] || paras[0];
-      if (!anchor) return;
+      // A delayed feed must not push the paragraph being read down the page.
+      if (anchor.getBoundingClientRect && anchor.getBoundingClientRect().bottom < window.innerHeight) return;
       anchor.insertAdjacentElement("afterend", box);
 
       if (!document.getElementById("rd-more-today-css")) {

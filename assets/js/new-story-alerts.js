@@ -18,16 +18,31 @@
   const KEY = 'rd_new_story_seen_v1';
   let known = new Set();
   let baseline = false;
+  let lastCheck = 0;
   let timer = null;
   let busy = false;
   let lastSound = 0;
   let sessionAlerts = new Set();
-  try { const v = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '[]'); if (Array.isArray(v)) sessionAlerts = new Set(v.filter(x => typeof x === 'string').slice(-10)); } catch (_) {}
-  try {
-    const stored = JSON.parse(localStorage.getItem(KEY) || '[]');
-    if (Array.isArray(stored)) known = new Set(stored.filter(x => typeof x === 'string').slice(-MAX_SEEN));
-  } catch (_) {}
-  const html = document.documentElement;
+  const canRemember = () => window.rdPersonalisationConsent?.() === true;
+  function syncConsent() {
+    if (!canRemember()) {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      try { localStorage.removeItem(KEY); } catch (_) {}
+      return;
+    }
+    try {
+      const ids = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '[]');
+      if (Array.isArray(ids)) ids.filter(x => typeof x === 'string').slice(-10).forEach(x => sessionAlerts.add(x));
+    } catch (_) {}
+    try {
+      const ids = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (Array.isArray(ids)) ids.filter(x => typeof x === 'string').slice(-MAX_SEEN).forEach(x => known.add(x));
+    } catch (_) {}
+    if (baseline) save();
+  }
+  window.addEventListener('rd:consent', syncConsent);
+  if (typeof window.rdPersonalisationConsent === 'function') syncConsent();
+  else document.addEventListener('DOMContentLoaded', syncConsent, { once: true });
   const style = document.createElement('style');
   style.textContent = [
     '.rd-new-story-stack{position:fixed;top:16px;right:16px;z-index:9500;max-width:min(360px,calc(100vw - 32px));display:grid;gap:8px}',
@@ -55,17 +70,20 @@
   }
   function eligible(story, now) {
     if (!story || typeof story !== 'object' || (story.status && story.status !== 'published')) return false;
+    if (story.sponsored || story.is_evergreen || story.evergreen_id ||
+        story.publication_route === 'evergreen_fallback' || story.source_kind === 'evergreen') return false;
     const t = published(story);
     return Boolean(id(story) && url(story) && url(story).replace(/\.html$/, '') !== location.pathname.replace(/\.html$/, '') && String(story.title || '').trim() &&
-      t > 0 && t <= now + 120000 && now - t < FRESH_MS);
+      t > 0 && t <= now && now - t < FRESH_MS);
   }
   function save() {
+    if (!canRemember()) return;
     try { localStorage.setItem(KEY, JSON.stringify(Array.from(known).slice(-MAX_SEEN))); } catch (_) {}
   }
   function alertStory(story) {
     if (sessionAlerts.size >= MAX_ALERTS_PER_SESSION || sessionAlerts.has(id(story))) return;
     sessionAlerts.add(id(story));
-    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(Array.from(sessionAlerts))); } catch (_) {}
+    if (canRemember()) try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(Array.from(sessionAlerts))); } catch (_) {}
     const card = document.createElement('section');
     card.className = 'rd-new-story-alert';
     const close = document.createElement('button');
@@ -84,20 +102,25 @@
       lastSound = now;
     }
   }
-  async function poll() {
+  async function poll(shared) {
     if (busy || document.visibilityState === 'hidden') return;
     busy = true;
     const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),12000);
     try {
-      const response = await fetch('/articles/frontpage.json?new_story_check=' + Date.now(), {
-        signal:controller.signal, cache: 'no-store', headers: { Accept: 'application/json' }
-      });
-      if (!response.ok) return;
-      const body = await response.json();
-      const stories = Array.isArray(body) ? body : (Array.isArray(body.articles) ? body.articles : []);
+      let stories = shared;
+      if (!Array.isArray(stories)) {
+        const response = await fetch('/articles/frontpage.json?new_story_check=' + Date.now() + '&view=alerts', {
+          signal: controller.signal, cache: 'no-store', headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) return;
+        const body = await response.json();
+        stories = Array.isArray(body) ? body : body.articles;
+        if (!Array.isArray(stories)) return;
+      }
       const now = Date.now();
       const incoming = stories.filter(s => eligible(s, now)).sort((a, b) => published(a) - published(b));
-      const fresh = incoming.filter(s => !known.has(id(s)));
+      const fresh = incoming.filter(s => !known.has(id(s)) && published(s) > lastCheck);
+      lastCheck = now;
       incoming.forEach(s => known.add(id(s)));
       if (known.size > MAX_SEEN) known = new Set(Array.from(known).slice(-MAX_SEEN));
       save();
@@ -107,14 +130,21 @@
         // A reader should still see a genuinely just-published story on arrival.
         // Initial suggestions are strictly time-limited, never recycled news.
         const recent = fresh.filter(s => now - published(s) < INITIAL_ALERT_WINDOW);
-        if (recent.length) {
+        if (recent.length && canRemember() && !Array.isArray(shared)) {
           const newest = recent[recent.length - 1];
-          setTimeout(() => { if (document.visibilityState === 'visible') alertStory(newest); }, 6500);
+          setTimeout(() => { if (canRemember() && document.visibilityState === 'visible') alertStory(newest); }, 6500);
         }
       }
       baseline = true;
     } catch (_) { /* offline or temporary feed issue: retry on next interval */ }
     finally { clearTimeout(deadline); busy = false; }
+  }
+  // The homepage already refreshes on the same interval and visibility
+  // changes. Reuse that response and avoid a second polling loop.
+  if (typeof window.ROCHDALE_DAILY?.headlines === 'function') {
+    window.addEventListener('rd:feed', event => { if (Array.isArray(event.detail)) poll(event.detail); });
+    window.ROCHDALE_DAILY.headlines().then(rows => { if (!baseline && Array.isArray(rows)) poll(rows); });
+    return;
   }
   poll();
   timer = setInterval(poll, INTERVAL);

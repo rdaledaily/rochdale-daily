@@ -39,6 +39,16 @@
 // commonest way a local publisher ends up before a court.
 const CLOSED_CATEGORIES = new Set(["crime"]);
 
+// Keep in step with comments_markup in scraper/generate_pages.py. A story
+// sometimes remains filed in News or Community after a police update.
+const CRIME_HEADLINE = /\b(?:assault(?:ed|s)?(?![ -]+courses?\b)|arrest(?:ed|s)|stabb(?:ed|ings?)|murder(?!\s+mystery)|manslaughter|rape|sexual abuse|jailed|sentenced|convicted|charged with|pleads? (?:not )?guilty|crown court|magistrates[’']? court)\b/i;
+
+function commentsClosed(item, category) {
+  return CLOSED_CATEGORIES.has(category) || /^(?:courts?|police)$/.test(category)
+    || Boolean(item.police_matter || item.comments_disabled || item.comments_closed)
+    || CRIME_HEADLINE.test(clean(item.title));
+}
+
 
 const AREA_LABELS = {
   norden:"Norden",bamford:"Bamford",castleton:"Castleton",healey:"Healey",
@@ -81,7 +91,7 @@ const LIKES_PER_DAY = 300;
 const COMMENTS_PER_DAY = 40;
 const STRIKE_BLOCKS = [1 * HOUR, 24 * HOUR, 7 * DAY, 30 * DAY];
 
-const FEED_CACHE_KEY = "comments:feedcache";
+const FEED_CACHE_KEY = "comments:feedcache:v2";
 const FEED_CACHE_TTL_MS = 5 * 60 * 1000;
 
 /**
@@ -321,7 +331,7 @@ async function articleCategories(kv, origin) {
   const cached = await kv.get(FEED_CACHE_KEY, { type: "json" });
   if (cached && Date.now() - Number(cached.at || 0) < FEED_CACHE_TTL_MS) return cached.map;
 
-  const map = {};
+  const map = Object.create(null);
   for (const path of ["/articles.json", "/articles/frontpage.json"]) {
     try {
       const res = await fetch(new URL(path, origin).toString(), { cf: { cacheTtl: 120 } });
@@ -329,8 +339,19 @@ async function articleCategories(kv, origin) {
       const payload = await res.json();
       const items = Array.isArray(payload) ? payload : (payload.articles || []);
       for (const item of items) {
+        if (!item || typeof item !== "object") continue;
         const slug = clean(item.slug || item.id);
-        if (slug) { map[slug] = clean(item.category).toLowerCase() || "news"; map[`area:${slug}`] = clean(item.area).toLowerCase() || ""; }
+        if (!/^[a-z0-9_-]+$/i.test(slug)) continue;
+        const category = clean(item.category).toLowerCase();
+        // A second, shorter feed must never reopen a closed discussion.
+        if (map[slug] === "closed") continue;
+        if (commentsClosed(item, category) || item.requires_approval || item.hidden || item.draft ||
+            (item.status && item.status !== "published")) {
+          map[slug] = "closed";
+        } else if (category && !map[slug]) {
+          map[slug] = category;
+          map[`area:${slug}`] = clean(item.area).toLowerCase();
+        }
       }
     } catch { /* fall through with whatever was gathered */ }
   }
@@ -340,16 +361,21 @@ async function articleCategories(kv, origin) {
   return map;
 }
 
+function openCategory(map, slug) {
+  if (!/^[a-z0-9_-]+$/i.test(slug) || !Object.hasOwn(map, slug)) return "";
+  const category = map[slug];
+  return category === "closed" || CLOSED_CATEGORIES.has(category) ? "" : category;
+}
+
 /**
  * Fail CLOSED. If the feed cannot be read we refuse the comment rather than
  * risk letting one through onto a crime story.
  */
 async function commentingAllowed(kv, origin, slug) {
   const map = await articleCategories(kv, origin);
-  const category = map[slug];
-  if (!category) return { ok: false, reason: "We could not find that article." };
-  if (CLOSED_CATEGORIES.has(category)) {
-    return { ok: false, reason: "Comments are closed on crime reports." };
+  const category = openCategory(map, slug);
+  if (!category) {
+    return { ok: false, reason: "Comments are closed on this article." };
   }
   return { ok: true, category, area: map[`area:${slug}`] || '' };
 }
@@ -451,7 +477,14 @@ export async function onRequestGet({ request, env }) {
   // --- counts for every article ---
   if (url.searchParams.get("counts")) {
     const counts = (await kv.get("comments:counts", { type: "json" })) || {};
-    return json({ ok: true, counts }, 200, "public, max-age=60");
+    const visible = Object.create(null);
+    if (Object.keys(counts).length) {
+      const categories = await articleCategories(kv, url.origin);
+      for (const [slug, count] of Object.entries(counts)) {
+        if (openCategory(categories, slug)) visible[slug] = count;
+      }
+    }
+    return json({ ok: true, counts: visible }, 200, "public, max-age=60");
   }
 
   // --- one article's comments ---
@@ -459,6 +492,7 @@ export async function onRequestGet({ request, env }) {
   if (!slug) return json({ ok: false, error: "Give a slug." }, 400);
 
   const gate = await commentingAllowed(kv, url.origin, slug);
+  if (!gate.ok) return json({ ok: true, slug, closed: true, closedReason: gate.reason, count: 0, comments: [] });
   const list = await readList(kv, `comments:${slug}`);
 
   // The session token arrives as a header, not a query parameter: tokens in
@@ -469,8 +503,8 @@ export async function onRequestGet({ request, env }) {
   return json({
     ok: true,
     slug,
-    closed: !gate.ok,
-    closedReason: gate.ok ? "" : gate.reason,
+    closed: false,
+    closedReason: "",
     count: list.length,
     comments: await Promise.all(list.map(async c => { const out=publicComment(c,viewerName); const author=await kv.get(`user:${c.usernameLower}`,{type:"json"}); out.badges=Array.isArray(author?.badges)?author.badges.slice(0,5):[]; return out; })),
   // Per-reader like state means this response must not be shared by a cache.
@@ -650,6 +684,8 @@ export async function onRequestPost({ request, env }) {
     if (user.blocked) return json({ ok: false, errors: ["This account is suspended."] }, 403);
 
     const slug = clean(payload.slug);
+    const gate = await commentingAllowed(kv, url.origin, slug);
+    if (!gate.ok) return json({ ok: false, errors: [gate.reason] }, 403);
     const id = clean(payload.id);
     const listKey = `comments:${slug}`;
     const list = await readList(kv, listKey);

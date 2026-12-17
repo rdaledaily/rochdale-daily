@@ -77,7 +77,7 @@ def _excluded_source(article: dict[str, Any]) -> bool:
         or bool(article.get("police_matter") or article.get("sponsored") or article.get("briefing_slot"))
         or bool(article.get("event_start_at"))
         or str(article.get("status") or "published") != "published"
-        or bool(article.get("requires_approval"))
+        or bool(article.get("requires_approval") or article.get("frontpage_source_quality_reason"))
         or bool(SENSITIVE.search(str(article.get("title") or "")))
     )
 
@@ -261,6 +261,21 @@ def insert(content_html: str, article: dict[str, Any], all_articles: list[dict[s
     that exclusion must not be read as an orphan for the area fallback."""
     if _excluded_source(article):
         return content_html
+    if article.get("category") == "sport":
+        from generate_afc_hub import is_dale_story
+        if is_dale_story(article):
+            # One compact link row instead of unrelated sport suggestions.
+            # The article can be months old, so leave all fixture facts on
+            # the regularly rebuilt club page.
+            if 'href="/rochdale-afc#afc-news"' in content_html:
+                return content_html
+            ends = [m.end() for m in re.finditer(r"</p>", content_html, re.I)]
+            if len(ends) < 2:
+                return content_html
+            at = ends[1] if len(ends) > 2 else ends[0]
+            return (content_html[:at] + '<p class="rd-related-inline">'
+                    '<a href="/rochdale-afc#afc-news">Latest Rochdale AFC news</a> &middot; '
+                    '<a href="/rochdale-afc#afc-fixtures">Next match</a></p>' + content_html[at:])
     links = [(slug, title, "Read more") for slug, title in index_for(all_articles).related(article)]
     if len(links) < AREA_MIN_LINKS:
         links += area_links(article, all_articles, {slug for slug, _, _ in links},

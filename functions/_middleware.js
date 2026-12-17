@@ -507,26 +507,12 @@ export function tidyInternalHref(href) {
   return prefix + path + tail;
 }
 
-// ---------------------------------------------------------------- head tags
-//
-// Tags every HTML page must carry in its <head>. Injected here, at the edge,
-// so all ~1,900 pages -- homepage, generated articles, archive, ward, trust and
-// breaking pages -- get them without touching a single generator or template.
-// Ahrefs Web Analytics is cookieless, so it needs no cookie-consent gate.
-export const HEAD_SNIPPETS = [
-  '<script src="https://analytics.ahrefs.com/analytics.js" data-key="ig/keOifB1InzE7s+tP1oQ" async></script>',
-];
-
-
+// Optional analytics scripts are loaded by cookie-consent.js after opt-in.
 export const EMAIL_OFF_OPEN = '<!--email_off-->';
 export const EMAIL_OFF_CLOSE = '<!--/email_off-->';
 
 function stripBannedLinks(response) {
   if (typeof HTMLRewriter === 'undefined') return response;
-  // A page whose own <head> already carries a snippet (e.g. pasted into a
-  // template later) is not given a second copy: the script handler fires
-  // before </head>, and the snippets are written at </head>.
-  const present = new Set();
   return new HTMLRewriter()
     .on('a[href]', {
       element(el) {
@@ -546,17 +532,6 @@ function stripBannedLinks(response) {
       element(el) {
         el.prepend(EMAIL_OFF_OPEN, { html: true });
         el.append(EMAIL_OFF_CLOSE, { html: true });
-      },
-    })
-    .on('head script[src]', { element(el) { present.add(el.getAttribute('src')); } })
-    .on('head', {
-      element(el) {
-        el.onEndTag((end) => {
-          for (const tag of HEAD_SNIPPETS) {
-            const src = (tag.match(/\bsrc="([^"]+)"/) || [])[1];
-            if (!src || !present.has(src)) end.before(tag, { html: true });
-          }
-        });
       },
     })
     .transform(response);

@@ -55,6 +55,22 @@ foreign = dict(REWRITE, content_html="<p>Police in Castleton, New York, are inve
                locality_evidence=["Castleton"])
 check(not core.article_passes_locality(foreign), "foreign geography in the rewrite is still rejected")
 
+# A trusted flag or a borough name injected after collection must not
+# recover a foreign street or an overseas Middleton (issue 104).
+for headline in ("Police on Rochdale Boulevard in Regina", "Businesses in Middleton, Idaho"):
+    check(not core.source_text_is_local(headline, trusted_local=True), "no trusted-source bypass")
+    check(not core.source_text_area(headline, "rochdale", trusted_local=True), "no area fallback")
+    record = dict(REWRITE, source_title=headline, locality_evidence=["Rochdale"])
+    check(not core.article_passes_locality(record), "no local token bypass")
+    check(not core.article_passes_locality(dict(record, must_cover_source="MyRochdale")),
+          "no newsletter bypass")
+    candidate = core.Candidate(
+        source_name="MyRochdale", source_url="https://example.org/news/item",
+        source_title=headline, source_summary="", source_published_at="2026-10-19T12:00:00Z",
+        area="rochdale", category="news", must_cover_source="MyRochdale",
+    )
+    check(core.rewrite_candidate(candidate, None) is None, "source rejected before rewrite")
+
 # A source that never places the story in the borough gives no evidence.
 elsewhere = SimpleNamespace(source_title="Break-ins at Leeds shops", source_summary="Shops in Leeds were hit.",
                             source_body_excerpt="", event_location="")

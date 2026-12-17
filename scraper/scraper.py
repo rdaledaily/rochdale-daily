@@ -663,7 +663,11 @@ from selection_policy import PUBLISH_CATEGORIES, ROCHDALE_WARDS, balanced_select
 import same_event
 from story_identity import authority_score, build_story_key, dedupe_article_records, merge_article_records, same_story, strip_publisher_suffix
 from story_blocklist import is_blocked_article, is_blocked_text, load_blocklist as load_story_blocklist
-from locality_rules import AREA_KEYWORDS, LOCAL_TERMS, article_is_local, detect_area, has_disqualifying_evidence, is_local, locality_evidence, source_is_denied as locality_source_is_denied
+from locality_rules import (
+    AREA_KEYWORDS, LOCAL_TERMS, article_is_local, detect_area, has_disqualifying_evidence,
+    is_local, locality_evidence, normalise_text as locality_text, overseas_namesake,
+    source_is_denied as locality_source_is_denied,
+)
 
 OWN_PUBLICATION_DOMAIN = 'rochdaledaily.co.uk'
 
@@ -3260,6 +3264,14 @@ def rewrite_candidate(candidate: Candidate, client: OpenAI | None) -> dict[str, 
     if is_non_article_service_page(candidate.source_url):
         note_rewrite_skip('non-article service dashboard')
         return None
+    # Check the primary source before the model can omit a foreign place.
+    # Newsletter and immediate-watch candidates can bypass normal selection.
+    source_location = " ".join(str(getattr(candidate, key, "") or "") for key in (
+        "source_title", "source_summary", "source_body_excerpt", "event_location", "newsletter_headline",
+    ))
+    if overseas_namesake(locality_text(source_location)):
+        note_rewrite_skip("overseas namesake outside Rochdale borough")
+        return None
     clean_candidate_public_text(candidate)
     if (is_job_or_career_post(candidate) or is_classified_listing_post(candidate)):
         log.info('Rejected careers/vacancy post: %s', candidate.source_url)
@@ -3677,7 +3689,7 @@ def article_passes_locality(article: dict[str, Any]) -> bool:
     # Without this the retention pass would delete a Greater Manchester-wide
     # newsletter story from the archive on the run after it was published.
     if article.get('must_cover_source'):
-        return True
+        return not overseas_namesake(locality_text(text))
 
     # This veto must be first. Positive local tokens must never cancel explicit
     # evidence of New York, another US state, another UK town, or other known

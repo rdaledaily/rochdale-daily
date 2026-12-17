@@ -688,20 +688,20 @@ def main() -> int:
     if not dry_run and not token:
         print("FACEBOOK_PAGE_ACCESS_TOKEN is required", file=sys.stderr)
         return 2
-    articles = load_json(ARTICLES_PATH, [])
+    articles = load_json(ARTICLES_PATH, None)
     if not isinstance(articles, list):
         print("articles.json must contain a JSON array", file=sys.stderr)
         return 2
 
-    state = load_json(state_path, {"posted": {}})
-    if not isinstance(state, dict):
-        state = {"posted": {}}
-    posted = state.setdefault("posted", {})
-    if not isinstance(posted, dict):
-        posted = state["posted"] = {}
+    # A corrupt history must never look like an empty queue. Otherwise every
+    # recently posted story becomes eligible for a second public post.
+    state = load_json(state_path, None) if state_path.exists() else {"posted": {}}
+    if (not isinstance(state, dict) or not isinstance(state.get("posted"), dict)
+            or not isinstance(state.get("slots", {}), dict)):
+        print("Cannot read Facebook posting history. Posting stopped.", file=sys.stderr)
+        return 2
+    posted = state["posted"]
     slots = state.setdefault("slots", {})
-    if not isinstance(slots, dict):
-        slots = state["slots"] = {}
 
     posted_urls = {str(v.get("url") or "").replace(".html", "") for v in posted.values() if isinstance(v, dict)}
     def not_yet_posted(row: Any) -> bool:
@@ -713,10 +713,12 @@ def main() -> int:
                   if roundup_eligible(row, max_age_hours, now, need_image=False) and not_yet_posted(row)]
 
     page_id_cache: list[str] = []
+    failure = ""
 
     def publish(article: dict[str, Any], photo: str, slot: str, lane: str,
                 key: str = "") -> dict[str, Any]:
         """Post one story; on success record it in the state and return the record."""
+        nonlocal failure
         caption = compose_caption(article)
         destination = canonical_url(article)
         link_comment = f"Read the full story: {destination}"
@@ -729,14 +731,20 @@ def main() -> int:
             post_id = graph_photo_post(page_id_cache[0], token, photo, caption, graph_version)
             try:
                 comment_id = graph_comment(post_id, token, link_comment, graph_version)
-            except RuntimeError as comment_error:
-                # The post is live without its link. Put the link in the
-                # caption so readers can reach the story; the workflow then
-                # fails the run so the missing permission is fixed, not lived with.
-                graph_edit_caption(post_id, token, caption + "\n\n" + link_comment, graph_version)
-                link_route = "caption-after-comment-failed"
+            except (RuntimeError, OSError) as comment_error:
+                # Once the photo is live we must persist its ID even if both
+                # ways to add the link fail. The job reports the missing link
+                # after the state has been committed, preventing a duplicate.
                 comment_id = ""
-                print(f"Link comment failed; link added to the caption instead: {comment_error}", file=sys.stderr)
+                try:
+                    graph_edit_caption(post_id, token, caption + "\n\n" + link_comment, graph_version)
+                except (RuntimeError, OSError) as edit_error:
+                    link_route = "missing"
+                    failure = f"Facebook post {post_id} needs its link added manually: {destination}"
+                    print(f"{failure} ({comment_error}, {edit_error})", file=sys.stderr)
+                else:
+                    link_route = "caption-after-comment-failed"
+                    print(f"Link comment failed; link added to the caption instead: {comment_error}", file=sys.stderr)
         posted_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         record = {
             "facebook_post_id": post_id,
@@ -766,12 +774,13 @@ def main() -> int:
         return record
 
     done: list[tuple[dict[str, Any], dict[str, Any]]] = []
-    failure = ""
 
     # 0. Editor-requested reposts: a story already on Facebook that the editor
     # wants posted again now, with her own wording (facebook_caption) under a
     # new facebook_repost_id. Posts once per id, at any hour, whatever its age.
     for article in articles:
+        if failure:
+            break
         if not isinstance(article, dict):
             continue
         repost_id = str(article.get("facebook_repost_id") or "").strip()
@@ -794,6 +803,8 @@ def main() -> int:
     # 1. Stories that affect readers today: every one, now, at any hour.
     today_keys: set[str] = set()
     for article in today_due(today_pool, posted, now):
+        if failure:
+            break
         slot = now.astimezone(LONDON).strftime("%Y-%m-%d:%H") + "-today"
         try:
             done.append((article, publish(article, today_photo(article), slot, TODAY_LANE)))
@@ -859,7 +870,9 @@ def main() -> int:
     # named in the reason and the next run retries that story.
     records = [record for _, record in done]
     last = records[-1]
-    bad_route = next((r["link_route"] for r in records if r["link_route"] != "first-comment"), "first-comment")
+    routes = {r["link_route"] for r in records}
+    bad_route = ("missing" if "missing" in routes else
+                 "caption-after-comment-failed" if "caption-after-comment-failed" in routes else "first-comment")
     report(
         "dry-run" if dry_run else "posted",
         failure,
@@ -873,7 +886,7 @@ def main() -> int:
         waiting_for_story_photo=waiting,
         message_preview="\n\n---\n\n".join(r["caption"] for r in records) if dry_run else "",
     )
-    # Exit 0 even when the link had to go in the caption: the post IS live, so
+    # Exit 0 once a photo is live, even when its link failed, so
     # the workflow must still save state or the next run would post it again.
     # The workflow's last step fails the run on link_route afterwards.
     return 0

@@ -90,7 +90,7 @@ def render_lead(article: dict[str, Any]) -> str:
     badge = '<span class="ongoing-badge">ONGOING</span>\n      ' if ongoing else ""
     return f'''<article class="lead-story" id="lead-story" data-content-slot="lead">
     <a href="{href}" class="story-link">
-      <div class="story-image-wrap"><img src="{src}" alt="{alt}" loading="eager" decoding="async"></div>
+      <div class="story-image-wrap"><img src="{src}" alt="{alt}" loading="eager" fetchpriority="high" decoding="async"></div>
       {badge}<span class="story-kicker">{category}</span>
       <h2 class="lead-headline">{title}</h2>
       <p class="story-summary">{excerpt}</p>

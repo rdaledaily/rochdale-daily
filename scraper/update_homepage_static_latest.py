@@ -204,6 +204,9 @@ def eligible(row: object, now: datetime | None = None) -> bool:
         return False
     if str(row.get("status") or "published").lower() != "published":
         return False
+    from frontpage_source_quality import exclusion_reason
+    if row.get("exclude_from_frontpage") or exclusion_reason(row):
+        return False
     if row.get("requires_approval") is True:
         return False
     if not str(row.get("slug") or "").strip() or not str(row.get("title") or "").strip():
