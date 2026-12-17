@@ -43,7 +43,7 @@ jobs:
       - name: Check out current newspaper
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - uses: actions/setup-python@v6
         with:
@@ -53,12 +53,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch origin facebook-state
-          if git show origin/facebook-state:facebook/facebook_posted.json > /tmp/facebook_posted.json 2>/dev/null; then
-            echo "Loaded existing Facebook posting history."
-          else
-            printf '{\n  "posted": {}\n}\n' > /tmp/facebook_posted.json
-          fi
+          git fetch --no-tags --depth=1 origin refs/heads/facebook-state:refs/remotes/origin/facebook-state
+          git show origin/facebook-state:facebook/facebook_posted.json > /tmp/facebook_posted.json
+          echo "Loaded existing Facebook posting history."
 
       - name: Publish the newest unposted story
         env:
@@ -151,6 +148,9 @@ jobs:
           p = Path('/tmp/facebook_last_result.json')
           d = json.loads(p.read_text()) if p.exists() else {}
           route = d.get('link_route')
+          if d.get('status') == 'posted' and route == 'missing':
+              print(d.get('reason') or 'The photo was posted but no link could be added.')
+              sys.exit(1)
           if d.get('status') == 'posted' and route and route != 'first-comment':
               print('The post went out, but the Page token could not comment, so the link was put in the caption.')
               print('Fix: regenerate the Page token with pages_manage_engagement and save it as FACEBOOK_PAGE_ACCESS_TOKEN.')
