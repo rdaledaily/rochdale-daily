@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 import enforce_frontpage_freshness as freshness
 from locality_rules import TRUSTED_EDITORIAL_SOURCE_DOMAINS
+from date_check import outdated_preview, PAST_PREVIEW_MARKER
 
 ARTICLES = Path("articles.json")
 FRONTPAGE = Path("articles/frontpage.json")
@@ -137,6 +138,21 @@ def evergreen_live_refresh(article: dict[str, Any]) -> bool:
 
 
 def exclusion_reason(article: dict[str, Any]) -> str:
+    if not _editorial(article):
+        if outdated_preview(article.get("title"), article.get("first_published_at") or article.get("published_at")):
+            return PAST_PREVIEW_MARKER
+        # A country suffix extracted from a domain is not a named source.
+        # Keep uncorroborated sensitive stories available to the desk for
+        # review. A failed capture alone is not evidence against a report.
+        sensitive = (article.get("police_matter") or article.get("sensitive_story")
+                     or str(article.get("category") or "").lower() in {"crime", "courts"})
+        verdict = article.get("core_fact_check") or {}
+        if sensitive and isinstance(verdict, dict) and verdict.get("status") == "unchecked":
+            name = str(article.get("source_name") or "").strip().lower()
+            hosts = {h.removeprefix("www.") for h in _hosts(article)} - {"news.google.com"}
+            if len(hosts) <= 1 and not hosts.intersection(TRUSTED_EDITORIAL_SOURCE_DOMAINS):
+                if name in {"", "source", "unknown", "google news"} or any(name == h.split(".")[-1] for h in hosts):
+                    return "uncorroborated sensitive report without an identifiable publisher"
     if weak_single_source_sports_result(article):
         return "single-source social/aggregator sports-result claim requires stronger verification"
     if evergreen_live_refresh(article):
@@ -176,13 +192,19 @@ def apply(
     now: datetime | None = None,
 ) -> tuple[int, int]:
     excluded_ids: set[str] = set()
+    held_slugs: set[str] = set()
     marked = 0
     for raw in articles:
         if not isinstance(raw, dict):
             continue
         reason = exclusion_reason(raw)
         if not reason:
+            if raw.pop("frontpage_source_quality_reason", None):
+                # This guard owns only exclusions bearing its reason.
+                raw.pop("exclude_from_frontpage", None)
             continue
+        if raw.get("slug"):
+            held_slugs.add(str(raw["slug"]))
         raw["exclude_from_frontpage"] = True
         raw["frontpage_source_quality_reason"] = reason
         ident = _identity(raw)
@@ -215,6 +237,9 @@ def apply(
             raw["slot"] = "lead" if index == 0 else "secondary-1" if index == 1 else "secondary-2" if index == 2 else ""
         quality = frontpage.setdefault("source_quality_guard", {})
         if isinstance(quality, dict):
+            # The edge can independently reintroduce serious crime from a
+            # section snapshot written before this pass. Carry holds across.
+            quality["held_slugs"] = sorted(held_slugs)
             quality["marked_archive_records"] = marked
             quality["removed_frontpage_records"] = removed
             quality["refilled_frontpage_records"] = len(refilled)
