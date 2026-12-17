@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-16T18:22:28.220734Z",
+  "checked_at": "2026-12-17T02:48:23.855542Z",
   "daily_target": 60,
   "daily_floor": 12,
-  "published_last_24h": 12,
-  "published_last_7d": 102,
+  "published_last_24h": 11,
+  "published_last_7d": 88,
   "rolling_days": 7,
-  "rolling_mean_per_day": 14.57,
-  "shortfall_against_target_per_day": 48,
+  "rolling_mean_per_day": 12.57,
+  "shortfall_against_target_per_day": 49,
   "published_per_day": {
-    "2026-12-10": 17,
     "2026-12-11": 19,
     "2026-12-12": 8,
     "2026-12-13": 9,
     "2026-12-14": 21,
     "2026-12-15": 18,
-    "2026-12-16": 10
+    "2026-12-16": 13,
+    "2026-12-17": 0
   },
-  "live_feed_records": 987,
+  "live_feed_records": 990,
   "live_feed_routes": {
-    "ai-grounded-rewrite": 396,
-    "editorial": 485,
+    "ai-grounded-rewrite": 399,
+    "editorial": 486,
     "official-record-grounded-rewrite": 18,
     "evergreen_fallback": 17,
     "editorial-live-seed": 4
   },
-  "status": "short",
+  "status": "failed",
   "failures": [
-    "12 stories in the last 24 hours against a target of 60"
+    "only 11 news stories published in the last 24 hours, below the floor of 12 (newsroom target 60/day)"
   ]
 }
