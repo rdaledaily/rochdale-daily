@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import archive_integrity as ai  # noqa: E402
 from clean_urls import clean_sitemap_text  # noqa: E402
+from generate_archive import read_article  # noqa: E402
 
 BODY = "Council confirms the Seven Sisters tower blocks in College Bank will be refurbished rather than demolished, " * 4
 
@@ -59,6 +60,19 @@ class ArchiveIntegrityTests(unittest.TestCase):
             cleaned, dropped = clean_sitemap_text(xml, root)
             self.assertEqual(dropped, 2)
             self.assertIn("/articles/keep<", cleaned)
+
+    def test_location_correction_stays_accessible_but_out_of_local_search(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "overseas.html"
+            original = page("overseas", "Police on Rochdale Boulevard", BODY)
+            path.write_text(original)
+            self.assertEqual(read_article(path)["slug"], "overseas")
+            corrected = ai.apply(original, {"noindex": True}).replace(
+                "</h1>", '</h1><p data-rd-location-correction="true">This happened in Regina.</p>')
+            path.write_text(corrected)
+            self.assertIsNone(read_article(path))
+            self.assertFalse(ai._indexable(corrected, "overseas"))
+            self.assertIn('"datePublished": "2025-01-01"', path.read_text())
 
     def test_run_does_nothing_without_the_live_list(self):
         with tempfile.TemporaryDirectory() as tmp:

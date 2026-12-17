@@ -187,6 +187,8 @@ jobs:
           node tests/test_my_rochdale_crime.cjs
           node --check assets/js/article-signup.js
           node tests/test_newsletter_signup.cjs
+          node --test tests/test_reader_privacy.cjs tests/test_article_reader_guardrails.cjs
+          PYTHONPATH=scraper python -m pytest -q scraper/test_article_reader_guardrails.py
           node --check functions/api/borough-data.js
       - name: Verify live homepage inline JavaScript syntax
         run: |

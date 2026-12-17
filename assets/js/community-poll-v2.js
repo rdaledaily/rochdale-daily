@@ -7,6 +7,8 @@
 
   var API = "/api/poll";
   var TOKEN_KEY = "rd-community-poll-voter";
+  var voteKey = TOKEN_KEY + "-poll";
+  var currentVote = null;
   var payload = null;
   var selected = "";
   var busy = false;
@@ -27,9 +29,14 @@
     try { window.localStorage.setItem(key, value); } catch (error) { /* no-op */ }
   }
 
-  function voterId() {
+  // Only create a vote identifier after the reader submits a choice.
+  // A token from another poll cannot be used to follow a visitor across polls.
+  function voterId(pollId) {
+    var saved = savedVote(pollId);
+    if (saved) return saved;
+    // Reuse a pre-migration ID once, on submit, so an earlier vote still counts.
     var id = storageGet(TOKEN_KEY);
-    if (id && /^[a-zA-Z0-9_-]{20,120}$/.test(id)) return id;
+    if (id && /^[a-zA-Z0-9_-]{20,120}$/.test(id)) return rememberVote(pollId, id);
 
     var bytes = new Uint8Array(24);
     if (window.crypto && window.crypto.getRandomValues) {
@@ -44,8 +51,21 @@
       id = String(Date.now()) + "_" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
     }
 
-    storageSet(TOKEN_KEY, id);
+    return rememberVote(pollId, id);
+  }
+
+  function rememberVote(pollId, id) {
+    currentVote = { poll: pollId, id: id };
+    storageSet(voteKey, JSON.stringify(currentVote));
+    try { window.localStorage.removeItem(TOKEN_KEY); } catch (error) { /* blocked */ }
     return id;
+  }
+
+  function savedVote(pollId) {
+    try {
+      var saved = currentVote || JSON.parse(storageGet(voteKey) || "null");
+      return saved && saved.poll === pollId && /^[a-zA-Z0-9_-]{20,120}$/.test(saved.id) ? saved.id : "";
+    } catch (error) { return ""; }
   }
 
   function timeLeft(value) {
@@ -65,21 +85,6 @@
       if (String(options[i].id) === String(optionId)) return options[i];
     }
     return { votes: 0, percentage: 0 };
-  }
-
-  function applyOptimisticVote(optionId) {
-    if (!payload || !payload.results || !optionId) return;
-    var result = findResult(payload.results, optionId);
-    if (result._localVoteApplied) return;
-    result.votes = Number(result.votes || 0) + 1;
-    result._localVoteApplied = true;
-    payload.results.total = Number(payload.results.total || 0) + 1;
-    for (var i = 0; i < payload.results.options.length; i += 1) {
-      var item = payload.results.options[i];
-      item.percentage = payload.results.total
-        ? Math.round((Number(item.votes || 0) / payload.results.total) * 1000) / 10
-        : 0;
-    }
   }
 
   function leaderText(results) {
@@ -187,7 +192,7 @@
     request("POST", API, {
       poll_id: payload.poll.id,
       option_id: submittedOption,
-      voter_id: voterId()
+      voter_id: voterId(payload.poll.id)
     }, function (ok, data) {
       busy = false;
 
@@ -201,7 +206,7 @@
 
       if (ok || data.voted_for) {
         payload.voted_for = String(data.voted_for || submittedOption);
-        applyOptimisticVote(payload.voted_for);
+        // The API already included the vote in its totals, including on a duplicate.
         selected = "";
         message = ok ? "Your vote has been counted." : (data.error || "Your existing vote is shown below.");
         render();
@@ -214,7 +219,9 @@
   }
 
   function load(firstLoad) {
-    var url = API + "?voter_id=" + encodeURIComponent(voterId()) + "&_=" + Date.now();
+    // The initial lookup (including a day with no poll) is anonymous.
+    var token = payload && savedVote(payload.poll.id);
+    var url = API + "?_=" + Date.now() + (token ? "&voter_id=" + encodeURIComponent(token) : "");
     request("GET", url, null, function (ok, data) {
       if (!ok || !data || !data.poll || !data.state || !data.results) {
         /* No live poll, or the API is down: either way there is nothing for a
@@ -227,13 +234,20 @@
         }
         return;
       }
+      if (busy) return;
       payload = data;
-      if (!busy) render();
+      if (firstLoad && savedVote(data.poll.id)) {
+        load(false); // restore this poll's confirmed vote on the first visit back
+        return;
+      }
+      render();
     });
   }
 
   load(true);
-  refreshTimer = window.setInterval(function () { load(false); }, 20000);
+  refreshTimer = window.setInterval(function () {
+    if (!document.hidden && !busy) load(false);
+  }, 20000);
   window.addEventListener("beforeunload", function () {
     if (refreshTimer) window.clearInterval(refreshTimer);
   });

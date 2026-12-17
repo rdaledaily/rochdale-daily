@@ -38,6 +38,10 @@ def _text(source: str, pattern: str) -> str:
 
 def read_article(path: Path) -> dict[str, str] | None:
     source = path.read_text(encoding="utf-8", errors="ignore")
+    # Keep an incorrectly localised story at the original URL with its
+    # correction, without recommending it as local coverage (issue 104).
+    if 'data-rd-location-correction="true"' in source:
+        return None
     title = (
         _meta(source, "og:title")
         or _text(source, r"<h1[^>]*>(.*?)</h1>")

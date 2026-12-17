@@ -26,7 +26,7 @@
   var BATCH = 8;
   var FRESH_HOURS = 48;
   var ARCHIVE = "/archive-index.json";
-  var FRONTPAGE = "/articles/frontpage.json";
+  var FRONTPAGE = "/articles/frontpage.json?view=alerts";
 
   var host = document.getElementById("river");
   if (!host) return;
@@ -271,17 +271,23 @@
       text.textContent = "Checking…";
       if (navigator.vibrate) navigator.vibrate(8);
 
-      fetch(FRONTPAGE + "?t=" + Date.now(), { credentials: "omit" })
-        .then(function (r) { return r.ok ? r.json() : null; })
+      fetch(FRONTPAGE + "&t=" + Date.now(), { credentials: "omit" })
+        .then(function (r) { if (!r.ok) throw Error("feed"); return r.json(); })
         .then(function (data) {
-          var list = (data && data.articles) || [];
+          if (!Array.isArray(data?.articles)) throw Error("feed");
+          var list = data.articles.filter(function (a) {
+            return a && (!a.status || a.status === "published") && !a.sponsored &&
+              !a.is_evergreen && !a.evergreen_id && a.source_kind !== "evergreen" &&
+              a.publication_route !== "evergreen_fallback";
+          });
           var newest = 0;
           list.forEach(function (a) {
             var t = parseTime(a.published_at || a.first_published_at);
             if (t > newest) newest = t;
           });
           var seen = seenSlugs();
-          var unseen = list.filter(function (a) { return a.slug && !seen[a.slug]; }).length;
+          var unseen = list.filter(function (a) { var published = parseTime(a.first_published_at || a.published_at);
+            return a.slug && !seen[a.slug] && published > arrivedAt && published <= Date.now(); }).length;
 
           if (unseen > 0) {
             text.textContent = unseen === 1 ? "1 new story — loading…" : unseen + " new stories — loading…";

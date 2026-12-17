@@ -534,31 +534,75 @@ function applyExpress(articles, items) {
   return articles;
 }
 
+// Keep the public API intact. Readers only need the fields used by the
+// cards and headline alerts. In particular, omit evidence captures, checks,
+// research notes and source history. The card filters still use body text.
+const ALERT_FIELDS = [
+  'id', 'slug', 'story_key', 'status', 'title', 'first_published_at', 'published_at',
+  'sponsored', 'is_evergreen', 'evergreen_id', 'publication_route', 'source_kind'
+];
+const CARD_FIELDS = [...ALERT_FIELDS,
+  'excerpt', 'summary', 'content_html', 'category', 'section', 'kicker', 'area',
+  'categories', 'secondary_category', 'secondary_categories', 'types', 'byline', 'author',
+  'image', 'image_url', 'imageLabel', 'image_label', 'image_credit', 'image_alt',
+  'updated_at', 'last_updated_at', 'event_start_at', 'event_end_at', 'event_location', 'venue',
+  'frontpage_rank', 'slot', 'priority', 'featured', 'frontpage_until', 'manual_article',
+  'breaking', 'breaking_news', 'is_ongoing', 'ongoing_label', 'update_count',
+  'police_matter', 'policeMatter', 'sensitive_story', 'source_url', 'source_name',
+  'live_story', 'live_updates', 'comments_disabled'
+];
+
+function readerFeed(data, view) {
+  if (view !== 'cards' && view !== 'alerts') return data;
+  const fields = view === 'cards' ? CARD_FIELDS : ALERT_FIELDS;
+  const select = row => Object.fromEntries(fields.filter(key => Object.hasOwn(row, key))
+    .map(key => [key, row[key]]));
+  const result = { generated_at: data.generated_at, count: data.count, articles: data.articles.map(select) };
+  if (view === 'cards') {
+    result.events = (Array.isArray(data.events) ? data.events : []).map(select);
+    result.breaking = data.breaking;
+  }
+  return result;
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   const assetUrl = new URL(request.url);
+  const view = assetUrl.searchParams.get('view');
+  assetUrl.search = '';
   const upstream = await env.ASSETS.fetch(assetUrl);
   if (!upstream.ok) return upstream;
-
-  let data;
-  try { data = await upstream.json(); } catch (_) { return upstream; }
+  const data = await upstream.json().catch(() => null);
   if (!data || !Array.isArray(data.articles)) {
-    return new Response(JSON.stringify(data), { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+    // The body is already consumed. Never return a disturbed Response or
+    // pass through unmoderated rows when a build is incomplete.
+    return new Response('{"error":"Feed unavailable"}', { status: 503, headers: {
+      'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'
+    } });
   }
 
   const now = new Date();
   const nowIso = now.toISOString();
-  const blocklist = await loadBlocklist(env, request.url);
-  let articles = data.articles.filter(a => a && a.id !== 'feel-good-festival-2026-live' && !isBlocked(a, blocklist));
-  articles = applyExpress(articles, (await loadExpress(env, request.url, now.getTime()))
-    .filter(item => !isBlocked(item, blocklist)));
+  const nowMs = now.getTime();
+  // These reads are independent. Apply the same editorial rules in the same
+  // order once the assets are available.
+  const [blocklist, express, seriousCrime, leadSlug, todaysViews, breakingEntries] = await Promise.all([
+    loadBlocklist(env, request.url), loadExpress(env, request.url, nowMs),
+    loadSeriousCrime(env, request.url, nowMs), loadEditorLead(env, request.url, nowMs),
+    loadTodaysViews(env, now), loadBreaking(env, request.url, now)
+  ]);
+  const allowed = a => a && a.slug && a.title && (!a.status || a.status === 'published')
+    && a.id !== 'feel-good-festival-2026-live' && !isBlocked(a, blocklist);
+  const publishable = a => allowed(a) && storyTime(a) <= nowMs;
+  if (Array.isArray(data.events)) data.events = data.events.filter(allowed);
+  let articles = data.articles.filter(publishable);
+  articles = applyExpress(articles, express.filter(publishable));
   // Editor pins (featured: true + frontpage_until in the future) go first, then
   // everything else newest-first. Until 9 Nov 2026 this sort was purely by
   // time, so a pin set in manual_articles never held the top of the live page:
   // the Remembrance Sunday roundup, pinned for 8 Nov, sat below the day's later
   // small stories. Among several pins, the one pinned longest (latest
   // frontpage_until) leads, then the newest.
-  const nowMs = now.getTime();
   const pinUntil = (article) => {
     if (!article || article.featured !== true) return 0;
     const until = Date.parse(article.frontpage_until || '');
@@ -576,8 +620,8 @@ export async function onRequest(context) {
   // first, take position 1 and the positions under any warning. Serious crime
   // the 36-hour feed has dropped is brought back from the crime section feed.
   const present = new Set(articles.map(slugOf));
-  for (const article of await loadSeriousCrime(env, request.url, nowMs)) {
-    if (!present.has(slugOf(article)) && !isBlocked(article, blocklist)) {
+  for (const article of seriousCrime) {
+    if (!present.has(slugOf(article)) && publishable(article)) {
       articles.push(article);
       present.add(slugOf(article));
     }
@@ -603,7 +647,6 @@ export async function onRequest(context) {
   let fixedTop = Math.max(crime.block.length + warning.length, breakingPins.length);
 
   // The editor's chosen lead goes above everything.
-  const leadSlug = await loadEditorLead(env, request.url, nowMs);
   if (leadSlug) {
     let leadIndex = articles.findIndex(article => slugOf(article) === leadSlug);
     let leadArticle = leadIndex >= 0 ? articles.splice(leadIndex, 1)[0] : null;
@@ -613,7 +656,7 @@ export async function onRequest(context) {
         if (leadArticle) break;
       }
     }
-    if (leadArticle && !isBlocked(leadArticle, blocklist)) {
+    if (publishable(leadArticle)) {
       articles.unshift(leadArticle);
       fixedTop += 1;
     }
@@ -622,7 +665,6 @@ export async function onRequest(context) {
   // Today's most-read fill from position 3 down (editor's rule, 9 Nov 2026).
   // When the counts cannot be read the order above stands and the response
   // says so in x-rd-most-read, rather than guessing.
-  const todaysViews = await loadTodaysViews(env, now);
   let mostReadStatus = 'unavailable';
   if (todaysViews) {
     const applied = applyMostRead(articles, todaysViews, { fixed: Math.max(MOST_READ_FIXED, fixedTop), isPinned: (a) => Boolean(pinUntil(a)) });
@@ -633,7 +675,6 @@ export async function onRequest(context) {
   // Breaking entries go above the sorted feed but below a running live blog.
   // The blocklist applies to them too: a story you have taken down must not
   // come back through the breaking door.
-  const breakingEntries = await loadBreaking(env, request.url, now);
 
   // Once the pipeline has published its own article from the same GMP post,
   // the canonical version wins and the breaking card steps aside -- otherwise
@@ -681,7 +722,7 @@ export async function onRequest(context) {
   data.breaking_count = breakingArticles.length;
   data.most_read = mostReadStatus;
 
-  return new Response(JSON.stringify(data), {
+  return new Response(JSON.stringify(readerFeed(data, view)), {
     status: 200,
     headers: {
       'content-type': 'application/json; charset=utf-8',

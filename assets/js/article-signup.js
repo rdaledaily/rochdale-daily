@@ -32,8 +32,9 @@
   var internal = false;
   try { internal = Boolean(document.referrer) && new URL(document.referrer).host === location.host; } catch (e) { internal = false; }
   // Return visit: retention.js records homepage visits; these are read only.
-  var lastVisit = Number(get("localStorage", "rd_last_visit")) || 0;
-  var returning = Boolean(get("localStorage", "rd_prev_visit")) || Boolean(lastVisit && Date.now() - lastVisit > 30 * 60 * 1000);
+  var remember = typeof window.rdPersonalisationConsent === "function" && window.rdPersonalisationConsent() === true;
+  var lastVisit = remember && Number(get("localStorage", "rd_last_visit")) || 0;
+  var returning = remember && (Boolean(get("localStorage", "rd_prev_visit")) || Boolean(lastVisit && Date.now() - lastVisit > 30 * 60 * 1000));
 
   var article = document.querySelector(".article-main");
   var copy = article && article.querySelector(".article-copy");
