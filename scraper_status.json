@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-18T03:36:24.055935Z",
+  "last_run_at": "2026-12-18T03:54:55.178316Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -42,9 +42,18 @@
       "interval_hours": 24
     },
     "river_levels": {
-      "status": "not due",
-      "last_checked": "2026-12-18T02:38:07.499065Z",
-      "interval_hours": 1
+      "status": "ok",
+      "offered": 0,
+      "daily_cap": 2,
+      "offered_today": 0,
+      "gauges": 6,
+      "read": 6,
+      "no_threshold": 1,
+      "unreadable": 0,
+      "within_typical_range": 5,
+      "above_typical_range": 0,
+      "already_seen": 0,
+      "new": 0
     },
     "fixmystreet_weekly": {
       "status": "not due",
@@ -79,18 +88,18 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 135,
+  "raw_candidates_before_job_filter": 152,
   "job_or_career_posts_rejected": 0,
-  "raw_candidates": 135,
+  "raw_candidates": 152,
   "candidate_clusters": 52,
   "google_news_resolution": {
-    "wrappers": 37,
-    "resolved": 30,
-    "text_recovered": 10,
-    "reattributed": 16,
-    "images_found": 13
+    "wrappers": 35,
+    "resolved": 35,
+    "text_recovered": 8,
+    "reattributed": 14,
+    "images_found": 15
   },
-  "duplicates_merged": 83,
+  "duplicates_merged": 100,
   "attempted_rewrites": 10,
   "draft_rewrites_created": 0,
   "drafted_articles": [],
@@ -102,8 +111,8 @@
     "waiting for source text: 0 distinct words beyond the headlines (needs 20)": 3,
     "waiting for source text: 18 distinct words beyond the headlines (needs 20)": 2,
     "waiting for source text: 13 distinct words beyond the headlines (needs 20)": 1,
-    "waiting for source text: 15 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 12 distinct words beyond the headlines (needs 20)": 1,
+    "waiting for source text: 15 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 17 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 16 distinct words beyond the headlines (needs 20)": 1
   },
@@ -216,10 +225,10 @@
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 116,
+    "rss_and_google_news": 136,
     "website_discovery": 13,
     "aggregator_discovery": 0,
-    "live_service_pages": 3,
+    "live_service_pages": 0,
     "facebook_official": 0,
     "x_official": 0,
     "environment_agency": 0,
@@ -231,43 +240,47 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — category:education": "google news block page (not RSS)",
-    "Google News — fallback:local-public-posts-today": "google news block page (not RSS)",
-    "Google News — TfGM borough updates": "google news block page (not RSS)",
-    "Google News": "blocked after 3 block pages; 1 searches skipped this run"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
-    "Manchester Evening News — Heywood": {
-      "url": "https://www.manchestereveningnews.co.uk/all-about/heywood?service=rss",
-      "http_status": 200,
-      "content_type": "application/rss+xml; charset=utf-8",
-      "final_url": "https://www.manchestereveningnews.co.uk/all-about/heywood?service=rss",
-      "bozo": false,
-      "feed_title": "MEN - Heywood"
-    },
-    "Manchester Evening News — Littleborough": {
-      "url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
-      "http_status": 200,
-      "content_type": "application/rss+xml; charset=utf-8",
-      "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
-      "bozo": false,
-      "feed_title": "MEN - Littleborough"
-    },
-    "St Cuthbert's RC High School": {
-      "url": "https://stcuthberts.com/feed/",
-      "http_status": 403,
-      "content_type": "text/html",
-      "final_url": "https://stcuthberts.com/feed/",
+    "Manchester Evening News — Rochdale": {
+      "url": "https://www.manchestereveningnews.co.uk/all-about/rochdale?service=rss",
+      "http_status": 451,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://www.manchestereveningnews.co.uk/all-about/rochdale?service=rss",
       "bozo": true,
       "feed_title": ""
     },
-    "Hopwood Hall College": {
-      "url": "https://www.hopwood.ac.uk/feed/",
-      "http_status": 403,
-      "content_type": "text/html",
-      "final_url": "https://www.hopwood.ac.uk/feed/",
+    "Manchester Evening News — Heywood": {
+      "url": "https://www.manchestereveningnews.co.uk/all-about/heywood?service=rss",
+      "http_status": 451,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://www.manchestereveningnews.co.uk/all-about/heywood?service=rss",
       "bozo": true,
+      "feed_title": ""
+    },
+    "Manchester Evening News — Middleton": {
+      "url": "https://www.manchestereveningnews.co.uk/all-about/middleton?service=rss",
+      "http_status": 451,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://www.manchestereveningnews.co.uk/all-about/middleton?service=rss",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "Manchester Evening News — Littleborough": {
+      "url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
+      "http_status": 451,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "Rochdale Times": {
+      "url": "https://www.rochdaletimes.co.uk/feed/",
+      "http_status": 304,
+      "content_type": "application/octet-stream",
+      "final_url": "https://www.rochdaletimes.co.uk/feed/",
+      "bozo": false,
       "feed_title": ""
     },
     "Greater Manchester Police": {
@@ -297,14 +310,16 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 25,
+      "rochdaleafc.co.uk: HTTP 200": 36,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 6,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 4,
-      "www.manchestereveningnews.co.uk: HTTP 200": 8,
+      "www.manchestereveningnews.co.uk: HTTP 403": 1,
+      "www.manchestereveningnews.co.uk: HTTP 451": 7,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 27
+      "www.rochdaletimes.co.uk: HTTP 200": 35,
+      "www.rochdaletimes.co.uk: HTTP 304": 1
     }
   },
   "men_newsletter": {
@@ -408,29 +423,32 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 39,
-    "Rochdale Times": 25,
-    "Roch Valley Radio": 15,
-    "Id": 13,
-    "Rochdale AFC": 11,
+    "rochdaledaily.co.uk": 45,
+    "Rochdale Times": 28,
+    "Rochdale AFC": 21,
+    "Roch Valley Radio": 18,
+    "Id": 11,
     "Roch Valley Radio Local News": 5,
     "Falinge Park High School": 4,
-    "Rochdale Borough Council": 4,
-    "Manchester Evening News — Rochdale": 3,
     "Manchester Evening News": 3,
-    "Rochdaledaily": 3,
-    "Bee Network live travel alerts": 3,
+    "Nacionale": 2,
+    "Rochdaledaily": 2,
+    "Trending Now Sustainable Construction": 2,
     "Food Standards Agency": 2,
-    "Manchester Evening News — Middleton": 1,
     "Rochdale Sixth Form College": 1,
     "Yahoo News UK": 1,
-    "Nacionale": 1,
+    "Rochdale Borough Council": 1,
+    "TNT Sports": 1,
+    "Footballpredictions": 1,
+    "Squawka": 1,
+    "ESPN Global": 1,
+    "Place North West": 1,
     "Greater Manchester Police": 1
   },
   "selected_by_category": {
     "community": 1,
-    "crime": 1,
     "education": 1,
+    "environment": 1,
     "news": 1,
     "sport": 6
   },
@@ -471,10 +489,10 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
-    "hard-news-v3-58969388984d0f0f164a",
     "education-v3-37c10f4ad54ff9ebb4f1",
     "sport-v3-2e56f3666d7dc7328f02",
     "community-v3-2adf48c332e5634e06a2",
+    "environment-v3-923dc55de05b2dd35502",
     "hard-news-v3-42770c8affbeabc348b7",
     "sport-v3-e4bbbf66b362c3338fbf",
     "sport-v3-68066073e1eb4c9df182",
@@ -483,10 +501,10 @@
     "sport-v3-c2ebaee6ae441b086f0a"
   ],
   "selected_candidate_urls": [
-    "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ",
     "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I",
     "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas/",
     "https://rochdaleafc.co.uk/academy-donate-to-local-food-bank/",
+    "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ",
     "https://www.ispreview.co.uk/index.php/2026/12/isp-zen-internet-reveals-uk-broadband-internet-traffic-peaks-of-2026.html",
     "https://global.espn.com/football/match?gameId=225144&_slug_=stoke-city-rochdale",
     "https://www.tntsports.co.uk/geoblocking.shtml",
@@ -505,15 +523,15 @@
   "coverage": {
     "available_categories": [
       "community",
-      "crime",
       "education",
+      "environment",
       "news",
       "sport"
     ],
     "selected_categories": [
       "community",
-      "crime",
       "education",
+      "environment",
       "news",
       "sport"
     ],
@@ -528,8 +546,8 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "community": 1,
-      "crime": 1,
       "education": 1,
+      "environment": 1,
       "news": 1,
       "sport": 6
     },
@@ -624,53 +642,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -678,8 +651,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -687,8 +687,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -696,8 +705,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -705,8 +723,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -714,9 +732,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -953,7 +971,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-18T03:39:16.555334Z",
+  "frontpage_generated_at": "2026-12-18T03:58:04.821654Z",
   "frontpage_article_count": 12,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1005,16 +1023,16 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "traffic": 2,
-      "sport": 1,
       "business": 3,
       "community": 2,
       "health": 1,
-      "news": 3
+      "news": 3,
+      "sport": 1
     },
     "selected_by_ward": {
       "borough-wide": 10,
-      "Central Rochdale": 1,
-      "Castleton": 1
+      "Castleton": 1,
+      "Central Rochdale": 1
     },
     "selected_by_area": {
       "castleton": 1,
@@ -1025,10 +1043,10 @@
     "selected_by_source": {
       "roch valley radio": 1,
       "manchester evening news": 1,
-      "find a tender": 1,
       "rochdale times": 3,
       "source": 2,
       "rochdale borough council": 1,
+      "find a tender": 1,
       "rochdale daily": 1,
       "office for national statistics": 1,
       "easterneye": 1
