@@ -1,22 +1,22 @@
 {
-  "examined_at": "2026-12-17T13:45:30.932002Z",
+  "examined_at": "2026-12-18T13:21:19.746188Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 121,
+  "candidates_examined": 135,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 84,
-    "would publish": 23,
-    "duplicate of published story": 11,
+    "age": 100,
+    "would publish": 20,
+    "duplicate of published story": 12,
     "not local": 3
   },
-  "would_publish": 23,
+  "would_publish": 20,
   "age_gate_sensitivity": {
-    "6h": 14,
-    "14h": 18,
-    "24h": 37,
-    "48h": 60,
-    "72h": 100,
-    "168h": 121
+    "6h": 23,
+    "14h": 27,
+    "24h": 35,
+    "48h": 72,
+    "72h": 94,
+    "168h": 135
   },
   "gates_unavailable": [],
   "examples": {
@@ -25,20 +25,20 @@
       "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
       "Bee Network live travel alerts: Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replaceme"
     ],
-    "not local": [
-      "Food Standards Agency: Samosas @ Harrys rated 1 out of 5 for food hygiene",
-      "Falinge Park High School: The Female Empowerment Club",
-      "Falinge Park High School: Lunchtime Library"
-    ],
     "duplicate of published story": [
-      "Rochdale Times: London House demolition to begin as Warwick Mill transformation timeli",
-      "Rochdale Times: London House demolition to begin as Warwick Mill transformation timeli",
-      "Id: M62 Eastbound Carriageway Closed Near Heywood After Six-Car Crash - ga"
+      "Rochdale AFC: Bristol Rovers Preview",
+      "Roch Valley Radio Local News: Manchester steakhouse opens second restaurant at Rochdale’s Sandbrook ",
+      "Roch Valley Radio Local News: Rochdale and District Mind delivers more than 10,000 hours of mental h"
+    ],
+    "not local": [
+      "Falinge Park High School: Lunch Time Badminton Club",
+      "Falinge Park High School: Sustainability Council",
+      "Falinge Park High School: Pokemon Club"
     ],
     "age": [
-      "Rochdale Times: Funding formula helps hands-on chemistry drive continue - Rochdale Tim",
-      "Falinge Park High School: Year 7 Design and Discover ‘Our Planet’",
-      "Manchester Evening News: Modern slavery probe into teen who died from fall ended over lack of e"
+      "Rochdale Times: Rochdale AFC young players step up for food bank - Rochdale Times",
+      "Ispreview: ISP Zen Internet reveals UK broadband internet traffic peaks of 2026",
+      "Trending Now Sustainable Construction: Rochdale tasks Winterburns with London House demolition - Trending Now"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
