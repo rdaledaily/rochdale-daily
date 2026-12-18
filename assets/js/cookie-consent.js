@@ -3,7 +3,12 @@
   "use strict";
 
   var KEY = "rd-cookie-choice";
-  // Legacy "optional-accepted" predates separate choices. It grants neither.
+  // Legacy "optional-accepted" predates separate choices. It was an "Accept"
+  // click covering analytics, so it counts as analytics consent (not as
+  // remembering visits, which it never covered). Restored 18 Dec 2026: PR #304
+  // had made it grant nothing, which silently switched off measurement for
+  // every reader who had already said yes.
+  var LEGACY_ACCEPTED = "optional-accepted";
   var BOTH = "both-v2";
   var ANALYTICS = "analytics-v2";
   var RETURNS = "returns-v2";
@@ -14,10 +19,16 @@
      It was left at -1 through several stylesheet uploads on 10 Sep, so a
      browser that visited in the morning could keep serving that morning's
      stylesheet -- without the river or filter-bar rules -- all day. */
-  var ASSET_VERSION = "20261217-reader-choices";
+  var ASSET_VERSION = "20261218-ahrefs-restored";
 
   function read() {
-    try { return window.localStorage.getItem(KEY); } catch (error) { return null; }
+    var value = null;
+    try { value = window.localStorage.getItem(KEY); } catch (error) { return null; }
+    if (value === LEGACY_ACCEPTED) {
+      value = ANALYTICS;
+      try { window.localStorage.setItem(KEY, ANALYTICS); } catch (error) { /* keep in memory */ }
+    }
+    return value;
   }
 
   var choice = read();
@@ -52,12 +63,8 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     script.setAttribute("data-rd-analytics", GA_ID);
     document.head.appendChild(script);
-    var ahrefs = document.createElement("script");
-    ahrefs.async = true;
-    ahrefs.src = "https://analytics.ahrefs.com/analytics.js";
-    ahrefs.setAttribute("data-key", "ig/keOifB1InzE7s+tP1oQ");
-    ahrefs.setAttribute("data-rd-analytics", "ahrefs");
-    document.head.appendChild(ahrefs);
+    // Ahrefs Web Analytics is cookieless and is added to every page by
+    // functions/_middleware.js (HEAD_SNIPPETS), so it is not loaded here.
   }
 
   /* Reader actions that build return visits, recorded as GA4 events so they
@@ -126,7 +133,7 @@
     banner.style.overflowY = "auto";
     banner.innerHTML =
       '<div class="wrap cookie-row"><div>' +
-      '<p>May we remember visits on this device to highlight new stories and use Google Analytics and Ahrefs to measure readership? <a style="color:inherit;text-decoration:underline" href="/privacy#cookies">Privacy</a></p>' +
+      '<p>May we remember visits on this device to highlight new stories and use Google Analytics to measure readership? <a style="color:inherit;text-decoration:underline" href="/privacy#cookies">Privacy</a></p>' +
       '<details id="cookie-options" style="font-size:14px;margin-top:6px"><summary style="cursor:pointer">Choose separately</summary>' +
       '<label style="display:block;padding:6px 0"><input type="checkbox" id="cookie-returns"> Remember visits for new stories and newsletter prompts</label>' +
       '<label style="display:block;padding:6px 0"><input type="checkbox" id="cookie-stats"> Analytics cookies and readership measurement</label>' +
@@ -263,7 +270,7 @@
       options.open = false;
       banner.classList.toggle("show", !decided());
       if (stats.checked) loadAnalytics();
-      else if (reload || next === DECLINED || next === RETURNS || next === "optional-accepted") stopAnalytics();
+      else if (reload || next === DECLINED || next === RETURNS) stopAnalytics();
       if (!returns.checked) {
         // Clear old unconsented visit data without reading it. Leave requested
         // settings such as the saved ward, sound switch and subscriptions alone.
