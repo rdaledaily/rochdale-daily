@@ -49,8 +49,8 @@ function reader(values = {}, session = {}) {
   return { run, context, ids, values, session, document, scripts: document.head.children };
 }
 
-test('first visit, refusal and legacy blanket acceptance never turn on optional features', () => {
-  for (const choice of [null, 'essential-only', 'optional-accepted', 'corrupt']) {
+test('first visit and refusal never turn on optional features', () => {
+  for (const choice of [null, 'essential-only', 'corrupt']) {
     const { run, context, values, scripts } = reader({ 'rd-cookie-choice': choice, rd_last_visit: '1' });
     run('cookie-consent'); run('retention');
     context.dispatchEvent({ type: 'pagehide' });
@@ -93,11 +93,10 @@ test('analytics-only counts a success, never a submit attempt, and stops across 
   ids['cookie-stats'].checked = true;
   ids['cookie-save'].click();
   assert.equal(values.rd_last_visit, undefined);
-  assert.equal(scripts.length, 2);
+  assert.equal(scripts.length, 1);
   assert.match(scripts[0].src, /googletagmanager/);
-  assert.match(scripts[1].src, /analytics\.ahrefs/);
   ids['cookie-accept'].click();
-  assert.equal(scripts.length, 2);
+  assert.equal(scripts.length, 1);
   assert.ok(values.rd_last_visit);
   document.dispatchEvent({ type: 'submit', target: { id: 'newsletter-form' } });
   assert.equal(values.rd_newsletter_done, undefined);
@@ -155,4 +154,27 @@ test('poll visits stay anonymous and the server vote count is displayed once', (
   assert.equal(calls[1].method, 'POST');
   assert.ok(values['rd-community-poll-voter-poll']);
   assert.match(host.innerHTML, /rd-poll-total">2 votes</);
+});
+
+test('an earlier blanket "Accept" counts as analytics consent only, and is migrated', () => {
+  const { run, context, values, scripts } = reader({ 'rd-cookie-choice': 'optional-accepted', rd_last_visit: '1' });
+  run('cookie-consent'); run('retention');
+  context.dispatchEvent({ type: 'pagehide' });
+  assert.equal(context.rdCookieConsent(), true);
+  assert.equal(context.rdPersonalisationConsent(), false);
+  assert.equal(values['rd-cookie-choice'], 'analytics-v2');
+  assert.equal(scripts.length, 1);
+  assert.match(scripts[0].src, /googletagmanager/);
+  assert.equal(values.rd_last_visit, undefined);
+});
+
+test('Ahrefs Web Analytics is never loaded by the consent script', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'assets/js/cookie-consent.js'), 'utf8');
+  assert.doesNotMatch(source, /analytics\.ahrefs\.com/);
+});
+
+test('every page gets the cookieless Ahrefs tag from the edge, once', async () => {
+  const { HEAD_SNIPPETS } = await import('../functions/_middleware.js');
+  assert.equal(HEAD_SNIPPETS.length, 1);
+  assert.match(HEAD_SNIPPETS[0], /^<script src="https:\/\/analytics\.ahrefs\.com\/analytics\.js" data-key="ig\/keOifB1InzE7s\+tP1oQ" async><\/script>$/);
 });
