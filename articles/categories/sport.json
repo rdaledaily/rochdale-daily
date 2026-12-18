@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T19:27:23.413507Z",
+  "generated_at": "2026-12-18T19:41:51.445368Z",
   "category": "sport",
   "count": 98,
   "articles": [
@@ -83,8 +83,8 @@
         "issues": [],
         "reason": "https://www.find-tender.service.gov.uk/Notice/119929-2026: capture failed (HTTPError: 403 Client Error: Forbidden for url: https://www.find-tender.service.gov.uk/Noti)",
         "source_sha": {},
-        "checked_at": "2026-12-18T19:03:43.670480Z",
-        "attempts": 42
+        "checked_at": "2026-12-18T19:40:44.900188Z",
+        "attempts": 43
       },
       "ingested_at": "2026-12-17T18:18:59Z",
       "first_published_at": "2026-12-17T15:50:38Z",
@@ -198,8 +198,8 @@
       "searched_location_name": "",
       "first_published_at": "2026-12-17T13:12:59Z",
       "last_updated_at": "2026-12-17T13:12:59Z",
-      "is_ongoing": true,
-      "ongoing_label": "ONGOING",
+      "is_ongoing": false,
+      "ongoing_label": "",
       "update_count": 2,
       "img": "assets/img/cards/rochdale-afc-academy-players-support-local-food-bank-initiative.jpg",
       "image_status": "cards-library-photo",
@@ -207,13 +207,14 @@
       "image_match_title": "rochdale-afc-academy-players-support-local-food-bank-initiative.jpg",
       "image_match_score": 21413,
       "core_fact_check": {
-        "status": "unchecked",
+        "status": "passed",
         "issues": [],
-        "reason": "https://www.rochdaletimes.co.uk/rochdale-afc-young-players-step-up-for-food-bank/: not captured; https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQVlJTHRmMVZxcHBTbV9oNndqTUIxMmd4WkdjWFVUS2l3ZmR0bjNkczdvNnZRS1pqMGI5MjM4RUUzQTFCYnNuN3JNc1hCaV9KSXBpcDFLRlZvVzJ3Vi13dG5SQTUteXZhOG1OLTlJR3p1Q2M2RmRRVC1UN09PSVByZm4zZk9UWnBC?oc=5: not captured",
-        "source_sha": {},
-        "source_changed_at": "2026-12-18T19:03:43.670480Z",
-        "checked_at": "2026-12-18T19:03:43.670480Z",
-        "attempts": 32
+        "reason": "",
+        "source_sha": {
+          "https://www.rochdaletimes.co.uk/rochdale-afc-young-players-step-up-for-food-bank/": "d6c7bc9dea101768"
+        },
+        "checked_at": "2026-12-18T19:40:44.900188Z",
+        "attempts": 33
       },
       "ingested_at": "2026-12-17T23:32:03Z",
       "wards": [],
@@ -257,7 +258,8 @@
       ],
       "source_review_verified": false,
       "primary_source_verified": false,
-      "image_alt": "Rochdale AFC Academy players support local food bank initiative"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: sensitive story image lacks explicit source/editorial provenance"
     },
     {
       "id": "8ba7c1cd43d0b2a72b",
@@ -358,8 +360,7 @@
         "reason": "",
         "source_sha": {
           "https://rochdaleafc.co.uk/tvos-preview-bristol-rovers-h/": "db1df78aa49e7b4d",
-          "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1haGM3S2RMWk1uTHhhZk1pNWlFMm1QS3B3NnQwbE5EQnh5azlsRGVESVJqeEpNcnlZOHFnSzRMVGVTcE53YnVscWFjU3FsOVgwM2xQMUtVVUpfSkoyMXkzS2NCaU1xMDA?oc=5": "db1df78aa49e7b4d",
-          "https://www.thestatszone.com/rochdale-vs-bristol-rovers-preview-team-news-prediction-251733": "d3f2d45faa0a75a3",
+          "https://www.thestatszone.com/rochdale-vs-bristol-rovers-preview-team-news-prediction-251733": "9d006a2f076e9fe1",
           "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnRPaS1wT0VXQkRfclZlRGk0UE5XSjhzMUt5VThqZWxJUW5NaC1IcndKZll3Q3ZVOHdINVVqS3FvQ0JEVEVlUjhQS3h5ZG5xaFRVSEpzX0xJZUV5RGUzejRJMEpBamtkU3p0eFFMZE53VW5nanhXWEZqZ1l5dzh5VXhDYUY0U3BnZmdQeTJkQzZERV9WLVowVWg0RGNWZHc?oc=5": "4f323a5ea1e19175",
           "https://www.fansnetwork.co.uk/football/rochdale/news/67473/tvos-preview--rochdale-v-bristol-rovers": "4f323a5ea1e19175",
           "https://rochdaleafc.co.uk/dale-welcome-bristol-rovers-on-19th/": "853ccdb94b209bcb",
@@ -367,8 +368,9 @@
           "https://www.fansnetwork.co.uk/football/rochdale/news/67472/refwatch--rochdale-v-bristol-rovers": "2227179ee1692f75",
           "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBxRktRMngzX1lMa0sxc25EeDNzOFZEbTdVNmFLN0dMVWgySldTMlFkREZUQUI2OHVsTnZMY3lmdldHNk5RTTJLeWJ5MXFJR1hWanpBYVpOQ09qcGVQeEFBdQ?oc=5": "af0176c475a6babe"
         },
-        "checked_at": "2026-12-18T19:03:43.670480Z",
-        "attempts": 51
+        "source_changed_at": "2026-12-18T19:40:44.900188Z",
+        "checked_at": "2026-12-18T19:40:44.900188Z",
+        "attempts": 52
       },
       "ingested_at": "2026-12-17T12:05:42Z",
       "first_published_at": "2026-12-17T11:54:29Z",
@@ -502,7 +504,8 @@
       "verification_reasons": [
         "Original URL is not an approved attributable source; editorial review required"
       ],
-      "image_alt": "Rochdale AFC to screen Boxing Day match live at The Ratcliffe Bar"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "c6bef5587c75fe2c0a",
@@ -744,7 +747,8 @@
       "is_ongoing": false,
       "ongoing_label": "",
       "update_count": 1,
-      "image_alt": "Rochdale AFC announces NYCDA Weekly Draw winners for 16 December 2026"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "1843686f7a38b550eb",
@@ -1350,7 +1354,8 @@
       "commons_image_search": "matched",
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC to face Bristol Rovers on 9 January 2027"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "d336a77e30a0703224",
@@ -2585,7 +2590,7 @@
       "published_at": "2026-12-07T11:23:24Z",
       "first_published_at": "2026-12-07T11:23:24Z",
       "last_updated_at": "2026-12-07T11:23:24Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Tigerbond on behalf of Specsavers",
       "source_url": "https://www.specsavers.co.uk/stores/rochdale",
       "source_names": [
@@ -3081,7 +3086,7 @@
       "published_at": "2026-12-01T22:05:00Z",
       "first_published_at": "2026-12-01T22:05:00Z",
       "last_updated_at": "2026-12-08T10:40:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Rochdale Daily",
       "source_url": "",
       "source_names": [
@@ -3135,6 +3140,7 @@
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
       "image_match_title": "rochdale-afc-miracle-in-rochdale-documentary-amazon-prime.jpg",
+      "image_match_score": 20257,
       "police_matter": false,
       "wards": [],
       "ward_verification": {
@@ -3277,7 +3283,7 @@
       "published_at": "2026-11-29T22:40:00Z",
       "first_published_at": "2026-11-29T22:40:00Z",
       "last_updated_at": "2026-11-29T22:40:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "The Bridge Inn",
       "source_url": "",
       "source_names": [
@@ -3801,7 +3807,8 @@
       ],
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC to rename Willbutts Lane Stand as Ian Henderson Stand"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "26fcb91cb3320e3471",
@@ -4124,7 +4131,8 @@
       ],
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC youth team to face Bolton in PDL Cup"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "bbfa285a35e2e960f5",
@@ -5305,7 +5313,8 @@
       "commons_image_search": "matched",
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC seeks new manager after Ian Watson's departure"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "1341081a38f90f3276",
@@ -5553,7 +5562,8 @@
       ],
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC reduces ticket prices for FA Cup tie against Newport County"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "4c72ec065ff1d8259c",
@@ -6001,7 +6011,8 @@
       ],
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC youth team to face Bolton Wanderers in U-17 PDL Cup"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "192a20061cef13c7d3",
@@ -6570,7 +6581,7 @@
       "published_at": "2026-11-09T18:55:23Z",
       "first_published_at": "2026-11-09T18:55:23Z",
       "last_updated_at": "2026-11-09T18:55:23Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Owen Webster",
       "source_url": "https://www.fightmag.com/bkfc-96-glasgow-weir-vs-cohoon-live-results/",
       "source_names": [
@@ -7786,7 +7797,8 @@
       ],
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "commons_validated_for": "rochdale afc#g5",
-      "image_alt": "Rochdale AFC nominated for multiple awards at Northwest Football Awards 2026"
+      "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
+      "image_placeholder_reason": "Editorial integrity fallback: cached/library image lacks canonical/source provenance"
     },
     {
       "id": "fb0d155d3dd6c21a08",
@@ -9525,7 +9537,7 @@
       "published_at": "2026-10-15T19:20:34Z",
       "first_published_at": "2026-10-15T19:20:34Z",
       "last_updated_at": "2026-10-15T19:20:34Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "BKFC / Owen Webster",
       "source_url": "https://www.bkfc.com/events/bkfc-glasgow",
       "source_names": [
@@ -10043,7 +10055,7 @@
       "published_at": "2026-10-08T20:30:00Z",
       "first_published_at": "2026-10-08T20:30:00Z",
       "last_updated_at": "2026-10-08T20:30:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Rochdale Golf Club; Woodhall Spa Golf Club",
       "source_url": "https://www.woodhallspagolf.com/visitors/central-england-foursomes/",
       "source_names": [
@@ -10101,7 +10113,7 @@
       "published_at": "2026-10-06T11:47:00Z",
       "first_published_at": "2026-10-06T11:47:00Z",
       "last_updated_at": "2026-10-06T11:47:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Mandy, Rochdale Masters / Mayfield Movers",
       "source_url": "",
       "source_names": [
@@ -10154,7 +10166,7 @@
       "published_at": "2026-09-22T19:27:00Z",
       "first_published_at": "2026-09-22T19:27:00Z",
       "last_updated_at": "2026-11-30T14:45:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Sky Sports",
       "source_url": "https://www.skysports.com/football/rochdale-vs-liverpool-u21/577524",
       "source_names": [
@@ -10186,6 +10198,7 @@
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
       "image_match_title": "rochdale-draws-3-3-with-liverpool-u21-in-efl-trophy-penalty-shootout.jpg",
+      "image_match_score": 20868,
       "police_matter": false,
       "wards": [],
       "ward_verification": {
@@ -10218,7 +10231,7 @@
       "published_at": "2026-08-31T09:30:00Z",
       "first_published_at": "2026-08-31T09:30:00Z",
       "last_updated_at": "2026-08-31T09:30:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Rochdale AFC, Prostate Cancer UK and phs Group",
       "source_url": "https://rochdaleafc.co.uk/dale-launch-back-in-the-game/",
       "source_names": [
@@ -10244,11 +10257,11 @@
       "image_url": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "img": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
-      "image_status": "editorial-photo",
+      "image_status": "commons-photo-cached",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
-      "image_backfill_method": "manual-editorial-photo",
-      "source_image_reuse_status": "cards-only",
+      "image_backfill_method": "geograph",
+      "source_image_reuse_status": "commons-free-license",
       "commons_validated_for": "rochdale afc#g5",
       "police_matter": false,
       "wards": [],
@@ -10280,7 +10293,7 @@
       "published_at": "2026-08-13T20:02:00Z",
       "first_published_at": "2026-08-13T20:02:00Z",
       "last_updated_at": "2026-08-13T20:02:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Rochdale AFC Community Trust",
       "source_url": "https://www.rochdaleafccommunity.org/rochdale-afc-netball-launched-as-rochdale-netball-club-joins-the-rochdale-afc-family/",
       "source_names": [
@@ -10301,11 +10314,11 @@
       "image_url": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "img": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
-      "image_status": "editorial-photo",
+      "image_status": "commons-photo-cached",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
-      "image_backfill_method": "manual-editorial-photo",
-      "source_image_reuse_status": "cards-only",
+      "image_backfill_method": "geograph",
+      "source_image_reuse_status": "commons-free-license",
       "commons_validated_for": "rochdale afc#g5",
       "police_matter": false,
       "wards": [],
@@ -10337,7 +10350,7 @@
       "published_at": "2026-08-10T15:00:00Z",
       "first_published_at": "2026-08-10T15:00:00Z",
       "last_updated_at": "2026-08-10T15:00:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Councillor Daniel Meredith",
       "source_url": "",
       "source_names": [
@@ -10359,6 +10372,7 @@
       "image_backfill_method": "manual-editorial-photo",
       "source_image_reuse_status": "cards-only",
       "image_match_title": "Daniel_Meredith.jpg",
+      "image_match_score": 15255,
       "police_matter": false,
       "wards": [
         "Balderstone and Kirkholt"
@@ -10394,7 +10408,7 @@
       "published_at": "2026-08-06T22:10:00Z",
       "first_published_at": "2026-08-06T22:10:00Z",
       "last_updated_at": "2026-08-06T22:10:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Rochdale AFC",
       "source_url": "https://rochdaleafc.co.uk/job-vacancies-040826/",
       "source_names": [
@@ -10417,11 +10431,11 @@
       "image_url": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
       "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "img": "assets/img/cards/0af9b45c2f5e0882-commons-photo.jpg",
-      "image_status": "editorial-photo",
+      "image_status": "commons-photo-cached",
       "image_policy": "relevant-internal > relevant-licensed-wikimedia-commons > labelled-place-card",
       "image_alt": "File image: Rochdale AFC. Not a photograph of this event.",
-      "image_backfill_method": "manual-editorial-photo",
-      "source_image_reuse_status": "cards-only",
+      "image_backfill_method": "geograph",
+      "source_image_reuse_status": "commons-free-license",
       "commons_validated_for": "rochdale afc#g5",
       "police_matter": false,
       "wards": [],
@@ -10453,7 +10467,7 @@
       "published_at": "2026-08-06T22:00:00Z",
       "first_published_at": "2026-08-06T22:00:00Z",
       "last_updated_at": "2026-08-06T22:00:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Heywood Hurricanes FC",
       "source_url": "",
       "source_names": [
@@ -10507,7 +10521,7 @@
       "published_at": "2026-08-02T22:45:00Z",
       "first_published_at": "2026-08-02T22:45:00Z",
       "last_updated_at": "2026-08-02T22:45:00Z",
-      "scraped_at": "2026-12-18T19:27:23Z",
+      "scraped_at": "2026-12-18T19:41:51Z",
       "source_name": "Littleborough RUFC",
       "source_url": "https://www.facebook.com/",
       "source_names": [
