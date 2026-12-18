@@ -457,7 +457,9 @@ def apply(root: Path, rows=None, images=False, network_images=True):
         links = []
         for target in edges[slug]:
             links.append('<li><a href="/articles/' + target + '">' + html.escape(by_slug[target]['title']) + '</a></li>')
-        related = '<section id="rd-archive-related" aria-label="Related local reporting"><h2>Related reporting</h2><ul>' + ''.join(links) + '</ul></section>' if links else ''
+        # The "Related reporting" list under the story was removed (editor,
+        # 18 Dec 2026). Links are still worked out for the orphan report above.
+        related = ''
         # The body regex retains the sources/details and outer layout unchanged.
         match = BODY.search(page)
         # The stored record stays slot-free; the page gets exactly one.
