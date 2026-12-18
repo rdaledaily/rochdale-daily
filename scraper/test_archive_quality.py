@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
     after=[p.read_text() for p in sorted((root/'articles').glob('*.html'))]
     assert before==after, 'Archive final pass must be idempotent'
     assert all(p.count('data-rd-reader-ending="1"')==0 for p in after)  # no comment invitation, 9 Nov 2026
-    assert all(p.count('id="rd-archive-related"')==1 for p in after)
+    assert all(p.count('id="rd-archive-related"')==0 for p in after)  # Related reporting removed, 18 Dec 2026
     # Sources are inside article-copy in the current template: never add an
     # extra closing div before them, and never swallow the source links.
     p=root/'articles/story-0.html'
