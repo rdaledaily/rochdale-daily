@@ -123,6 +123,43 @@ def _is_competitor_url(url: str) -> bool:
     return any(host == h or host.endswith("." + h) for h in COMPETITOR_HOSTS)
 
 
+# "Location:", "Homes:" and similar rows in the housing-site profiles are
+# fact rows, not subheadings.
+_FACT_ROW = re.compile(
+    r"^(?:location|homes|land|planning stage|let or for sale|tenure|developer|status|cost|date|time|venue|price)s?:\s",
+    re.I,
+)
+
+
+def _looks_like_heading(raw_parts: list[str], index: int) -> bool:
+    """A short standalone line with no closing punctuation, followed by more text.
+
+    Measured on 18 Dec 2026 against every manual article: this catches the
+    pasted subheadings ("What happens next", "THE BOTTOM LINE") and leaves out
+    sentences, the lede, the last paragraph, multi-line lists, addresses and
+    date lines (both carry commas), URLs and "Location: ..." fact rows.
+    Headings phrased as questions cannot be told apart from questions in the
+    copy, so those need the "## " marker.
+    """
+    if index == 0 or index >= len(raw_parts) - 1:
+        return False
+    raw = raw_parts[index].strip()
+    if "\n" in raw or raw.startswith("## "):
+        return False
+    words = raw.split()
+    if not 1 <= len(words) <= 12 or len(raw) > 90:
+        return False
+    if not re.match(r"[A-Z\u2018\u201c\"']", raw):
+        return False
+    if re.search(r"[.!?:;,\"\u201d\u2019)\u2026]$", raw) or "," in raw:
+        return False
+    if "http" in raw or "@" in raw or ";" in raw or _FACT_ROW.match(raw):
+        return False
+    if re.match(r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b", raw):
+        return False  # date lines in event guides
+    return True
+
+
 def _content_html(entry: dict[str, Any]) -> str:
     briefing = _briefing_html(entry)
     if briefing:
@@ -143,10 +180,16 @@ def _content_html(entry: dict[str, Any]) -> str:
         return f'<a href="{url}" rel="{rel}">{url}</a>{suffix}'
 
     linked = [re.sub(r"https?://[^\s<>\"']+", link_urls, part) for part in paragraphs]
-    # A paragraph starting "## " is a subheading (guides and listings).
+    raw_parts = [part for part in re.split(r"\n\s*\n", body) if part.strip()]
+    # A paragraph starting "## " is a subheading (guides and listings). A
+    # plain-text subheading the editor pastes without the marker is a heading
+    # too (editor, 18 Dec 2026: "all other articles with headings are
+    # formatted"); see _looks_like_heading for what counts.
     blocks = [
-        f"<h2>{part[3:].strip()}</h2>" if part.startswith("## ") else f"<p>{part}</p>"
-        for part in linked
+        f"<h2>{part[3:].strip()}</h2>" if part.startswith("## ")
+        else f"<h2>{part}</h2>" if _looks_like_heading(raw_parts, i)
+        else f"<p>{part}</p>"
+        for i, part in enumerate(linked)
     ]
     items = entry.get("gallery") if isinstance(entry.get("gallery"), list) else []
     # A photo with "after" (the opening words of a paragraph) sits straight
