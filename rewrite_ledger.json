@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T12:53:04.464248Z",
+  "updated_at": "2026-12-18T13:08:49.963507Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
   "count": 210,
@@ -267,7 +267,7 @@
     },
     "https://drive.google.com/file/d/158xnQntGKG44sjEf7mWGd0bINSe8q6iz/view?usp=sharing": {
       "first_attempt_at": "2026-12-18T11:59:07.811778Z",
-      "attempts": 4,
+      "attempts": 5,
       "urls": [
         "https://drive.google.com/file/d/158xnQntGKG44sjEf7mWGd0bINSe8q6iz/view?usp=sharing"
       ],
@@ -275,7 +275,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:05.004897Z",
+      "last_attempt_at": "2026-12-18T13:08:13.050621Z",
       "outcome": "failed",
       "reason": "waiting for source text: 11 distinct words beyond the headlines (needs 20)",
       "title": "CAB Meeting Minutes - 8.12.26.pdf",
@@ -285,7 +285,7 @@
     },
     "https://en.as.com/resultados/futbol/fa_cup_inglaterra/2026_2027/directo/segunda_ronda_a_1_6af2aec36f60251/estadisticas": {
       "first_attempt_at": "2026-12-18T08:17:01.927802Z",
-      "attempts": 13,
+      "attempts": 14,
       "urls": [
         "https://en.as.com/resultados/futbol/fa_cup_inglaterra/2026_2027/directo/segunda_ronda_a_1_6af2aec36f60251/estadisticas"
       ],
@@ -293,7 +293,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:03.628859Z",
+      "last_attempt_at": "2026-12-18T13:08:12.370541Z",
       "outcome": "failed",
       "reason": "waiting for source text: 9 distinct words beyond the headlines (needs 20)",
       "title": "Rochdale vs Newport County: live info and stats | FA Cup 2026/2027 - Diario AS",
@@ -322,7 +322,7 @@
     },
     "https://global.espn.com/football/match?gameId=225144&_slug_=stoke-city-rochdale": {
       "first_attempt_at": "2026-12-17T02:19:12.791197Z",
-      "attempts": 57,
+      "attempts": 58,
       "urls": [
         "https://global.espn.com/football/match?gameId=225144&_slug_=stoke-city-rochdale"
       ],
@@ -330,7 +330,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:04.026503Z",
+      "last_attempt_at": "2026-12-18T13:08:11.984345Z",
       "outcome": "failed",
       "reason": "waiting for source text: 12 distinct words beyond the headlines (needs 20)",
       "title": "Rochdale 2-2 Stoke (14 Aug, 2007) Final Score - ESPN Global",
@@ -554,7 +554,7 @@
     },
     "https://rochdaleafc.co.uk/advanced-development-group-trials": {
       "first_attempt_at": "2026-12-17T13:38:58.026424Z",
-      "attempts": 61,
+      "attempts": 62,
       "urls": [
         "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLVEw5ZWwybFUzUzRlUHgwbV9WUlBkLXc4Rlp0d0RRRk1GRVVJd1lBVktVQml2bnBESWFMWUdTbFNick1xQlp4Z1k0YmlFS0xQd25wbUlSeFZrR3NMTDI2eE1VTXJQMXJjcEVsdg?oc=5",
         "https://rochdaleafc.co.uk/advanced-development-group-trials"
@@ -563,7 +563,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:05.355563Z",
+      "last_attempt_at": "2026-12-18T13:08:13.466294Z",
       "outcome": "failed",
       "reason": "waiting for source text: 13 distinct words beyond the headlines (needs 20)",
       "title": "Advanced Development Group Trials",
@@ -666,19 +666,20 @@
       "first_attempt_at": "2026-12-09T14:56:59.093331Z",
       "attempts": 1,
       "urls": [
-        "https://rochdaleafc.co.uk/dale-welcome-bristol-rovers-on-19th"
+        "https://rochdaleafc.co.uk/dale-welcome-bristol-rovers-on-19th",
+        "https://rochdaleafc.co.uk/preview-bristol-rovers-h"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-14T11:03:25.977393Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Dale Welcome Bristol Rovers",
+      "last_attempt_at": "2026-12-18T13:08:15.850284Z",
+      "outcome": "failed",
+      "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
+      "title": "Dale Welcome Bristol Rovers On Saturday",
       "source_name": "Rochdale AFC",
       "category": "sport",
-      "text_fingerprint": "19a4879aeb10e9ab"
+      "text_fingerprint": "d87980c142d908ef"
     },
     "https://rochdaleafc.co.uk/dale-women-gain-valuable-salford-victory": {
       "first_attempt_at": "2026-12-15T09:43:45.499290Z",
@@ -796,7 +797,7 @@
     },
     "https://rochdaleafc.co.uk/listen-back-henderson-on-bbc-radio-manchester": {
       "first_attempt_at": "2026-12-18T10:24:36.585257Z",
-      "attempts": 8,
+      "attempts": 9,
       "urls": [
         "https://rochdaleafc.co.uk/listen-back-henderson-on-bbc-radio-manchester"
       ],
@@ -804,7 +805,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:02.829382Z",
+      "last_attempt_at": "2026-12-18T13:08:12.992038Z",
       "outcome": "failed",
       "reason": "waiting for source text: 7 distinct words beyond the headlines (needs 20)",
       "title": "Listen Back | Henderson On BBC Radio Manchester",
@@ -924,7 +925,7 @@
     },
     "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas": {
       "first_attempt_at": "2026-12-17T12:19:17.754773Z",
-      "attempts": 64,
+      "attempts": 65,
       "urls": [
         "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Mb04wNEF2RUlqcnV3VmlXdTRwOEg5cjRqWnRXb2ZkdGZwMkNobUN4SHQ0NHdHMW1ZTS12cDlBUEtsVmIxUFk2UXNmRlRyLW1mdmJ5b2R6REUzcDFSb3lORUFNYlNGS0tNOThWUHUxaFNBV2E3RGtWS0VQQ18?oc=5",
         "https://rochdaleafc.co.uk/your-guide-to-our-final-game-before-christmas"
@@ -933,7 +934,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:05.669441Z",
+      "last_attempt_at": "2026-12-18T13:08:15.355200Z",
       "outcome": "failed",
       "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
       "title": "Your Guide To Our Final Game Before Christmas",
@@ -985,7 +986,7 @@
     },
     "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I": {
       "first_attempt_at": "2026-12-17T23:45:42.833273Z",
-      "attempts": 36,
+      "attempts": 37,
       "urls": [
         "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I"
       ],
@@ -993,7 +994,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:04.338500Z",
+      "last_attempt_at": "2026-12-18T13:08:13.152334Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "From Rochdale to Whitehall: the state school behind two ministers - Schools Week",
@@ -1661,7 +1662,7 @@
     },
     "https://www.find-tender.service.gov.uk/Notice/120148-2026": {
       "first_attempt_at": "2026-12-18T12:52:09.683198Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://www.find-tender.service.gov.uk/Notice/120148-2026"
       ],
@@ -1669,7 +1670,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:09.683198Z",
+      "last_attempt_at": "2026-12-18T13:08:18.925248Z",
       "outcome": "rejected",
       "reason": "editorial gate: REJECTED_NON_NEWS",
       "title": "ROCHDALE BOROUGHWIDE HOUSING LIMITED invites bids: ITT For the Provision of CIH Qualifications and Top Up Modules",
@@ -1929,7 +1930,7 @@
     },
     "https://www.ispreview.co.uk/index.php/2026/12/isp-zen-internet-reveals-uk-broadband-internet-traffic-peaks-of-2026.html": {
       "first_attempt_at": "2026-12-17T19:11:09.039691Z",
-      "attempts": 53,
+      "attempts": 54,
       "urls": [
         "https://www.ispreview.co.uk/index.php/2026/12/isp-zen-internet-reveals-uk-broadband-internet-traffic-peaks-of-2026.html"
       ],
@@ -1937,7 +1938,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:04.948196Z",
+      "last_attempt_at": "2026-12-18T13:08:12.098079Z",
       "outcome": "failed",
       "reason": "waiting for source text: 17 distinct words beyond the headlines (needs 20)",
       "title": "ISP Zen Internet reveals UK broadband internet traffic peaks of 2026",
@@ -2366,7 +2367,7 @@
     },
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ": {
       "first_attempt_at": "2026-12-17T08:49:47.731245Z",
-      "attempts": 78,
+      "attempts": 79,
       "urls": [
         "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ"
       ],
@@ -2374,7 +2375,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:04.732804Z",
+      "last_attempt_at": "2026-12-18T13:08:12.599397Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Who is Maggie Oliver? Ex-detective who quit over Rochdale and spoke to grooming gangs inquiry - Nacionale",
@@ -4002,7 +4003,7 @@
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
       "first_attempt_at": "2026-12-17T08:49:28.367250Z",
-      "attempts": 77,
+      "attempts": 78,
       "urls": [
         "https://www.tntsports.co.uk/geoblocking.shtml"
       ],
@@ -4010,7 +4011,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-18T12:52:05.977734Z",
+      "last_attempt_at": "2026-12-18T13:08:12.804852Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "York City - Rochdale Related Videos: Live Football Updates - TNT Sports",
