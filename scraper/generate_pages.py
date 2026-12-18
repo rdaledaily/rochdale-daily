@@ -1051,6 +1051,11 @@ def image_alt_text(article: dict[str, Any], image_url: str = "") -> str:
 def hero_image_markup(article: dict[str, Any], image_url: str) -> str:
     credit = str(article.get("image_credit") or "").strip()
     credit_url = str(article.get("image_credit_url") or "").strip()
+    # Our own cards are credited in plain text, never linked to the homepage
+    # (self_credit_links.py, 18 Dec 2026).
+    from self_credit_links import is_own_site_url
+    if is_own_site_url(credit_url):
+        credit_url = ""
 
     if not image_url:
         return ""
