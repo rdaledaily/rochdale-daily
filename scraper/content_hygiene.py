@@ -330,10 +330,17 @@ def main() -> int:
         banned_left = link_ban.sweep(root, fix=False)
     else:
         banned_left = banned
+    # Image credits for our own cards never link the homepage
+    # (self_credit_links.py, 18 Dec 2026).
+    import self_credit_links
+    self_credits = self_credit_links.sweep(root, fix=args.fix)
+    self_credits_left = self_credit_links.sweep(root, fix=False) if args.fix else self_credits
     print(json.dumps({"changed": changed, "flagged": flagged,
                       "banned_links_removed": sum(map(len, banned.values())) if args.fix else 0,
-                      "banned_links": banned_left}, indent=2))
-    if banned_left:
+                      "banned_links": banned_left,
+                      "self_credit_links_removed": sum(self_credits.values()) if args.fix else 0,
+                      "self_credit_links": self_credits_left}, indent=2))
+    if banned_left or self_credits_left:
         return 1
     if not args.fix and (changed or flagged):
         return 1
