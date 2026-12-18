@@ -507,12 +507,31 @@ export function tidyInternalHref(href) {
   return prefix + path + tail;
 }
 
-// Optional analytics scripts are loaded by cookie-consent.js after opt-in.
+// ---------------------------------------------------------------- head tags
+//
+// Tags every HTML page must carry in its <head>. Injected here, at the edge,
+// so every page -- homepage, generated articles, archive, ward, trust and
+// breaking pages -- gets them without touching a generator or template.
+// Ahrefs Web Analytics is cookieless, so it is not gated behind the cookie
+// banner. Google Analytics, which sets cookies, is still loaded only after
+// opt-in by cookie-consent.js.
+//
+// Restored 18 Dec 2026. PR #304 (17 Dec, 09:57) moved Ahrefs behind consent
+// and tracked visitors fell from 50-100 an hour to single figures from 10:00.
+// Do not move it behind the banner again without the editor's say-so.
+export const HEAD_SNIPPETS = [
+  '<script src="https://analytics.ahrefs.com/analytics.js" data-key="ig/keOifB1InzE7s+tP1oQ" async></script>',
+];
+
 export const EMAIL_OFF_OPEN = '<!--email_off-->';
 export const EMAIL_OFF_CLOSE = '<!--/email_off-->';
 
 function stripBannedLinks(response) {
   if (typeof HTMLRewriter === 'undefined') return response;
+  // A page whose own <head> already carries a snippet is not given a second
+  // copy: the script handler fires before </head>, and the snippets are
+  // written at </head>.
+  const present = new Set();
   return new HTMLRewriter()
     .on('a[href]', {
       element(el) {
@@ -532,6 +551,17 @@ function stripBannedLinks(response) {
       element(el) {
         el.prepend(EMAIL_OFF_OPEN, { html: true });
         el.append(EMAIL_OFF_CLOSE, { html: true });
+      },
+    })
+    .on('head script[src]', { element(el) { present.add(el.getAttribute('src')); } })
+    .on('head', {
+      element(el) {
+        el.onEndTag((end) => {
+          for (const tag of HEAD_SNIPPETS) {
+            const src = (tag.match(/\bsrc="([^"]+)"/) || [])[1];
+            if (!src || !present.has(src)) end.before(tag, { html: true });
+          }
+        });
       },
     })
     .transform(response);
