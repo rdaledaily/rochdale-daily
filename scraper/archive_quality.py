@@ -541,7 +541,10 @@ def apply(root: Path, rows=None, images=False, network_images=True):
             size = image_size(raw_image, root)
             dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ''
             figure='<figure class="article-hero-image"><img src="'+html.escape(hero_src,quote=True)+'" alt="'+html.escape(str(row.get('image_alt') or row['title']),quote=True)+'" loading="eager" fetchpriority="high"'+dimensions+'><figcaption>'+_image_note_html(row)+html.escape(str(row.get('image_credit') or 'Rochdale Daily'))
-            if row.get('image_credit_url'):
+            # Our own cards are credited in plain text, never linked to the
+            # homepage (self_credit_links.py, 18 Dec 2026).
+            from self_credit_links import is_own_site_url
+            if row.get('image_credit_url') and not is_own_site_url(row['image_credit_url']):
                 figure+=' <a href="'+html.escape(row['image_credit_url'],quote=True)+'" rel="noopener noreferrer">Image source</a>'
             figure+='</figcaption></figure>'
             hero=re.compile(r'<figure\b[^>]*class=["\']article-hero-image["\'][^>]*>.*?</figure>',re.S)

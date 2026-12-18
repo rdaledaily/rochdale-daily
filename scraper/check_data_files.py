@@ -551,6 +551,14 @@ def check_banned_links() -> None:
                        "-- run: python scraper/link_ban.py --fix")
 
 
+def check_self_credit_links() -> None:
+    """No image credit may link our own homepage (self_credit_links.py)."""
+    import self_credit_links
+    for name, count in sorted(self_credit_links.sweep(REPO_ROOT, fix=False).items())[:20]:
+        fail(name, f"{count} image credit link(s) to our own homepage "
+                   "-- run: python scraper/self_credit_links.py --fix")
+
+
 # Cloudflare Pages refuses any deployment of more than 20,000 files, and says
 # so only in its own dashboard. On 13 Nov 2026 the repository passed that at
 # 23:05 and the live site stopped updating for over ten hours while every
@@ -674,6 +682,7 @@ def main() -> int:
     check_simple("story_blocklist.json", key=None)
     check_simple("council_roster.json", key="councillors")
     check_banned_links()
+    check_self_credit_links()
     check_file_count()
     check_redirects_not_lost()
     check_card_images_present()
