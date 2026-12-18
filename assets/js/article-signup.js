@@ -162,4 +162,9 @@
   // the sign-up box follows them. Pages without comments keep it after the copy.
   var commentsRoot = article.querySelector("#comments-root");
   (commentsRoot || copy).after(box);
+  // One sign-up box per page (editor, 18 Dec 2026): "The borough in your
+  // inbox" appeared twice, here and in the sidebar, which on a phone stacks
+  // under the story. While this box is on the page the sidebar copy goes.
+  var rail = document.querySelectorAll(".article-sidebar .rail-newsletter");
+  for (var i = 0; i < rail.length; i++) rail[i].style.display = "none";
 })();
