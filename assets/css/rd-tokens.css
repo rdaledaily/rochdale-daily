@@ -271,3 +271,11 @@ h1.article-headline {
    both set their own dark ink locally in places. Stated once here. */
 .breaking-bar { background: var(--breaking); color: #fdf8f4; }
 .traffic-bar  { background: var(--hazard);   color: #221a06; }
+
+/* Stop phone browsers resizing text on their own (editor, 18 Dec 2026).
+   Safari on iPhone enlarged the traffic ticker but not the breaking ticker,
+   although both are set to the same size; the two bars must always match. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

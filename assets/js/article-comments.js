@@ -149,8 +149,9 @@
     if(payload.closed||category==='crime'){showTopCount(null);root.innerHTML=`<h2>Comments</h2><div class="comments-closed"><strong>${esc(payload.closedReason||'Comments are closed on this article.')}</strong></div>`;return;}
     const comments=Array.isArray(payload.comments)?payload.comments:[];
     showTopCount(comments.length);
-    const question=storyQuestion();
-    root.innerHTML=`<h2>Join the conversation <span style="font-size:.7em;color:#52717a">(${comments.length})</span></h2><div class="comments-invite"><strong>${esc(question[0])}</strong><span>${esc(question[1])}</span></div><p class="comments-note">Be civil, stick to the story, and remember real people live here. Comments are published straight away.</p><div class="comment-compose-first" id="comment-compose"></div><div id="comment-list">${comments.map(commentMarkup).join('')||'<p class="comments-note"><strong>No comments yet.</strong> Be the first Rochdale Daily reader to join the conversation.</p>'}</div>`;
+    // The "What do you think?" prompt box was removed (editor, 18 Dec 2026:
+    // too much to read). The heading "Join the conversation" stays.
+    root.innerHTML=`<h2>Join the conversation <span style="font-size:.7em;color:#52717a">(${comments.length})</span></h2><p class="comments-note">Be civil, stick to the story, and remember real people live here. Comments are published straight away.</p><div class="comment-compose-first" id="comment-compose"></div><div id="comment-list">${comments.map(commentMarkup).join('')||'<p class="comments-note"><strong>No comments yet.</strong> Be the first Rochdale Daily reader to join the conversation.</p>'}</div>`;
     renderCompose();
   }
   // Only show a count once the per-article response confirms comments are open.
