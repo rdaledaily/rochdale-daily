@@ -11,12 +11,7 @@
   const headings=copy?[...copy.querySelectorAll('h2')].filter(h=>!h.closest('.article-sources')):[];
   if(headings.length>=3&&!document.getElementById('reader-contents')){const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');details.id='reader-contents';details.className='reader-contents';summary.textContent='In this report';for(const [i,h]of headings.entries()){if(!h.id)h.id='reader-section-'+i;const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.append(a);list.append(li);}details.append(summary,list);copy.before(details);}
  }
- if(article&&!document.getElementById('reader-return')){
-  const section=document.createElement('section');section.id='reader-return';section.className='reader-return';section.setAttribute('aria-labelledby','reader-return-title');
-  const h=document.createElement('h2');h.id='reader-return-title';h.textContent='Keep following your borough';const p=document.createElement('p');p.textContent='Choose your area, read the morning briefing or send us a question for a future report.';
-  const a=document.createElement('a');a.href='/start-here';a.textContent='Find your local news and briefing';const tip=document.createElement('a');tip.href='mailto:news@rochdaledaily.co.uk?subject=Reader%20question';tip.textContent='Ask the newsdesk';section.append(h,p,a,tip);
-  const anchor=article.querySelector('.read-next')||article.querySelector('.article-copy');if(anchor)anchor.after(section);
- }
+ /* The "Keep following your borough" box after the story was removed (editor, 18 Dec 2026). */
  document.addEventListener('click',event=>{const a=event.target.closest('a,button');if(!a)return;let slot;if(a.closest('.read-next,.next-bar,.rd-read-next-prompt,.related-story,.rd-more-link,.rd-inline-related'))slot='related_story';
  else if(a.getAttribute('href')==='/rochdale-afc#afc-news')slot='club_news';
  else if(a.getAttribute('href')==='/rochdale-afc#afc-fixtures')slot='club_fixtures';
