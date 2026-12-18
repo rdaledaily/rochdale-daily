@@ -14,6 +14,15 @@ html = ma._content_html({"body": "Intro <b>text</b>.\n\n## Week of 7 December\n\
 assert html == "<p>Intro &lt;b&gt;text&lt;/b&gt;.</p><h2>Week of 7 December</h2><p>An event.</p>", html
 assert "<h2>" not in ma._content_html({"body": "Not ## a heading"})
 
+# Pasted plain-text subheadings become headings (editor, 18 Dec 2026); sentences,
+# the lede, the closing line, fact rows, date lines and lists stay paragraphs.
+body = ("Intro sentence here.\n\nWhat happens next\n\nA sentence follows.\n\n"
+        "Location: Crimble Lane, Heywood\n\nSaturday 31 October, 7pm\n\n"
+        "Rice\nNoodles\n\nPresumably not.\n\nClosing line")
+out = ma._content_html({"body": body})
+assert out.count("<h2>") == 1 and "<h2>What happens next</h2>" in out, out
+assert "<p>Closing line</p>" in out and "<p>Intro sentence here.</p>" in out, out
+
 article = {"area": "rochdale", "category": "community", "tags": ["Christmas events Rochdale", "kids Christmas parties Rochdale"]}
 assert seo_keywords(article).startswith("Christmas events Rochdale, kids Christmas parties Rochdale"), seo_keywords(article)
 assert "kids Christmas parties Rochdale" in seo_tag_list(article)
