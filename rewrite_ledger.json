@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T15:25:45.350468Z",
+  "updated_at": "2026-12-19T16:02:37.332327Z",
   "retention_hours": 192,
   "rejection_attempt_limit": 3,
-  "count": 216,
+  "count": 215,
   "entries": {
     "https://aboutmanchester.co.uk/five-guilty-in-rochdale-grooming-gang-trial/?__cf_chl_rt_tk=Cg5TEuUhhNtePBVbFaEXvoF4A94pvaxXLLnRT-OpbMqKWG87xQDK2KeOk4AYUsx_OvqYaHLXQWwPcqYSA8HM6EVVo1PruACF_s34VB5RbIgcWfHcaqmMpjTAmVtoF9loAyGb7hWQNSDWICbJNJvs29l2PsyWh3vmGyI": {
       "first_attempt_at": "2026-12-12T03:18:19.275132Z",
@@ -268,7 +268,7 @@
     },
     "https://democracy.rochdale.gov.uk/mgReasonsRestricted.aspx?OID=61786&OT=I": {
       "first_attempt_at": "2026-12-19T15:24:48.801075Z",
-      "attempts": 1,
+      "attempts": 2,
       "urls": [
         "https://democracy.rochdale.gov.uk/mgReasonsRestricted.aspx?OID=61786&OT=I"
       ],
@@ -276,9 +276,9 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:48.801075Z",
+      "last_attempt_at": "2026-12-19T16:01:52.848755Z",
       "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the date(s) 18 December are neither stated nor implied by the source. Use",
+      "reason": "quality gate after 4 repairs: Source fidelity: these quotation(s) are not in the source word for word: The anticipated r",
       "title": "Anticipated reasons for restriction - Rochdale Borough Council",
       "source_name": "Rochdale Borough Council",
       "category": "environment",
@@ -305,7 +305,7 @@
     },
     "https://drive.google.com/file/d/158xnQntGKG44sjEf7mWGd0bINSe8q6iz/view?usp=sharing": {
       "first_attempt_at": "2026-12-18T11:59:07.811778Z",
-      "attempts": 72,
+      "attempts": 73,
       "urls": [
         "https://drive.google.com/file/d/158xnQntGKG44sjEf7mWGd0bINSe8q6iz/view?usp=sharing"
       ],
@@ -313,7 +313,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:35.225099Z",
+      "last_attempt_at": "2026-12-19T16:01:33.348361Z",
       "outcome": "failed",
       "reason": "waiting for source text: 11 distinct words beyond the headlines (needs 20)",
       "title": "CAB Meeting Minutes - 8.12.26.pdf",
@@ -323,7 +323,7 @@
     },
     "https://en.as.com/resultados/futbol/fa_cup_inglaterra/2026_2027/directo/segunda_ronda_a_1_6af2aec36f60251/estadisticas": {
       "first_attempt_at": "2026-12-18T08:17:01.927802Z",
-      "attempts": 82,
+      "attempts": 83,
       "urls": [
         "https://en.as.com/resultados/futbol/fa_cup_inglaterra/2026_2027/directo/segunda_ronda_a_1_6af2aec36f60251/estadisticas"
       ],
@@ -331,7 +331,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:22.591359Z",
+      "last_attempt_at": "2026-12-19T16:01:34.157344Z",
       "outcome": "failed",
       "reason": "waiting for source text: 9 distinct words beyond the headlines (needs 20)",
       "title": "Rochdale vs Newport County: live info and stats | FA Cup 2026/2027 - Diario AS",
@@ -417,7 +417,7 @@
     },
     "https://in.investing.com/news/stock-market-news/form-4-city-national-rochdale-select-strategies-fund-for-18-december-93CH-5766186": {
       "first_attempt_at": "2026-12-19T14:27:58.149051Z",
-      "attempts": 3,
+      "attempts": 4,
       "urls": [
         "https://in.investing.com/news/stock-market-news/form-4-city-national-rochdale-select-strategies-fund-for-18-december-93CH-5766186"
       ],
@@ -425,7 +425,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:22.859400Z",
+      "last_attempt_at": "2026-12-19T16:01:32.431273Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Form 4 City National Rochdale Select Strategies Fund For: 18 December - Investing.com India",
@@ -709,8 +709,8 @@
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
       "last_attempt_at": "2026-12-19T15:25:45.350362Z",
-      "outcome": "published",
-      "reason": "",
+      "outcome": "rejected",
+      "reason": "missing from feed after repeated publication attempts; review required",
       "title": "Dale Exit FA Youth Cup",
       "source_name": "Rochdale AFC",
       "category": "sport",
@@ -834,7 +834,7 @@
     },
     "https://rochdaleafc.co.uk/listen-back-henderson-on-bbc-radio-manchester": {
       "first_attempt_at": "2026-12-18T10:24:36.585257Z",
-      "attempts": 77,
+      "attempts": 78,
       "urls": [
         "https://rochdaleafc.co.uk/listen-back-henderson-on-bbc-radio-manchester"
       ],
@@ -842,7 +842,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:34.472616Z",
+      "last_attempt_at": "2026-12-19T16:01:32.234215Z",
       "outcome": "failed",
       "reason": "waiting for source text: 7 distinct words beyond the headlines (needs 20)",
       "title": "Listen Back | Henderson On BBC Radio Manchester",
@@ -1004,7 +1004,7 @@
     },
     "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I": {
       "first_attempt_at": "2026-12-17T23:45:42.833273Z",
-      "attempts": 105,
+      "attempts": 106,
       "urls": [
         "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I"
       ],
@@ -1012,7 +1012,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:22.309732Z",
+      "last_attempt_at": "2026-12-19T16:01:33.595419Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "From Rochdale to Whitehall: the state school behind two ministers - Schools Week",
@@ -1212,21 +1212,22 @@
     },
     "https://www.bbc.com/sport/football/live/cwz0kzkzv211t": {
       "first_attempt_at": "2026-12-19T14:28:15.487234Z",
-      "attempts": 3,
+      "attempts": 1,
       "urls": [
+        "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9wTkY3UWVIQXZjQWRhWlVtNW9jX2xkZV9MRGs2MEhlOV8yN2lWZWp2bklEY1Q2aTR4Qmw0QmxYcl8wQ21JSFg3ckVCWjVjMjcwQ3B5TTNmRjNkRGRPV01EN1Fnc0VDRVlS?oc=5",
         "https://www.bbc.com/sport/football/live/cwz0kzkzv211t"
       ],
       "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:40.257594Z",
-      "outcome": "rejected",
-      "reason": "quality gate after 4 repairs: Source fidelity: the name(s) AFC, Sport, Spotland, Stadium do not appear in the source. Na",
+      "last_attempt_at": "2026-12-19T16:02:37.332199Z",
+      "outcome": "published",
+      "reason": "",
       "title": "Rochdale v Bristol Rovers: League Two stats & head-to-head - BBC",
       "source_name": "BBC",
-      "category": "transport",
-      "text_fingerprint": "0cd358d16d8065f3"
+      "category": "sport",
+      "text_fingerprint": "a4689490991c9790"
     },
     "https://www.bristolpost.co.uk/sport/football/football-news/bristol-rovers-predicted-team-vs-11283411": {
       "first_attempt_at": "2026-12-19T10:40:06.183050Z",
@@ -1666,7 +1667,7 @@
     },
     "https://www.fansnetwork.co.uk/football/rochdale/news/67473/tvos-preview--rochdale-v-bristol-rovers": {
       "first_attempt_at": "2026-12-19T10:39:01.062922Z",
-      "attempts": 9,
+      "attempts": 10,
       "urls": [
         "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaEZsUDNnU0lCd1lyQ2VmWXhCX21MNXEwV2k0ZVVmcjc1b3RDUXVxb1p0dFUzaVpuLVNiNGJ3QThGdkJIeFVGM2V2ekx2czhkVVhOLWNNUVNEUVZjVWhhUmhyV2RkQ1d4QnBWRXV4eGVyMmNwLXhmUUg5cXU5S1NYT200SFI?oc=5",
         "https://www.fansnetwork.co.uk/football/rochdale/news/67473/tvos-preview--rochdale-v-bristol-rovers"
@@ -1675,7 +1676,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:22.756690Z",
+      "last_attempt_at": "2026-12-19T16:01:32.976405Z",
       "outcome": "failed",
       "reason": "waiting for source text: 18 distinct words beyond the headlines (needs 20)",
       "title": "TVOS Preview - Rochdale v Bristol Rovers - FansNetwork.co.uk",
@@ -3379,24 +3380,6 @@
       "category": "news",
       "text_fingerprint": "732947fa820b4fd8"
     },
-    "https://www.rochvalleyradio.com/news-features/140/business/1510/rochdale-post-office-to-offer-new-services-as-post-office-plus-expands-before-christmas": {
-      "first_attempt_at": "2026-12-11T15:33:30.666858Z",
-      "attempts": 1,
-      "urls": [
-        "https://www.rochvalleyradio.com/news-features/140/business/1510/rochdale-post-office-to-offer-new-services-as-post-office-plus-expands-before-christmas"
-      ],
-      "policy_epoch": "2026-10-11-unblock-source-attributed-v1",
-      "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
-      "claude_switch_epoch": "2026-11-24-claude-era-v2",
-      "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-11T15:33:30.666858Z",
-      "outcome": "published",
-      "reason": "",
-      "title": "Rochdale Post Office to offer new services as Post Office Plus expands before Christmas",
-      "source_name": "Roch Valley Radio Local News",
-      "category": "news",
-      "text_fingerprint": "fe9151a7d4dd6b4b"
-    },
     "https://www.rochvalleyradio.com/news-features/140/business/1518/santa-arrives-at-rochdale-riverside-as-christmas-events-and-toy-appeal-get-underway": {
       "first_attempt_at": "2026-12-11T23:02:45.021552Z",
       "attempts": 1,
@@ -4108,7 +4091,7 @@
     },
     "https://www.tntsports.co.uk/geoblocking.shtml": {
       "first_attempt_at": "2026-12-17T08:49:28.367250Z",
-      "attempts": 40,
+      "attempts": 41,
       "urls": [
         "https://www.tntsports.co.uk/geoblocking.shtml"
       ],
@@ -4116,7 +4099,7 @@
       "overlap_rebuild_epoch": "2026-10-19-fact-notes-v1",
       "claude_switch_epoch": "2026-11-24-claude-era-v2",
       "strip_rule_epoch": "2026-11-24-strip-not-reject-v1",
-      "last_attempt_at": "2026-12-19T15:24:23.142046Z",
+      "last_attempt_at": "2026-12-19T16:01:32.182555Z",
       "outcome": "failed",
       "reason": "waiting for source text: 0 distinct words beyond the headlines (needs 20)",
       "title": "Wealdstone - Rochdale Related Videos: Live Football Updates - TNT Sports",
