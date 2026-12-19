@@ -28,7 +28,7 @@ stage_newsroom() {
     image_coverage_report.json image_repair_report.json commons_image_repair_report.json cards_image_policy_report.json assets/img/cards assets/img/og author
     articles sitemap.xml news-sitemap.xml image-sitemap.xml wards/ ward_areas.json ward_postcode_evidence.json ward_street_evidence.json council_votes.json councillor_photos.json weather.json
     archive.html search.html archive-index.json rss.xml index.html checks.json
-    news/ corrections-log.html heywood.html milnrow.html middleton.html littleborough.html rochdale-afc.html whats-on.html roadworks.html roadworks.json
+    news/ corrections-log.html heywood.html milnrow.html middleton.html littleborough.html rochdale-afc.html whats-on.html roadworks.html roadworks.json morning-briefing.html
     weather/ weather_towns.json guides/ groups/ notices/)
   # Images with no recorded source never go back in (image_provenance.py).
   python scraper/image_provenance.py --purge
