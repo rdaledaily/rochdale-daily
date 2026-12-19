@@ -71,8 +71,17 @@ def source_entries() -> list[dict[str, Any]]:
     except (OSError, ValueError, AttributeError):
         blocked = []
     taken_down = {slugify(value) for value in blocked if value}
+    # A story held for the editor (email_hold.py, 15 Dec 2026) is not published
+    # by design, so it is not expected in the feed: holding never fails a run.
+    # 19 Dec 2026 a held news@ submission failed every publish run from 13:25.
+    try:
+        from email_hold import email_sourced_slugs, is_held
+        email_slugs = email_sourced_slugs()
+    except Exception:  # noqa: BLE001 - the hold module is standard library only
+        email_slugs, is_held = set(), (lambda _row, _slugs: False)
     return [row for row in rows if not row.get("draft") and row.get("enabled") is not False
-            and canonical_source_slug(row) not in taken_down]
+            and canonical_source_slug(row) not in taken_down
+            and not is_held(row, email_slugs)]
 
 
 def canonical_source_slug(entry: dict[str, Any]) -> str:
