@@ -1,22 +1,22 @@
 {
-  "examined_at": "2026-12-18T13:21:19.746188Z",
+  "examined_at": "2026-12-19T12:43:17.028015Z",
   "reservoir_retention_hours": 96,
-  "candidates_examined": 135,
+  "candidates_examined": 124,
   "publish_age_gate_hours": 24,
   "first_blocking_gate": {
-    "age": 100,
-    "would publish": 20,
-    "duplicate of published story": 12,
-    "not local": 3
+    "age": 94,
+    "would publish": 23,
+    "duplicate of published story": 5,
+    "not local": 2
   },
-  "would_publish": 20,
+  "would_publish": 23,
   "age_gate_sensitivity": {
-    "6h": 23,
-    "14h": 27,
-    "24h": 35,
-    "48h": 72,
-    "72h": 94,
-    "168h": 135
+    "6h": 6,
+    "14h": 13,
+    "24h": 30,
+    "48h": 64,
+    "72h": 100,
+    "168h": 124
   },
   "gates_unavailable": [],
   "examples": {
@@ -25,20 +25,19 @@
       "Food Standards Agency: Queensway rated 1 out of 5 for food hygiene",
       "Bee Network live travel alerts: Updated: 07/12/2026 at 8:27am Live Freehold Tram Stop - Lift Replaceme"
     ],
-    "duplicate of published story": [
-      "Rochdale AFC: Bristol Rovers Preview",
-      "Roch Valley Radio Local News: Manchester steakhouse opens second restaurant at Rochdale’s Sandbrook ",
-      "Roch Valley Radio Local News: Rochdale and District Mind delivers more than 10,000 hours of mental h"
-    ],
     "not local": [
-      "Falinge Park High School: Lunch Time Badminton Club",
-      "Falinge Park High School: Sustainability Council",
-      "Falinge Park High School: Pokemon Club"
+      "BBC Manchester: Fears for future of historic pub as 17-storey tower approved",
+      "Planning Geek: Rochdale Road tower: 153 Manchester flats backed"
+    ],
+    "duplicate of published story": [
+      "Rochdale Times: Documentary relives Rochdale AFC’s dramatic promotion - Rochdale Times",
+      "Rochdale Times: More than 280 arrested for drink and drug-driving in two weeks - Rochd",
+      "Rochdale Times: More than 280 arrested for drink and drug-driving in two weeks - Rochd"
     ],
     "age": [
-      "Rochdale Times: Rochdale AFC young players step up for food bank - Rochdale Times",
-      "Ispreview: ISP Zen Internet reveals UK broadband internet traffic peaks of 2026",
-      "Trending Now Sustainable Construction: Rochdale tasks Winterburns with London House demolition - Trending Now"
+      "Roch Valley Radio Local News: Local Plan for Rochdale sent off to the government",
+      "Roch Valley Radio Local News: Manchester steakhouse opens second restaurant at Rochdale’s Sandbrook ",
+      "Roch Valley Radio Local News: Rochdale and District Mind delivers more than 10,000 hours of mental h"
     ]
   },
   "note": "Gates are applied in pipeline order and each candidate is attributed to the first gate that stops it, so the counts sum to the reservoir rather than double-counting. age_gate_sensitivity ignores every other gate: it is the ceiling the age setting allows, not a forecast of published stories."
