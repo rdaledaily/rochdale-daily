@@ -147,9 +147,16 @@ def _strip_webp(data: bytes) -> bytes:
 
 def strip_bytes(data: bytes, suffix: str) -> bytes:
     """Return the image with identifying metadata removed (unchanged if not an image we handle)."""
-    suffix = suffix.lower()
-    if not suffix.startswith("."):
-        suffix = "." + suffix
+    # Go by the file's contents, not its name: a PNG saved as .jpg still
+    # carried the editor's name in its XMP (found 19 Dec 2026).
+    if data.startswith(b"\xff\xd8"):
+        suffix = ".jpg"
+    elif data.startswith(b"\x89PNG"):
+        suffix = ".png"
+    elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        suffix = ".webp"
+    else:
+        return data
     try:
         if suffix in (".jpg", ".jpeg"):
             return _strip_jpeg(data)

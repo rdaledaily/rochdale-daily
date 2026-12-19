@@ -7,16 +7,41 @@ a news story; privacy protection must never silently alter journalism.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME_PARTS = ("Sarah", "Pickles")
-TARGET = " ".join(NAME_PARTS)
-LONG_TARGET = " ".join((NAME_PARTS[0], "Jane", NAME_PARTS[1]))
+# The name itself is never written in this public repository: only SHA-256
+# hashes of its lowercased forms. A byline word-run whose hash matches is
+# replaced. (19 Dec 2026: the plain name here was an anonymity leak.)
+PRIVATE_NAME_HASHES = {
+    "9ef43a5482ae50f6c44b54dff8a24bb1e29d7cfe21c981a7d56bf8ee1116298f",
+    "a2eb0abd090a9d3c43fea9b436ddcb302d932fe31483ef177dcccf143717dc0e",
+}
 REPLACEMENT = "Rochdale Daily"
-TARGETS = (LONG_TARGET, TARGET)
+_WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
+
+
+def _hash(text: str) -> str:
+    return hashlib.sha256(" ".join(text.lower().split()).encode("utf-8")).hexdigest()
+
+
+def _scrub_string(text: str) -> str:
+    """Replace any 2-4 word run whose hash is a private name."""
+    words = list(_WORD.finditer(text))
+    for size in (4, 3, 2):
+        for i in range(len(words) - size + 1):
+            span = words[i:i + size]
+            phrase = " ".join(m.group(0) for m in span)
+            if _hash(phrase) in PRIVATE_NAME_HASHES:
+                start, end = span[0].start(), span[-1].end()
+                return _scrub_string(text[:start] + REPLACEMENT + text[end:])
+    return text
+
+
 PRIVATE_METADATA_KEYS = {
     "byline",
     "byline_name",
@@ -37,9 +62,7 @@ def _clean_metadata(value: Any, *, key: str = "") -> tuple[Any, int]:
         result: dict[str, Any] = {}
         for child_key, child_value in value.items():
             if child_key in PRIVATE_METADATA_KEYS and isinstance(child_value, str):
-                cleaned = child_value
-                for target in TARGETS:
-                    cleaned = cleaned.replace(target, REPLACEMENT)
+                cleaned = _scrub_string(child_value)
                 changed += int(cleaned != child_value)
                 result[child_key] = cleaned
             else:
@@ -60,7 +83,7 @@ def _contains_private_metadata(value: Any) -> bool:
     if isinstance(value, dict):
         for key, child in value.items():
             if key in PRIVATE_METADATA_KEYS and isinstance(child, str):
-                if any(target in child for target in TARGETS):
+                if _scrub_string(child) != child:
                     return True
             if _contains_private_metadata(child):
                 return True
