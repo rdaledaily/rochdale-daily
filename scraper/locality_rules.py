@@ -712,6 +712,7 @@ def has_geographical_context(text: str, term: str) -> bool:
         rf"\b(?:{prefixes})\s+(?:the\s+)?{escaped_term}",
         rf"{escaped_term}(?:'s)?\s+(?:{suffixes})\b",
         rf"{escaped_term}\s*,\s*(?:Rochdale|Greater Manchester)\b",
+        rf"\b(?:road|rd|street|lane|avenue|close|way|canal)\s*,\s*{escaped_term}\b",
         rf"{escaped_term}.{{0,80}}\b(?:OL|M)\d{{1,2}}\s*\d[A-Z]{{2}}\b",
     )
     return any(_compiled(pattern, re.IGNORECASE).search(text) for pattern in patterns)
@@ -737,12 +738,111 @@ def overseas_namesake(text: str) -> str:
     return ""
 
 
+
+# 19 Dec 2026. "Rochdale" inside a street or canal name, or as one item in
+# a list of Greater Manchester districts, says nothing about where a story
+# happened. Live examples: the Marble Arch pub on Rochdale Road, Manchester;
+# roadworks on Rochdale Road in Royton; a crash on Rochdale Road in
+# Ripponden; lock gates on the Rochdale Canal in Manchester; and a Home
+# Office unit "launched across Bury, Bolton and Rochdale" raiding a shop in
+# Astley Bridge, Bolton. Those mentions are blanked before any locality
+# evidence is counted. "Rochdale Road, Middleton" still counts, because the
+# road's own town is a borough place. The canal is NOT blanked here: it
+# runs through the middle of the borough, so "a body found in the Rochdale
+# canal near the town centre" is a borough story; canal stories elsewhere
+# (Todmorden, Lock 80 in Manchester) are caught by the headline rule below.
+# District lists are blanked only when testing whether copy has a borough
+# angle (copy_has_borough_angle) and when recording source evidence, never
+# in general locality scoring: Greater Manchester-wide stories such as the
+# mayoral election list "Rochdale, Manchester, Salford, Bolton..." and
+# belong in the paper.
+NON_PLACE_ROCHDALE_RE = re.compile(
+    r"\b(?:Old\s+|New\s+)?Rochdale\s+(?:Road|Rd|Lane|Street|St|Way|Avenue|Close)\b",
+    re.IGNORECASE,
+)
+ROCHDALE_CANAL_RE = re.compile(r"\bRochdale\s+Canal\b", re.IGNORECASE)
+GM_DISTRICT_NAMES = (
+    "bolton", "bury", "oldham", "salford", "stockport", "tameside",
+    "trafford", "wigan", "manchester", "rochdale",
+)
+_DISTRICT = r"(?:%s)" % "|".join(GM_DISTRICT_NAMES)
+DISTRICT_LIST_RE = re.compile(
+    rf"(?<!Greater\s)\b{_DISTRICT}\b(?:\s*(?:,|and|&|,\s*and)\s*\b{_DISTRICT}\b){{2,}}",
+    re.IGNORECASE,
+)
+
+
+def mask_non_place_mentions(text: str, district_lists: bool = True) -> str:
+    """Blank borough names that are not being used as the story's location."""
+    text = NON_PLACE_ROCHDALE_RE.sub("the road", text)
+    if not district_lists:
+        return text
+
+    def _list(match: "re.Match[str]") -> str:
+        return re.sub(r"\brochdale\b", "the district", match.group(0), flags=re.IGNORECASE)
+
+    return DISTRICT_LIST_RE.sub(_list, text)
+
+
+# Places outside the borough that headlines name as a story's location.
+# Used only by headline_places_story_elsewhere(); they are not rival
+# evidence elsewhere, because borough stories routinely mention them.
+ELSEWHERE_PLACES = (
+    "bolton", "bury", "oldham", "salford", "stockport", "tameside",
+    "trafford", "trafford centre", "trafford park", "wigan", "manchester",
+    "manchester city centre", "ancoats", "piccadilly", "royton", "chadderton",
+    "failsworth", "shaw and crompton", "prestwich", "whitefield", "radcliffe",
+    "ramsbottom", "tottington", "ashton-under-lyne", "hyde", "sale",
+    "altrincham", "eccles", "leigh", "astley bridge", "farnworth",
+    "ripponden", "todmorden", "hebden bridge", "sowerby bridge",
+    "mytholmroyd", "halifax", "calderdale", "rossendale", "bacup",
+    "rawtenstall", "haslingden", "burnley", "blackburn", "huddersfield",
+    "saddleworth", "uppermill",
+)
+_ELSEWHERE_PREFIXES = r"in|at|near|outside|across|for|on|of|from|into|around"
+
+
+def headline_places_story_elsewhere(title: str) -> str:
+    """Return the outside place a headline locates the story in, if any.
+
+    "Loan shark arrested in Bolton", "2,500-home development proposed for
+    Trafford countryside", "panto at Trafford Centre". A headline that also
+    names a borough place is never treated as elsewhere.
+    """
+    plain = ROCHDALE_CANAL_RE.sub("the canal", mask_non_place_mentions(normalise_text(title)))
+    if any(contains_term(plain, term) for term in STRONG_DIRECT_TERMS | DIRECT_MULTIWORD_TERMS):
+        return ""
+    if any(has_geographical_context(plain, term) for term in CONTEXT_REQUIRED_TERMS):
+        return ""
+    for place in sorted(ELSEWHERE_PLACES, key=len, reverse=True):
+        pattern = rf"\b(?:{_ELSEWHERE_PREFIXES})\s+(?:the\s+)?{term_pattern(place)}(?!\s+(?:Road|Rd|Street|Lane|Wanderers|FC|Evening\s+News)\b)"
+        if place in {"manchester"}:
+            pattern = rf"(?<!Greater\s){pattern}"
+        if _compiled(pattern, re.IGNORECASE).search(plain):
+            return place
+    return ""
+
+
+def copy_has_borough_angle(text: str) -> bool:
+    """True when finished copy itself places the story in the borough.
+
+    Source name and stored source evidence are deliberately ignored: this is
+    the test of whether the words readers see give a Rochdale reason to be
+    in the paper. Road names and district lists do not count.
+    """
+    plain = mask_non_place_mentions(normalise_text(text))
+    # Once a headline puts the story elsewhere, the canal's name is just
+    # the canal's name: "the Rochdale Canal at Todmorden".
+    plain = ROCHDALE_CANAL_RE.sub("the canal", plain)
+    return bool(locality_evidence(plain)["local"])
+
+
 def locality_evidence(
     text: str,
     source_name: str = "",
     source_url: str = "",
 ) -> dict[str, Any]:
-    plain = normalise_text(text)
+    plain = mask_non_place_mentions(normalise_text(text), district_lists=False)
     # Impostor and rival checks also see the source name and domain, so a
     # "Swanage News" byline counts against an otherwise bare "near Norden".
     scan_text = " ".join(

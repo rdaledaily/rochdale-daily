@@ -666,7 +666,8 @@ from story_blocklist import is_blocked_article, is_blocked_text, load_blocklist 
 from locality_rules import (
     AREA_KEYWORDS, LOCAL_TERMS, article_is_local, detect_area, has_disqualifying_evidence,
     is_local, locality_evidence, normalise_text as locality_text, overseas_namesake,
-    source_is_denied as locality_source_is_denied,
+    source_is_denied as locality_source_is_denied, mask_non_place_mentions,
+    headline_places_story_elsewhere, copy_has_borough_angle,
 )
 
 OWN_PUBLICATION_DOMAIN = 'rochdaledaily.co.uk'
@@ -3634,10 +3635,12 @@ def source_locality_evidence(candidate: Any) -> list[str]:
     Only names from BOROUGH_PLACE_NAMES are kept (never source wording), and
     only when the source text itself places the story there.
     """
-    text = normalise_ws(" ".join(
+    # Road and canal names ("Rochdale Road" in Manchester) and lists of
+    # districts ("Bury, Bolton and Rochdale") are not where a story is.
+    text = mask_non_place_mentions(normalise_ws(" ".join(
         str(getattr(candidate, name, "") or "")
         for name in ("source_title", "source_summary", "source_body_excerpt", "event_location")
-    ))
+    )))
     found: list[str] = []
     for place in BOROUGH_PLACE_NAMES:
         if re.search(rf"\b{re.escape(place)}\b", text, flags=re.IGNORECASE):
@@ -3677,12 +3680,36 @@ def article_passes_locality(article: dict[str, Any]) -> bool:
     # never "Rochdale" was rejected as non-local on 17 Nov 2026 (Springhill
     # Hospice break-ins), although the source plainly said "Molesworth
     # Street, Rochdale". Only place names are kept, never source wording.
+    copy_text = " ".join(
+        str(article.get(field) or "")
+        for field in ("title", "excerpt", "summary", "content_html", "event_location")
+    )
+    # Evidence stored before 19 Dec 2026 recorded "Rochdale" for Rochdale
+    # Road in Manchester and for "Bury, Bolton and Rochdale". When the copy
+    # itself only says Rochdale inside a road name or district list, the
+    # stored "Rochdale" is that same mention and proves nothing.
+    copy_plain = locality_text(copy_text)
+    rochdale_only_non_place = bool(
+        re.search(r"\brochdale\b", copy_plain, re.IGNORECASE)
+        and not re.search(r"\brochdale\b", mask_non_place_mentions(copy_plain), re.IGNORECASE)
+    )
     text += " " + " ".join(
         f"in {place}" for place in (article.get("locality_evidence") or [])
         if isinstance(place, str)
+        and not (rochdale_only_non_place and place.strip().lower() == "rochdale")
     )
+    text = mask_non_place_mentions(text, district_lists=False)
 
     if source_is_denied(source_name, source_url):
+        return False
+
+    # 19 Dec 2026: "stop turning things down unless they aren't Rochdale".
+    # A headline that locates the story somewhere else (in Bolton, at the
+    # Trafford Centre, in Ripponden) needs a borough angle in the copy
+    # readers see: someone from the borough, a borough place. This applies
+    # to newsletter must-cover stories too, which otherwise bypass the
+    # evidence checks; Greater Manchester-wide stories are unaffected.
+    if headline_places_story_elsewhere(str(article.get("title") or "")) and not copy_has_borough_angle(copy_text):
         return False
 
     # The editor rules every MEN MyRochdale newsletter story in (3 Nov 2026).
@@ -3698,6 +3725,13 @@ def article_passes_locality(article: dict[str, Any]) -> bool:
         return False
 
     if article_is_local(article):
+        return True
+
+    # The borough places the source named (stored above as "in <place>")
+    # are scored by the same rules as any other text, so "in Middleton"
+    # from the Rochdale Times counts while "in Middleton" from an unknown
+    # publisher still needs more.
+    if is_local(text, source_name, source_url):
         return True
 
     trusted_names = {
