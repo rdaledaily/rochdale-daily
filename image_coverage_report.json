@@ -1,13 +1,20 @@
 {
   "policy": "preserve meaningful existing image; then filename-matched local photo; generated card only as final fallback",
   "stats": {
-    "kept_cards": 72,
+    "kept_cards": 73,
     "cards_library": 0,
     "cards_generated": 847,
     "incident_card": 19,
     "skipped": 0
   },
   "items": [
+    {
+      "slug": "labour-fake-news-fearmongering-heywood-community-guard-right-of-reply",
+      "result": "kept-existing",
+      "image_url": "assets/img/cards/labour-fake-news-fearmongering-heywood-community-guard-right-of-reply-supplied.jpg",
+      "matched_filename": "",
+      "match_score": null
+    },
     {
       "slug": "son-of-former-rochdale-councillor-loses-gchq-sentence-challenge",
       "result": "kept-existing",
@@ -143,10 +150,10 @@
     },
     {
       "slug": "rochdale-hornets-confirm-christmas-opening-hours-for-2026",
-      "result": "kept-existing",
+      "result": "kept-cards",
       "image_url": "assets/img/cards/rochdale-hornets-confirm-christmas-opening-hours-for-2026.jpg",
-      "matched_filename": "",
-      "match_score": null
+      "matched_filename": "rochdale-hornets-confirm-christmas-opening-hours-for-2026.jpg",
+      "match_score": 15892
     },
     {
       "slug": "charity-launches-10-000-appeal-for-sensory-room-and-garden-in-rochdale",
