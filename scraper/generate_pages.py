@@ -28,6 +28,20 @@ import live_format
 import story_checks
 from pathlib import Path
 from typing import Any
+
+# One permanent address for the Morning Briefing (editor, 19 Dec 2026).
+# Search Console 5-18 Dec 2026: "rochdale news" impressions were split across
+# a dozen dated briefings (200-800 each, 1-3% click rate), each ranking for a
+# few days before the next replaced it. /morning-briefing carries the latest
+# briefing every day and every dated briefing names it as canonical, so the
+# ranking builds on one URL. Dated briefings stay live as an archive.
+MORNING_BRIEFING_PATH = Path(os.getenv('MORNING_BRIEFING_PATH', 'morning-briefing.html'))
+MORNING_BRIEFING_TITLE = 'Rochdale News Today: Morning Briefing'
+
+
+def is_morning_briefing(article: dict[str, Any]) -> bool:
+    return (str(article.get('briefing_slot') or '').lower() == 'morning'
+            or str(article.get('slug') or '').startswith('morning-briefing-'))
 SITE_BASE_URL = os.getenv('SITE_BASE_URL', 'https://rochdaledaily.co.uk').rstrip('/')
 ARTICLES_JSON = Path(os.getenv('ARTICLES_JSON', 'articles.json'))
 OUTPUT_DIR = Path(os.getenv('ARTICLE_PAGES_DIR', 'articles'))
@@ -1395,7 +1409,7 @@ def apply_seo_override(article: dict[str, Any]) -> dict[str, Any]:
     return {**article, **override} if override else article
 
 
-def render_article_page(article: dict[str, Any], all_articles: list[dict[str, Any]]) -> str:
+def render_article_page(article: dict[str, Any], all_articles: list[dict[str, Any]], evergreen: bool = False) -> str:
     article = normalise_feature(article)
     article = apply_seo_override(article)
     # Blanket rule (editor, 9 Nov 2026): section and picture of an
@@ -1415,6 +1429,10 @@ def render_article_page(article: dict[str, Any], all_articles: list[dict[str, An
     slug = article.get('slug')
     title = str(article.get('title') or 'Local news update')
     canonical_url = f'{SITE_BASE_URL}/articles/{slug}.html'
+    if is_morning_briefing(article):
+        canonical_url = f'{SITE_BASE_URL}/morning-briefing'
+        if evergreen:
+            article = dict(article, seo_title=MORNING_BRIEFING_TITLE)
     image_url = absolute_url(article.get('image_url') or '')
     description = meta_description(article)
     category = str(article.get('category') or 'news').lower()
@@ -1772,6 +1790,8 @@ def write_sitemap(slugs_with_dates: list[tuple[str, str]]) -> None:
                f'  <url><loc>{esc(SITE_BASE_URL)}/corrections-log</loc><changefreq>daily</changefreq></url>',
                f'  <url><loc>{esc(SITE_BASE_URL)}/news/</loc><changefreq>hourly</changefreq></url>',
                f'  <url><loc>{esc(SITE_BASE_URL)}/archive</loc><changefreq>daily</changefreq></url>']
+    if MORNING_BRIEFING_PATH.exists():
+        entries.append(f'  <url><loc>{esc(SITE_BASE_URL)}/morning-briefing</loc><changefreq>daily</changefreq></url>')
     for category_slug in category_page_slugs_for_sitemap():
         path = Path("news") / f"{category_slug}.html"
         try:
@@ -1868,6 +1888,56 @@ def scrub_stored_ad_slots(path: Path = ARTICLES_JSON) -> int:
     return removed
 
 
+def latest_morning_briefing(articles: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The newest live Morning Briefing, by first publication time."""
+    candidates = [a for a in articles if is_morning_briefing(a) and not a.get('draft')
+                  and not article_should_noindex(a)]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda a: parse_iso(first_published_at(a)))
+
+
+_RELATIVE_HREF = re.compile(r'((?:href|src)=")(?!/|#|[a-z][a-z0-9+.-]*:)([^"]*)(")', re.I)
+
+
+def _rebase_to_root(page: str) -> str:
+    """The page is written from /articles/; at the site root, a bare
+    href="story-slug" must become /articles/story-slug and ../x becomes /x."""
+    def fix(m: re.Match[str]) -> str:
+        target = m.group(2)
+        if target.startswith('../'):
+            target = '/' + target[3:]
+        elif target == '..':
+            target = '/'
+        elif target:
+            target = '/articles/' + target
+        return m.group(1) + target + m.group(3)
+    return _RELATIVE_HREF.sub(fix, page)
+
+
+def write_morning_briefing_page(articles: list[dict[str, Any]], edition: list[dict[str, Any]]) -> str:
+    latest = latest_morning_briefing(articles)
+    if latest is None:
+        return ''
+    page = _rebase_to_root(render_article_page(latest, edition, evergreen=True))
+    MORNING_BRIEFING_PATH.write_text(page, encoding='utf-8')
+    point_frontpage_at_morning_briefing(str(latest.get('slug')))
+    return str(latest.get('slug'))
+
+
+def point_frontpage_at_morning_briefing(slug: str, index_path: Path = Path('index.html')) -> int:
+    """The front page's link to today's briefing names the permanent address."""
+    try:
+        page = index_path.read_text(encoding='utf-8')
+    except OSError:
+        return 0
+    pattern = re.compile(r'href="(?:https://rochdaledaily\.co\.uk)?/articles/' + re.escape(slug) + r'(?:\.html)?"')
+    updated, count = pattern.subn('href="/morning-briefing"', page)
+    if count:
+        index_path.write_text(updated, encoding='utf-8')
+    return count
+
+
 def main() -> None:
     scrub_stored_ad_slots()
     author_page = write_author_page()
@@ -1905,13 +1975,19 @@ def main() -> None:
         slug = str(article['slug'])
         out_path = OUTPUT_DIR / f'{slug}.html'
         lastmod = last_modified_at(article)
-        if not article_should_noindex(article):
+        if not article_should_noindex(article) and not is_morning_briefing(article):
             slugs_with_dates.append((slug, lastmod))
         if out_path.exists():
             updated_existing += 1
         page_html = render_article_page(article, edition)
         out_path.write_text(page_html, encoding='utf-8')
         written += 1
+    try:
+        evergreen_slug = write_morning_briefing_page(articles, edition)
+        if evergreen_slug:
+            print(f'Morning briefing: /morning-briefing now carries {evergreen_slug}')
+    except Exception as exc:  # never let it block the paper
+        print(f'Morning briefing page skipped: {type(exc).__name__}: {exc}')
 
     # Enforce explicit editorial takedowns against already-generated pages.
     # Ordinary archived pages remain available; only named slug/id removals

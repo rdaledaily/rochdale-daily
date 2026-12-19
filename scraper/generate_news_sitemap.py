@@ -83,6 +83,8 @@ def eligible_articles(rows: list[dict], now: datetime) -> list[tuple[datetime, d
         if not slug: continue
         # Paid-for advertisement features are not news and are never submitted as news.
         if article.get("sponsored") is True: continue
+        # Dated Morning Briefings name /morning-briefing as canonical (19 Dec 2026).
+        if str(article.get("briefing_slot") or "").lower() == "morning" or slug.startswith("morning-briefing-"): continue
         if str(article.get("source_kind") or "").lower() in {"event", "listing"}: continue
         if is_utility_not_news(article): continue
         title = str(article.get("title") or "").strip()
