@@ -188,7 +188,7 @@ jobs:
           node --check assets/js/article-signup.js
           node tests/test_newsletter_signup.cjs
           node --test tests/test_frontpage_reader.mjs tests/test_reader_privacy.cjs tests/test_article_reader_guardrails.cjs
-          PYTHONPATH=scraper python -m pytest -q scraper/test_article_reader_guardrails.py scraper/test_static_event_fallback.py
+          PYTHONPATH=scraper python -m pytest -q scraper/test_article_reader_guardrails.py scraper/test_static_event_fallback.py scraper/test_morning_briefing_page.py
           node --check functions/api/borough-data.js
       - name: Verify live homepage inline JavaScript syntax
         run: |
