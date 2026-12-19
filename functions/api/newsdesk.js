@@ -46,7 +46,7 @@ async function readList(kv, key) {
 
 function clean(value, max = 8000) {
   return String(value || "")
-    // Strip the ChatGPT citation furniture the validator rejects, plus control
+    // Strip pasted citation furniture the validator rejects, plus control
     // characters. The composer does this too; doing it here as well means a
     // direct API caller cannot smuggle it into the pipeline. The control-class
     // is written with \u escapes and kept on one line so the regex literal can

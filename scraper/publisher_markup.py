@@ -37,7 +37,7 @@ PUBLISHER: dict[str, Any] = {
     "publishingPrinciples": f"{SITE}/editorial-standards",
     "ethicsPolicy": f"{SITE}/editorial-standards",
     "verificationFactCheckingPolicy": f"{SITE}/editorial-standards#accuracy",
-    "noBylinesPolicy": f"{SITE}/editorial-standards#automation",
+    "noBylinesPolicy": f"{SITE}/editorial-standards#process",
     "correctionsPolicy": f"{SITE}/corrections-and-complaints",
     "actionableFeedbackPolicy": f"{SITE}/corrections-and-complaints",
     "masthead": f"{SITE}/about",

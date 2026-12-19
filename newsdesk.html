@@ -63,7 +63,7 @@ a.up{background:#eee;color:var(--ink);border:1px solid var(--line)}
   <textarea id="excerpt" placeholder="What happened, to whom, where and when — the sentence under the headline."></textarea>
 
   <label for="body">Body <small>— blank line between paragraphs</small></label>
-  <textarea id="body" placeholder="Write or paste the article. AI citation markers are stripped automatically."></textarea>
+  <textarea id="body" placeholder="Write or paste the article. Pasted citation markers are stripped automatically."></textarea>
 
   <details class="hint" style="margin:12px 0 18px;padding:12px;border:1px solid #bdc7c9;border-radius:7px">
     <summary style="cursor:pointer;font-weight:700">Reader first reporting checklist</summary>
@@ -230,7 +230,7 @@ $("category").addEventListener("change", () => {
 });
 loadManifest();
 
-/* ---- text hygiene: undo the ChatGPT artefacts the validator rejects ---- */
+/* ---- text hygiene: remove pasted citation artefacts the validator rejects ---- */
 function cleanText(value){
   return String(value || "")
     .replace(/:{0,2}contentReference\[oaicite:\d+\]\{index=\d+\}/g, "")   // citation markers
