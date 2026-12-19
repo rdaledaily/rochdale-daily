@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-19T00:12:09.178913Z",
+  "last_run_at": "2026-12-19T00:52:17.384832Z",
   "primary_data": {
     "council_roadworks": {
       "status": "not due",
@@ -88,33 +88,42 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 148,
+  "raw_candidates_before_job_filter": 162,
   "job_or_career_posts_rejected": 3,
-  "raw_candidates": 145,
-  "candidate_clusters": 53,
+  "raw_candidates": 159,
+  "candidate_clusters": 56,
   "google_news_resolution": {
-    "wrappers": 17,
-    "resolved": 12,
-    "text_recovered": 7,
+    "wrappers": 28,
+    "resolved": 18,
+    "text_recovered": 13,
     "reattributed": 0,
-    "images_found": 8
+    "images_found": 14
   },
-  "duplicates_merged": 92,
-  "attempted_rewrites": 9,
-  "draft_rewrites_created": 0,
-  "drafted_articles": [],
+  "duplicates_merged": 103,
+  "attempted_rewrites": 11,
+  "draft_rewrites_created": 2,
+  "drafted_articles": [
+    {
+      "slug": "kashmir-youth-project-s-winter-health-fair-attracts-over-150-visitors-in-rochdal",
+      "source_url": "https://asianleader.co.uk/kyp-winter-health-fair-draws-more-than-150-visitors-in-rochdale/"
+    },
+    {
+      "slug": "toy-lightsabre-prompts-lockdown-at-heywood-schools",
+      "source_url": "https://www.rochdaletimes.co.uk/childrens-toy-sparked-schools-lockdown/"
+    }
+  ],
   "new_articles": 0,
   "live_articles": 1020,
   "same_event_folds": [],
   "skipped": 9,
   "rewrite_skip_reasons": {
     "waiting for source text: 0 distinct words beyond the headlines (needs 20)": 3,
-    "waiting for source text: 11 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 17 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 9 distinct words beyond the headlines (needs 20)": 1,
+    "waiting for source text: 11 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 7 distinct words beyond the headlines (needs 20)": 1,
-    "waiting for source text: 18 distinct words beyond the headlines (needs 20)": 1,
-    "waiting for source text: 13 distinct words beyond the headlines (needs 20)": 1
+    "waiting for source text: 13 distinct words beyond the headlines (needs 20)": 1,
+    "waiting for source text: 18 distinct words beyond the headlines (needs 20)": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
@@ -133,13 +142,13 @@
     "entries": 211,
     "by_outcome": {
       "editorial_twin": 6,
-      "failed": 17,
-      "published": 136,
+      "failed": 16,
+      "published": 137,
       "rejected": 52
     },
     "held_back_this_run": 36,
-    "held_already_published": 26,
-    "held_rejected": 10,
+    "held_already_published": 25,
+    "held_rejected": 11,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
   },
@@ -233,19 +242,34 @@
       "outcome": "rejected",
       "attempts": 3,
       "last_attempt_at": "2026-12-17T11:43:04.901918Z"
+    },
+    {
+      "url": "https://www.rochdaletimes.co.uk/grooming-gang-found-guilty-of-historic-abuse-of-girls",
+      "title": "Grooming gang found guilty of historic abuse of girls - Rochdale Times",
+      "source_name": "Rochdale Times",
+      "held_because": "already covered by the editor: covered by the editor's story /articles/five-rochdale-men-found-guilty-operation-lytton-grooming-trial",
+      "outcome": "editorial_twin",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-13T16:42:35.764909Z"
     }
   ],
-  "published_with_style_issues": {},
+  "published_with_style_issues": {
+    "The standfirst repeats paragraph 1. Make the standfirst add one fact the headline and first paragraph do not carry (a ro": 1,
+    "Write at least 143 body words using only facts already present in the sources; the draft currently has 138.": 1
+  },
   "local_impact": {
     "shown": 0,
-    "outcomes": {},
+    "outcomes": {
+      "not eligible: events category": 1,
+      "not eligible: crime, court, police or death": 1
+    },
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 129,
-    "website_discovery": 12,
-    "aggregator_discovery": 1,
+    "rss_and_google_news": 143,
+    "website_discovery": 13,
+    "aggregator_discovery": 0,
     "live_service_pages": 3,
     "facebook_official": 0,
     "x_official": 0,
@@ -258,8 +282,7 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
-    "Google News — source:manchester-evening-news": "google news block page (not RSS)"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -312,7 +335,7 @@
       "www.gmp.police.uk: HTTP 451": 4,
       "www.manchestereveningnews.co.uk: HTTP 200": 4,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 33
+      "www.rochdaletimes.co.uk: HTTP 200": 39
     }
   },
   "men_newsletter": {
@@ -415,11 +438,18 @@
       }
     ]
   },
-  "immediate_first": [],
+  "immediate_first": [
+    {
+      "title": "Children’s toy sparked schools lockdown - Rochdale Times",
+      "source": "Rochdale Times",
+      "url": "https://www.rochdaletimes.co.uk/childrens-toy-sparked-schools-lockdown/",
+      "kind": "school-closure"
+    }
+  ],
   "source_counts": {
-    "rochdaledaily.co.uk": 43,
+    "rochdaledaily.co.uk": 50,
     "Roch Valley Radio": 31,
-    "Rochdale Times": 23,
+    "Rochdale Times": 30,
     "Rochdale AFC": 13,
     "Rochdale Borough Council": 7,
     "Roch Valley Radio Local News": 7,
@@ -433,12 +463,13 @@
     "Rochdale Borough Council RSS": 1,
     "Planning Geek": 1,
     "Schools Week": 1,
+    "Asian Leader": 1,
     "Rochdale Borough Council News": 1,
-    "Ispreview": 1,
     "Greater Manchester Police": 1
   },
   "selected_by_category": {
-    "education": 1,
+    "education": 2,
+    "events": 1,
     "news": 1,
     "sport": 6,
     "traffic": 1
@@ -449,10 +480,10 @@
     "crime": 81,
     "education": 47,
     "environment": 78,
-    "events": 61,
+    "events": 62,
     "health": 39,
     "news": 139,
-    "politics": 22,
+    "politics": 23,
     "sport": 92,
     "traffic": 79,
     "transport": 22
@@ -480,9 +511,11 @@
     "captcha/challenge endpoints"
   ],
   "selected_story_keys": [
+    "education-v3-5c3dd7bdf7e6c201ea5f",
     "transport-v3-1164bd4c45c7a3a710d8",
     "education-v3-37c10f4ad54ff9ebb4f1",
     "sport-v3-4f5edd289be8686e6372",
+    "events-v3-59ac1914382f8e7e9ac5",
     "hard-news-v3-42770c8affbeabc348b7",
     "sport-v3-4805a8962837b2b51b2d",
     "sport-v3-e741ad17e45d6fe9bc9c",
@@ -491,9 +524,11 @@
     "sport-v3-2a94e48ca8965acf4401"
   ],
   "selected_candidate_urls": [
+    "https://www.rochdaletimes.co.uk/childrens-toy-sparked-schools-lockdown/",
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ",
     "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I",
     "https://rochdaleafc.co.uk/listen-back-henderson-on-bbc-radio-manchester/",
+    "https://asianleader.co.uk/kyp-winter-health-fair-draws-more-than-150-visitors-in-rochdale/",
     "https://www.ispreview.co.uk/index.php/2026/12/isp-zen-internet-reveals-uk-broadband-internet-traffic-peaks-of-2026.html",
     "https://en.as.com/resultados/futbol/fa_cup_inglaterra/2026_2027/directo/segunda_ronda_a_1_6af2aec36f60251/estadisticas/",
     "https://www.tntsports.co.uk/geoblocking.shtml",
@@ -512,12 +547,14 @@
   "coverage": {
     "available_categories": [
       "education",
+      "events",
       "news",
       "sport",
       "traffic"
     ],
     "selected_categories": [
       "education",
+      "events",
       "news",
       "sport",
       "traffic"
@@ -533,15 +570,17 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "education": 1,
+      "events": 1,
       "news": 1,
       "sport": 6,
       "traffic": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 9
+      "rochdale": 10
     },
     "selected_by_source": {
+      "asian leader": 1,
       "diario as": 1,
       "ispreview": 1,
       "nacionale": 1,
@@ -549,7 +588,7 @@
       "schools week": 1,
       "tnt sports": 1
     },
-    "must_cover_selected": 0
+    "must_cover_selected": 1
   },
   "official_ward_count": 20,
   "career_and_vacancy_content_banned": true,
@@ -910,41 +949,14 @@
     }
   ],
   "robots_policy": "Direct fetching is never attempted when robots.txt declines it; RSS, indexed search results and authorised APIs are used instead.",
-  "robots_denied_count": 33,
+  "robots_denied_count": 6,
   "robots_denied_urls": [
     "https://aboutmanchester.co.uk/?s=Rochdale",
     "https://www.rochdale.gov.uk/events/20166/libraries?location=&period=full",
     "https://www.rochdale.gov.uk/events/20043/fostering?location=&period=full",
     "https://www.rochdale.gov.uk/events/20074/armed-forces-community?location=&period=full",
     "https://www.rochdale.gov.uk/events/20156/computers-and-technology?location=&period=full",
-    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full",
-    "https://c.newsnow.co.uk/A/1332320700?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332730933?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332691883?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332644194?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332588990?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332545928?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332510517?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332506426?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332488911?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332412815?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332384058?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332382994?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332381664?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332380488?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332340084?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332319121?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332312824?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332290751?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332226176?-57568:46921",
-    "https://c.newsnow.co.uk/A/1331638861?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332237813?-57568:46921",
-    "https://c.newsnow.co.uk/A/1331711011?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332236759?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332329931?-57568:46921",
-    "https://c.newsnow.co.uk/A/1331832879?-57568:46921",
-    "https://c.newsnow.co.uk/A/1332738035?-57568:46921",
-    "https://www.linkedin.com/company/groundnews"
+    "https://www.rochdale.gov.uk/events/20056/training-courses-and-job-support?location=&period=full"
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [],
@@ -984,7 +996,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-19T00:36:02.556936Z",
+  "frontpage_generated_at": "2026-12-19T00:56:26.739517Z",
   "frontpage_article_count": 21,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1071,15 +1083,15 @@
     "selection_window_days": 2,
     "frontpage_count": 21,
     "homepage_freshness_hours": 36,
-    "fresh_under_24h": 17,
+    "fresh_under_24h": 16,
     "fresh_under_homepage_window": 21,
     "short_briefs_selected": 16,
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 78,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 9,
+  "events_kept_other_source": 58,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 10,
@@ -1097,7 +1109,7 @@
   "whats_on_event_count": 19,
   "published_after_editorial_gate": 0,
   "published_new_slugs": [],
-  "drafts_not_published": 0,
-  "publication_health": "ready",
+  "drafts_not_published": 2,
+  "publication_health": "blocked",
   "publication_audit": "counted only in final feed AND generated article pages"
 }
