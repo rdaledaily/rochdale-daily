@@ -125,6 +125,23 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(args.root)
     results = optimise(root, check=args.check)
+    if not args.check:
+        # Every photo that lands here (web uploads included) also loses its
+        # GPS, camera and owner metadata - the editor publishes anonymously.
+        from strip_image_metadata import strip_bytes
+        stripped = 0
+        for rel in IMAGE_DIRS:
+            folder = root / rel
+            if not folder.is_dir():
+                continue
+            for path in folder.rglob("*"):
+                if path.is_file() and path.suffix.lower() in SUFFIXES:
+                    data = path.read_bytes()
+                    clean = strip_bytes(data, path.suffix)
+                    if clean != data:
+                        path.write_bytes(clean)
+                        stripped += 1
+        print(f"{stripped} image(s) stripped of identifying metadata.")
     over = [r for r in results if r[2] > LIMIT_BYTES]
     for rel, before, after in results:
         print(f"{before // 1024:>6} KB -> {after // 1024:>6} KB  {rel}")

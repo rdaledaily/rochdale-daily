@@ -347,7 +347,8 @@ def try_licensed_source_photo(
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.is_file():
-            target.write_bytes(payload)
+            from strip_image_metadata import strip_bytes as _strip_meta
+            target.write_bytes(_strip_meta(payload, target.suffix))
 
         credit = (rights.get("creator") or "Original source").strip()
         licence = (rights.get("license_name") or "Used with permission").strip()

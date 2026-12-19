@@ -250,6 +250,9 @@ def parse_message(raw: bytes, root: Path = ROOT, received_at: datetime | None = 
     for rel, data in files:
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
+        if target.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+            from strip_image_metadata import strip_bytes
+            data = strip_bytes(data, target.suffix)
         target.write_bytes(data)
     return {"status": "written", "folder": folder.as_posix(), "files": [p.as_posix() for p, _ in files], "record": record}
 

@@ -428,7 +428,8 @@ def update_article(
                 if existing != payload:
                     return False, "collision"
             else:
-                local_path.write_bytes(payload)
+                from strip_image_metadata import strip_bytes as _strip_meta
+                local_path.write_bytes(_strip_meta(payload, local_path.suffix))
 
         credit = source_name_for(article, source_url)
         article["image_url"] = relative_path
