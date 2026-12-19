@@ -124,6 +124,8 @@ class PaidLinkTests(unittest.TestCase):
         self.assertIn('rel="sponsored nofollow noopener noreferrer"', mark_paid_links(tag))
         bare = '<a href="https://rd-ads.example.workers.dev/go/dir-x">'
         self.assertIn('rel="sponsored nofollow noopener noreferrer"', mark_paid_links(bare))
+        own = '<a href="https://go.rochdaledaily.co.uk/go/dir-x" target="_blank">'
+        self.assertIn('rel="sponsored nofollow noopener noreferrer"', mark_paid_links(own))
 
     def test_editorial_links_are_left_alone(self):
         from clean_urls import mark_paid_links

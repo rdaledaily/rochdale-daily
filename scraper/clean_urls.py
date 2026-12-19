@@ -43,7 +43,11 @@ def _strip_index(path: str) -> str:
 # Paid links all go through the advertising click tracker. Google requires paid
 # links to say so (rel="sponsored"); a paid link that passes ranking credit can
 # bring a manual penalty on the whole site.
-_TRACKER_A_RE = re.compile(r'<a\b[^>]*\bhref="https://rd-ads\.[^"/]+/go/[^"]*"[^>]*>', re.I)
+# The tracker answers at go.rochdaledaily.co.uk (since 19 Dec 2026) and at its
+# older rd-ads.*.workers.dev address; both count as paid links.
+_TRACKER_A_RE = re.compile(
+    r'<a\b[^>]*\bhref="https://(?:rd-ads\.[^"/]+|go\.rochdaledaily\.co\.uk)/go/[^"]*"[^>]*>', re.I
+)
 _REL_RE = re.compile(r'\srel="([^"]*)"', re.I)
 PAID_REL = ("sponsored", "nofollow", "noopener", "noreferrer")
 
