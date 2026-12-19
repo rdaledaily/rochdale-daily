@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-19T01:27:57.959794Z",
+  "last_run_at": "2026-12-19T01:49:52.244451Z",
   "primary_data": {
     "council_roadworks": {
       "status": "ok",
@@ -113,27 +113,22 @@
     },
     "status": "ok"
   },
-  "raw_candidates_before_job_filter": 167,
-  "job_or_career_posts_rejected": 3,
-  "raw_candidates": 164,
+  "raw_candidates_before_job_filter": 49,
+  "job_or_career_posts_rejected": 1,
+  "raw_candidates": 48,
   "candidate_clusters": 56,
   "google_news_resolution": {
-    "wrappers": 28,
-    "resolved": 18,
-    "text_recovered": 2,
+    "wrappers": 0,
+    "resolved": 0,
+    "text_recovered": 0,
     "reattributed": 0,
-    "images_found": 3
+    "images_found": 0
   },
-  "duplicates_merged": 108,
-  "attempted_rewrites": 10,
-  "draft_rewrites_created": 1,
-  "drafted_articles": [
-    {
-      "slug": "kyp-winter-health-fair-attracts-over-150-visitors-in-rochdale",
-      "source_url": "https://asianleader.co.uk/kyp-winter-health-fair-draws-more-than-150-visitors-in-rochdale/"
-    }
-  ],
-  "new_articles": 1,
+  "duplicates_merged": 0,
+  "attempted_rewrites": 9,
+  "draft_rewrites_created": 0,
+  "drafted_articles": [],
+  "new_articles": 0,
   "live_articles": 1022,
   "same_event_folds": [],
   "skipped": 9,
@@ -141,16 +136,16 @@
     "waiting for source text: 0 distinct words beyond the headlines (needs 20)": 3,
     "waiting for source text: 11 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 7 distinct words beyond the headlines (needs 20)": 1,
-    "waiting for source text: 17 distinct words beyond the headlines (needs 20)": 1,
     "waiting for source text: 18 distinct words beyond the headlines (needs 20)": 1,
-    "waiting for source text: 13 distinct words beyond the headlines (needs 20)": 1,
-    "waiting for source text: 9 distinct words beyond the headlines (needs 20)": 1
+    "waiting for source text: 17 distinct words beyond the headlines (needs 20)": 1,
+    "waiting for source text: 9 distinct words beyond the headlines (needs 20)": 1,
+    "waiting for source text: 13 distinct words beyond the headlines (needs 20)": 1
   },
   "rewrite_skips_unattributed": 0,
   "rewrite_ledger_integrity": {
     "covered_by_existing_story": 0,
-    "missing_from_feed": 1,
-    "queued_for_retry": 1,
+    "missing_from_feed": 0,
+    "queued_for_retry": 0,
     "recovery_limit_reached": 0,
     "deliberately_blocked": 0,
     "reopened_after_evidence_fix": 0,
@@ -167,8 +162,8 @@
       "published": 137,
       "rejected": 52
     },
-    "held_back_this_run": 37,
-    "held_already_published": 26,
+    "held_back_this_run": 38,
+    "held_already_published": 27,
     "held_rejected": 11,
     "rejection_attempt_limit": 3,
     "retention_hours": 192
@@ -274,19 +269,15 @@
       "last_attempt_at": "2026-12-13T16:42:35.764909Z"
     }
   ],
-  "published_with_style_issues": {
-    "Write at least 57 body words using only facts already present in the sources; the draft currently has 54.": 1
-  },
+  "published_with_style_issues": {},
   "local_impact": {
     "shown": 0,
-    "outcomes": {
-      "not eligible: events category": 1
-    },
+    "outcomes": {},
     "points": {}
   },
   "style_issues_block_publication": false,
   "collector_counts": {
-    "rss_and_google_news": 148,
+    "rss_and_google_news": 30,
     "website_discovery": 13,
     "aggregator_discovery": 0,
     "live_service_pages": 3,
@@ -301,7 +292,11 @@
   },
   "collector_errors": {},
   "rss_feed_failures": {
-    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response"
+    "Oulder Hill Leadership Academy": "RemoteDisconnected: Remote end closed connection without response",
+    "Google News — category:crime": "google news block page (not RSS)",
+    "Google News — category:traffic": "google news block page (not RSS)",
+    "Google News — source:roch-valley-radio": "google news block page (not RSS)",
+    "Google News": "blocked after 3 block pages; 18 searches skipped this run"
   },
   "rss_feed_empty": {
     "Manchester Evening News — Heywood": {
@@ -319,6 +314,22 @@
       "final_url": "https://www.manchestereveningnews.co.uk/all-about/littleborough?service=rss",
       "bozo": false,
       "feed_title": "MEN - Littleborough"
+    },
+    "St Cuthbert's RC High School": {
+      "url": "https://stcuthberts.com/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://stcuthberts.com/feed/",
+      "bozo": true,
+      "feed_title": ""
+    },
+    "Hopwood Hall College": {
+      "url": "https://www.hopwood.ac.uk/feed/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "final_url": "https://www.hopwood.ac.uk/feed/",
+      "bozo": true,
+      "feed_title": ""
     },
     "Greater Manchester Police": {
       "url": "https://www.gmp.police.uk/news/greater-manchester/news/GetNewsRss/",
@@ -347,14 +358,14 @@
       "www.rochdaletimes.co.uk"
     ],
     "responses": {
-      "rochdaleafc.co.uk: HTTP 200": 26,
+      "rochdaleafc.co.uk: HTTP 200": 23,
       "rochdaletimes.co.uk: HTTP 200": 2,
       "www.falingepark.com: HTTP 200": 6,
       "www.gmp.police.uk: HTTP 403": 1,
       "www.gmp.police.uk: HTTP 451": 4,
       "www.manchestereveningnews.co.uk: HTTP 200": 4,
       "www.rochdaleafccommunity.org: HTTP 200": 1,
-      "www.rochdaletimes.co.uk: HTTP 200": 28
+      "www.rochdaletimes.co.uk: HTTP 200": 18
     }
   },
   "men_newsletter": {
@@ -459,29 +470,21 @@
   },
   "immediate_first": [],
   "source_counts": {
-    "rochdaledaily.co.uk": 55,
-    "Roch Valley Radio": 32,
-    "Rochdale Times": 30,
-    "Rochdale AFC": 13,
+    "Roch Valley Radio": 9,
+    "Rochdale Times": 9,
+    "Rochdale AFC": 9,
     "Roch Valley Radio Local News": 7,
-    "Rochdale Borough Council": 6,
     "Falinge Park High School": 4,
     "Bee Network live travel alerts": 3,
-    "Nacionale": 2,
-    "InYourArea": 2,
     "Food Standards Agency": 2,
     "Manchester Evening News — Rochdale": 1,
     "Manchester Evening News — Middleton": 1,
     "Rochdale Borough Council RSS": 1,
-    "Planning Geek": 1,
-    "Schools Week": 1,
-    "Asian Leader": 1,
     "Rochdale Borough Council News": 1,
     "Greater Manchester Police": 1
   },
   "selected_by_category": {
     "education": 1,
-    "events": 1,
     "news": 1,
     "sport": 6,
     "traffic": 1
@@ -526,7 +529,6 @@
     "transport-v3-1164bd4c45c7a3a710d8",
     "education-v3-37c10f4ad54ff9ebb4f1",
     "sport-v3-4f5edd289be8686e6372",
-    "events-v3-59ac1914382f8e7e9ac5",
     "hard-news-v3-42770c8affbeabc348b7",
     "sport-v3-4805a8962837b2b51b2d",
     "sport-v3-e741ad17e45d6fe9bc9c",
@@ -538,7 +540,6 @@
     "https://www.nacionale.com/en/articles/who-is-maggie-oliver-rochdale-whistleblower-grooming-gangs-inquiry-race-riots?__cf_chl_rt_tk=ChdknGfGZVcLh5CrPlLg2MlLEHtGBsqosgTjf4zUeSuJW0m7LOi6Nr7vnHBbiokzLJrMcvmybd0fuyiCFnAVZv80RnAMkgUY08QC4ZHqzOc_btLpOTRBXwKyIzwBp65vS9eLngCaInxco5_we6pF_JV_IuuOwtq1rQ",
     "https://schoolsweek.co.uk/inside-the-state-school-that-made-two-ministers/?ki-cf-botcl=1&__cf_chl_rt_tk=Cg-6goif7-jNB9dE_PAzie7pInZSMlu7GWbb36DWmXxXYp58Isi60DBNPH5pqzRRWSfSL3fLZ7Nnz16ZAWme5aeN5dRKjXktopSG5Ac8r0gyNgiusuln7gng8V38eAJFtKHipAHgPjn41CGIs5u_GYbyx7sjxVsuL_I",
     "https://rochdaleafc.co.uk/listen-back-henderson-on-bbc-radio-manchester/",
-    "https://asianleader.co.uk/kyp-winter-health-fair-draws-more-than-150-visitors-in-rochdale/",
     "https://www.ispreview.co.uk/index.php/2026/12/isp-zen-internet-reveals-uk-broadband-internet-traffic-peaks-of-2026.html",
     "https://en.as.com/resultados/futbol/fa_cup_inglaterra/2026_2027/directo/segunda_ronda_a_1_6af2aec36f60251/estadisticas/",
     "https://www.tntsports.co.uk/geoblocking.shtml",
@@ -557,14 +558,12 @@
   "coverage": {
     "available_categories": [
       "education",
-      "events",
       "news",
       "sport",
       "traffic"
     ],
     "selected_categories": [
       "education",
-      "events",
       "news",
       "sport",
       "traffic"
@@ -580,17 +579,15 @@
     "uncovered_areas": [],
     "selected_by_category": {
       "education": 1,
-      "events": 1,
       "news": 1,
       "sport": 6,
       "traffic": 1
     },
     "selected_by_ward": {},
     "selected_by_area": {
-      "rochdale": 10
+      "rochdale": 9
     },
     "selected_by_source": {
-      "asian leader": 1,
       "diario as": 1,
       "ispreview": 1,
       "nacionale": 1,
@@ -677,53 +674,8 @@
       "location_name": ""
     },
     {
-      "label": "category:transport",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (\"Bee Network\" OR bus OR tram OR train OR Northern OR disruption) when:2d",
-      "category": "transport",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:education",
-      "query": "(Rochdale OR Heywood OR Middleton) (school OR college OR academy OR pupils OR students OR SATs OR \"A level results\") when:2d",
-      "category": "education",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:events",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (event OR festival OR fair OR exhibition OR concert OR workshop OR \"coffee morning\") when:2d",
-      "category": "events",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:community",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (charity OR fundraiser OR community group OR volunteer OR donation OR protest) when:2d",
-      "category": "community",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "category:environment",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Whitworth) (flood OR weather warning OR pollution OR canal OR reservoir OR fishing OR park OR environment) when:2d",
-      "category": "environment",
-      "ward": "",
-      "person": "",
-      "location_slug": "",
-      "location_name": ""
-    },
-    {
-      "label": "priority:reform-rochdale-local",
-      "query": "Rochdale \"Reform UK\" councillor when:2d",
+      "label": "category:politics",
+      "query": "(Rochdale OR Heywood OR Middleton) (councillor OR election OR vote OR voted OR motion) when:2d",
       "category": "politics",
       "ward": "",
       "person": "",
@@ -731,8 +683,35 @@
       "location_name": ""
     },
     {
-      "label": "priority:planning-council",
-      "query": "site:rochdale.gov.uk (planning OR development OR demolition) (Rochdale OR Heywood OR Middleton OR Littleborough) when:2d",
+      "label": "category:sport",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough) (football OR rugby OR cricket OR athletics OR parkrun OR boxing OR MMA OR netball OR sport) when:2d",
+      "category": "sport",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:business",
+      "query": "(Rochdale OR Heywood OR Middleton) (business OR investment OR shop opening OR restaurant OR takeaway OR development OR regeneration OR \"house prices\") when:2d",
+      "category": "business",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:health",
+      "query": "(Rochdale OR Heywood OR Middleton) (NHS OR hospital OR clinic OR health service OR GP OR Sure Start) when:2d",
+      "category": "health",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "category:environment",
+      "query": "(Rochdale OR Heywood OR Middleton) (planning application OR housing development OR HMO OR licensing OR demolition) when:2d",
       "category": "environment",
       "ward": "",
       "person": "",
@@ -740,8 +719,17 @@
       "location_name": ""
     },
     {
-      "label": "priority:power",
-      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"power cut\" OR outage OR electricity OR \"Electricity North West\") when:2d",
+      "label": "priority:planning-rochdale",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow) (\"planning application\" OR \"planning permission\" OR demolition OR development OR HMO) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "priority:water",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (\"water off\" OR \"no water\" OR \"burst main\" OR \"low pressure\" OR \"United Utilities\") when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -749,8 +737,17 @@
       "location_name": ""
     },
     {
-      "label": "fallback:local-public-posts-today",
-      "query": "(\"GMPRochdale\" OR \"Rochdale Borough Council\" OR \"Bee Network\") (Rochdale OR Heywood OR Middleton OR Littleborough) when:1d",
+      "label": "priority:environment",
+      "query": "(Rochdale OR Heywood OR Middleton OR Littleborough OR Milnrow OR Newhey) (pollution OR landfill OR flooding OR river OR reservoir OR sewage OR wildlife OR environment) when:2d",
+      "category": "environment",
+      "ward": "",
+      "person": "",
+      "location_slug": "",
+      "location_name": ""
+    },
+    {
+      "label": "wards:1",
+      "query": "(\"Balderstone and Kirkholt\" OR \"Bamford\" OR \"Castleton\" OR \"Central Rochdale\" OR \"East Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -758,8 +755,8 @@
       "location_name": ""
     },
     {
-      "label": "wards:2",
-      "query": "(\"Healey\" OR \"Hopwood Hall\" OR \"Kingsway\" OR \"Littleborough Lakeside\" OR \"Milkstone and Deeplish\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
+      "label": "wards:3",
+      "query": "(\"Milnrow and Newhey\" OR \"Norden\" OR \"North Heywood\" OR \"North Middleton\" OR \"Smallbridge and Firgrove\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
       "category": "news",
       "ward": "",
       "person": "",
@@ -767,9 +764,9 @@
       "location_name": ""
     },
     {
-      "label": "wards:4",
-      "query": "(\"South Middleton\" OR \"Spotland and Falinge\" OR \"Wardle, Shore and West Littleborough\" OR \"West Heywood\" OR \"West Middleton\") (news OR police OR appeal OR traffic OR council OR charity OR event OR sport) when:2d",
-      "category": "news",
+      "label": "parties:sites",
+      "query": "(site:reformparty.uk OR site:restorebritain.org.uk OR site:workerspartygb.org OR site:rochdale.laboursites.org OR site:rochdalelibdems.org.uk OR site:rochdale.greenparty.org.uk OR site:hmnrconservatives.org.uk) Rochdale when:2d",
+      "category": "politics",
       "ward": "",
       "person": "",
       "location_slug": "",
@@ -970,10 +967,10 @@
   ],
   "slow_domain_failure_threshold": 1,
   "slow_domains_circuit_broken_this_run": [
-    "rochdaletimes.co.uk"
+    "healthwatchrochdale.org.uk"
   ],
   "slow_domain_failure_counts": {
-    "rochdaletimes.co.uk": 2
+    "healthwatchrochdale.org.uk": 1
   },
   "men_rochdale_source": {
     "enabled": true,
@@ -1010,7 +1007,7 @@
   "publisher_source_image_policy": "Automatic source-image reuse is limited to IMAGE_REUSE_SOURCE_DOMAINS; other sources fall back to curated/Commons/generated artwork.",
   "rich_source_length_policy": "200 words remains the target; grounded drafts within 10 words of it are accepted rather than padded.",
   "developing_story_watch_policy": "Only explicit live/breaking/timestamped-update records and plausible changing authoritative pages are rechecked; static legacy council guidance is not.",
-  "frontpage_generated_at": "2026-12-19T01:38:44.681496Z",
+  "frontpage_generated_at": "2026-12-19T01:54:02.989085Z",
   "frontpage_article_count": 21,
   "frontpage_minimum_met": true,
   "frontpage_coverage": {
@@ -1103,9 +1100,9 @@
     "frontpage_minimum_met": true
   },
   "event_ticket_source": "https://www.whatsoccurrinevents.co.uk/ticket-box-office",
-  "event_ticket_source_error": "manual publish reused existing approved ticket events",
-  "ticket_events_collected_this_run": 0,
-  "events_kept_other_source": 79,
+  "event_ticket_source_error": "",
+  "ticket_events_collected_this_run": 9,
+  "events_kept_other_source": 59,
   "online_events_rejected": 0,
   "events_rejected_missing_physical_local_venue": 0,
   "approved_ticket_events": 10,
@@ -1121,10 +1118,8 @@
   "category_archive_count": 11,
   "area_archive_count": 31,
   "whats_on_event_count": 19,
-  "published_after_editorial_gate": 1,
-  "published_new_slugs": [
-    "kyp-winter-health-fair-attracts-over-150-visitors-in-rochdale"
-  ],
+  "published_after_editorial_gate": 0,
+  "published_new_slugs": [],
   "drafts_not_published": 0,
   "publication_health": "ready",
   "publication_audit": "counted only in final feed AND generated article pages"
